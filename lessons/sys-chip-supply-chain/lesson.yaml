@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-chip-supply-chain
+minutes: 35
+title:
+  en: "Who makes the chips: the supply chain and the software around it"
+  nl: "Wie de chips maakt: de toeleveringsketen en de software eromheen"
+goal:
+  en: "see who designs, prints, makes and packs an AI chip, write the chain as a graph, find its weak links with a search, and see why software binds customers to a chip."
+  nl: "zien wie een AI-chip ontwerpt, afdrukt, maakt en verpakt, de keten als graaf opschrijven, de zwakke schakels vinden met een zoektocht, en zien waarom software klanten aan een chip bindt."
+summary:
+  - en: "The chip supply chain is every company and step from design to finished chip. NVIDIA and AMD are fabless: they design their GPUs and have a foundry make them, for the most advanced chips almost always TSMC in Taiwan."
+    nl: "De toeleveringsketen van chips is elk bedrijf en elke stap van ontwerp tot afgewerkte chip. NVIDIA en AMD zijn fabless: deze bedrijven ontwerpen GPU's en laten een foundry de chips maken, voor de meest geavanceerde chips bijna altijd TSMC in Taiwan."
+  - en: "Only ASML, in the Netherlands, makes the EUV machines that print the smallest patterns, at about 170 million euros each. Advanced packaging such as TSMC's CoWoS puts a GPU and its HBM side by side on silicon; in 2023 it was the narrowest part of the chain. Three companies make almost all HBM."
+    nl: "Alleen ASML, in Nederland, maakt de EUV-machines die de kleinste patronen afdrukken, voor ongeveer 170 miljoen euro per stuk. Advanced packaging zoals CoWoS van TSMC zet een GPU en het HBM naast elkaar op silicium; in 2023 was dat het smalste deel van de keten. Drie bedrijven maken bijna al het HBM."
+  - en: "As a directed graph, with an arrow wherever a product goes on, a node is a weak link when taking it away leaves a start without a path to the chip. A breadth-first search that skips that node finds out; in the lesson's chain, ASML, TSMC and CoWoS are weak links."
+    nl: "In een gerichte graaf met een pijl overal waar een product verder gaat is een node een zwakke schakel als een start zonder deze node geen pad meer naar de chip heeft. Een breadth-first search die de node overslaat zoekt het uit; in de keten van de les zijn ASML, TSMC en CoWoS zwakke schakels."
+  - en: "Software binds customers as strongly as chips do. CUDA (2006) has years of libraries around it; AMD has ROCm (2016) and Google the compiler XLA (2017), and moving to another chip means checking and tuning every part again."
+    nl: "Software bindt klanten net zo sterk als chips. Rond CUDA (2006) zijn jarenlang bibliotheken gegroeid; AMD heeft ROCm (2016) en Google de compiler XLA (2017), en overstappen op een andere chip betekent elk onderdeel opnieuw controleren en afstellen."
+can_now:
+  - en: "list the suppliers of a node in a directed graph stored as a dict of lists"
+    nl: "de leveranciers van een node opsommen in een gerichte graaf die als dict met lijsten is opgeslagen"
+    by: suppliers
+  - en: "check with breadth-first search whether a node still reaches another when one node drops out"
+    nl: "met breadth-first search nagaan of een node nog bij een andere node komt als er één node wegvalt"
+    by: reaches
+  - en: "find the weak links of a supply chain written as a graph"
+    nl: "de zwakke schakels vinden van een toeleveringsketen die als graaf is opgeschreven"
+    by: weak
+  - en: "explain why software such as CUDA keeps customers with a chip maker"
+    nl: "uitleggen waarom software zoals CUDA klanten bij een chipmaker houdt"
+    by: software
+further_reading:
+  - en: "Antonio Varas and others (2021), *Strengthening the Global Semiconductor Supply Chain in an Uncertain Era*, Boston Consulting Group and Semiconductor Industry Association: where each step of chipmaking happens"
+    nl: "Antonio Varas en anderen (2021), *Strengthening the Global Semiconductor Supply Chain in an Uncertain Era*, Boston Consulting Group en Semiconductor Industry Association: waar elke stap van het chipmaken gebeurt"
+  - en: "Chris Miller (2022), *Chip War: The Fight for the World's Most Critical Technology*: the history of the chip industry and its narrow links"
+    nl: "Chris Miller (2022), *Chip War: The Fight for the World's Most Critical Technology*: de geschiedenis van de chipindustrie en de smalle schakels erin"
+  - en: "Sara Hooker (2020), *The Hardware Lottery*: how the chips and software at hand decide which ideas in AI win"
+    nl: "Sara Hooker (2020), *The Hardware Lottery*: hoe de beschikbare chips en software bepalen welke ideeën in AI winnen"
