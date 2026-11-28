@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-bits-per-number
+minutes: 35
+title:
+  en: "How many bits per number: from FP32 to INT4"
+  nl: "Hoeveel bits per getal: van FP32 tot INT4"
+goal:
+  en: "see what FP32, FP16, BF16, TF32, INT8 and INT4 give up and gain, work out the largest number of a format and the scale of a layer in whole numbers, and measure what a real MLP still reads right in fewer bits."
+  nl: "zien wat FP32, FP16, BF16, TF32, INT8 en INT4 opgeven en winnen, het grootste getal van een formaat en de schaal van een layer in gehele getallen uitrekenen, en meten wat een echt MLP in minder bits nog goed leest."
+summary:
+  - en: "A float format splits its bits into a sign, an exponent and a mantissa. The exponent bits set the number range: how large and how small a number can get. The mantissa bits set the numerical precision: how many digits a number keeps."
+    nl: "Een float-formaat verdeelt de bits over een teken, een exponent en een mantisse. De exponentbits bepalen het bereik: hoe groot en hoe klein een getal kan worden. De bits van de mantisse bepalen de numerieke precisie: hoeveel cijfers een getal houdt."
+  - en: "FP32 has 1, 8 and 23 bits. FP16 (1, 5, 10) keeps about 3 digits but stops at 65,504; BF16 (1, 8, 7) keeps the range of FP32 with about 2 digits, and is the usual 16-bit format for training. TF32 (1, 8, 10) is what NVIDIA GPUs use inside a matrix multiplication of FP32 tensors."
+    nl: "FP32 heeft 1, 8 en 23 bits. FP16 (1, 5, 10) houdt ongeveer 3 cijfers maar stopt bij 65.504; BF16 (1, 8, 7) houdt het bereik van FP32 met ongeveer 2 cijfers, en is het gebruikelijke formaat van 16 bits om mee te trainen. TF32 (1, 8, 10) gebruiken GPU's van NVIDIA binnen een matrixvermenigvuldiging van tensors in FP32."
+  - en: "INT8 and INT4 store each weight as a whole number, from −127 to 127 or from −7 to 7, times one scale per layer: the distance of the weight furthest from 0, divided by 127 or 7. Turning weights into small whole numbers this way is called quantization."
+    nl: "INT8 en INT4 bewaren elke weight als een geheel getal, van −127 tot 127 of van −7 tot 7, keer één schaal per layer: de afstand tot 0 van de weight die het verst weg ligt, gedeeld door 127 of 7. Weights zo omzetten in kleine gehele getallen heet quantization."
+  - en: "Fewer bits make a model smaller and faster to read, at a cost in digits. The course's MLP for the handwritten digits keeps almost all its right answers down to 3 bits per weight, and breaks down at 2."
+    nl: "Minder bits maken een model kleiner en sneller te lezen, en kosten cijfers. Het MLP van de course voor de handgeschreven cijfers houdt tot 3 bits per weight bijna alle goede antwoorden, en valt bij 2 bits uit elkaar."
+can_now:
+  - en: "work out the largest number of a float format from its exponent bits and mantissa bits"
+    nl: "het grootste getal van een float-formaat uitrekenen uit de exponentbits en de bits van de mantisse"
+    by: largest
+  - en: "compute the scale that turns the weights of a layer into whole numbers of INT8 or INT4"
+    nl: "berekenen welke schaal de weights van een layer omzet in gehele getallen van INT8 of INT4"
+    by: scale
+  - en: "store a tensor in FP16 or BF16 with PyTorch and see what its numbers become"
+    nl: "een tensor met PyTorch in FP16 of BF16 bewaren en zien wat de getallen worden"
+    by: stored
+  - en: "explain why a model breaks down when its weights get too few bits"
+    nl: "uitleggen waarom een model uit elkaar valt als de weights te weinig bits krijgen"
+    by: two
+further_reading:
+  - en: "Paulius Micikevicius and others (2018), *Mixed Precision Training*, ICLR: training in FP16 with FP32 where it matters"
+    nl: "Paulius Micikevicius en anderen (2018), *Mixed Precision Training*, ICLR: trainen in FP16 met FP32 waar het ertoe doet"
+  - en: "Dhiraj Kalamkar and others (2019), *A Study of BFLOAT16 for Deep Learning Training*: why BF16 trains as well as FP32"
+    nl: "Dhiraj Kalamkar en anderen (2019), *A Study of BFLOAT16 for Deep Learning Training*: waarom BF16 net zo goed traint als FP32"
+  - en: "Tim Dettmers and others (2022), *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, NeurIPS: large models in INT8"
+    nl: "Tim Dettmers en anderen (2022), *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, NeurIPS: grote modellen in INT8"
