@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-tpus-npus
+minutes: 35
+title:
+  en: "Beyond the GPU: TPUs, NPUs and other chips"
+  nl: "Meer dan de GPU: TPU's, NPU's en andere chips"
+goal:
+  en: "see what accelerators, ASICs, TPUs and NPUs are, work out the peak of a systolic array, build one in NumPy, and see why passing numbers on saves energy."
+  nl: "zien wat accelerators, ASIC's, TPU's en NPU's zijn, de piek van een systolic array uitrekenen, er zelf een bouwen in NumPy, en zien waarom getallen doorgeven energie spaart."
+summary:
+  - en: "An accelerator is a chip built for one kind of work, faster or with less energy than a CPU or a GPU. An ASIC is designed for one task and cannot be reprogrammed: Google's TPU is one, for neural networks."
+    nl: "Een accelerator is een chip voor één soort werk, sneller of zuiniger dan een CPU of een GPU. Een ASIC is ontworpen voor één taak en niet te herprogrammeren: de TPU van Google is een ASIC voor neural networks."
+  - en: "The first TPU (2015) has 256 by 256 = 65,536 multiply-adders of 8 bits at 700 MHz: 92 TOPS, 92 trillion operations per second, at about 40 watts. NPUs bring the same kind of chip to phones and laptops; a Copilot+ PC needs at least 40 TOPS."
+    nl: "De eerste TPU (2015) heeft 256 bij 256 = 65.536 vermenigvuldig-optellers van 8 bits op 700 MHz: 92 TOPS, 92 biljoen bewerkingen per seconde, bij ongeveer 40 watt. NPU's brengen zo'n chip naar telefoons en laptops; een Copilot+ pc heeft minstens 40 TOPS nodig."
+  - en: "A systolic array is a grid of cells that multiply and add. The numbers of A move one cell right at every tick and the numbers of B one cell down, each next row and column one tick later, so that matching pairs meet in the right cell; after 3n − 2 ticks every cell holds its number of the matrix product."
+    nl: "Een systolic array is een rooster van cellen die vermenigvuldigen en optellen. De getallen van A schuiven bij elke tik één cel naar rechts en de getallen van B één cel omlaag, elke volgende rij en kolom een tik later, zodat bij elkaar horende paren in de goede cel samenkomen; na 3n − 2 tikken bevat elke cel het eigen getal van het matrixproduct."
+  - en: "Reading a number from DRAM costs about 800 times the energy of a multiply-add. A systolic array reads each number once and passes it on, so an n by n array needs n times fewer reads."
+    nl: "Een getal lezen uit DRAM kost ongeveer 800 keer de energie van een vermenigvuldig-optelling. Een systolic array leest elk getal één keer en geeft het getal door, dus heeft een array van n bij n n keer minder leeswerk nodig."
+can_now:
+  - en: "work out the peak operations per second of a systolic array from its cells and its clock"
+    nl: "de piek van een systolic array in bewerkingen per seconde uitrekenen uit het aantal cellen en de klok"
+    by: peak
+  - en: "multiply two matrices with a systolic array in NumPy, tick by tick"
+    nl: "twee matrices tik voor tik vermenigvuldigen met een systolic array in NumPy"
+    by: systolic
+  - en: "compare the energy of a matrix multiplication with and without reuse of the numbers it reads"
+    nl: "de energie van een matrixvermenigvuldiging vergelijken met en zonder hergebruik van de gelezen getallen"
+    by: energy
+  - en: "explain why a TPU or an NPU works next to a CPU instead of replacing it"
+    nl: "uitleggen waarom een TPU of een NPU naast een CPU werkt in plaats van de CPU te vervangen"
+    by: flex
+further_reading:
+  - en: "Norman Jouppi and others (2017), *In-Datacenter Performance Analysis of a Tensor Processing Unit*, ISCA: the first TPU, measured against a CPU and a GPU"
+    nl: "Norman Jouppi en anderen (2017), *In-Datacenter Performance Analysis of a Tensor Processing Unit*, ISCA: de eerste TPU, gemeten tegen een CPU en een GPU"
+  - en: "H. T. Kung (1982), *Why Systolic Architectures?*, IEEE Computer: the idea of the systolic array explained"
+    nl: "H. T. Kung (1982), *Why Systolic Architectures?*, IEEE Computer: het idee van de systolic array uitgelegd"
+  - en: "Mark Horowitz (2014), *Computing's Energy Problem (and what we can do about it)*, ISSCC: the energy of computing and of fetching numbers"
+    nl: "Mark Horowitz (2014), *Computing's Energy Problem (and what we can do about it)*, ISSCC: de energie van rekenen en van getallen ophalen"
