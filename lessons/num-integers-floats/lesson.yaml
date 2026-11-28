@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: num-integers-floats
+minutes: 30
+title:
+  en: "How a computer stores a number: integers and floats"
+  nl: "Hoe een computer een getal bewaart: integers en floats"
+goal:
+  en: "see what the bits of an integer and of a float hold, work out the largest integer and the gap between two floats, and measure how far storing a number in fewer bits moves it."
+  nl: "zien wat de bits van een integer en van een float bevatten, de grootste integer en het gat tussen twee floats uitrekenen, en meten hoe ver een getal verschuift als het in minder bits bewaard wordt."
+summary:
+  - en: "A computer stores a number in a fixed number of bits. An integer of 8 bits holds −128 to 127, one of 32 bits about 2.1 billion either way. Past the largest value, NumPy wraps around to the other end without an error: an integer overflow. Python's own int has no largest value."
+    nl: "Een computer bewaart een getal in een vast aantal bits. Een integer van 8 bits bevat −128 tot en met 127, een integer van 32 bits zo'n 2,1 miljard naar elke kant. Voorbij de grootste waarde springt NumPy zonder foutmelding om naar de andere kant: een integer overflow. De eigen int van Python heeft geen grootste waarde."
+  - en: "A float stores a sign, an exponent and a mantissa: ±1.mantissa × 2 to the power exponent. The standard IEEE 754 fixes the bits: a float32 has 1, 8 and 23, a float64 1, 11 and 52."
+    nl: "Een float bewaart een teken, een exponent en een mantisse: ±1,mantisse × 2 tot de macht exponent. De standaard IEEE 754 legt de bits vast: een float32 heeft er 1, 8 en 23, een float64 1, 11 en 52."
+  - en: "The mantissa keeps a fixed number of digits, about 7 in a float32 and 16 in a float64. So the gap between two floats doubles at every power of 2, and a stored number is off by at most half a gap: the same small part of the number, whatever its size."
+    nl: "De mantisse bewaart een vast aantal cijfers, ongeveer 7 in een float32 en 16 in een float64. Dus verdubbelt het gat tussen twee floats bij elke macht van 2, en zit een bewaard getal hooguit een half gat ernaast: hetzelfde kleine deel van het getal, hoe groot het getal ook is."
+  - en: "0.1 never ends in base 2 and is stored rounded, so 0.1 + 0.2 gives 0.30000000000000004. Compare floats with a small margin, such as math.isclose, never with ==."
+    nl: "0,1 houdt in grondtal 2 nooit op en wordt afgerond bewaard, dus geeft 0,1 + 0,2 de uitkomst 0,30000000000000004. Vergelijk floats met een kleine marge, zoals math.isclose, nooit met ==."
+can_now:
+  - en: "work out the lowest and the highest value of an integer of any number of bits"
+    nl: "de kleinste en de grootste waarde van een integer met elk aantal bits uitrekenen"
+    by: range
+  - en: "compute the gap between a number and the next float32 or float64"
+    nl: "het gat tussen een getal en de volgende float32 of float64 berekenen"
+    by: gap
+  - en: "measure how far storing numbers as float32 moves them, as a part of each number"
+    nl: "meten hoe ver het bewaren als float32 getallen verschuift, als deel van elk getal"
+    by: error
+  - en: "explain why 0.1 + 0.2 is not exactly 0.3 in a float"
+    nl: "uitleggen waarom 0,1 + 0,2 in een float niet precies 0,3 is"
+    by: sum
+further_reading:
+  - en: "David Goldberg (1991), *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys: how floats are stored, rounded and compared"
+    nl: "David Goldberg (1991), *What Every Computer Scientist Should Know About Floating-Point Arithmetic*, ACM Computing Surveys: hoe floats bewaard, afgerond en vergeleken worden"
+  - en: "Jacques-Louis Lions and others (1996), *Ariane 5 Flight 501 Failure: Report by the Inquiry Board*: how one conversion from a float of 64 bits to an integer of 16 bits ended a flight"
+    nl: "Jacques-Louis Lions en anderen (1996), *Ariane 5 Flight 501 Failure: Report by the Inquiry Board*: hoe één omzetting van een float van 64 bits naar een integer van 16 bits een vlucht beëindigde"
