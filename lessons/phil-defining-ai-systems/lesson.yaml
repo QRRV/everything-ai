@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-defining-ai-systems
+minutes: 25
+title:
+  en: "What counts as an AI system? Definitions in standards and law"
+  nl: "Wat telt als een AI-systeem? Definities in normen en wetten"
+goal:
+  en: "read the definition of an AI system in the OECD's principles and the EU's AI Act part by part, tell the parts that must hold from the one that only may, see why the word infers decides whether a thermostat counts, and write the definition and a thermostat that infers in Python."
+  nl: "de definitie van een AI-systeem in de principes van de OESO en in de AI Act van de EU deel voor deel lezen, de delen die moeten kloppen onderscheiden van het deel dat alleen mag, zien waarom het woord afleiden beslist of een thermostaat meetelt, en de definitie en een thermostaat die afleidt in Python schrijven."
+summary:
+  - en: "The OECD defined an AI system in 2019 and updated the wording in 2023. The EU's AI Act follows it almost word for word: a machine-based system, designed to operate with varying levels of autonomy, that may adapt after deployment and that infers, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions."
+    nl: "De OESO gaf in 2019 een definitie van een AI-systeem en paste de tekst in 2023 aan. De AI Act van de EU volgt deze tekst bijna woord voor woord: een systeem op basis van een machine, ontworpen om met verschillende niveaus van autonomie te werken, dat zich na het inzetten mag aanpassen en dat uit de input die het krijgt afleidt hoe het output maakt, zoals voorspellingen, content, aanbevelingen of beslissingen."
+  - en: "Systems based on rules defined solely by people fall outside: a thermostat that switches on below a number a person chose infers nothing. Inferring can come from machine learning or from reasoning with encoded knowledge, and adapting is a may, not a must. The Commission's guidelines of February 2025 name groups in the gray zone, such as basic data processing and simple prediction systems."
+    nl: "Buiten de definitie vallen systemen op basis van regels die alleen mensen vastlegden; zo leidt een thermostaat die aanslaat onder een getal dat iemand koos, niets af. Afleiden kan met machine learning of door te redeneren met vastgelegde kennis, en zich aanpassen mag, maar hoeft niet. De richtsnoeren van de Commissie van februari 2025 noemen groepen in het grijze gebied, zoals eenvoudige gegevensverwerking en eenvoudige voorspellende systemen."
+  - en: "Two thermostats can switch at the same 19 °C, one because a person set it and one because it found the 19 in a log of past days: the definition looks at how a system gets its output. Standards such as ISO/IEC 22989 (2022) fix the basic words of AI for engineers; a law is binding."
+    nl: "Twee thermostaten kunnen bij dezelfde 19 °C schakelen, de ene omdat iemand het getal instelde en de andere omdat het de 19 in een logboek van eerdere dagen vond: de definitie kijkt naar hoe een systeem aan de output komt. Normen zoals ISO/IEC 22989 (2022) leggen de basiswoorden van AI vast voor technici; een wet is bindend."
+can_now:
+  - en: "turn a definition into a condition in Python, with the parts that must hold joined by `and` and the part that only may left out"
+    nl: "een definitie omzetten in een voorwaarde in Python, met de delen die moeten kloppen verbonden door `and` en zonder het deel dat alleen mag"
+    by: counts
+  - en: "let a program find a threshold in data by counting on how many days a rule agrees, and see that the same output can come from a person or from data"
+    nl: "een programma een drempel in data laten vinden door te tellen op hoeveel dagen een regel klopt, en zien dat dezelfde output van een persoon of uit data kan komen"
+    by: agree
+  - en: "say whether a system counts as an AI system under the AI Act's definition, and why adapting after deployment is not required"
+    nl: "zeggen of een systeem volgens de definitie van de AI Act een AI-systeem is, en waarom zich na het inzetten aanpassen geen eis is"
+    by: loan
+further_reading:
+  - en: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), AI Act Service Desk of the European Commission: every definition of the AI Act, with the AI system first"
+    nl: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), de AI Act Service Desk van de Europese Commissie: alle definities van de AI Act, met het AI-systeem als eerste (in het Engels)"
+  - en: "[*Recital 12*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-12), AI Act Service Desk: why rules that people defined fall outside, and what inferring means"
+    nl: "[*Recital 12*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-12), AI Act Service Desk: waarom regels die mensen vastlegden erbuiten vallen, en wat afleiden betekent (in het Engels)"
+  - en: "[*The update of the definition of an AI system*](https://oecd.ai/en/wonk/ai-system-definition-update), OECD.AI (2023): the OECD's new wording, with each change explained"
+    nl: "[*The update of the definition of an AI system*](https://oecd.ai/en/wonk/ai-system-definition-update), OECD.AI (2023): de nieuwe tekst van de OESO, met uitleg bij elke wijziging (in het Engels)"
