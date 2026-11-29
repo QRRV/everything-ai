@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-energy-per-answer
+minutes: 35
+title:
+  en: "How much energy does one answer cost?"
+  nl: "Hoeveel energie kost één antwoord?"
+goal:
+  en: "estimate the energy of one answer of a chat model from its FLOPs and the energy per FLOP, and compare it with published numbers and with things you know."
+  nl: "de energie van één antwoord van een chat model schatten uit de FLOPs en de energie per FLOP, en vergelijken met gepubliceerde getallen en met bekende dingen."
+summary:
+  - en: "A watt-hour is 3,600 joules. Published numbers for the energy of one answer go from about 3 Wh, an estimate from 2023, to 0.24 Wh, measured by Google in 2025; Microsoft gave 0.16 to 0.60 Wh in 2026."
+    nl: "Een wattuur is 3.600 joule. Gepubliceerde getallen voor de energie van één antwoord lopen van ongeveer 3 Wh (een schatting uit 2023) tot 0,24 Wh (gemeten door Google in 2025); Microsoft gaf 0,16 tot 0,60 Wh in 2026."
+  - en: "A model does about 2 FLOPs per parameter it uses for every token it writes. The energy per FLOP is the watts divided by the FLOP/s reached: an H100 at a tenth of its FLOP/s uses about 7.1 picojoules per FLOP."
+    nl: "Een model doet voor elk geschreven token ongeveer 2 FLOPs per gebruikte parameter. De energie per FLOP is het aantal watt gedeeld door de gehaalde FLOP/s: een H100 met een tiende van de FLOP/s gebruikt ongeveer 7,1 picojoule per FLOP."
+  - en: "FLOPs times the energy per FLOP times the PUE, divided by 3,600, give the watt-hours of an answer: about 0.21 Wh for 100 billion parameters and 500 tokens, and ten times as much for 5,000 tokens."
+    nl: "FLOPs keer de energie per FLOP keer de PUE, gedeeld door 3.600, geven het aantal wattuur van een antwoord: ongeveer 0,21 Wh voor 100 miljard parameters en 500 tokens, en tien keer zoveel voor 5.000 tokens."
+  - en: "A number counts what its maker chose: Google's 0.24 Wh includes the machines kept ready and the building, while the busy chips alone used 0.10 Wh. An estimate that matches a measurement can still rest on guesses."
+    nl: "Een getal telt wat de maker koos: de 0,24 Wh van Google telt de machines in reserve en het gebouw mee, en de bezige chips alleen gebruikten 0,10 Wh. Een schatting kan overeenkomen met een meting en toch op gokjes rusten."
+can_now:
+  - en: "work out the energy per FLOP of a GPU from its watts and the FLOP/s it reaches"
+    nl: "de energie per FLOP van een GPU uitrekenen uit het aantal watt en de gehaalde FLOP/s"
+    by: flop
+  - en: "estimate the watt-hours of one answer from the parameters, the tokens, the energy per FLOP and the PUE"
+    nl: "het aantal wattuur van één antwoord schatten uit de parameters, de tokens, de energie per FLOP en de PUE"
+    by: answer
+  - en: "compare the energy of an answer with how long everyday things run on it"
+    nl: "de energie van een antwoord vergelijken met hoe lang gewone apparaten daarop draaien"
+    by: seconds
+  - en: "explain what a published number for the energy of an answer counts, and what an agreement between an estimate and a measurement shows"
+    nl: "uitleggen wat een gepubliceerd getal voor de energie van een antwoord meetelt, en wat een overeenkomst tussen een schatting en een meting laat zien"
+    by: agree
+further_reading:
+  - en: "Cooper Elsworth and others (2025), *Measuring the environmental impact of delivering AI at Google Scale*, arXiv 2508.15734: the energy, emissions and water of the median text answer of the Gemini app, and what is counted"
+    nl: "Cooper Elsworth en anderen (2025), *Measuring the environmental impact of delivering AI at Google Scale*, arXiv 2508.15734: de energie, de uitstoot en het water van het mediane tekstantwoord van de Gemini-app, en wat er meetelt"
+  - en: "Josh You (2025), *How much energy does ChatGPT use?*, Epoch AI: the estimate of about 0.3 Wh, step by step, and what long questions cost"
+    nl: "Josh You (2025), *How much energy does ChatGPT use?*, Epoch AI: de schatting van ongeveer 0,3 Wh, stap voor stap, en wat lange vragen kosten"
+  - en: "Alex de Vries (2023), *The growing energy footprint of artificial intelligence*, Joule: the estimate of about 3 Wh per question, and the energy of AI as a whole"
+    nl: "Alex de Vries (2023), *The growing energy footprint of artificial intelligence*, Joule: de schatting van ongeveer 3 Wh per vraag, en de energie van AI als geheel"
