@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-profiler
+minutes: 35
+title:
+  en: "Where the time goes: a profiler"
+  nl: "Waar de tijd heen gaat: een profiler"
+goal:
+  en: "profile one epoch of a training with the PyTorch profiler, read its rows by self time and total time, work out which operation takes the largest share and what speeding it up can save, and then time the change without the profiler."
+  nl: "één epoch van een training profileren met de profiler van PyTorch, de rijen lezen met self time en totale tijd, uitrekenen welke bewerking het grootste aandeel heeft en wat een versnelling daarvan kan opleveren, en de verandering daarna zonder profiler meten."
+summary:
+  - en: "A profiler runs a program and measures how long each operation takes. In PyTorch, profile() measures everything inside its with block, and key_averages() gives one row per kind of operation, with its name (key), how often it ran (count), its self time and its total time, in µs."
+    nl: "Een profiler draait een programma en meet hoe lang elke bewerking duurt. In PyTorch meet profile() alles in het with-blok, en key_averages() geeft één rij per soort bewerking, met de naam (key), hoe vaak de bewerking draaide (count), de self time en de totale tijd, in µs."
+  - en: "The self time of an operation is the time of its own work; the total time adds the operations it calls. The self times of all rows add up to the time of the run, each moment once, so shares are worked out from the self time."
+    nl: "De self time van een bewerking is de tijd van het eigen werk; de totale tijd telt de bewerkingen die de bewerking aanroept erbij. De self times van alle rijen tellen op tot de tijd van de run, elk moment één keer, dus reken je aandelen uit met de self time."
+  - en: "One epoch of the digit MLP on the course's computer had 83.1 ms of self time, in 60 rows. Almost half went to handing out the mini-batches: the DataLoader's own work took 24.6%, and aten::select ran 12,000 times. With own slices instead of the DataLoader, the epoch got 1.8 times as fast."
+    nl: "Eén epoch van het cijfer-MLP op de computer van de course had 83,1 ms self time, in 60 rijen. Bijna de helft ging naar het uitdelen van de mini-batches: het eigen werk van de DataLoader nam 24,6%, en aten::select draaide 12.000 keer. Met eigen slices in plaats van de DataLoader werd de epoch 1,8 keer zo snel."
+  - en: "Speed up the row with the largest share first: an operation that takes 7% of the time saves at most 7%. The profiler slows the run down, about three times here, so time a speed-up without it. On a GPU, PyTorch hands work over and goes on at once: a clock in Python stops before the GPU is done, and the profiler or Nsight Systems shows the time on the GPU."
+    nl: "Versnel eerst de rij met het grootste aandeel: met een bewerking van 7% van de tijd bespaar je hoogstens 7%. De profiler maakt de run trager (hier ongeveer drie keer), dus meet je een versnelling zonder profiler. Op een GPU geeft PyTorch het werk door en gaat meteen verder: een klok in Python stopt voordat de GPU klaar is, en de profiler of Nsight Systems laat de tijd op de GPU zien."
+can_now:
+  - en: "find the operation with the most self time in a profile"
+    nl: "de bewerking met de meeste self time in een profiel vinden"
+    by: slowest
+  - en: "work out the share of each operation in the time of a run"
+    nl: "het aandeel van elke bewerking in de tijd van een run uitrekenen"
+    by: shares
+  - en: "work out how much faster a run gets when one operation is made faster"
+    nl: "uitrekenen hoeveel sneller een run wordt als één bewerking sneller wordt"
+    by: speedup
+  - en: "say why a clock in Python measures too little time for work on a GPU"
+    nl: "zeggen waarom een klok in Python te weinig tijd meet voor werk op een GPU"
+    by: gpu
+further_reading:
+  - en: "PyTorch, *PyTorch Profiler*, a recipe in the PyTorch tutorials: profile, record_function and key_averages, on the CPU and on the GPU"
+    nl: "PyTorch, *PyTorch Profiler*, een recept in de tutorials van PyTorch: profile, record_function en key_averages, op de CPU en op de GPU"
+  - en: "PyTorch, *torch.utils.data*, the part on loading batched data: how a DataLoader puts a mini-batch together from single examples"
+    nl: "PyTorch, *torch.utils.data*, het deel over loading batched data: hoe een DataLoader een mini-batch samenstelt uit losse voorbeelden"
+  - en: "NVIDIA, *Nsight Systems User Guide*: a timeline of what the CPU and the GPU do at each moment of a run"
+    nl: "NVIDIA, *Nsight Systems User Guide*: een tijdlijn van wat de CPU en de GPU op elk moment van een run doen"

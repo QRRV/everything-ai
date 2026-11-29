@@ -158,7 +158,7 @@ def text_worked_example():
     mo.md(r"""
     ### Worked example
 
-    The profiler is new: ten training steps of a small MLP on the CPU, recorded, and every operation that took more than 5% of the time, with how often it ran.
+    The profiler of [Where the time goes: a profiler](/course/open/sys-profiler?lang=en), on another network: ten training steps of a small MLP on the CPU, recorded, and every operation that took more than 5% of the time, with how often it ran.
     """)
     return
 

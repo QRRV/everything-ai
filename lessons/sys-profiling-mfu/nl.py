@@ -158,7 +158,7 @@ def text_worked_example():
     mo.md(r"""
     ### Uitgewerkt voorbeeld
 
-    De profiler is nieuw: tien trainingsstappen van een kleine MLP op de CPU, vastgelegd, en elke bewerking die meer dan 5% van de tijd nam, met hoe vaak ze draaide.
+    De profiler van [Waar de tijd heen gaat: een profiler](/course/open/sys-profiler?lang=nl), op een ander netwerk: tien trainingsstappen van een kleine MLP op de CPU, vastgelegd, en elke bewerking die meer dan 5% van de tijd nam, met hoe vaak ze draaide.
     """)
     return
 
