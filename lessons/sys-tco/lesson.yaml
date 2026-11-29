@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-tco
+minutes: 35
+title:
+  en: "What a GPU really costs: total cost of ownership"
+  nl: "Wat een GPU echt kost: total cost of ownership"
+goal:
+  en: "add up everything a GPU you buy costs over the years, write its price off year by year, and spread the total over the hours in which it really computes, so you can set one busy GPU hour beside a cloud price."
+  nl: "alles optellen wat een gekochte GPU over de jaren kost, de prijs jaar voor jaar afschrijven, en het totaal verdelen over de uren waarin de GPU echt rekent, zodat je één bezet GPU-uur naast een cloudprijs kunt leggen."
+summary:
+  - en: "The total cost of ownership of a GPU is its price plus what it costs every year: power and cooling, space in a data center, support and staff. The made-up server of this lesson, 8 GPUs for 240,000 dollars, costs 482,560 dollars over 5 years: the price is only half of it."
+    nl: "De total cost of ownership van een GPU is de prijs plus wat de GPU elk jaar kost: stroom en koeling, ruimte in een datacenter, onderhoud en personeel. De verzonnen server van deze les, 8 GPU's voor 240.000 dollar, kost over 5 jaar 482.560 dollar: de prijs is slechts de helft daarvan."
+  - en: "Depreciation spreads the price over the years a machine is expected to last; straight-line depreciation writes off the same part each year, and the book value falls to 0. Microsoft and Alphabet use 6 years for servers, Meta 5.5, and Amazon went back from 6 to 5 years for part of its servers in 2025."
+    nl: "Afschrijving verdeelt de prijs over de jaren dat een machine naar verwachting meegaat; lineaire afschrijving schrijft elk jaar hetzelfde deel af, en de boekwaarde zakt naar 0. Microsoft en Alphabet nemen 6 jaar voor servers, Meta 5,5, en Amazon ging in 2025 voor een deel van de servers terug van 6 naar 5 jaar."
+  - en: "The GPU utilization is the share of the hours in which a GPU really computes. One busy GPU hour costs the total divided by the GPUs × the years × 8,760 hours × the utilization: the fewer busy hours, the dearer each one."
+    nl: "De GPU utilization is het deel van de uren waarin een GPU echt rekent. Eén bezet GPU-uur kost het totaal gedeeld door het aantal GPU's × het aantal jaren × 8.760 uur × de utilization: hoe minder bezette uren, hoe duurder elk uur."
+  - en: "Buying pays when the GPUs are busy most of the hours and stay useful for years: with the made-up cloud prices, the own server beats on demand from 35% utilization and reserved from 58%, and never beats spot. The GPU-Util of nvidia-smi is another number: the share of the time in which some work ran on the GPU."
+    nl: "Kopen loont als de GPU's het grootste deel van de uren bezet zijn en jaren bruikbaar blijven: met de verzonnen cloudprijzen is de eigen server goedkoper dan on demand vanaf 35% utilization en dan reserved vanaf 58%, en nooit goedkoper dan spot. De GPU-Util van nvidia-smi is een ander getal: het deel van de tijd waarin er werk op de GPU liep."
+can_now:
+  - en: "work out the total cost of ownership of a machine from its price and its yearly costs"
+    nl: "de total cost of ownership van een machine uitrekenen uit de prijs en de kosten per jaar"
+    by: total
+  - en: "work out what one busy GPU hour costs at a given GPU utilization"
+    nl: "uitrekenen wat één bezet GPU-uur kost bij een gegeven GPU utilization"
+    by: busy
+  - en: "write off the price of a machine year by year with straight-line depreciation"
+    nl: "de prijs van een machine jaar voor jaar lineair afschrijven"
+    by: book
+  - en: "say what the GPU-Util of nvidia-smi counts, and what it leaves out"
+    nl: "zeggen wat de GPU-Util van nvidia-smi telt, en wat niet"
+    by: util
+further_reading:
+  - en: "Amazon Web Services (5 June 2025), *Announcing up to 45% price reduction for Amazon EC2 NVIDIA GPU-accelerated instances*, AWS News Blog: how far the cloud price of an H100 fell in one step"
+    nl: "Amazon Web Services (5 juni 2025), *Announcing up to 45% price reduction for Amazon EC2 NVIDIA GPU-accelerated instances*, AWS News Blog: hoe ver de cloudprijs van een H100 in één stap zakte"
+  - en: "Alphabet Inc., *Form 10-K for 2023*, the note on property and equipment: why the useful life of servers went from four to six years"
+    nl: "Alphabet Inc., *Form 10-K for 2023*, de toelichting op property and equipment: waarom de levensduur van servers van vier naar zes jaar ging"
+  - en: "Llama Team, AI at Meta (2024), *The Llama 3 Herd of Models*, arXiv 2407.21783, the section on reliability: how many interruptions a training on thousands of H100 GPUs had, and how much of the time stayed useful"
+    nl: "Llama Team, AI at Meta (2024), *The Llama 3 Herd of Models*, arXiv 2407.21783, de paragraaf over betrouwbaarheid: hoeveel onderbrekingen een training op duizenden H100-GPU's had, en hoeveel van de tijd nuttig bleef"
+  - en: "NVIDIA, *NVML API Reference Guide*, nvmlUtilization_t: what the utilization of a GPU measures, and over which period"
+    nl: "NVIDIA, *NVML API Reference Guide*, nvmlUtilization_t: wat de utilization van een GPU meet, en over welke periode"
