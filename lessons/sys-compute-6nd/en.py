@@ -105,7 +105,7 @@ def text_idea():
         mo.md(r"""
         ## The idea
 
-        **Step 1: the whole run, 6ND.** Training on one token costs about $6N$ FLOPs for a model of $N$ parameters. A run that trains on $D$ tokens then costs
+        **Step 1: the whole run, 6ND.** As in [Counting the compute of a training run: 6ND](/course/open/sys-training-compute?lang=en), training on one token costs about $6N$ FLOPs for a model of $N$ parameters. A run that trains on $D$ tokens then costs
         """),
         L.formula(r"\text{FLOPs} \approx 6\,N\,D"),
         mo.md(r"""

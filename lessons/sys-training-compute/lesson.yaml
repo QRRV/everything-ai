@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-training-compute
+minutes: 35
+title:
+  en: "Counting the compute of a training run: 6ND"
+  nl: "De compute van een trainingsrun tellen: 6ND"
+goal:
+  en: "estimate the FLOPs, the days and the GPU hours of a training run with the 6ND rule before it starts, work out what fits in a compute budget, and check the rule against what PyTorch counts on a run of your own."
+  nl: "met de 6ND-vuistregel de FLOPs, de dagen en de GPU-uren van een trainingsrun inschatten voordat de run begint, uitrekenen wat er in een compute budget past, en de vuistregel controleren met wat PyTorch telt op een eigen run."
+summary:
+  - en: "Training costs about 6 FLOPs per parameter per example: 2 for the forward pass and 4 for the backward pass, which uses each weight for its own gradient and to pass the gradient back. A model of N parameters that trains on D examples, epochs included, costs about 6 · N · D FLOPs: the 6ND rule. For GPT-3, with 175 billion parameters and 300 billion tokens, that is 3.15 · 10²³ FLOPs, and its paper reports 3.14 · 10²³."
+    nl: "Trainen kost ongeveer 6 FLOPs per parameter per voorbeeld: 2 voor de forward pass en 4 voor de backward pass (elke weight voor de eigen gradiënt en om de gradiënt terug te geven). Voor een model van N parameters en D voorbeelden (epochs meegeteld) kost de training ongeveer 6 · N · D FLOPs: de 6ND-vuistregel. Voor GPT-3 (175 miljard parameters, 300 miljard tokens) is dat 3,15 · 10²³ FLOPs, en de paper meldt 3,14 · 10²³."
+  - en: "The time of a run is its FLOPs divided by the FLOP/s of one GPU, the share of them the run really reaches, and the number of GPUs. Large runs reach about 30 to 50%: Llama 2 70B reached about 43% of the 312 trillion FLOP/s of its A100 GPUs. More GPUs make a run shorter, for the same GPU hours."
+    nl: "De tijd van een run is de FLOPs gedeeld door de FLOP/s van één GPU, het deel daarvan dat de run echt haalt, en het aantal GPU's. Grote runs halen ongeveer 30 tot 50%: Llama 2 70B haalde ongeveer 43% van de 312 biljoen FLOP/s van de A100-GPU's. Meer GPU's maken een run korter, voor dezelfde GPU-uren."
+  - en: "A compute budget is the FLOPs, GPU hours or money you can spend on a run. Turned around, the rule gives what fits in it: D = budget / (6 · N), so a model four times as big trains on a quarter as many examples."
+    nl: "Een compute budget is de FLOPs, GPU-uren of het geld dat je aan een run kunt besteden. Omgedraaid geeft de vuistregel wat erin past: D = budget / (6 · N), dus traint een model dat vier keer zo groot is op een kwart van de voorbeelden."
+  - en: "FlopCounterMode in PyTorch counts the FLOPs a step really does. The first layer passes no gradient back to the examples, so for the digit network the count is lower than the rule, and the more layers a network has, the closer it gets. Small networks also use a small share of a computer: on the course's computer, a step with 16 hidden units reached 3% of the FLOP/s of a large matrix product, one with 1,024 hidden units 43%."
+    nl: "FlopCounterMode in PyTorch telt de FLOPs die een stap echt doet. De eerste layer geeft geen gradiënt terug naar de voorbeelden, dus is de telling voor het cijfer-netwerk lager dan de vuistregel, en hoe meer layers een netwerk heeft, hoe dichterbij de telling komt. Kleine netwerken gebruiken ook een klein deel van een computer: op de computer van de course haalde een stap met 16 hidden units 3% van de FLOP/s van een groot matrixproduct, een stap met 1.024 hidden units 43%."
+can_now:
+  - en: "estimate the FLOPs of a training run with the 6ND rule"
+    nl: "de FLOPs van een trainingsrun inschatten met de 6ND-vuistregel"
+    by: flops
+  - en: "work out how many days a run takes on a number of GPUs, from the share of their FLOP/s it reaches"
+    nl: "uitrekenen hoeveel dagen een run duurt op een aantal GPU's, uit het deel van de FLOP/s dat de run haalt"
+    by: days
+  - en: "count the FLOPs of a training step layer by layer, the way PyTorch counts them"
+    nl: "de FLOPs van een trainingsstap per layer tellen, zoals PyTorch telt"
+    by: count
+  - en: "work out what fits in a compute budget"
+    nl: "uitrekenen wat er in een compute budget past"
+    by: budget
+further_reading:
+  - en: "Jared Kaplan and others, *Scaling Laws for Neural Language Models* (2020), section 2.1: where the 6 FLOPs per parameter per token come from, and what attention adds"
+    nl: "Jared Kaplan en anderen, *Scaling Laws for Neural Language Models* (2020), paragraaf 2.1: waar de 6 FLOPs per parameter per token vandaan komen, en wat attention toevoegt"
+  - en: "Tom Brown and others, *Language Models are Few-Shot Learners* (2020), appendix D: the training compute of GPT-3 and the smaller models of the paper"
+    nl: "Tom Brown en anderen, *Language Models are Few-Shot Learners* (2020), bijlage D: de compute van de training van GPT-3 en van de kleinere modellen uit de paper"
+  - en: "Hugo Touvron and others, *Llama 2: Open Foundation and Fine-Tuned Chat Models* (2023), table 2: the GPU hours of each model"
+    nl: "Hugo Touvron en anderen, *Llama 2: Open Foundation and Fine-Tuned Chat Models* (2023), tabel 2: de GPU-uren van elk model"
