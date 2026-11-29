@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-browser-inference
+minutes: 35
+title:
+  en: "In the browser: WebAssembly, WebGPU and WebNN"
+  nl: "In de browser: WebAssembly, WebGPU en WebNN"
+goal:
+  en: "know the three ways a browser can compute a model and how a page picks the one a browser has, compute how long a first visit waits for the model, and time each way fairly in your own browser."
+  nl: "de drie manieren kennen waarop een browser een model kan uitrekenen en hoe een pagina uit de manieren van een browser kiest, uitrekenen hoe lang een eerste bezoek op het model wacht, en elke manier op de juiste manier meten in je eigen browser."
+summary:
+  - en: "A browser can compute a model in three ways besides JavaScript: WebAssembly runs compiled code on the CPU, in the four major browsers since November 2017; WebGPU runs compute shaders on the GPU, in Chrome since May 2023 and in Safari 26 since September 2025; and WebNN hands a whole graph to the system, which can use the NPU, but in November 2026 only behind a switch."
+    nl: "Een browser kan een model naast JavaScript op drie manieren uitrekenen: WebAssembly draait gecompileerde code op de CPU, in de vier grote browsers sinds november 2017; WebGPU draait compute shaders op de GPU, in Chrome sinds mei 2023 en in Safari 26 sinds september 2025; en WebNN geeft een hele graaf aan het systeem, dat de NPU kan gebruiken, maar in november 2026 alleen achter een schakelaar."
+  - en: "A page asks the browser which ways it has, and takes the first of its own order, such as WebNN, WebGPU, WebAssembly; libraries such as ONNX Runtime Web and Transformers.js take that order as a list. A browser with neither WebNN nor WebGPU falls back to WebAssembly, which every browser of the last years has."
+    nl: "Een pagina vraagt de browser welke manieren er zijn, en neemt de eerste uit de eigen volgorde, zoals WebNN, WebGPU, WebAssembly; libraries zoals ONNX Runtime Web en Transformers.js nemen deze volgorde als een lijst. Een browser zonder WebNN en zonder WebGPU valt terug op WebAssembly, dat elke browser van de laatste jaren heeft."
+  - en: "Before the first answer, the model comes over the network: MB × 8 / Mbit a second. Qwen3-0.6B in INT4, 298.0 MB, takes 23.8 seconds at home at 100 Mbit/s and 119.2 seconds on a phone network; kept in the storage of the browser, it comes once."
+    nl: "Voor het eerste antwoord komt het model over het netwerk: MB × 8 / Mbit per seconde. Qwen3-0.6B in INT4, 298,0 MB, duurt thuis bij 100 Mbit/s 23,8 seconden en op een mobiel netwerk 119,2 seconden; bewaard in de opslag van de browser komt het model één keer."
+  - en: "The first run of a way gets everything ready, so a fair time leaves it out: WebGPU takes 2.5 ms a run without its first run of 210 ms, and 37.1 ms with it: then it looks slower than WebAssembly, which takes 15.3 ms with its first run counted too."
+    nl: "De eerste run van een manier zet alles klaar, dus laat een goede meting de eerste run weg: WebGPU duurt 2,5 ms per run zonder de eerste run van 210 ms, en 37,1 ms met de eerste run erbij: dan lijkt WebGPU trager dan WebAssembly, dat met de eigen eerste run erbij 15,3 ms duurt."
+can_now:
+  - en: "pick the first way to compute that a browser has, from your own order"
+    nl: "kiezen welke manier van rekenen een browser krijgt, uit je eigen volgorde"
+    by: pick
+  - en: "compute how long a first visit waits for a model that comes over the network"
+    nl: "uitrekenen hoe lang een eerste bezoek wacht op een model dat over het netwerk komt"
+    by: download
+  - en: "time a way to compute fairly: several runs, without the first one"
+    nl: "een manier van rekenen goed meten: meerdere runs, zonder de eerste"
+    by: typical
+  - en: "spare visitors who come back the download of the model"
+    nl: "bezoekers die terugkomen de download van het model besparen"
+    by: cache
+further_reading:
+  - en: "MDN Web Docs, *WebAssembly* (developer.mozilla.org/en-US/docs/WebAssembly): what the format is, and how a page loads and runs a module"
+    nl: "MDN Web Docs, *WebAssembly* (developer.mozilla.org/en-US/docs/WebAssembly): wat het formaat is, en hoe een pagina een module laadt en draait"
+  - en: "MDN Web Docs, *WebGPU API* (developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): adapters, devices, buffers and compute pipelines, with examples"
+    nl: "MDN Web Docs, *WebGPU API* (developer.mozilla.org/en-US/docs/Web/API/WebGPU_API): hoe een pagina de GPU aanspreekt en een compute shader draait, met voorbeelden"
+  - en: "W3C, *Web Neural Network API* (w3.org/TR/webnn): the draft of WebNN, with every operation of a graph"
+    nl: "W3C, *Web Neural Network API* (w3.org/TR/webnn): het ontwerp van WebNN, met elke operatie van een graaf"
+  - en: "ONNX Runtime, *Web* (onnxruntime.ai/docs/tutorials/web): running an ONNX model in a page, with the execution providers wasm, webgpu and webnn"
+    nl: "ONNX Runtime, *Web* (onnxruntime.ai/docs/tutorials/web): een ONNX-model in een pagina draaien, met de execution providers wasm, webgpu en webnn"
