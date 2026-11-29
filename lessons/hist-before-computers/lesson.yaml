@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-before-computers
+minutes: 25
+title:
+  en: "Thinking machines before computers: from syllogisms to the decision problem"
+  nl: "Denkende machines voordat er computers waren: van syllogisme tot beslissingsprobleem"
+goal:
+  en: "write \"if p, then q\" and \"all A are B\" as Python functions with Boole's algebra of true and false, tell a valid form of argument from one that is not, and say what Church and Turing showed in 1936."
+  nl: "‘als p, dan q’ en ‘alle A zijn B’ als functies in Python schrijven met de algebra van waar en onwaar van Boole, een geldige vorm van redeneren onderscheiden van een vorm die niet geldig is, en zeggen wat Church en Turing in 1936 lieten zien."
+summary:
+  - en: "Around 350 BCE, Aristotle described the syllogism: two premises and a conclusion, such as all A are B, all B are C, so all A are C. A form is valid when its conclusion is true in every situation in which its premises are true."
+    nl: "Rond 350 voor Christus beschreef Aristoteles het syllogisme: twee premissen en een conclusie, zoals alle A zijn B, alle B zijn C, dus: alle A zijn C. Een vorm is geldig als de conclusie waar is in elke situatie waarin de premissen waar zijn."
+  - en: "Llull's turning discs (about 1305) and Leibniz's \"Let us calculate\" (1685) dreamed of reasoning as calculating; Babbage designed the Analytical Engine from 1837, and Lovelace published a program for it in 1843. Boole (1854) made logic an algebra of true and false, with and, or and not: Python's `True`, `False`, `and`, `or` and `not`."
+    nl: "De draaiende schijven van Llull (rond 1305) en ‘Laten we rekenen’ van Leibniz (1685) droomden van redeneren als rekenen; Babbage ontwierp vanaf 1837 de Analytical Engine, en Lovelace publiceerde er in 1843 een programma bij. Boole (1854) maakte van logica een algebra van waar en onwaar, met en, of en niet: `True`, `False`, `and`, `or` en `not` in Python."
+  - en: "In 1928, Hilbert and Ackermann asked whether a procedure can decide for every statement of logic whether it is valid: the Entscheidungsproblem. In 1936, Church and Turing each showed that no such procedure exists."
+    nl: "In 1928 vroegen Hilbert en Ackermann of een procedure voor elke logische uitspraak kan beslissen of de uitspraak geldig is: het Entscheidungsproblem. In 1936 lieten Church en Turing elk zien dat zo'n procedure niet bestaat."
+can_now:
+  - en: "write \"if p, then q\" with `and` and `not`, and read its truth table"
+    nl: "‘als p, dan q’ schrijven met `and` en `not`, en de waarheidstabel lezen"
+    by: implies
+  - en: "test \"all A are B\" with a loop, and tell a valid syllogism from one that is not"
+    nl: "‘alle A zijn B’ testen met een loop, en een geldig syllogisme onderscheiden van een syllogisme dat niet geldig is"
+    by: all
+  - en: "say what the Entscheidungsproblem asked, and what Church and Turing answered in 1936"
+    nl: "zeggen wat het Entscheidungsproblem vroeg, en wat Church en Turing in 1936 antwoordden"
+    by: decide
+further_reading:
+  - en: "Jonathan Gray (2016), [*\"Let us Calculate!\": Leibniz, Llull, and the Computational Imagination*](https://www.publicdomainreview.org/essay/let-us-calculate-leibniz-llull-and-the-computational-imagination), The Public Domain Review: the discs of Llull and the dream of Leibniz, with pictures"
+    nl: "Jonathan Gray (2016), [*‘Let us Calculate!’: Leibniz, Llull, and the Computational Imagination*](https://www.publicdomainreview.org/essay/let-us-calculate-leibniz-llull-and-the-computational-imagination), The Public Domain Review: de schijven van Llull en de droom van Leibniz, met afbeeldingen (in het Engels)"
+  - en: "[Note G](https://en.wikipedia.org/wiki/Note_G), on Wikipedia: the program of Lovelace for the Bernoulli numbers, with its table of operations"
+    nl: "[Note G](https://en.wikipedia.org/wiki/Note_G), op Wikipedia: het programma van Lovelace voor de getallen van Bernoulli, met de tabel van stappen (in het Engels)"
+  - en: "B. Jack Copeland, [*The Rise and Fall of the Entscheidungsproblem*](https://plato.stanford.edu/entries/church-turing/decision-problem.html), a supplement to *The Church-Turing Thesis* in the Stanford Encyclopedia of Philosophy: the question of 1928 and the answers of 1936"
+    nl: "B. Jack Copeland, [*The Rise and Fall of the Entscheidungsproblem*](https://plato.stanford.edu/entries/church-turing/decision-problem.html), een aanvulling op *The Church-Turing Thesis* in de Stanford Encyclopedia of Philosophy: de vraag van 1928 en de antwoorden van 1936 (in het Engels)"
