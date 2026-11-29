@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-serving-engines
+minutes: 35
+title:
+  en: "Serving engines: vLLM, SGLang, TensorRT-LLM and llama.cpp"
+  nl: "Serving engines: vLLM, SGLang, TensorRT-LLM en llama.cpp"
+goal:
+  en: "work out in which step each waiting request gets its first token with static and with continuous batching, count the tokens per second of both, see what that does for a busy server, and choose between vLLM, SGLang, TensorRT-LLM and llama.cpp."
+  nl: "uitrekenen in welke stap elk wachtend verzoek het eerste token krijgt met static en met continuous batching, de tokens per seconde van beide tellen, zien wat dat doet voor een drukke server, en kiezen tussen vLLM, SGLang, TensorRT-LLM en llama.cpp."
+summary:
+  - en: "A server puts the requests of many users in one batch, as many as it has slots, and every step gives each request one token. With static batching, the batch stays together until its longest answer is done: the slots of the short answers write nothing for the rest of the batch, and new requests wait for the whole batch."
+    nl: "Een server zet de verzoeken van veel gebruikers in één batch, zoveel als er plekken zijn, en elke stap geeft elk verzoek één token. Met static batching blijft de batch bij elkaar tot het langste antwoord klaar is: de plekken van de korte antwoorden schrijven de rest van de batch niets, en nieuwe verzoeken wachten op de hele batch."
+  - en: "With continuous batching, the server looks at the batch after every step: a finished request leaves, and a waiting request takes its slot. Ten requests with 4 slots take 16 steps with static batching and 10 with continuous batching: 112.5 against 180 tokens per second, with steps of 20 ms."
+    nl: "Met continuous batching kijkt de server na elke stap naar de batch: een klaar verzoek gaat eruit, en een wachtend verzoek neemt de vrije plek. Tien verzoeken met 4 plekken duren 16 stappen met static batching en 10 met continuous batching: 112,5 tegen 180 tokens per seconde, met stappen van 20 ms."
+  - en: "On a made-up serving engine with 32 slots and 4 requests per second, continuous batching writes 566 tokens per second and a request waits 0.03 seconds for its first token on average; static batching falls behind at 322 tokens per second, and a request waits 37.5 seconds for its first token on average."
+    nl: "Op een verzonnen serving engine met 32 plekken en 4 verzoeken per seconde schrijft continuous batching 566 tokens per seconde en wacht een verzoek gemiddeld 0,03 seconden op het eerste token; static batching raakt achter met 322 tokens per seconde, en een verzoek wacht gemiddeld 37,5 seconden op het eerste token."
+  - en: "A serving engine runs a language model for many users at once, with continuous batching. vLLM and SGLang serve many users on GPUs, TensorRT-LLM gets the most speed out of NVIDIA GPUs, and the engine llama.cpp runs a model on an ordinary computer for one or a few users."
+    nl: "Een serving engine draait een language model voor veel gebruikers tegelijk, met continuous batching. vLLM en SGLang bedienen veel gebruikers op GPU's, TensorRT-LLM haalt de meeste snelheid uit GPU's van NVIDIA, en de engine llama.cpp draait een model op een gewone computer voor één of een paar gebruikers."
+can_now:
+  - en: "work out in which step each waiting request joins the batch with static batching"
+    nl: "uitrekenen in welke stap elk wachtend verzoek in de batch komt met static batching"
+    by: static
+  - en: "simulate continuous batching, where a finished request makes room for a waiting one after every step"
+    nl: "continuous batching nabootsen, waarbij na elke stap een klaar verzoek plaats maakt voor een wachtend verzoek"
+    by: continuous
+  - en: "count the tokens per second of a server from the steps in which its requests join"
+    nl: "de tokens per seconde van een server tellen uit de stappen waarin de verzoeken erbij komen"
+    by: throughput
+  - en: "say which of vLLM, SGLang, TensorRT-LLM and llama.cpp fits a job"
+    nl: "zeggen welke van vLLM, SGLang, TensorRT-LLM en llama.cpp bij een klus past"
+    by: engine
+further_reading:
+  - en: "Gyeong-In Yu and others (2022), *Orca: A Distributed Serving System for Transformer-Based Generative Models*, OSDI 2022: the first server to let requests join and leave the batch after every step"
+    nl: "Gyeong-In Yu en anderen (2022), *Orca: A Distributed Serving System for Transformer-Based Generative Models*, OSDI 2022: de eerste server waarin een verzoek na elke stap bij de batch kan komen en eruit kan gaan"
+  - en: "Woosuk Kwon and others (2023), *Efficient Memory Management for Large Language Model Serving with PagedAttention*, SOSP 2023: the paper behind vLLM, and how it keeps the memory of many answers in small blocks"
+    nl: "Woosuk Kwon en anderen (2023), *Efficient Memory Management for Large Language Model Serving with PagedAttention*, SOSP 2023: het paper achter vLLM, en hoe vLLM het geheugen van veel antwoorden in kleine blokken bewaart"
+  - en: "Lianmin Zheng and others (2024), *SGLang: Efficient Execution of Structured Language Model Programs*, NeurIPS 2024: the paper behind SGLang, and how it reuses the work for prompts that start the same"
+    nl: "Lianmin Zheng en anderen (2024), *SGLang: Efficient Execution of Structured Language Model Programs*, NeurIPS 2024: het paper achter SGLang, en hoe SGLang het werk hergebruikt voor prompts met hetzelfde begin"
