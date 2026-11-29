@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-statistical-turn
+minutes: 25
+title:
+  en: "The statistical turn: from rules to counting"
+  nl: "De statistische wending: van regels naar tellen"
+goal:
+  en: "choose between `then` and `than` with a rule written by hand and by counting in examples, see which of the two gets better with more data, and tell how speech recognition, translation and spam filters turned to counting."
+  nl: "kiezen tussen `then` en `than` met een regel met de hand en door te tellen in voorbeelden; zien welke van de twee beter wordt met meer data; en vertellen hoe spraakherkenning, vertalen en spamfilters overstapten op tellen."
+summary:
+  - en: "From the late 1980s on, AI turned from rules written by hand to probabilities counted from data: the statistical turn. Frederick Jelinek's group at IBM treated speech recognition as a question of probability, and in 1990 Peter Brown and colleagues at IBM learned to translate from pairs of sentences in the Canadian Hansards."
+    nl: "Vanaf eind jaren tachtig stapte AI over van met de hand geschreven regels op kansen uit data: de statistische wending. De groep van Frederick Jelinek bij IBM behandelde spraakherkenning als een kwestie van kansen, en in 1990 leerden Peter Brown en collega's bij IBM vertalen uit paren van zinnen in de Canadese Hansards."
+  - en: "Spam filters counted words: in 1998 Sahami and colleagues, in 2002 the essay of Paul Graham. In 2001, Banko and Brill showed that every method kept getting better with more text, up to a billion words, and in 2009 Halevy, Norvig and Pereira wrote that simple models with a lot of data beat elaborate models with less."
+    nl: "Spamfilters telden woorden: in 1998 Sahami en collega's, in 2002 het essay van Paul Graham. In 2001 lieten Banko en Brill zien dat elke methode beter bleef worden met meer tekst, tot een miljard woorden toe, en in 2009 schreven Halevy, Norvig en Pereira dat eenvoudige modellen met veel data winnen van ingewikkelde modellen met minder data."
+  - en: "A rule written by hand stays the same however many examples there are, and every exception asks for one more rule. A counter that picks the word that came more often makes more mistakes than the rule with a few examples, and fewer once it has seen enough."
+    nl: "Een regel met de hand blijft gelijk, hoeveel voorbeelden er ook zijn, en elke uitzondering vraagt om nog een regel. Met weinig voorbeelden maakt een teller meer fouten dan de regel, en minder zodra de teller genoeg gezien heeft; de teller kiest steeds het woord dat het vaakst kwam."
+can_now:
+  - en: "write a rule by hand that chooses between two words"
+    nl: "met de hand een regel schrijven om tussen twee woorden te kiezen"
+    by: rule
+  - en: "choose between two words by counting pairs in examples, and see the mistakes drop as the examples grow"
+    nl: "tussen twee woorden kiezen door paren in voorbeelden te tellen, en de fouten zien dalen als de voorbeelden groeien"
+    by: guess
+  - en: "say what the statistical turn was, and why more data made statistical systems better"
+    nl: "zeggen wat de statistische wending was, en waarom meer data statistische systemen beter maakte"
+    by: data
+further_reading:
+  - en: "[*Frederick Jelinek*](https://en.wikipedia.org/wiki/Frederick_Jelinek), Wikipedia: the leader of IBM's speech recognition group, and the remark about linguists"
+    nl: "[*Frederick Jelinek*](https://en.wikipedia.org/wiki/Frederick_Jelinek), Wikipedia: de leider van de groep voor spraakherkenning bij IBM, en de uitspraak over taalkundigen (in het Engels)"
+  - en: "[*Statistical machine translation*](https://en.wikipedia.org/wiki/Statistical_machine_translation), Wikipedia: translation learned from pairs of sentences, from IBM in 1990 to Google's switch to neural networks"
+    nl: "[*Statistical machine translation*](https://en.wikipedia.org/wiki/Statistical_machine_translation), Wikipedia: vertalen geleerd uit paren van zinnen, van IBM in 1990 tot de overstap van Google naar neural networks (in het Engels)"
+  - en: "[*A Plan for Spam*](https://www.paulgraham.com/spam.html), Paul Graham, 2002: the essay that made spam filters that count words famous"
+    nl: "[*A Plan for Spam*](https://www.paulgraham.com/spam.html), Paul Graham, 2002: het essay dat spamfilters met getelde woorden beroemd maakte (in het Engels)"
