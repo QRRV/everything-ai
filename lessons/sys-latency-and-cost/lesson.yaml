@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-latency-and-cost
+minutes: 30
+title:
+  en: "Quick or cheap: the latency and the cost of an answer"
+  nl: "Snel of goedkoop: de latency en de kosten van een antwoord"
+goal:
+  en: "work out what a million tokens cost from the price of a GPU hour and the tokens per second, see how batching raises the tokens per second and makes each answer slower, and pick the largest batch whose answers stay within a time limit."
+  nl: "uitrekenen wat een miljoen tokens kost uit de prijs van een GPU-uur en de tokens per seconde, zien hoe batching de tokens per seconde verhoogt en elk antwoord trager maakt, en de grootste batch kiezen waarbij de antwoorden binnen een tijdslimiet blijven."
+summary:
+  - en: "A language model writes an answer one token at a time, one step per token, and each step reads all the weights of the model. With batching, a server runs the requests of many users together: each step reads the weights once and gives every request in the batch one token."
+    nl: "Een language model schrijft een antwoord token voor token, één stap per token, en elke stap leest alle weights van het model. Met batching haalt een server de verzoeken van veel gebruikers samen door het model: elke stap leest de weights één keer en geeft elk verzoek in de batch één token."
+  - en: "A step has a fixed part, for reading the weights, and a part for each request. On a made-up GPU with 20 ms and 0.1 ms, one request at a time gives about 50 tokens per second, and a batch of 64 gives 2,424, while each step takes 26.4 ms instead of 20.1: every answer about a third slower."
+    nl: "Een stap heeft een vast deel, om de weights te lezen, en een deel voor elk verzoek. Op een verzonnen GPU met 20 ms en 0,1 ms geeft één verzoek tegelijk ongeveer 50 tokens per seconde, en een batch van 64 geeft er 2.424, terwijl elke stap 26,4 ms duurt in plaats van 20,1: elk antwoord ongeveer een derde trager."
+  - en: "The cost per token is the price of a GPU hour divided by the tokens of that hour; per million tokens, the price per hour divided by the tokens per second times 3,600, times a million. At 2 dollars an hour, one request at a time costs 11.17 dollars per million tokens, and a batch of 256 costs 0.10 dollars."
+    nl: "De kosten per token zijn de prijs van een GPU-uur gedeeld door de tokens van dat uur; per miljoen tokens: de prijs per uur gedeeld door de tokens per seconde keer 3.600, keer een miljoen. Bij 2 dollar per uur kost één verzoek tegelijk 11,17 dollar per miljoen tokens, en een batch van 256 kost 0,10 dollar."
+  - en: "How long a user waits, the latency of the answer, limits the batch: with answers of 500 tokens within 15 seconds, the made-up GPU serves 64 requests at once. OpenAI and Anthropic answer a batch of requests within 24 hours for half the price, because they can fill large batches."
+    nl: "Hoe lang een gebruiker wacht (de latency van het antwoord) begrenst de batch: met antwoorden van 500 tokens binnen 15 seconden bedient de verzonnen GPU 64 verzoeken tegelijk. OpenAI en Anthropic beantwoorden een batch verzoeken binnen 24 uur voor de halve prijs, omdat de makers dan grote batches kunnen vullen."
+can_now:
+  - en: "work out what a million tokens cost from the price of a GPU hour and the tokens per second"
+    nl: "uitrekenen wat een miljoen tokens kost uit de prijs van een GPU-uur en de tokens per seconde"
+    by: cost
+  - en: "work out the tokens per second of a batch from a step with a fixed part and a part per request"
+    nl: "de tokens per seconde van een batch uitrekenen uit een stap met een vast deel en een deel per verzoek"
+    by: speed
+  - en: "pick the largest batch whose answers stay within a time limit"
+    nl: "de grootste batch kiezen waarbij de antwoorden binnen een tijdslimiet blijven"
+    by: batch
+  - en: "say why serving requests in large batches makes each token cheaper"
+    nl: "zeggen waarom verzoeken in grote batches bedienen elk token goedkoper maakt"
+    by: batchapi
+further_reading:
+  - en: "OpenAI, *Batch API*, a guide in the OpenAI documentation: many requests in one file, answered within 24 hours at half the price"
+    nl: "OpenAI, *Batch API*, een gids in de documentatie van OpenAI: veel verzoeken in één bestand, beantwoord binnen 24 uur voor de halve prijs"
+  - en: "Anthropic (2024), *Introducing the Message Batches API*: many requests handled together within 24 hours, at half the price"
+    nl: "Anthropic (2024), *Introducing the Message Batches API*: veel verzoeken samen afgehandeld binnen 24 uur, voor de halve prijs"
+  - en: "Woosuk Kwon and others (2023), *Efficient Memory Management for Large Language Model Serving with PagedAttention*, SOSP 2023: why a server that batches many requests makes far more tokens per second"
+    nl: "Woosuk Kwon en anderen (2023), *Efficient Memory Management for Large Language Model Serving with PagedAttention*, SOSP 2023: waarom een server die veel verzoeken in een batch neemt veel meer tokens per seconde maakt"
