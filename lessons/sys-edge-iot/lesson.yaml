@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-edge-iot
+minutes: 35
+title:
+  en: "At the edge: devices, sensors and the cloud"
+  nl: "Aan de edge: apparaten, sensoren en de cloud"
+goal:
+  en: "work out how many megabytes a sensor makes in a day, how many days its battery lasts when it sends everything or only the answers of a model, and pick the closest place where a model fits and answers in time: the sensor, an edge gateway or the cloud."
+  nl: "uitrekenen hoeveel megabyte een sensor per dag maakt, hoeveel dagen de batterij meegaat als de sensor alles verstuurt of alleen de antwoorden van een model, en de dichtstbijzijnde plek kiezen waar een model past en op tijd antwoordt: de sensor, een edge gateway of de cloud."
+summary:
+  - en: "The internet of things is everyday objects with sensors and a network connection, such as thermostats, meters and pumps. A sensor makes data all day long: a pump sensor with 1,000 measurements of 2 bytes a second makes 172.8 MB a day, and a thermometer with one measurement a second makes 0.17 MB."
+    nl: "Het internet of things is alledaagse apparaten met sensoren en een netwerkverbinding, zoals thermostaten, meters en pompen. Een sensor maakt de hele dag data: een pompsensor met 1.000 metingen van 2 bytes per seconde maakt 172,8 MB per dag, en een thermometer met één meting per seconde maakt 0,17 MB."
+  - en: "Edge computing processes that data close to where it is made: on the sensor itself, or on an edge gateway, a small computer in the same building. Only the answer goes on to the cloud. On the made-up pump sensor with 20,000 J, sending everything empties the battery in 11.4 days; a small model on the sensor that sends only its answers makes it last 875 days."
+    nl: "Edge computing verwerkt de data dicht bij de plek waar de data ontstaat: op de sensor zelf, of op een edge gateway, een kleine computer in hetzelfde gebouw. Alleen het antwoord gaat door naar de cloud. Op de verzonnen pompsensor met 20.000 J is de batterij na 11,4 dagen leeg als de sensor alles verstuurt; met een klein model op de sensor dat alleen de antwoorden verstuurt, gaat de batterij 875 dagen mee."
+  - en: "Running a model at the edge does not always pay off: a thermometer that sends every measurement lasts 920 days, a little longer than with a model on board. The radio only costs a lot when the raw data is big."
+    nl: "Een model aan de edge loont niet altijd: een thermometer die elke meting verstuurt gaat 920 dagen mee, iets langer dan met een model erop. De radio kost pas veel als de ruwe data groot is."
+  - en: "A model runs at the closest place where it fits in memory and answers in time. A model of 0.1 MB fits on the sensor; one of 20 MB needs the gateway, which answers in 25 ms; one of 16,000 MB only fits in the cloud, which answers in 880 ms, and then all raw data leaves the building."
+    nl: "Een model draait op de dichtstbijzijnde plek waar het in het geheugen past en op tijd antwoordt. Een model van 0,1 MB past op de sensor; een model van 20 MB heeft de gateway nodig, met een antwoord in 25 ms; een model van 16.000 MB past alleen in de cloud, met een antwoord in 880 ms, en dan gaat alle ruwe data het gebouw uit."
+can_now:
+  - en: "work out how many megabytes a sensor makes in a day from its measurements per second and bytes per measurement"
+    nl: "uitrekenen hoeveel megabyte een sensor per dag maakt uit de metingen per seconde en de bytes per meting"
+    by: raw
+  - en: "work out how many days a battery lasts when a sensor sends everything or only the answers of a model"
+    nl: "uitrekenen hoeveel dagen een batterij meegaat als een sensor alles verstuurt of alleen de antwoorden van een model"
+    by: battery
+  - en: "pick the closest place where a model fits in memory and answers in time"
+    nl: "de dichtstbijzijnde plek kiezen waar een model in het geheugen past en op tijd antwoordt"
+    by: place
+  - en: "say where a model for a device at home should run: on the device, on a hub in the house or in the cloud"
+    nl: "zeggen waar een model voor een apparaat in huis moet draaien: op het apparaat, op een centrale in huis of in de cloud"
+    by: where
+further_reading:
+  - en: "Weisong Shi and others (2016), *Edge Computing: Vision and Challenges*, IEEE Internet of Things Journal: why data from many devices is best processed close to where it is made"
+    nl: "Weisong Shi en anderen (2016), *Edge Computing: Vision and Challenges*, IEEE Internet of Things Journal: waarom data van veel apparaten het best verwerkt wordt dicht bij de plek waar de data ontstaat"
+  - en: "Mahadev Satyanarayanan (2017), *The Emergence of Edge Computing*, IEEE Computer: small computers near the devices, between the devices and the cloud"
+    nl: "Mahadev Satyanarayanan (2017), *The Emergence of Edge Computing*, IEEE Computer: kleine computers bij de apparaten, tussen de apparaten en de cloud in"
+  - en: "Pete Warden and Daniel Situnayake (2019), *TinyML*, O'Reilly: how to run a small neural network on a microcontroller with a few hundred kilobytes of memory"
+    nl: "Pete Warden en Daniel Situnayake (2019), *TinyML*, O'Reilly: hoe je een klein neural network draait op een microcontroller met een paar honderd kilobyte geheugen"
