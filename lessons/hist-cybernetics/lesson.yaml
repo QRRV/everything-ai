@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-cybernetics
+minutes: 25
+title:
+  en: "Cybernetics: feedback before AI"
+  nl: "Cybernetica: feedback voordat er AI was"
+goal:
+  en: "simulate a heater with negative feedback in a while loop, measure the overshoot of a heater that corrects too strongly, and tell negative feedback from positive feedback."
+  nl: "een kachel met negatieve feedback simuleren in een while-loop, de overshoot meten van een kachel die te sterk bijstuurt, en negatieve feedback onderscheiden van positieve feedback."
+summary:
+  - en: "Feedback is information about the result of what a system did, sent back so that it can correct. Negative feedback works against the gap to the goal, as in a thermostat or the governor of a steam engine; positive feedback makes a change bigger, as when a microphone squeals."
+    nl: "Feedback is informatie over het resultaat van wat een systeem deed, teruggestuurd zodat het systeem kan bijsturen. Negatieve feedback werkt tegen het gat tot het doel in, zoals bij een thermostaat of de regulateur van een stoommachine; positieve feedback maakt een verandering groter, zoals bij een microfoon die rondzingt."
+  - en: "A heater that adds a share of the gap at each step, its gain, closes the same share every time. Too strong a correction shoots past the goal: with a gain above 1 the temperature swings, and with a gain above 2 each swing is bigger than the last, as Rosenblueth, Wiener and Bigelow described in 1943."
+    nl: "Bij elke stap voegt een kachel een deel van het gat toe, de gain; zo sluit de kachel elke keer hetzelfde deel. Een te sterke correctie schiet voorbij het doel: met een gain boven 1 zwaait de temperatuur heen en weer, en met een gain boven 2 is elke zwaai groter dan de vorige, zoals Rosenblueth, Wiener en Bigelow in 1943 beschreven."
+  - en: "Wiener named cybernetics in 1948, the study of control and communication in living things and machines through feedback; Grey Walter's robot tortoises (1948 and 1949) found their way by feedback alone. AI took another road from 1956, but feedback returned in neural networks and reinforcement learning."
+    nl: "Wiener gaf de cybernetica in 1948 de naam, de studie van besturing en communicatie in levende wezens en machines door feedback; de robotschildpadden van Grey Walter (1948 en 1949) vonden de weg met alleen feedback. AI sloeg vanaf 1956 een andere weg in, toch kwam feedback terug in neural networks en reinforcement learning."
+can_now:
+  - en: "simulate a heater with negative feedback, and count its steps to the goal with `while`"
+    nl: "een kachel met negatieve feedback simuleren, en de stappen tot het doel tellen met `while`"
+    by: steps
+  - en: "measure the overshoot of a list of temperatures, and say what too strong a correction does"
+    nl: "de overshoot van een lijst temperaturen meten, en zeggen wat een te sterke correctie doet"
+    by: over
+  - en: "tell negative feedback from positive feedback in a machine around you"
+    nl: "negatieve feedback onderscheiden van positieve feedback in een machine om je heen"
+    by: squeal
+further_reading:
+  - en: "Andrew Pickering, [*The Birth of Cybernetics*](https://www.sfipress.org/06-rosenblueth-wiener-bigelow-1943), SFI Press: the paper of Rosenblueth, Wiener and Bigelow of 1943, and how the guns of the war led to it"
+    nl: "Andrew Pickering, [*The Birth of Cybernetics*](https://www.sfipress.org/06-rosenblueth-wiener-bigelow-1943), SFI Press: de publicatie van Rosenblueth, Wiener en Bigelow uit 1943, en hoe het richten van kanonnen in de oorlog daartoe leidde (in het Engels)"
+  - en: "Allison Marsh (2020), [*Meet the Roomba's Ancestor: The Cybernetic Tortoise*](https://spectrum.ieee.org/meet-roombas-ancestor-cybernetic-tortoise), IEEE Spectrum: how Grey Walter's tortoises found light, avoided bumps and went home to recharge"
+    nl: "Allison Marsh (2020), [*Meet the Roomba's Ancestor: The Cybernetic Tortoise*](https://spectrum.ieee.org/meet-roombas-ancestor-cybernetic-tortoise), IEEE Spectrum: hoe de schildpadden van Grey Walter licht vonden, botsingen ontweken en naar huis gingen om op te laden (in het Engels)"
+  - en: "[*Oral-History: John McCarthy*](https://ethw.org/Oral-History:John_McCarthy), Engineering and Technology History Wiki: McCarthy on the name artificial intelligence, and on Wiener"
+    nl: "[*Oral-History: John McCarthy*](https://ethw.org/Oral-History:John_McCarthy), Engineering and Technology History Wiki: McCarthy over de naam artificial intelligence, en over Wiener (in het Engels)"
