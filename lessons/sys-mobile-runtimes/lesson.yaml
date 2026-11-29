@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-mobile-runtimes
+minutes: 35
+title:
+  en: "On a phone: LiteRT, Core ML and ExecuTorch"
+  nl: "Op een telefoon: LiteRT, Core ML en ExecuTorch"
+goal:
+  en: "know which runtime runs a model on which phone, compute whether a model fits in the memory of a phone and how many answers a second each chip can give, and count what a switch between the NPU and the CPU costs."
+  nl: "weten welke runtime een model op welke telefoon draait, uitrekenen of een model in het geheugen van een telefoon past en hoeveel antwoorden per seconde elke chip kan geven, en tellen wat een wissel tussen de NPU en de CPU kost."
+summary:
+  - en: "A phone runs a model with a runtime of its own, and each wants the model in its own file: LiteRT of Google (called TensorFlow Lite until September 2024) with a `.tflite` file on Android, iOS and small devices; Core ML of Apple with a `.mlpackage` on iPhone, iPad and Mac; and ExecuTorch of PyTorch with a `.pte` file on iOS, Android and laptops."
+    nl: "Een telefoon draait een model met een eigen runtime, en elke runtime wil het model in een eigen bestand: LiteRT van Google (tot september 2024 TensorFlow Lite geheten) met een `.tflite`-bestand op Android, iOS en kleine apparaten; Core ML van Apple met een `.mlpackage` op iPhone, iPad en Mac; en ExecuTorch van PyTorch met een `.pte`-bestand op iOS, Android en laptops."
+  - en: "A model fits when its parameters × bits / 8 bytes fit in what an app may use. On the made-up phone, Qwen3-0.6B takes 298.0 MB in INT4 and fits; a language model of 7 billion parameters takes 3,500 MB in INT4, too much for the 3,000 MB of the app."
+    nl: "Een model past als de parameters × bits / 8 bytes passen in wat een app mag gebruiken. Op de verzonnen telefoon neemt Qwen3-0.6B in INT4 298,0 MB in en past het; een language model van 7 miljard parameters neemt in INT4 3.500 MB in, te veel voor de 3.000 MB van de app."
+  - en: "A chip computes while it reads the weights, so the slower of the two sets the most answers a second. The NPU gives the image model 40 times as many pictures as the CPU, and Qwen3-0.6B only twice as many tokens: reading its 298.0 MB takes 6.0 ms for every token, on every chip."
+    nl: "Een chip rekent terwijl de weights binnenkomen, dus bepaalt de langste van de twee het hoogste aantal antwoorden per seconde. De NPU geeft het beeldmodel 40 keer zoveel plaatjes als de CPU, en Qwen3-0.6B slechts twee keer zoveel tokens: het lezen van de 298,0 MB kost voor elk token 6,0 ms, op elke chip."
+  - en: "An NPU runs only the operations it knows; the runtime runs the rest on the CPU, and every switch costs a copy. With an activation the NPU does not know in each of 4 blocks, the image model takes 19.7 ms: slower than the 18.5 ms on the CPU alone, and far from the 2.1 ms on the NPU alone."
+    nl: "Een NPU draait alleen de operaties die de chip kent; de runtime draait de rest op de CPU, en elke wissel kost een kopie. Kent de NPU de activatiefunctie in elk van de 4 blokken niet, dan duurt het beeldmodel 19,7 ms: trager dan de 18,5 ms op alleen de CPU, en ver van de 2,1 ms op alleen de NPU."
+can_now:
+  - en: "compute the MB of a PyTorch model in a format, and whether it fits on a phone"
+    nl: "de MB van een model in PyTorch in een formaat uitrekenen, en of het op een telefoon past"
+    by: size
+  - en: "compute the most answers a second a chip can give, from its FLOP/s and the speed of the memory"
+    nl: "het hoogste aantal antwoorden per seconde van een chip uitrekenen, uit de FLOP/s en de snelheid van het geheugen"
+    by: speed
+  - en: "count what the switches between the NPU and the CPU cost a model"
+    nl: "tellen wat de wissels tussen de NPU en de CPU een model kosten"
+    by: split
+  - en: "choose the runtime that takes a model to the phones of your users"
+    nl: "kiezen met welke runtime een model de telefoons van je gebruikers bereikt"
+    by: runtime
+further_reading:
+  - en: "Google AI Edge, *LiteRT overview* (ai.google.dev/edge/litert): how to convert a model to a `.tflite` file and run it on Android, iOS and small devices"
+    nl: "Google AI Edge, *LiteRT overview* (ai.google.dev/edge/litert): hoe je een model omzet naar een `.tflite`-bestand en het draait op Android, iOS en kleine apparaten"
+  - en: "Apple, *Core ML Tools* (apple.github.io/coremltools): how to convert a PyTorch model to Core ML, and choose the CPU, the GPU or the Neural Engine"
+    nl: "Apple, *Core ML Tools* (apple.github.io/coremltools): hoe je een model uit PyTorch omzet naar Core ML, en kiest tussen de CPU, de GPU en de Neural Engine"
+  - en: "PyTorch, *ExecuTorch* (docs.pytorch.org/executorch): from `torch.export` to a `.pte` file, and the backends for the CPU, the GPU and the NPUs of phones"
+    nl: "PyTorch, *ExecuTorch* (docs.pytorch.org/executorch): van `torch.export` naar een `.pte`-bestand, en de backends voor de CPU, de GPU en de NPU's van telefoons"
