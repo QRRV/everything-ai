@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-ttft-tpot
+minutes: 35
+title:
+  en: "TTFT, TPOT, throughput and goodput"
+  nl: "TTFT, TPOT, throughput en goodput"
+goal:
+  en: "measure what a user of a language model feels on a streamed answer: the time to the first token (TTFT) and the time between tokens (TPOT); work out how long each request to a busy server waits for its first token; and count the goodput of a server, the requests per second that stay within the limits it promised, next to its throughput."
+  nl: "op een gestreamd antwoord meten wat een gebruiker van een language model voelt: de tijd tot het eerste token (TTFT) en de tijd tussen de tokens (TPOT); uitrekenen hoe lang elk verzoek aan een drukke server wacht op het eerste token; en de goodput van een server tellen, de verzoeken per seconde binnen de beloofde grenzen, naast de throughput."
+summary:
+  - en: "A user of a chat service feels two times. The time to first token (TTFT) runs from sending the prompt until the first token arrives: mostly the prefill, plus any wait in a queue. The time per output token (TPOT) is the average gap between the tokens after it: the time from the first token to the last, divided by one fewer than the tokens."
+    nl: "Een gebruiker van een chatservice voelt twee tijden. De time to first token (TTFT) loopt van het versturen van de prompt tot het eerste token binnenkomt: vooral de prefill, plus het wachten in een eventuele wachtrij. De time per output token (TPOT) is de gemiddelde tussenpoos tussen de tokens daarna: de tijd van het eerste token tot het laatste, gedeeld door één minder dan het aantal tokens."
+  - en: "On the course's computer, Qwen3-0.6B gave its first token 0.23 seconds after a prompt of 25 tokens and 1.47 seconds after a prompt of 518, and then wrote a token every 79 and 93 ms: a long prompt mostly makes the user wait longer for the first token."
+    nl: "Op de computer van de course gaf Qwen3-0.6B het eerste token 0,23 seconden na een prompt van 25 tokens en 1,47 seconden na een prompt van 518, en schreef het model daarna elke 79 en 93 ms een token: een lange prompt laat de gebruiker vooral langer wachten op het eerste token."
+  - en: "A provider counts the throughput, the tokens per second over all requests, and the goodput: the requests per second that stay within the limits it promised, such as a TTFT of at most 3 seconds and a TPOT of at most 0.1 seconds. When requests come faster than a server finishes them, the wait in the queue grows with each request: the throughput stays as high as it gets, and the goodput falls."
+    nl: "Een aanbieder telt de throughput, het aantal tokens per seconde over alle verzoeken, en de goodput: de verzoeken per seconde binnen de beloofde grenzen, zoals een TTFT van hoogstens 3 seconden en een TPOT van hoogstens 0,1 seconde. Komt er sneller een nieuw verzoek dan een server een verzoek afmaakt, dan groeit het wachten in de wachtrij met elk verzoek: de throughput blijft zo hoog als het kan, en de goodput zakt."
+  - en: "A job that nobody waits for, such as summaries for the next morning, only needs throughput; a chat needs a short TTFT, a short TPOT and goodput."
+    nl: "Een klus waar niemand op wacht, zoals samenvattingen voor de volgende ochtend, heeft alleen throughput nodig; een chat heeft een korte TTFT, een korte TPOT en goodput nodig."
+can_now:
+  - en: "work out the TPOT of a streamed answer from the times its tokens arrived"
+    nl: "de TPOT van een gestreamd antwoord uitrekenen uit de tijden waarop de tokens binnenkwamen"
+    by: tpot
+  - en: "work out how long each request to a server that answers one request at a time waits for its first token"
+    nl: "uitrekenen hoe lang elk verzoek aan een server met één verzoek tegelijk wacht op het eerste token"
+    by: queue
+  - en: "count the goodput of a server from the TTFT and the TPOT of its requests and the limits it promised"
+    nl: "de goodput van een server tellen uit de TTFT en de TPOT van de verzoeken en de beloofde grenzen"
+    by: goodput
+  - en: "say which of TTFT, TPOT, throughput and goodput matters for a job"
+    nl: "zeggen welk getal telt voor een klus: TTFT, TPOT, throughput of goodput"
+    by: matters
+further_reading:
+  - en: "Yinmin Zhong and others (2024), *DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving*: goodput as the requests per second within limits on the TTFT and the TPOT, and a server built to get the most of it"
+    nl: "Yinmin Zhong en anderen (2024), *DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving*: goodput als de verzoeken per seconde binnen grenzen op de TTFT en de TPOT, en een server gebouwd om daar zoveel mogelijk van te halen"
+  - en: "Amey Agrawal and others (2024), *Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve*: how a server trades the throughput against the time between tokens"
+    nl: "Amey Agrawal en anderen (2024), *Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve*: hoe een server de throughput afweegt tegen de tijd tussen de tokens"
+  - en: "MLCommons, *MLPerf Inference*: the benchmark that tests how many tokens per second a server writes for a language model while it keeps limits on the TTFT and the TPOT"
+    nl: "MLCommons, *MLPerf Inference*: de benchmark die test hoeveel tokens per seconde een server schrijft voor een language model, terwijl de server grenzen op de TTFT en de TPOT houdt"
