@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-turing-test-variants
+minutes: 25
+title:
+  en: "Beyond the imitation game: Blockhead, CAPTCHAs and the Lovelace test"
+  nl: "Voorbij het imitatiespel: Blockhead, CAPTCHA's en de Lovelacetest"
+goal:
+  en: "see where Turing's test falls short through Blockhead, a machine that looks up a stored reply for every conversation, count how many replies it would need, and tell the Total Turing Test, the Lovelace test, the Loebner Prize and CAPTCHAs apart."
+  nl: "zien waar de test van Turing tekortschiet aan de hand van Blockhead, een machine die voor elk gesprek een opgeslagen antwoord opzoekt, uitrekenen hoeveel antwoorden deze machine nodig zou hebben, en de Totale Turingtest, de Lovelacetest, de Loebnerprijs en CAPTCHA's uit elkaar houden."
+summary:
+  - en: "In 1981, Ned Block imagined a machine that has a sensible reply stored for every conversation of up to an hour, all written by a team of programmers. It would pass a Turing test, yet Block argued that it has the intelligence of a toaster: whether behavior is intelligent depends in part on how it is produced. Others later called the machine Blockhead."
+    nl: "In 1981 bedacht Ned Block een machine met een opgeslagen zinnig antwoord voor elk gesprek van hoogstens een uur, allemaal geschreven door een team van programmeurs. De machine zou een Turingtest halen, en toch heeft de machine volgens Block het verstand van een broodrooster. Intelligent gedrag is volgens Block ook een kwestie van hoe het gedrag tot stand komt. Later noemden anderen de machine Blockhead."
+  - en: "The amount is the catch: with 1,000 possible messages at each turn, every turn multiplies the number of conversations by 1,000, so after five turns, there are already 10¹⁵, more than the bytes on a disk of 10 terabytes. A table for an hour can never be built, but Block's point is about what intelligence is, not about what can be built."
+    nl: "De hoeveelheid is het probleem: met 1.000 mogelijke berichten per beurt vermenigvuldigt elke beurt het aantal gesprekken met 1.000, dus zijn er na vijf beurten al 10¹⁵, meer dan de bytes op een schijf van 10 terabyte. Een tabel voor een heel uur valt nooit te bouwen; Block gaat het om wat intelligentie is, niet om wat te bouwen valt."
+  - en: "Others changed the test. Stevan Harnad's Total Turing Test adds seeing and acting; the Lovelace test of 2001 asks a machine for something its makers cannot explain; the Loebner Prize held contests from 1991 to 2019, in which programs fooled judges with tricks; and a CAPTCHA turns the test around: a computer checks whether you are human."
+    nl: "Anderen pasten de test aan. De Totale Turingtest van Stevan Harnad voegt zien en handelen toe; de Lovelacetest uit 2001 vraagt een machine om iets wat de makers niet kunnen verklaren; de Loebnerprijs hield van 1991 tot 2019 wedstrijden waarin programma's beoordelaars met trucs voor de gek hielden; en een CAPTCHA draait de test om: een computer test of jij een mens bent."
+can_now:
+  - en: "count how many replies a Blockhead must store for a conversation of a few turns"
+    nl: "uitrekenen hoeveel antwoorden een Blockhead moet opslaan voor een gesprek van een paar beurten"
+    by: replies
+  - en: "find after how many turns the number of conversations no longer fits in a given number of bytes, and check it with a logarithm"
+    nl: "uitzoeken na hoeveel beurten het aantal gesprekken niet meer in een gegeven aantal bytes past, en dat controleren met een logaritme"
+    by: turns_to_pass
+  - en: "tell a CAPTCHA from the Total Turing Test and the Lovelace test, and say what each one changes about Turing's game"
+    nl: "een CAPTCHA onderscheiden van de Totale Turingtest en de Lovelacetest, en zeggen wat elke test aan het spel van Turing verandert"
+    by: captcha
+further_reading:
+  - en: "[*Psychologism and Behaviorism*](https://www.nedblock.us/papers/Psychologism.htm), Ned Block (1981): the paper with the machine that was later called Blockhead"
+    nl: "[*Psychologism and Behaviorism*](https://www.nedblock.us/papers/Psychologism.htm), Ned Block (1981): het stuk met de machine die later Blockhead heette (in het Engels)"
+  - en: "[*Lessons from a Restricted Turing Test*](https://www.eecs.harvard.edu/shieber/Biblio/Papers/loebner-rev-html/loebner-rev-html.html), Stuart Shieber: the first contest for the Loebner Prize, in 1991, and what it showed"
+    nl: "[*Lessons from a Restricted Turing Test*](https://www.eecs.harvard.edu/shieber/Biblio/Papers/loebner-rev-html/loebner-rev-html.html), Stuart Shieber: de eerste wedstrijd om de Loebnerprijs, in 1991, en wat deze wedstrijd liet zien (in het Engels)"
