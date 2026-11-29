@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-measure-energy
+minutes: 40
+title:
+  en: "Measuring the energy of your own run"
+  nl: "De energie van je eigen run meten"
+goal:
+  en: "measure the energy of your own training from its time and its power, turn it into grams of CO2 with the carbon intensity of the grid, and compare runs by their energy per point of accuracy."
+  nl: "de energie van je eigen training meten uit de tijd en het vermogen, de energie omrekenen naar gram CO2 met de carbon intensity van het stroomnet, en runs vergelijken op de energie per punt accuracy."
+summary:
+  - en: "Energy is power times time: you read `time.perf_counter()` just before and just after the training, and multiply the seconds by the watts. The digit MLP trains in about 0.74 seconds on the course's computer: about 12 joules at 16 W."
+    nl: "Energie is vermogen keer tijd: je leest `time.perf_counter()` af vlak voor en vlak na de training, en vermenigvuldigt het aantal seconden met het aantal watt. Het cijfer-MLP traint in ongeveer 0,74 seconden op de computer van de course: ongeveer 12 joule bij 16 W."
+  - en: "A tool finds the power in one of three ways: it reads an energy counter of the processor (RAPL) or the GPU (NVML) before and after, it samples the power every few seconds, as CodeCarbon does every 15 by default, or it guesses, such as 4 W per thread."
+    nl: "Een tool vindt het vermogen op een van drie manieren: de tool leest een energieteller van de processor (RAPL) of de GPU (NVML) af voor en na de run, meet het vermogen elke paar seconden (CodeCarbon standaard elke 15), of gokt, zoals 4 W per thread."
+  - en: "The grams of CO2 are the kilowatt-hours times the carbon intensity: in the Netherlands 262 grams per kWh on average in 2025, from 57 in the cleanest hour to 534 in the dirtiest. The same run emits less when the sun and the wind give much of the power."
+    nl: "Het aantal gram CO2 is het aantal kilowattuur keer de carbon intensity: in Nederland gemiddeld 262 gram per kWh in 2025, van 57 in het schoonste uur tot 534 in het vuilste. Dezelfde run stoot minder uit als zon en wind veel van de stroom leveren."
+  - en: "The energy per point of accuracy compares runs on the same task: a bigger network often buys a little accuracy with a lot of energy. The ML.ENERGY Leaderboard and the AI Energy Score measure the GPU energy of models the same way; stars compare energy within a task, not quality."
+    nl: "De energie per punt accuracy vergelijkt runs op dezelfde taak: een groter netwerk koopt vaak een beetje accuracy met veel energie. Het ML.ENERGY Leaderboard en de AI Energy Score meten de GPU-energie van modellen op dezelfde manier; sterren vergelijken energie binnen een taak, geen kwaliteit."
+can_now:
+  - en: "work out the watt-hours of a run from power samples taken every few seconds"
+    nl: "het aantal wattuur van een run uitrekenen uit vermogensmetingen van elke paar seconden"
+    by: energy
+  - en: "work out the grams of CO2 of a run hour by hour from the carbon intensity of each hour"
+    nl: "het aantal gram CO2 van een run uur voor uur uitrekenen uit de carbon intensity van elk uur"
+    by: grams
+  - en: "compare runs by their joules per point of accuracy"
+    nl: "runs vergelijken op het aantal joule per punt accuracy"
+    by: point
+  - en: "explain what the stars of the AI Energy Score say about a model, and what they leave out"
+    nl: "uitleggen wat de sterren van de AI Energy Score over een model zeggen, en wat niet"
+    by: stars
+further_reading:
+  - en: "CodeCarbon, *Methodology* (docs.codecarbon.io): how CodeCarbon reads RAPL and NVML, what it guesses when it cannot read, and where its carbon intensities come from"
+    nl: "CodeCarbon, *Methodology* (docs.codecarbon.io): hoe CodeCarbon RAPL en NVML leest, wat CodeCarbon gokt zonder toegang, en waar de carbon intensities vandaan komen"
+  - en: "Jae-Won Chung and others (2025), *The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization*, arXiv 2505.06371: measuring the GPU energy of 40 models with Zeus, and why estimates from the datasheet are too high"
+    nl: "Jae-Won Chung en anderen (2025), *The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization*, arXiv 2505.06371: de GPU-energie van 40 modellen meten met Zeus, en waarom schattingen uit het datasheet te hoog uitvallen"
+  - en: "Sasha Luccioni (2025), *Announcing AI Energy Score Ratings*, Hugging Face: the stars, the tasks, and how models are measured"
+    nl: "Sasha Luccioni (2025), *Announcing AI Energy Score Ratings*, Hugging Face: de sterren, de taken, en hoe de modellen gemeten worden"
+  - en: "Electricity Maps, *Grid in review 2025: the Netherlands*: the carbon intensity of the Dutch grid, hour by hour, and where the power came from"
+    nl: "Electricity Maps, *Grid in review 2025: the Netherlands*: de carbon intensity van het Nederlandse stroomnet, uur voor uur, en waar de stroom vandaan kwam"
