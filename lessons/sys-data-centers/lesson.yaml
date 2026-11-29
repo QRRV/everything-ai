@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-data-centers
+minutes: 35
+title:
+  en: "Power and cooling: the data center"
+  nl: "Stroom en koeling: het datacenter"
+goal:
+  en: "turn the GPU hours of a run into kilowatt-hours, and with PUE and WUE work out what the run asks from the grid and from the water supply."
+  nl: "de GPU-uren van een run omrekenen naar kilowatturen, en met PUE en WUE uitrekenen wat de run vraagt van het stroomnet en van de waterleiding."
+summary:
+  - en: "A kilowatt-hour is 1,000 watts for one hour. GPU hours times the watts of one GPU, divided by 1,000, give the kWh of a run's GPUs: Llama 3.1 405B used 21,588,000 kWh on H100 GPUs at 700 W."
+    nl: "Een kilowattuur is 1.000 watt gedurende één uur. GPU-uren keer het aantal watt van één GPU, gedeeld door 1.000, geven de kWh van de GPU's van een run: Llama 3.1 405B gebruikte 21.588.000 kWh op H100-GPU's van 700 W."
+  - en: "PUE divides all the energy a data center takes from the grid by the energy its computers use. The survey of the Uptime Institute found an average of 1.54 in 2025; Google reported 1.09 and Microsoft 1.17."
+    nl: "PUE deelt alle energie die een datacenter uit het net haalt door de energie die de computers gebruiken. De enquête van het Uptime Institute vond in 2025 gemiddeld 1,54; Google meldde 1,09 en Microsoft 1,17."
+  - en: "WUE counts the liters of water per kWh in the computers. Cooling towers save energy and use water; air and closed loops save water and use more energy. GPT-3's training used about 708,000 liters on the site of an average U.S. data center."
+    nl: "WUE telt het aantal liter water per kWh in de computers. Koeltorens besparen energie en gebruiken water; lucht en gesloten circuits besparen water en gebruiken meer energie. De training van GPT-3 gebruikte ongeveer 708.000 liter op de locatie van een gemiddeld datacenter in de Verenigde Staten."
+  - en: "The PUE of a year is all the energy from the grid divided by all the energy of the computers, not the mean of the monthly PUEs: a nearly empty month counts for little."
+    nl: "De PUE van een jaar is alle energie uit het net gedeeld door alle energie van de computers, niet het gemiddelde van de PUE's per maand: een bijna lege maand telt weinig mee."
+can_now:
+  - en: "work out the kilowatt-hours of a run from its GPU hours and the watts of one GPU"
+    nl: "de kilowatturen van een run uitrekenen uit de GPU-uren en het aantal watt van één GPU"
+    by: energy
+  - en: "compute the PUE of a year from the energy and the PUE of each month"
+    nl: "de PUE van een jaar berekenen uit de energie en de PUE van elke maand"
+    by: year
+  - en: "choose the site for a run that takes the least energy from the grid within a water limit"
+    nl: "voor een run de locatie kiezen met de minste energie uit het net binnen een grens voor water"
+    by: site
+  - en: "explain why saving water in cooling costs energy, and the other way round"
+    nl: "uitleggen waarom water besparen bij koeling energie kost, en andersom"
+    by: cooling
+further_reading:
+  - en: "Pengfei Li and others (2023), *Making AI Less \"Thirsty\": Uncovering and Addressing the Secret Water Footprint of AI Models*, arXiv 2304.03271: table 1 gives the water of GPT-3's training per state and for the average of the United States"
+    nl: "Pengfei Li en anderen (2023), *Making AI Less \"Thirsty\": Uncovering and Addressing the Secret Water Footprint of AI Models*, arXiv 2304.03271: tabel 1 geeft het water van de training van GPT-3 per staat en voor het gemiddelde van de Verenigde Staten"
+  - en: "IEA (2025), *Energy and AI*: how much electricity data centers use, where, and what the IEA expects for 2030"
+    nl: "IEA (2025), *Energy and AI*: hoeveel stroom datacenters gebruiken, waar, en wat het IEA verwacht voor 2030"
+  - en: "David Patterson and others (2021), *Carbon Emissions and Large Neural Network Training*, arXiv 2104.10350: the energy and the PUE of the training of GPT-3 and other models"
+    nl: "David Patterson en anderen (2021), *Carbon Emissions and Large Neural Network Training*, arXiv 2104.10350: de energie en de PUE van de training van GPT-3 en andere modellen"
