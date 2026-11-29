@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-chinese-room
+minutes: 25
+title:
+  en: "The Chinese Room: strong and weak AI"
+  nl: "De Chinese kamer: sterke en zwakke AI"
+goal:
+  en: "follow Searle's argument that running a program is not enough for understanding, build the room of the argument as a lookup table, and test how often it answers as a Chinese speaker would."
+  nl: "het argument van Searle volgen dat een programma uitvoeren niet genoeg is om iets te begrijpen, de kamer uit het argument bouwen als een tabel om in op te zoeken, en testen hoe vaak deze kamer antwoordt zoals iemand die Chinees spreekt."
+summary:
+  - en: "In 1980, John Searle imagined a person who reads no Chinese, locked in a room with a rule book in English. Chinese questions come in under the door, and by following the rules, the person passes back Chinese answers that cannot be told from those of a Chinese speaker. Yet the person understands no Chinese."
+    nl: "In 1980 bedacht John Searle iemand die geen Chinees leest en met een regelboek in het Engels in een kamer zit opgesloten. Onder de deur door komen Chinese vragen binnen; door de regels te volgen geeft de persoon Chinese antwoorden terug, niet te onderscheiden van de antwoorden van iemand die Chinees spreekt. Toch begrijpt de persoon geen woord Chinees."
+  - en: "The argument is aimed at strong AI, the claim that a suitably programmed computer really is a mind and understands, and not at weak AI, the view that computers are useful tools for studying the mind. A computer that runs a program only follows rules for the shapes of symbols, and shapes alone do not give meaning."
+    nl: "Het argument richt zich tegen sterke AI, de bewering dat een computer met het juiste programma echt een geest heeft en echt begrijpt, en niet tegen zwakke AI, de opvatting dat computers nuttig gereedschap zijn om de geest te bestuderen. Een computer met een programma volgt alleen regels voor de vorm van symbolen, en uit vorm alleen volgt geen betekenis."
+  - en: "Searle answered six replies, among them the systems reply, that the room as a whole understands: let the person learn the rule book by heart, and still no Chinese is understood. The debate has not been settled."
+    nl: "Searle beantwoordde zes reacties, waaronder de systeemreactie: de hele kamer begrijpt Chinees, ook al begrijpt de persoon het niet. Het antwoord van Searle: laat de persoon het regelboek uit het hoofd leren, en nog steeds begrijpt niemand Chinees. Het debat is nog altijd niet beslecht."
+can_now:
+  - en: "write a room that answers questions by looking them up in a rule book, without knowing what they mean"
+    nl: "een kamer schrijven: een functie die elke vraag in een regelboek opzoekt en het antwoord teruggeeft, zonder te weten wat de vraag betekent"
+    by: room
+  - en: "test how often such a room answers as a speaker would, and say why that share does not show understanding, according to Searle"
+    nl: "testen hoe vaak zo'n kamer antwoordt zoals een spreker, en zeggen waarom dat aandeel volgens Searle geen begrip laat zien"
+    by: agree_share
+  - en: "tell strong AI from weak AI, and give Searle's answer to the systems reply"
+    nl: "sterke AI van zwakke AI onderscheiden, en het antwoord van Searle op de systeemreactie geven"
+    by: reply
+further_reading:
+  - en: "[*The Chinese Room Argument*](https://plato.stanford.edu/entries/chinese-room/), Stanford Encyclopedia of Philosophy: the argument, the replies and the debate since"
+    nl: "[*The Chinese Room Argument*](https://plato.stanford.edu/entries/chinese-room/), Stanford Encyclopedia of Philosophy: het argument, de reacties en het debat sindsdien (in het Engels)"
+  - en: "[*Chinese Room Argument*](https://iep.utm.edu/chinese-room-argument/), Internet Encyclopedia of Philosophy: strong and weak AI, and the six replies with Searle's answers"
+    nl: "[*Chinese Room Argument*](https://iep.utm.edu/chinese-room-argument/), Internet Encyclopedia of Philosophy: sterke en zwakke AI, en de zes reacties met de antwoorden van Searle (in het Engels)"
