@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-lowlands-ideas
+minutes: 30
+title:
+  en: "Ideas from the Low Countries: shortest paths, ants and probabilistic logic"
+  nl: "Ideeën uit de Lage Landen: kortste paden, mieren en probabilistische logica"
+goal:
+  en: "let simulated ants choose between a short and a long route, with pheromone that evaporates, and see how the colony finds the short one; and tell where Dijkstra's shortest paths, ant colony optimization and ProbLog came from."
+  nl: "gesimuleerde mieren laten kiezen tussen een korte en een lange route, met feromoon dat verdampt, en zien hoe de kolonie de korte vindt; en vertellen waar de kortste paden van Dijkstra, ant colony optimization en ProbLog vandaan komen."
+summary:
+  - en: "In 1956, Edsger Dijkstra designed a shortest path algorithm in Amsterdam, in about twenty minutes, for the presentation of the ARMAC computer. It finishes the places in order of their distance, and it is A* with an estimate of 0 for every place."
+    nl: "In 1956 bedacht Edsger Dijkstra in Amsterdam een algoritme voor kortste paden, in ongeveer twintig minuten, voor de presentatie van de computer ARMAC. Het algoritme maakt de plaatsen af in de volgorde van de afstand tot het begin, en is A* met een schatting van 0 voor elke plaats."
+  - en: "Biologists of the Université Libre de Bruxelles showed in 1989 and 1990 how Argentine ants end up on the shorter route through pheromone. Marco Dorigo turned this into Ant System in 1992, and in ant colony optimization, pheromone evaporates everywhere and grows on good routes."
+    nl: "Biologen van de Université Libre de Bruxelles lieten in 1989 en 1990 zien hoe Argentijnse mieren via feromoon op de kortere route uitkomen. Marco Dorigo maakte hier in 1992 Ant System van, en bij ant colony optimization verdampt het feromoon overal en groeit het op goede routes."
+  - en: "ProbLog, from KU Leuven (2007), gives the facts of a logic program a probability, so that a query gives the chance that it succeeds. Calling such ideas Dutch or Belgian is itself a choice of what to count."
+    nl: "ProbLog, van de KU Leuven (2007), geeft de feiten van een logisch programma een kans, zodat een query de kans geeft dat de query slaagt. Zulke ideeën Nederlands of Belgisch noemen is zelf een keuze van wat je meetelt."
+can_now:
+  - en: "work out the chance that an ant takes the short route from the pheromone on both routes"
+    nl: "de kans dat een mier de korte route neemt uitrekenen uit het feromoon op beide routes"
+    by: chance
+  - en: "let pheromone evaporate and add what the ants lay, so that a colony finds the shorter route"
+    nl: "feromoon laten verdampen en optellen wat de mieren leggen, zodat een kolonie de kortere route vindt"
+    by: update
+  - en: "say what a fact with a probability in ProbLog means"
+    nl: "zeggen wat een feit met een kans in ProbLog betekent"
+    by: problog
+further_reading:
+  - en: "[*Dijkstra's algorithm*](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm), Wikipedia: how the algorithm works, and its history in Dijkstra's own words"
+    nl: "[*Dijkstra's algorithm*](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm), Wikipedia: hoe het algoritme werkt, en de geschiedenis in de eigen woorden van Dijkstra (in het Engels)"
+  - en: "[*Ant colony optimization algorithms*](https://en.wikipedia.org/wiki/Ant_colony_optimization_algorithms), Wikipedia: the method and its many versions"
+    nl: "[*Ant colony optimization algorithms*](https://en.wikipedia.org/wiki/Ant_colony_optimization_algorithms), Wikipedia: de methode en de vele versies ervan (in het Engels)"
+  - en: "[*ProbLog*](https://en.wikipedia.org/wiki/ProbLog), Wikipedia: the language, with small examples of facts with a probability"
+    nl: "[*ProbLog*](https://en.wikipedia.org/wiki/ProbLog), Wikipedia: de taal, met kleine voorbeelden van feiten met een kans (in het Engels)"
