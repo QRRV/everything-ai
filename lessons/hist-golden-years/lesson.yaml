@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-golden-years
+minutes: 25
+title:
+  en: "The golden years: LISP, microworlds and SHRDLU"
+  nl: "De gouden jaren: LISP, microwerelden en SHRDLU"
+goal:
+  en: "keep a blocks world in a dictionary, write a function that tells whether anything stands on a block and one that refuses a move the world does not allow, and say why programs that worked in a microworld did not work in the real world."
+  nl: "een blokkenwereld bijhouden in een dictionary; met een functie nagaan of er iets op een blok staat, en met een tweede functie een zet weigeren als de wereld de zet niet toestaat; en zeggen waarom programma's die in een microwereld werkten het in de echte wereld niet deden."
+summary:
+  - en: "From 1956 to 1974, the golden years of AI, programs proved theorems of school geometry (Gelernter, 1959) and solved integrals (SAINT, 1961), with rules for symbols that people wrote down; most of the money came from DARPA."
+    nl: "Van 1956 tot 1974, de gouden jaren van AI, leverden programma's bewijzen in de meetkunde van de middelbare school (Gelernter, 1959) en rekenden integralen uit (SAINT, 1961), met regels voor symbolen die mensen hadden opgeschreven; het meeste geld kwam van DARPA."
+  - en: "John McCarthy began Lisp at MIT in 1958: a language in which programs and data are both lists of symbols, for decades the main language of AI research. In 1970, Minsky and Papert proposed microworlds, small made-up worlds in which a program can know everything."
+    nl: "John McCarthy begon in 1958 op het MIT met Lisp: een taal waarin programma's en data allebei lijsten van symbolen zijn, tientallen jaren de belangrijkste taal van het AI-onderzoek. In 1970 stelden Minsky en Papert microwerelden voor, kleine bedachte werelden waarin een programma alles kan weten."
+  - en: "Terry Winograd's SHRDLU (MIT, 1968 to 1970) moved blocks in a blocks world on a screen, answered questions in English and refused what its world did not allow. Outside such a small world, the rules ran out, and by 1974 the money dried up."
+    nl: "SHRDLU van Terry Winograd (MIT, 1968 tot 1970) verplaatste blokken in een blokkenwereld op een scherm, beantwoordde vragen in het Engels en weigerde wat de wereld niet toestond. Buiten zo'n kleine wereld raakten de regels op, en tegen 1974 droogde het geld op."
+can_now:
+  - en: "keep a small world in a dictionary, and find out with a loop whether anything stands on a block"
+    nl: "een kleine wereld bijhouden in een dictionary, en met een loop nagaan of er iets op een blok staat"
+    by: clear
+  - en: "write a rule that refuses a move the world does not allow, as SHRDLU did"
+    nl: "met een regel een zet weigeren als de wereld de zet niet toestaat, zoals SHRDLU deed"
+    by: put
+  - en: "say why a program that works in a microworld can still fail in the real world"
+    nl: "zeggen waarom een programma dat in een microwereld werkt in de echte wereld toch kan falen"
+    by: small
+further_reading:
+  - en: "[*SHRDLU*](https://en.wikipedia.org/wiki/SHRDLU), Wikipedia: the program, its blocks world and the whole conversation with it"
+    nl: "[*SHRDLU*](https://en.wikipedia.org/wiki/SHRDLU), Wikipedia: het programma, de blokkenwereld en het hele gesprek ermee (in het Engels)"
+  - en: "Dave Marshall, [*Winograd's SHRDLU*](https://users.cs.cf.ac.uk/Dave.Marshall/AI1/shrdlu.html), Cardiff University: how SHRDLU was built, with its grammar in Lisp and its knowledge of blocks in Micro Planner"
+    nl: "Dave Marshall, [*Winograd's SHRDLU*](https://users.cs.cf.ac.uk/Dave.Marshall/AI1/shrdlu.html), Cardiff University: hoe SHRDLU in elkaar zat, met de grammatica in Lisp en de kennis over blokken in Micro Planner (in het Engels)"
+  - en: "John McCarthy, [*History of Lisp*](https://www-formal.stanford.edu/jmc/history/lisp/node3.html), Stanford University: how Lisp was made at MIT from 1958, by the one who began it"
+    nl: "John McCarthy, [*History of Lisp*](https://www-formal.stanford.edu/jmc/history/lisp/node3.html), Stanford University: hoe Lisp vanaf 1958 op het MIT ontstond, verteld door de bedenker (in het Engels)"
