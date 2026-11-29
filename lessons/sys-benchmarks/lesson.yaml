@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-benchmarks
+minutes: 35
+title:
+  en: "Reading MLPerf and the TOP500"
+  nl: "MLPerf en de TOP500 lezen"
+goal:
+  en: "read MLPerf, the TOP500 and the Green500: what each list measures, how to compare its rows by dividing by the size, and what each list leaves out."
+  nl: "MLPerf, de TOP500 en de Green500 lezen: wat elke lijst meet, hoe je de rijen vergelijkt door te delen door de grootte, en wat elke lijst weglaat."
+summary:
+  - en: "MLPerf Training times how many minutes a system takes to train a fixed model to a fixed quality; fewer is better. In the closed division, everyone trains the same model in the same way. Round v6.1 of November 2026 had 250 results on 153 systems."
+    nl: "MLPerf Training meet hoeveel minuten een systeem nodig heeft om een vast model tot een vaste kwaliteit te trainen; minder is beter. In de closed division traint iedereen hetzelfde model op dezelfde manier. Ronde v6.1 van november 2026 had 250 resultaten op 153 systemen."
+  - en: "The TOP500 ranks supercomputers twice a year by the FLOP/s they reach on HPL, with 64-bit numbers. In November 2026, LineShine was first with 2,198 PFLOP/s, on processors without GPUs."
+    nl: "De TOP500 rangschikt supercomputers twee keer per jaar op het aantal FLOP/s op HPL, met 64-bit getallen. In november 2026 stond LineShine bovenaan met 2.198 PFLOP/s, op processoren zonder GPU's."
+  - en: "The Green500 orders the same systems by FLOP/s per watt. Of the nine fastest systems that report their power, LineShine is seventh per watt; HPC7 does the most, with 65.43 GFLOP/s per watt."
+    nl: "De Green500 zet dezelfde systemen op volgorde van FLOP/s per watt. Van de negen snelste systemen met gemeld vermogen staat LineShine per watt op plek 7; HPC7 doet het meest, met 65,43 GFLOP/s per watt."
+  - en: "Before you compare results, divide by the size: GPUs times minutes gives GPU hours. Crusoe's 128 GPUs train Llama 3.1 8B fastest, in 14.1 minutes, but use 30.02 GPU hours: about three times the 9.73 of AMD's 8 GPUs."
+    nl: "Deel door de grootte voordat je resultaten vergelijkt: GPU's keer minuten geeft GPU-uren. De 128 GPU's van Crusoe trainen Llama 3.1 8B het snelst, in 14,1 minuten, maar gebruiken 30,02 GPU-uren: ongeveer drie keer de 9,73 van de 8 GPU's van AMD."
+can_now:
+  - en: "work out the GPU hours of an MLPerf result from its GPUs and minutes"
+    nl: "de GPU-uren van een resultaat in MLPerf uitrekenen uit het aantal GPU's en minuten"
+    by: hours
+  - en: "compute the FLOP/s per watt of supercomputers from their Rmax and power on the TOP500"
+    nl: "het aantal FLOP/s per watt van supercomputers berekenen uit de Rmax en het vermogen op de TOP500"
+    by: watt
+  - en: "work out the place of a system when systems are ordered by FLOP/s per watt"
+    nl: "de plek van een systeem bepalen als systemen op volgorde van FLOP/s per watt staan"
+    by: rank
+  - en: "explain why a first place on the TOP500 says little about training a model"
+    nl: "uitleggen waarom een eerste plek op de TOP500 weinig zegt over het trainen van een model"
+    by: hpl
+further_reading:
+  - en: "MLCommons (2026), *MLPerf Training v6.1 results*, mlcommons.org: every result of the round, with its system, GPUs and minutes"
+    nl: "MLCommons (2026), *MLPerf Training v6.1 results*, mlcommons.org: elk resultaat van de ronde, met het systeem, de GPU's en de minuten"
+  - en: "TOP500 (November 2026), *The TOP500 list*, top500.org: the 500 fastest supercomputers, with their Rmax and power"
+    nl: "TOP500 (november 2026), *The TOP500 list*, top500.org: de 500 snelste supercomputers, met de Rmax en het vermogen"
+  - en: "TOP500 (November 2026), *The Green500 list*, top500.org: the same systems, ordered by FLOP/s per watt"
+    nl: "TOP500 (november 2026), *The Green500 list*, top500.org: dezelfde systemen, op volgorde van FLOP/s per watt"
