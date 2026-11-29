@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-prefill-decode
+minutes: 35
+title:
+  en: "Reading and writing: prefill and decode"
+  nl: "Lezen en schrijven: prefill en decode"
+goal:
+  en: "split an answer of a language model into two phases, the prefill that reads the prompt in one pass and the decode phase that writes one token per step; work out how long an answer takes and how much of the time goes to writing; and work out the most tokens per second one request can get from the bytes of the weights and the bandwidth of the memory."
+  nl: "een antwoord van een language model splitsen in twee fasen (de prefill leest de prompt in één keer, de decode-fase schrijft één token per stap), uitrekenen hoe lang een antwoord duurt en hoeveel van de tijd naar schrijven gaat, en uitrekenen hoeveel tokens per seconde één verzoek hoogstens krijgt uit de bytes van de weights en de bandbreedte van het geheugen."
+summary:
+  - en: "A language model answers in two phases. The prefill reads all the tokens of the prompt together, in one pass that reads the weights once. The decode phase then writes the answer one token at a time, and every step reads all the weights again for one new token."
+    nl: "Een language model antwoordt in twee fasen. De prefill leest alle tokens van de prompt samen, in één doorgang die de weights één keer leest. Daarna schrijft de decode-fase het antwoord token voor token, en elke stap leest alle weights opnieuw voor één nieuw token."
+  - en: "So a step of the decode phase can never be shorter than the bytes of the weights divided by the bytes per second of the memory, and the FLOPs of one token are small next to that reading. The seconds of an answer are the tokens of the prompt at the speed of reading plus the tokens of the answer at the speed of writing."
+    nl: "Een stap van de decode-fase kan dus nooit korter duren dan de bytes van de weights gedeeld door de bytes per seconde van het geheugen, en de FLOPs van één token zijn klein naast dat lezen. De seconden van een antwoord zijn de tokens van de prompt met de snelheid van lezen plus de tokens van het antwoord met de snelheid van schrijven."
+  - en: "On the course's computer, Qwen3-0.6B read a prompt of 518 tokens at about 365 tokens per second, and wrote about 12 tokens per second. A summary of 2,000 tokens with 100 to write takes 13.89 seconds, most of it writing; in 2 bytes per number on an H100, Qwen3-0.6B can write at most about 2,810 tokens per second for one request."
+    nl: "Op de computer van de course las Qwen3-0.6B een prompt van 518 tokens met ongeveer 365 tokens per seconde, en schreef het model ongeveer 12 tokens per seconde. Een samenvatting van 2.000 tokens met 100 om te schrijven duurt 13,89 seconden, het grootste deel voor schrijven; met 2 bytes per getal op een H100 schrijft Qwen3-0.6B hoogstens ongeveer 2.810 tokens per seconde voor één verzoek."
+  - en: "Providers ask 5 to 6 times as much for a written token as for a read one (Anthropic and OpenAI, November 2026): each written token takes its own step that reads all the weights, while the tokens of a prompt share one pass."
+    nl: "Aanbieders vragen voor een geschreven token 5 tot 6 keer zoveel als voor een gelezen token (Anthropic en OpenAI, november 2026): elk geschreven token kost een eigen stap die alle weights leest, terwijl de tokens van een prompt samen één doorgang delen."
+can_now:
+  - en: "work out how long an answer takes from the tokens of the prompt and the answer and the speeds of reading and writing"
+    nl: "uitrekenen hoe lang een antwoord duurt uit de tokens van de prompt en het antwoord en de snelheden van lezen en schrijven"
+    by: seconds
+  - en: "work out how much of the time goes to writing for a list of requests"
+    nl: "uitrekenen hoeveel van de tijd naar schrijven gaat voor een lijst verzoeken"
+    by: share
+  - en: "work out the most tokens per second one request can get from the bytes of the weights and the bandwidth of the memory"
+    nl: "uitrekenen hoeveel tokens per seconde één verzoek hoogstens krijgt uit de bytes van de weights en de bandbreedte van het geheugen"
+    by: most
+  - en: "say why a written token costs more than a read one"
+    nl: "zeggen waarom een geschreven token meer kost dan een gelezen token"
+    by: prices
+further_reading:
+  - en: "Reiner Pope and others (2022), *Efficiently Scaling Transformer Inference*: why the prefill keeps a chip busy computing, and each step of the decode phase mostly reads memory"
+    nl: "Reiner Pope en anderen (2022), *Efficiently Scaling Transformer Inference*: waarom de prefill een chip druk laat rekenen, en elke stap van de decode-fase vooral geheugen leest"
+  - en: "Amey Agrawal and others (2023), *SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills*: how a server mixes the prefill of one request with the decode steps of others"
+    nl: "Amey Agrawal en anderen (2023), *SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills*: hoe een server de prefill van het ene verzoek mengt met de decode-stappen van andere verzoeken"
+  - en: "Anthropic, *Pricing*, in the documentation of Anthropic: the price of a million tokens read and written, per model"
+    nl: "Anthropic, *Pricing*, in de documentatie van Anthropic: de prijs van een miljoen gelezen en geschreven tokens, per model"
+  - en: "OpenAI, *Pricing*: the prices of a million tokens read and written, per model"
+    nl: "OpenAI, *Pricing*: de prijzen van een miljoen gelezen en geschreven tokens, per model"
