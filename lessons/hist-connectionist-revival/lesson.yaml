@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-connectionist-revival
+minutes: 25
+title:
+  en: "Neural networks come back: Hopfield, PDP and the prizes decades later"
+  nl: "Neural networks komen terug: Hopfield, PDP en de prijzen tientallen jaren later"
+goal:
+  en: "store a pattern in the weights of a Hopfield network, let the network settle from a damaged pattern into a stored one, and say what the Nobel Prize in Physics of 2024 was for."
+  nl: "een patroon opslaan in de weights van een Hopfield network; het netwerk vanuit een beschadigd patroon tot rust laten komen in een opgeslagen patroon; en zeggen waar de Nobelprijs voor de Natuurkunde van 2024 voor was."
+summary:
+  - en: "While expert systems drew the money, connectionism kept neural networks alive: thinking as many simple units with weighted connections that learn. In 1982, John Hopfield published a network in which every neuron is connected to every other one, and which settles from a damaged pattern into a stored one."
+    nl: "Expertsystemen trokken het geld, en toch hield het connectionisme neural networks in leven: denken als veel eenvoudige eenheden met gewogen verbindingen die leren. In 1982 publiceerde John Hopfield een netwerk waarin elk neuron met elk ander neuron verbonden is, en dat vanuit een beschadigd patroon tot rust komt in een opgeslagen patroon."
+  - en: "A Hopfield network stores a pattern in its weights: 1 between two neurons that agree, −1 between two that differ. To recall it, each neuron in turn follows the weighted sum of the others, round after round, until nothing changes."
+    nl: "Een Hopfield network slaat een patroon op in de weights: 1 tussen twee neuronen die het eens zijn, −1 tussen twee neuronen die verschillen. Om het patroon terug te halen volgt elk neuron om de beurt de gewogen som van de andere, ronde na ronde, tot er niets meer verandert."
+  - en: "In 1986, parallel distributed processing, the work of David Rumelhart, James McClelland and the PDP Research Group, and the backpropagation paper of Rumelhart, Hinton and Williams brought neural networks back. Decades later came the Turing Award for 2018, for Bengio, Hinton and LeCun, and in 2024 the Nobel Prize in Physics for Hopfield and Hinton, and half of the Nobel Prize in Chemistry for Hassabis and Jumper, the makers of AlphaFold."
+    nl: "In 1986 brachten parallel distributed processing, het werk van David Rumelhart, James McClelland en de PDP Research Group, en de publicatie over backpropagation van Rumelhart, Hinton en Williams neural networks terug. Tientallen jaren later kwamen de Turing Award voor 2018, voor Bengio, Hinton en LeCun, en in 2024 de Nobelprijs voor de Natuurkunde voor Hopfield en Hinton, en de helft van de Nobelprijs voor de Scheikunde voor Hassabis en Jumper, de makers van AlphaFold."
+can_now:
+  - en: "store a pattern in the weights of a Hopfield network"
+    nl: "een patroon opslaan in de weights van een Hopfield network"
+    by: weights
+  - en: "let a Hopfield network settle from a damaged pattern into a stored one"
+    nl: "een Hopfield network vanuit een beschadigd patroon tot rust laten komen in een opgeslagen patroon"
+    by: settle
+  - en: "say what the prizes of 2018 and 2024 were for, and which work of the 1980s they go back to"
+    nl: "zeggen waar de prijzen van 2018 en 2024 voor waren, en op welk werk uit de jaren tachtig deze prijzen teruggaan"
+    by: prize
+further_reading:
+  - en: "[*Hopfield network*](https://en.wikipedia.org/wiki/Hopfield_network), Wikipedia: how the network stores patterns, why it always comes to rest, and how many patterns it can hold"
+    nl: "[*Hopfield network*](https://en.wikipedia.org/wiki/Hopfield_network), Wikipedia: hoe het netwerk patronen opslaat, waarom het altijd tot rust komt, en hoeveel patronen het kan bewaren (in het Engels)"
+  - en: "[*Connectionism*](https://en.wikipedia.org/wiki/Connectionism), Wikipedia: the view behind neural networks, the PDP books of 1986, and the debate with rules and symbols"
+    nl: "[*Connectionism*](https://en.wikipedia.org/wiki/Connectionism), Wikipedia: de opvatting achter neural networks, de PDP-boeken uit 1986, en het debat met regels en symbolen (in het Engels)"
+  - en: "[*The Nobel Prize in Physics 2024*](https://www.nobelprize.org/prizes/physics/2024/press-release/), the Nobel Prize's press release: what Hopfield and Hinton did, explained for everyone"
+    nl: "[*The Nobel Prize in Physics 2024*](https://www.nobelprize.org/prizes/physics/2024/press-release/), het persbericht van de Nobelprijs: wat Hopfield en Hinton deden, uitgelegd voor iedereen (in het Engels)"
