@@ -19,6 +19,9 @@ dependencies = [
   "pillow==12.3.0",                  # image files (lessons cv-*); matplotlib already needs it
   "gymnasium==1.4.0",                # environments for RL (lessons rl-gymnasium and on); drawn by the course, so no pygame
   "stable-baselines3==2.9.2",        # tested RL algorithms such as PPO (lessons rl-libraries and on); no extras, so no TensorBoard
+  "onnx==1.23.2",                    # one file for every runtime (lessons sys-onnx and on)
+  "onnxscript==0.7.2",               # what torch.onnx.export needs to write an ONNX file
+  "onnxruntime==1.31.1",             # runs an ONNX file without PyTorch
 ]
 
 [project.scripts]

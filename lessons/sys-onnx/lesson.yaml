@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: sys-onnx
+minutes: 40
+title:
+  en: "One file for every runtime: ONNX"
+  nl: "Eén bestand voor elke runtime: ONNX"
+goal:
+  en: "export a trained network from PyTorch to one ONNX file, list the operations in its graph, and run the file with ONNX Runtime, without PyTorch, to the same answers."
+  nl: "een getraind netwerk uit PyTorch exporteren naar één ONNX-bestand, de operaties in de graaf op een rij zetten, en het bestand met ONNX Runtime draaien, zonder PyTorch, met dezelfde antwoorden."
+summary:
+  - en: "Model export takes a trained model out of the framework it learned in, into a file that other software can run. `torch.onnx.export` runs the network once on an example input and writes down every operation in order, with its weights, in the ONNX format."
+    nl: "Model export haalt een getraind model uit het framework waarin het leerde, naar een bestand dat andere software kan draaien. `torch.onnx.export` draait het netwerk één keer op een voorbeeldinvoer en schrijft elke operatie op volgorde op, met de weights, in het ONNX-formaat."
+  - en: "ONNX is a list of about 200 standard operations, each with a fixed meaning. The digit reader becomes 12 of them: twice `Conv`, `Relu` and `MaxPool`, three times `Gemm` for the linear layers, one more `Relu` and twice `Reshape`. The first `Gemm` holds 50,240 of the 51,648 weights."
+    nl: "ONNX is een lijst van ongeveer 200 standaardoperaties, elk met een vaste betekenis. De digit reader wordt er 12: twee keer `Conv`, `Relu` en `MaxPool`, drie keer `Gemm` voor de linear layers, nog een `Relu` en twee keer `Reshape`. De eerste `Gemm` bevat 50.240 van de 51.648 weights."
+  - en: "ONNX Runtime runs ONNX files from Python, C++, C#, Java and JavaScript, on servers, phones and in browsers. On the 1,000 test digits it gives the same digit as PyTorch every time; the scores differ by at most 0.00006."
+    nl: "ONNX Runtime draait ONNX-bestanden vanuit Python, C++, C#, Java en JavaScript, op servers, op telefoons en in browsers. Bij de 1.000 testcijfers geeft het elke keer hetzelfde cijfer als PyTorch; de scores verschillen hooguit 0,00006."
+  - en: "The file holds the network, not what has to happen to the input first: pixels from 0 to 1 with the ink at 1 still belong in `config.json` beside it. And the export only follows the path of the example input, so compare the file with PyTorch on real input."
+    nl: "Het bestand bevat het netwerk, niet wat er eerst met de invoer moet gebeuren: pixels van 0 tot 1 met de inkt op 1 horen nog steeds in `config.json`, ernaast. En de export volgt alleen de weg van de voorbeeldinvoer, dus vergelijk het bestand met PyTorch op echte invoer."
+can_now:
+  - en: "export a trained network from PyTorch to one ONNX file, with a free batch dimension"
+    nl: "een getraind netwerk uit PyTorch exporteren naar één ONNX-bestand, met een vrije batchdimensie"
+    by: export
+  - en: "list the operations in the graph of an ONNX file"
+    nl: "de operaties in de graaf van een ONNX-bestand op een rij zetten"
+    by: ops
+  - en: "run an ONNX file with ONNX Runtime, without PyTorch, and read the answers"
+    nl: "een ONNX-bestand draaien met ONNX Runtime, zonder PyTorch, en de antwoorden aflezen"
+    by: predict
+  - en: "find out why an exported model that runs without errors still gives wrong answers in another app"
+    nl: "uitzoeken waarom een geëxporteerd model dat zonder fouten draait in een andere app toch foute antwoorden geeft"
+    by: colleague
+further_reading:
+  - en: "The ONNX project, *ONNX Operators* (onnx.ai): the list of standard operations, with what each one computes and from which opset it exists"
+    nl: "Het ONNX-project, *ONNX Operators* (onnx.ai): de lijst van standaardoperaties, met wat elke operatie berekent en vanaf welke opset de operatie bestaat"
+  - en: "PyTorch, *torch.onnx* (docs.pytorch.org): how `torch.onnx.export` turns a network into an ONNX file, and what to do when an operation cannot be exported"
+    nl: "PyTorch, *torch.onnx* (docs.pytorch.org): hoe `torch.onnx.export` een netwerk omzet in een ONNX-bestand, en wat je doet als een operatie zich niet laat exporteren"
+  - en: "Microsoft, *ONNX Runtime* (onnxruntime.ai): how to run an ONNX file from Python, C++, C#, Java, JavaScript and on phones"
+    nl: "Microsoft, *ONNX Runtime* (onnxruntime.ai): hoe je een ONNX-bestand draait vanuit Python, C++, C#, Java, JavaScript en op telefoons"
