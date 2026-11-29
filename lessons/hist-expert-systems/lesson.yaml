@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hist-expert-systems
+minutes: 25
+title:
+  en: "Expert systems and the boom of the 1980s"
+  nl: "Expertsystemen en de bloeitijd van de jaren tachtig"
+goal:
+  en: "write a test that tells whether a rule can fire, and an inference engine that fires rules round after round until nothing new comes, and say why it was so hard to get the knowledge of experts into rules."
+  nl: "met een test nagaan of een regel kan vuren; een inference engine bouwen waarin regels ronde na ronde vuren tot er niets nieuws meer komt; en zeggen waarom het zo moeilijk was om de kennis van experts in regels te krijgen."
+summary:
+  - en: "From the mid-1960s, DENDRAL at Stanford worked out molecules from the patterns of a mass spectrometer, and in the early 1970s MYCIN advised doctors on severe infections with about 600 if-then rules. In a test published in 1979, experts found its advice acceptable more often than the advice of five Stanford doctors, and yet MYCIN was never used in practice."
+    nl: "Vanaf het midden van de jaren zestig zocht DENDRAL op Stanford moleculen uit aan de hand van de patronen van een massaspectrometer, en begin jaren zeventig gaf MYCIN artsen advies bij ernstige infecties, met ongeveer 600 als-danregels. In een test uit 1979 vonden experts het advies van MYCIN vaker acceptabel dan het advies van vijf artsen van Stanford, en toch is MYCIN nooit in de praktijk gebruikt."
+  - en: "An expert system keeps rules written down with experts apart from an inference engine, which fires each rule whose conditions are all known and adds its conclusion to the facts, round after round, until nothing new comes."
+    nl: "Een expertsysteem houdt de regels, opgeschreven samen met experts, los van een inference engine: de engine laat elke regel vuren waarvan alle voorwaarden bekend zijn, en zet de conclusie bij de feiten, ronde na ronde, tot er niets nieuws meer komt."
+  - en: "XCON (begun in 1978, in use at DEC from 1980) made expert systems a business, and Japan's Fifth Generation project (1982 to 1994) drew answers from Britain, Europe and the United States. Getting the rules out of the heads of experts, the knowledge acquisition bottleneck, and keeping thousands of rules up to date proved hard, and by the end of the 1980s the boom was over."
+    nl: "XCON (begonnen in 1978, bij DEC in gebruik vanaf 1980) maakte van expertsystemen een bedrijfstak, en het Japanse Fifth Generation-project (1982 tot 1994) riep antwoorden op uit Groot-Brittannië, Europa en de Verenigde Staten. De regels uit de hoofden van experts krijgen, de knowledge acquisition bottleneck, en duizenden regels bijhouden bleek moeilijk, en aan het eind van de jaren tachtig was de bloeitijd voorbij."
+can_now:
+  - en: "write a test that tells whether a rule can fire, since all of its conditions are known"
+    nl: "met een loop nagaan of een regel kan vuren, omdat alle voorwaarden bekend zijn"
+    by: fire
+  - en: "write an inference engine that fires rules round after round, until a round finds nothing new"
+    nl: "een inference engine schrijven waarin regels ronde na ronde vuren, tot een ronde niets nieuws vindt"
+    by: chain
+  - en: "explain why expert systems were hard to build and to keep up to date"
+    nl: "uitleggen waarom expertsystemen moeilijk te bouwen en bij te houden waren"
+    by: bottleneck
+further_reading:
+  - en: "[*Mycin*](https://en.wikipedia.org/wiki/Mycin), Wikipedia: the program, its rules and certainty factors, the test against doctors, and why it was never used"
+    nl: "[*Mycin*](https://en.wikipedia.org/wiki/Mycin), Wikipedia: het programma, de regels en certainty factors, de test tegen artsen, en waarom MYCIN nooit is gebruikt (in het Engels)"
+  - en: "[*Xcon*](https://en.wikipedia.org/wiki/Xcon), Wikipedia: the expert system that chose the parts of DEC's VAX computers, and how its rules grew to more than 10,000"
+    nl: "[*Xcon*](https://en.wikipedia.org/wiki/Xcon), Wikipedia: het expertsysteem dat de onderdelen van de VAX-computers van DEC koos, en hoe de regels groeiden tot meer dan 10.000 (in het Engels)"
+  - en: "[*Fifth Generation Computer Systems*](https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems), Wikipedia: Japan's project of the 1980s, and the answers of other countries"
+    nl: "[*Fifth Generation Computer Systems*](https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems), Wikipedia: het Japanse project uit de jaren tachtig, en de antwoorden van andere landen (in het Engels)"
