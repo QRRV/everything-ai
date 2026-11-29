@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-tribes
+minutes: 25
+title:
+  en: "Three tribes: symbols, statistics and networks"
+  nl: "Drie stromingen: symbolen, statistiek en netwerken"
+goal:
+  en: "tell apart the three schools of AI: symbolic AI with rules that people can read, statistical AI with chances counted from data, and connectionism with networks whose weights are learned; tell a neat way of working from a scruffy one; and answer one question, will it rain this afternoon, in three ways: with a rule, a chance and a neuron."
+  nl: "de drie stromingen in AI uit elkaar houden: symbolische AI met regels die mensen kunnen lezen, statistische AI met kansen die uit data geteld zijn, en connectionisme met netwerken waarvan de weights geleerd worden; een nette werkwijze onderscheiden van een rommelige; en één vraag, gaat het vanmiddag regenen, op drie manieren beantwoorden: met een regel, een kans en een neuron."
+summary:
+  - en: "Since the 1950s, AI has had schools that each bet on one way to intelligence. Symbolic AI bets on symbols and rules that people can read: in 1976, Allen Newell and Herbert Simon wrote that a physical symbol system has \"the necessary and sufficient means for general intelligent action\". Statistical AI bets on chances counted from data, and connectionism on networks of simple units whose weights are learned."
+    nl: "Sinds de jaren vijftig kent AI stromingen die elk op één weg naar intelligentie inzetten. Symbolische AI zet in op symbolen en regels die mensen kunnen lezen: in 1976 schreven Allen Newell en Herbert Simon dat een fysiek symboolsysteem \"de noodzakelijke en voldoende middelen voor algemeen intelligent handelen\" heeft. Statistische AI zet in op kansen die uit data geteld zijn, en het connectionisme op netwerken van eenvoudige eenheden waarvan de weights geleerd worden."
+  - en: "On a log of 44 mornings, made up by the course, a rule a person wrote, a chance counted from the log and a neuron answer the same question: will it rain this afternoon? Counting and the neuron agree with the log; the rule says dry on clear mornings with falling air pressure, although 7 of the 10 such afternoons were rainy."
+    nl: "Op een logboek van 44 ochtenden, verzonnen door de course, beantwoorden een regel die iemand opschreef, een kans uit het logboek en een neuron dezelfde vraag: gaat het vanmiddag regenen? Tellen en het neuron kloppen met het logboek. De regel zegt droog op heldere ochtenden met dalende luchtdruk, terwijl 7 van de 10 middagen na zulke ochtenden regen brachten."
+  - en: "A second split cuts across the schools: the neats wanted one formal method, with mathematics to prove that a program is correct, and the scruffies used whatever worked. Today's systems mix the schools: AlphaGo (2016) combined neural networks with a search through possible moves."
+    nl: "Een tweede tweedeling loopt dwars door de stromingen: de neats wilden één formele methode, met wiskunde om te bewijzen dat een programma klopt, en de scruffies gebruikten wat werkte. Systemen van nu mengen de stromingen: AlphaGo (2016) combineerde neural networks met een zoektocht door mogelijke zetten."
+can_now:
+  - en: "turn counts from a log into a chance: the part of the cases with a yes"
+    nl: "tellingen uit een logboek omzetten in een kans: het deel van de gevallen met een ja"
+    by: chance
+  - en: "set the bias term of a neuron so that it agrees with data, and see where it puts the line between yes and no"
+    nl: "de bias term van een neuron zo instellen dat het neuron met de data klopt, en zien waar de grens tussen ja en nee komt te liggen"
+    by: network
+  - en: "name the three schools of AI and where their knowledge comes from, and tell a neat way of working from a scruffy one"
+    nl: "de drie stromingen in AI noemen en zeggen waar de kennis van elke stroming vandaan komt, en een nette werkwijze van een rommelige onderscheiden"
+    by: neat
+further_reading:
+  - en: "[*Neats and scruffies*](https://en.wikipedia.org/wiki/Neats_and_scruffies), Wikipedia: the two camps, who belonged to them, and how the debate ended up"
+    nl: "[*Neats and scruffies*](https://en.wikipedia.org/wiki/Neats_and_scruffies), Wikipedia: de twee kampen, wie erbij hoorde, en hoe het debat afliep (in het Engels)"
+  - en: "[*Physical symbol system*](https://en.wikipedia.org/wiki/Physical_symbol_system), Wikipedia: the bet of symbolic AI in the words of Newell and Simon, and the criticism of it"
+    nl: "[*Physical symbol system*](https://en.wikipedia.org/wiki/Physical_symbol_system), Wikipedia: de inzet van symbolische AI in de woorden van Newell en Simon, en de kritiek erop (in het Engels)"
+  - en: "[*Mastering the game of Go with deep neural networks and tree search*](https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/), Silver and others (Nature, 2016): the summary of the AlphaGo paper"
+    nl: "[*Mastering the game of Go with deep neural networks and tree search*](https://research.google/pubs/mastering-the-game-of-go-with-deep-neural-networks-and-tree-search/), Silver en anderen (Nature, 2016): de samenvatting van de publicatie over AlphaGo (in het Engels)"
