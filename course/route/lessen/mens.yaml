@@ -1,0 +1,2218 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Lessons of the domain mens (people and society: history and philosophy, how people think, the brain, people and AI
+# together, law, governance and AI in society), level basis. The plan: docs/onderzoek/reports/Voorstel domein Mens en
+# maatschappij.md (besluit 1.18, advice 6). The route mens in routes.yaml starts where the core ends and gives the
+# order. Also here: the domain's taster in the kern (soc-people-and-machines). Little code, and every lesson runs on a
+# CPU. Planning data; "introduces" is the plan and "uses" is filled in fully when a lesson is built. Format: ../FORMAT.md.
+map: v2.3
+lessons:
+
+# --- proeven: the taster of the domain, in the kern -------------------------------------------------------------------
+- id: soc-people-and-machines
+  title: "People and machines: what is hard for whom, and what the AI Act forbids"
+  level: basis
+  domein: fundament
+  module: proeven
+  idea: "What is hard for people, such as chess or long sums, is often easy for a computer, while what a small child does without thinking, such as seeing, walking and picking up a cup, is hard for a machine (Moravec's paradox); and because AI acts on people, the EU's AI Act sorts systems by risk, from minimal to unacceptable, and forbids a short list of practices outright."
+  covers: [moravec-s-paradox-en-embodiment#0, ai-act-opbouw-en-verboden-praktijken#0, ai-act-opbouw-en-verboden-praktijken#2]
+  requires: [rai-bias-in-data, search-minimax, py-dicts]
+  introduces: [c:moravecs-paradox, c:ai-act, c:risk-pyramid, c:prohibited-ai-practice]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- geschiedenis-filosofie: the history of AI and the philosophy of mind and machines --------------------------------
+- id: hist-before-computers
+  title: "Thinking machines before computers: from syllogisms to the decision problem"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Long before computers, people tried to turn reasoning into rules: Aristotle's syllogisms, Llull's turning wheels and Leibniz's dream of a calculus of thought, Babbage's engines with Lovelace's program, Boole's algebra of true and false, and Hilbert's question whether a procedure can decide every statement, which Church and Turing answered no in 1936."
+  covers: [geschiedenis#0]
+  requires: [start-short-history, py-functions]
+  introduces: [c:syllogism, c:boolean-logic, c:entscheidungsproblem]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-cybernetics
+  title: "Cybernetics: feedback before AI"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Cybernetics (Wiener, 1948) studied control and communication in living things and machines through feedback: a system measures how far it is from a goal and corrects itself, as a thermostat does and as the first robot tortoises (1948) did; its ideas live on in control engineering, neural networks and reinforcement learning."
+  covers: [geschiedenis#1]
+  requires: [hist-before-computers, py-while]
+  introduces: [c:cybernetics, c:negative-feedback]
+  mentions: [c:reinforcement-learning]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-golden-years
+  title: "The golden years: LISP, microworlds and SHRDLU"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "From 1956 to about 1974, AI programs solved algebra problems, proved theorems and talked about blocks: LISP made programs that work on symbols easy to write, and microworlds such as the blocks world of SHRDLU kept the world small enough for rules to work, which hid how hard the real world would be."
+  covers: [geschiedenis#3]
+  requires: [hist-cybernetics, py-dicts]
+  introduces: [c:lisp, c:microworld, c:blocks-world]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-expert-systems
+  title: "Expert systems and the boom of the 1980s"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "From DENDRAL and MYCIN to XCON, expert systems stored a specialist's knowledge as if-then rules that an inference engine chains together, and in the 1980s they made AI a business, with Japan's Fifth Generation project and the answers of Britain (Alvey), Europe (ESPRIT) and the US (Strategic Computing); getting the knowledge out of experts' heads (the knowledge acquisition bottleneck) and keeping thousands of rules up to date proved hard."
+  covers: [geschiedenis#5]
+  requires: [hist-golden-years, py-while]
+  introduces: [c:expert-system, c:inference-engine, c:knowledge-acquisition-bottleneck]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-connectionist-revival
+  title: "Neural networks come back: Hopfield, PDP and the prizes decades later"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "In the 1980s neural networks returned: Hopfield's network stored memories as stable states (1982), and the PDP group made backpropagation widely known (Rumelhart, Hinton and Williams, 1986); the same ideas later won the Turing Award of 2018 for deep learning and the Nobel Prizes of 2024 in physics and chemistry."
+  covers: [geschiedenis#7, geschiedenis#10]
+  requires: [hist-expert-systems, nn-backward-by-hand, np-arrays]
+  introduces: [c:hopfield-network, c:connectionism, c:pdp]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+- id: hist-statistical-turn
+  title: "The statistical turn: from rules to counting"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "From the late 1980s AI turned from hand-written rules to probabilities learned from data: speech recognition, translation from aligned texts at IBM, and spam filters that count words; a system now improved by getting more data instead of more rules."
+  covers: [geschiedenis#11]
+  requires: [hist-connectionist-revival, lm-bigram-counts]
+  introduces: [c:statistical-turn]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-hype-cycles
+  title: "Hype, winters and bubbles"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "AI has gone through the same pattern several times: big promises, money pouring in, results that lag behind, and then a winter; whether today's wave is a bubble is debated, and a pattern from the past is a reason to look closely, not a prediction."
+  covers: [historiografie#0]
+  requires: [hist-statistical-turn, py-plotting]
+  introduces: [c:hype-cycle]
+  warns: [promise]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-writing-history
+  title: "Who writes the history of AI?"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Who invented backpropagation, and when did AI start? Sources give different answers, because ideas were found more than once and histories are written by those who won; the standard histories (McCorduck, Crevier, Nilsson, Boden) each have a perspective, and reading the past through today's eyes (presentism) distorts it."
+  covers: [historiografie#1, historiografie#2]
+  requires: [hist-hype-cycles, res-reading-claims]
+  introduces: [c:historiography, c:presentism]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-lowlands-ideas
+  title: "Ideas from the Low Countries: shortest paths, ants and probabilistic logic"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Three ideas AI uses came from the Netherlands and Belgium: Dijkstra's shortest path (1959), Dorigo's ant colony optimization (1992), in which simulated ants leave pheromone on good routes, and ProbLog from KU Leuven (2007), logic programs whose facts have a probability."
+  covers: [regionale-geschiedenis-nl-be#0, regionale-geschiedenis-nl-be#3, regionale-geschiedenis-nl-be#4]
+  requires: [hist-writing-history, search-astar, np-random]
+  introduces: [c:dijkstras-algorithm, c:ant-colony-optimization, c:problog]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-lowlands-institutions
+  title: "Knowledge engineering, language games and institutions in the Low Countries"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "CommonKADS (University of Amsterdam) made building knowledge systems a method; Luc Steels' AI Lab at the VUB let robots and agents agree on words through language games; and from the BNVKI and the BNAIC conference to the first AI degrees, the NL AI Coalition and the Flemish AI plan, the Low Countries built their own AI field."
+  covers: [regionale-geschiedenis-nl-be#1, regionale-geschiedenis-nl-be#2, regionale-geschiedenis-nl-be#5]
+  requires: [hist-lowlands-ideas]
+  introduces: [c:commonkads, c:naming-game]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-artificial-beings
+  title: "Made beings in stories: from golems to robots on screen"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "People told stories of made beings long before computers: the golem, mechanical automata, Frankenstein's creature and the machines of Čapek's play R.U.R. (1920), which gave the word robot; films, books and games keep returning to a few types, such as the rebel, the helper, the companion and the mind that outgrows us."
+  covers: [d1-ai-in-fictie-en-populaire-cultuur#0, d1-ai-in-fictie-en-populaire-cultuur#1]
+  requires: [hist-before-computers, py-dicts]
+  introduces: [c:robot-archetype]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hist-fiction-and-policy
+  title: "Stories and the AI debate: Asimov, the Terminator and what science fiction got right"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Fiction shapes how people see AI: Asimov's laws framed safety as a set of rules, the Terminator turned every risk into killer machines, and the fear that the made thing turns on its maker (the Frankenstein complex) colors policy debates; read as thought experiments, stories also predicted some things well and missed others."
+  covers: [d1-ai-in-fictie-en-populaire-cultuur#2, d1-ai-in-fictie-en-populaire-cultuur#3, d1-ai-in-fictie-en-populaire-cultuur#4]
+  requires: [hist-artificial-beings]
+  introduces: [c:frankenstein-complex]
+  mentions: [c:laws-of-robotics, c:experiment]
+  warns: [policy, shape]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-tribes
+  title: "Three tribes: symbols, statistics and networks"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "AI has had schools that each bet on one way to intelligence: symbolic AI with rules and logic, statistical AI with probabilities learned from data, and connectionism with networks of simple units; neats wanted elegant, provable theories, scruffies whatever worked, and today's systems mix all three."
+  covers: [definities-en-framings#6, definities-en-framings#7]
+  requires: [hist-statistical-turn, nn-neuron]
+  introduces: [c:symbolic-ai, c:neats-and-scruffies]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-defining-ai-systems
+  title: "What counts as an AI system? Definitions in standards and law"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "The OECD defines an AI system as a machine-based system that infers from its input how to generate outputs such as predictions, content, recommendations or decisions, with varying autonomy and adaptiveness; ISO/IEC 22989 and the AI Act build on that wording, so whether a thermostat or a spreadsheet formula counts turns on the word 'infers'."
+  covers: [definities-en-framings#8]
+  requires: [phil-tribes, py-functions]
+  introduces: [c:ai-system-definition]
+  mentions: [c:iso-iec-22989, c:ai-act]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-imitation-game
+  title: "Can machines think? Turing's imitation game"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Turing (1950) replaced 'can machines think?' by a game: a judge chats with a person and a machine and must tell which is which; he answered nine objections, from theology to Lady Lovelace, and predicted that by 2000 a judge would pick right no more than 70% of the time after five minutes; Descartes had already proposed a test of language."
+  covers: [turing-test-en-chinese-room#0]
+  requires: [phil-defining-ai-systems, prob-basics]
+  introduces: [c:turing-test, c:imitation-game]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-chinese-room
+  title: "The Chinese Room: strong and weak AI"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Searle (1980) imagined a person who answers Chinese questions by following a rulebook without understanding a word: the room passes the test, so running a program is not enough for understanding, he argued, against strong AI (a program that really has a mind) but not weak AI (a program as a useful model); the systems, robot, brain-simulator and other-minds replies each push back."
+  covers: [turing-test-en-chinese-room#1, smalle-algemene-en-superintelligente-ai#1]
+  requires: [phil-imitation-game, py-dicts]
+  introduces: [c:chinese-room, c:strong-ai, c:weak-ai]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-turing-test-variants
+  title: "Beyond the imitation game: Blockhead, CAPTCHAs and the Lovelace test"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Critics showed the gaps in the test: Blockhead, a machine that stores a fitting reply to every possible conversation, would pass without thinking; the Total Turing Test adds seeing and acting, the Lovelace test asks for something its makers cannot explain, the Loebner Prize rewarded tricks, and a CAPTCHA turns the test around: a machine judges whether you are human."
+  covers: [turing-test-en-chinese-room#2]
+  requires: [phil-chinese-room, math-exp-log]
+  introduces: [c:blockhead, c:captcha, c:loebner-prize]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-turing-test-llms
+  title: "Language models in the Turing test"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "In a three-party Turing test from 2025 (Jones and Bergen), judges picked GPT-4.5 with a persona prompt as the human 73% of the time, more often than the real people, while ELIZA got 23%; passing says more about what judges look for than about thinking."
+  covers: [turing-test-en-chinese-room#3]
+  requires: [phil-turing-test-variants, np-random]
+  introduces: [c:three-party-turing-test]
+  mentions: [c:eliza, c:prompt, c:persona]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-lovelace-objection
+  title: "Can a machine make something new? The Lovelace objection"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Ada Lovelace wrote that the Analytical Engine 'has no pretensions to originate anything'; Turing answered that machines surprise us all the time; a model that samples text writes sentences nobody wrote before, so the question becomes whether new is enough to call it creative."
+  covers: [betekenis-begrip-en-grenzen-van-mechanisme#0]
+  requires: [phil-turing-test-variants, lm-sampling]
+  introduces: [c:lovelace-objection]
+  warns: [surprise]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-symbol-grounding
+  title: "Where do symbols get their meaning? Symbol grounding"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "A dictionary defines words with other words, so a system that only knows symbols goes round in circles; Harnad (1990) argued that some symbols must be grounded in perception and action, and multimodal and robotic systems are one answer."
+  covers: [betekenis-begrip-en-grenzen-van-mechanisme#1]
+  requires: [phil-chinese-room, math-graphs]
+  introduces: [c:symbol-grounding]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-frame-problem
+  title: "The frame problem"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "A system that reasons about actions must also know what an action does not change: painting a block does not move it; McCarthy and Hayes (1969) found that writing this down takes a rule for every action and every fact, and philosophers widened it to the question how a mind knows what is relevant at all."
+  covers: [betekenis-begrip-en-grenzen-van-mechanisme#2]
+  requires: [phil-symbol-grounding, hist-golden-years]
+  introduces: [c:frame-problem]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-dreyfus-and-embodiment
+  title: "What computers can't do: Dreyfus and embodied cognition"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Hubert Dreyfus (1972) argued that human expertise is not following rules but skilled coping by a body in a situation, which symbolic AI could not capture; the philosophy of embodied and situated cognition says the same: thinking depends on having a body and being in a world."
+  covers: [betekenis-begrip-en-grenzen-van-mechanisme#3, embodiment-en-rationaliteit#0]
+  requires: [phil-frame-problem]
+  introduces: [c:embodied-cognition, c:situated-cognition]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-brooks
+  title: "Intelligence without representation: Brooks and nouvelle AI"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Rodney Brooks (1991) built robots without a world model: layers of simple behaviors that react to sensors directly, where a higher layer such as exploring can take over from a lower one such as avoiding; the world is its own best model, he said."
+  covers: [embodiment-en-rationaliteit#1]
+  requires: [phil-dreyfus-and-embodiment, py-if]
+  introduces: [c:subsumption-architecture, c:nouvelle-ai]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-do-llms-understand
+  title: "Do language models understand? Parrots and octopuses"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Bender and others called language models stochastic parrots that stitch together forms without meaning, and Bender and Koller's octopus, which learns to imitate messages it overhears, fails once it must act on them; others point to what models can do; the debate turns on what understanding, explaining and choosing freely mean."
+  covers: [betekenis-begrip-en-grenzen-van-mechanisme#4]
+  requires: [phil-symbol-grounding, lm-what-is-a-language-model]
+  introduces: [c:stochastic-parrot, c:octopus-test]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-mind-positions
+  title: "What is a mind? Dualism, behaviorism, identity and functionalism"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Dualism separates mind and body, behaviorism looks only at behavior, identity theory equates mental states with brain states, and functionalism says a mental state is what it does, so it could run on silicon as well as on neurons (multiple realizability); eliminativism says some everyday words for the mind will disappear."
+  covers: [philosophy-of-mind-en-bewustzijn#1]
+  requires: [phil-chinese-room]
+  introduces: [c:dualism, c:behaviorism, c:functionalism, c:multiple-realizability]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-hard-problem
+  title: "Consciousness and the hard problem"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Consciousness is that there is something it is like to be you, and sentience is being able to feel good or bad; explaining how a brain processes information is hard but doable, explaining why it feels like anything is the hard problem (Chalmers), as Nagel's bat, Mary's room and philosophical zombies show."
+  covers: [philosophy-of-mind-en-bewustzijn#0, philosophy-of-mind-en-bewustzijn#2]
+  requires: [phil-mind-positions]
+  introduces: [c:consciousness, c:sentience, c:hard-problem, c:qualia]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-intentional-stance
+  title: "Ascribing a mind: intentionality and the intentional stance"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Intentionality is being about something: a thought has it, a word only borrows it from us; Dennett's intentional stance predicts a system by treating it as if it has beliefs and desires, which works for people, chess programs and chatbots, and leaves open whether they really have them, the old problem of other minds."
+  covers: [philosophy-of-mind-en-bewustzijn#3]
+  requires: [phil-hard-problem]
+  introduces: [c:intentionality, c:intentional-stance, c:problem-of-other-minds]
+  mentions: [c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-physical-symbol-systems
+  title: "Thinking as computing: physical symbol systems"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Newell and Simon (1976) claimed that a physical symbol system, a machine that builds and changes structures of symbols, has the means for general intelligent action; computationalism says thinking is computing, and Fodor proposed a language of thought in the head with its own grammar."
+  covers: [philosophy-of-mind-en-bewustzijn#4]
+  requires: [phil-intentional-stance, py-strings]
+  introduces: [c:physical-symbol-system, c:computationalism, c:language-of-thought]
+  warns: [action]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-what-is-agi
+  title: "Narrow, general, super: what AGI means and how you would test it"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Today's systems are narrow, each good at some things; artificial general intelligence (AGI) would match people across most tasks and superintelligence would surpass them; since nobody agrees on a definition, people propose tests such as making coffee in a strange kitchen or doing a job, and call a problem AI-complete when solving it would take general intelligence."
+  covers: [smalle-algemene-en-superintelligente-ai#0, agi-en-intelligentie-meten#0, agi-en-intelligentie-meten#1]
+  requires: [phil-imitation-game]
+  introduces: [c:narrow-ai, c:agi, c:superintelligence, c:ai-complete]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-levels-of-agi
+  title: "Levels of AGI: performance and generality"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Instead of one line between AI and AGI, Morris and others at Google DeepMind (2023) use two axes: how well a system does compared with skilled people, from emerging to superhuman, and on how many tasks, narrow or general, which gives each system a place in a grid."
+  covers: [agi-en-intelligentie-meten#2]
+  requires: [phil-what-is-agi]
+  introduces: [c:levels-of-agi]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-measuring-intelligence
+  title: "Measuring intelligence: skill, or learning new skills? ARC-AGI"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Chollet (2019) argues that intelligence is how efficiently a system learns new skills from little data and prior knowledge, not how many skills it has; ARC-AGI tests this with grid puzzles that people solve from a few examples and that long stumped AI systems, with scores that change every year."
+  covers: [agi-en-intelligentie-meten#3]
+  requires: [phil-levels-of-agi, np-indexing]
+  introduces: [c:skill-acquisition-efficiency, c:arc-agi]
+  warns: [prior]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+- id: phil-intelligence-explosion
+  title: "An intelligence explosion? Self-improvement, takeoff and the singularity"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "If a system can improve its own design, each better version could improve faster (I. J. Good, 1965), up to a singularity; Bostrom (2014) distinguishes speed, collective and quality superintelligence and asks whether takeoff would take years or days; whether returns grow or shrink decides the answer, and nobody knows which."
+  covers: [superintelligentie-en-singulariteit#0, superintelligentie-en-singulariteit#2]
+  requires: [phil-measuring-intelligence, math-exp-log, py-while]
+  introduces: [c:intelligence-explosion, c:technological-singularity, c:takeoff-speed]
+  data: []
+  ladder: [python]
+  needs: any
+- id: phil-transhumanism
+  title: "Transhumanism, mind uploading and cyborgs"
+  level: basis
+  domein: mens
+  module: geschiedenis-filosofie
+  idea: "Transhumanists want to improve people with technology, singularitarians expect and welcome a singularity, and posthumanists question the line between human and machine; mind uploading assumes functionalism is true and would need to copy a brain down to its synapses, which you can put in numbers."
+  covers: [superintelligentie-en-singulariteit#1]
+  requires: [phil-intelligence-explosion, phil-mind-positions]
+  introduces: [c:transhumanism, c:mind-uploading]
+  mentions: [c:synapse, c:cyborg]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- cognitie: how people think ---------------------------------------------------------------------------------------
+- id: cog-cognitive-science
+  title: "Cognitive science: the mind as information processing"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Cognitive science grew in the 1950s when psychology, linguistics, computer science, neuroscience, philosophy and anthropology turned from behaviorism, which looked only at stimulus and response, to the mind as information processing; a brain and a computer both process information, but very differently: some 86 billion slow neurons on 20 watts against fast chips on hundreds."
+  covers: [fundamenten-van-cognitiewetenschap#0, fundamenten-van-cognitiewetenschap#2]
+  requires: [phil-physical-symbol-systems, math-log-scales]
+  introduces: [c:cognitive-science, c:cognitive-revolution]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-marr-levels
+  title: "Three levels of explanation: Marr"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Marr (1982) said you can explain any system that processes information at three levels: what it computes and why (computational), how, with which representation and algorithm (algorithmic), and in what physical stuff (implementation); his theory of vision went from a primal sketch through a 2½-D sketch to 3-D models."
+  covers: [fundamenten-van-cognitiewetenschap#1]
+  requires: [cog-cognitive-science, py-functions]
+  introduces: [c:marrs-levels]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-experiments
+  title: "Measuring a mind: reaction times and brain scans"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Psychologists measure what they cannot see through behavior: the time to decide whether two shapes are the same grows in a straight line with how far one is rotated (Shepard and Metzler, 1971), as if people turn a picture in their head; EEG, MEG and fMRI add where and when the brain is active, each trading one for the other."
+  covers: [fundamenten-van-cognitiewetenschap#3]
+  requires: [cog-marr-levels, ml-fit-by-hand]
+  introduces: [c:reaction-time, c:mental-rotation, c:eeg, c:fmri]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-heuristics-biases
+  title: "Heuristics and biases"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "People judge with shortcuts that usually work and sometimes fail in predictable ways (Tversky and Kahneman): availability, representativeness, anchoring and framing; in the Linda problem most people call 'bank teller and feminist' more likely than 'bank teller', which can never be true, and people look for confirmation and are surer than they are right."
+  covers: [menselijk-redeneren-en-beslissen#0]
+  requires: [cog-experiments, prob-conditional]
+  introduces: [c:cognitive-bias, c:availability-heuristic, c:anchoring, c:conjunction-fallacy, c:overconfidence]
+  warns: [bias, availability]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-two-systems
+  title: "Fast and slow: System 1 and System 2"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Kahneman describes thinking as two systems: a fast, automatic System 1 that answers at once and a slow, effortful System 2 that checks; in the bat-and-ball question (together 1.10, the bat costs 1.00 more) System 1 jumps to 0.10, and reasoning models that 'think' longer are compared with System 2."
+  covers: [menselijk-redeneren-en-beslissen#1]
+  requires: [cog-heuristics-biases]
+  introduces: [c:dual-process-theory]
+  mentions: [c:reasoning-model]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-wason
+  title: "Testing a rule: the Wason selection task"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "To test 'if a card has a vowel on one side, it has an even number on the other', you must turn the vowel and the odd number, but most people pick the vowel and the even number (Wason, 1966); familiar content and what people already believe change the answers, and Johnson-Laird explains reasoning as building mental models."
+  covers: [menselijk-redeneren-en-beslissen#2]
+  requires: [cog-two-systems, py-if]
+  introduces: [c:wason-selection-task, c:belief-bias, c:mental-model-theory]
+  warns: [mental model]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-prospect-theory
+  title: "Losses weigh more: prospect theory"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "People value gains and losses from a reference point, and a loss hurts about twice as much as an equal gain pleases (Kahneman and Tversky, 1979); so they refuse fair bets, value what they own more (the endowment effect), break the rules of expected utility in the paradoxes of Allais and Ellsberg, and discount the near future steeply."
+  covers: [menselijk-redeneren-en-beslissen#3]
+  requires: [cog-two-systems, prob-expectation, math-exp-log]
+  introduces: [c:prospect-theory, c:loss-aversion, c:hyperbolic-discounting]
+  warns: [discount]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-fast-frugal
+  title: "Fast and frugal: simple heuristics that work"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Gigerenzer argues that simple heuristics are not errors but tools that fit the world (ecological rationality): take-the-best looks at one good cue at a time and stops at the first that differs, and it often predicts as well as a regression that weighs all cues."
+  covers: [menselijk-redeneren-en-beslissen#4]
+  requires: [cog-prospect-theory, data-pandas]
+  introduces: [c:ecological-rationality, c:take-the-best-heuristic, c:fast-and-frugal-tree]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-memory-systems
+  title: "Memory systems: from a moment to a lifetime"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Memory is not one store: sensory memory holds a moment, working memory holds a few items while you use them (about four to seven, more when you group them), and long-term memory keeps events (episodic), facts (semantic) and skills (procedural), some of it without your being aware (priming)."
+  covers: [leren-geheugen-en-concepten-bij-mensen#0]
+  requires: [cog-experiments, py-strings]
+  introduces: [c:working-memory, c:episodic-memory, c:semantic-memory, c:priming]
+  mentions: [c:long-term-memory]
+  warns: [chunking]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-forgetting-curve
+  title: "Forgetting and remembering: Ebbinghaus, spacing and testing"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Ebbinghaus (1885) measured his own forgetting: most is lost in the first hours, then it levels off; the first and last items of a list stick best (the serial position effect), and spreading practice out and testing yourself make memories last longer than rereading."
+  covers: [leren-geheugen-en-concepten-bij-mensen#1]
+  requires: [cog-memory-systems, math-exp-log]
+  introduces: [c:forgetting-curve, c:spacing-effect, c:testing-effect, c:serial-position-effect]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-concepts-categories
+  title: "Concepts and categories: prototypes and exemplars"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "People do not define a category by a list of rules: some members are better examples than others (Rosch's prototypes), and a basic level such as 'chair' comes before 'furniture'; a prototype model compares a new item with the average of a category, an exemplar model with every stored example, as k-nearest neighbors does."
+  covers: [leren-geheugen-en-concepten-bij-mensen#2]
+  requires: [cog-forgetting-curve, ml-knn]
+  introduces: [c:prototype-theory, c:exemplar-theory, c:basic-level-category]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-child-development
+  title: "Learning like a child: core knowledge, Piaget and Vygotsky"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Babies look longer at events that break physical rules, such as an object passing through a wall, which suggests core knowledge of objects and numbers (Spelke); Piaget saw children move through stages and make telling errors such as A-not-B, and Vygotsky saw them learn just beyond what they can do alone, with help (the zone of proximal development)."
+  covers: [d9-ontwikkelingscognitie#0, d9-ontwikkelingscognitie#1]
+  requires: [cog-concepts-categories]
+  introduces: [c:core-knowledge, c:violation-of-expectation, c:zone-of-proximal-development]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-reading-predictions
+  title: "Reading is predicting: surprisal and garden paths"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Readers predict the next word all the time: a word that is hard to predict (high surprisal, minus the log of its probability) takes longer to read, and in 'the old man the boats' the end forces you to reread; a language model gives the probabilities to compute it."
+  covers: [d9-taal-en-cognitie#0]
+  requires: [cog-child-development, lm-nll]
+  introduces: [c:surprisal, c:garden-path-sentence]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-language-in-the-brain
+  title: "Language in the brain: Broca, Wernicke and the language network"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Patients gave the first map of language in the brain: damage to Broca's area made speaking hard, damage to Wernicke's area made understanding hard; brain scans now show a wider network for language, apart from the areas for arithmetic and logic (Fedorenko)."
+  covers: [d9-taal-en-cognitie#1]
+  requires: [cog-reading-predictions]
+  introduces: [c:aphasia, c:double-dissociation, c:language-network]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-language-debates
+  title: "Born or learned? Universal grammar, the stimulus and Sapir–Whorf"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Chomsky argued that children hear too little to learn grammar without an innate universal grammar (the poverty of the stimulus), with a critical period for it; language models learn grammar from text alone, but from thousands of times more words than a child hears; and Sapir and Whorf asked whether your language shapes how you think, which experiments support only in a weak form."
+  covers: [d9-taal-en-cognitie#2, d9-taal-en-cognitie#3]
+  requires: [cog-language-in-the-brain, math-log-scales]
+  introduces: [c:universal-grammar, c:poverty-of-the-stimulus, c:linguistic-relativity]
+  mentions: [c:experiment]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-senses
+  title: "Senses, and combining them"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Each species senses a different world, from bees that see ultraviolet to bats that hear echoes; within one brain each sense is a noisy measurement, and people combine seeing, hearing and touch by weighing each by how reliable it is, close to the best possible (Ernst and Banks, 2002)."
+  covers: [d9-waarneming-en-aandacht#0, d9-waarneming-en-aandacht#4]
+  requires: [cog-experiments, stats-describe]
+  introduces: [c:multisensory-integration, c:cue-combination]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-vision
+  title: "From eye to object: how vision works"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Light falls on the retina, cells in the visual cortex respond to an edge at one orientation in a small patch (Hubel and Wiesel), and the information splits into a ventral stream for what an object is and a dorsal stream for where it is and how to grab it; convolutional networks borrowed the first steps."
+  covers: [d9-waarneming-en-aandacht#1]
+  requires: [cog-senses, cnn-convolution-idea]
+  introduces: [c:visual-cortex, c:simple-cell, c:ventral-stream]
+  mentions: [c:receptive-field, c:patch]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-gestalt
+  title: "Seeing the whole: Gestalt principles"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "People see groups and shapes before parts: dots that are close or alike belong together, lines that continue form one line, and a closed outline becomes a figure on a ground (the Gestalt principles); a computer has to be given these rules or learn them."
+  covers: [d9-waarneming-en-aandacht#2]
+  requires: [cog-vision, ml-kmeans]
+  introduces: [c:gestalt-principles]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-attention-limits
+  title: "What you miss: the limits of attention"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Attention is limited: people counting passes miss someone in a gorilla suit walking through (inattentional blindness), miss big changes between two pictures with a flicker in between (change blindness), and miss a second target shortly after a first (the attentional blink)."
+  covers: [d9-waarneming-en-aandacht#3]
+  requires: [cog-gestalt]
+  introduces: [c:inattentional-blindness, c:change-blindness, c:attentional-blink]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-human-and-machine-attention
+  title: "Attention in people and in neural networks"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "In people, attention selects what gets processed: a red item among green ones pops out at once, while a red X among red Os and green Xs takes longer with every extra item (Treisman's feature integration theory); attention in a transformer is a weighted average over all inputs at once, a different thing under the same name."
+  covers: [d9-waarneming-en-aandacht#5]
+  requires: [cog-attention-limits, attn-idea]
+  introduces: [c:feature-integration-theory, c:visual-search]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-theory-of-mind
+  title: "Theory of mind: what others believe and want"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "From about four years old, children understand that others can believe something false: Sally looks for her ball where she left it, not where Anne moved it; people explain this with a theory of other minds or by simulating them, and it underlies joint attention, imitation and cooperation, which Tomasello sees as what makes humans human."
+  covers: [theory-of-mind-en-sociale-cognitie#0, theory-of-mind-en-sociale-cognitie#1]
+  requires: [cog-child-development, phil-intentional-stance, py-dicts]
+  introduces: [c:theory-of-mind, c:false-belief-task, c:joint-attention]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-4e-cognition
+  title: "Thinking with body and world: 4E cognition"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "4E cognition says thinking is embodied, embedded, enacted and extended: a notebook can be part of your memory (Clark and Chalmers' extended mind), and a body can do part of the computing, as a walker that goes downhill without a motor shows (morphological computation)."
+  covers: [moravec-s-paradox-en-embodiment#1]
+  requires: [cog-theory-of-mind, phil-dreyfus-and-embodiment]
+  introduces: [c:4e-cognition, c:extended-mind, c:morphological-computation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: cog-architectures
+  title: "Architectures of the mind: unified theories and a society of agents"
+  level: basis
+  domein: mens
+  module: cognitie
+  idea: "Newell asked for one theory of the whole mind, built as a program: Soar and ACT-R run if-then rules on a working memory, and the Common Model of Cognition (2017) sums up what they share; Minsky's society of mind instead sees a mind as many small agents, none of them intelligent alone."
+  covers: [cognitieve-architecturen#0, cognitieve-architecturen#1]
+  requires: [cog-4e-cognition, cog-memory-systems]
+  introduces: [c:cognitive-architecture, c:production-rule, c:society-of-mind]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- brein: the brain, and what AI and neuroscience take from each other ----------------------------------------------
+- id: neuro-neurons
+  title: "Neurons, synapses and brain areas"
+  level: basis
+  domein: mens
+  module: brein
+  idea: "A neuron collects signals on its dendrites and fires a spike along its axon when its membrane voltage passes a threshold; synapses pass the signal on, stronger or weaker, and some 86 billion neurons with perhaps 100 trillion synapses form areas with their own tasks."
+  covers: [neurowetenschap-en-neuroai#0]
+  requires: [cog-cognitive-science, nn-neuron]
+  introduces: [c:biological-neuron, c:synapse, c:action-potential]
+  data: []
+  ladder: [python]
+  needs: any
+- id: neuro-first-neurons
+  title: "The first artificial neuron and Hebbian learning"
+  level: basis
+  domein: mens
+  module: brein
+  idea: "McCulloch and Pitts (1943) modeled a neuron as a unit that fires when enough inputs are on, and showed that networks of them can compute any logic; Hebb (1949) proposed that a synapse grows stronger when the cells on both sides fire together, a rule without a teacher."
+  covers: [neurowetenschap-en-neuroai#1]
+  requires: [neuro-neurons, hist-connectionist-revival]
+  introduces: [c:mcculloch-pitts-neuron, c:hebbian-learning]
+  data: []
+  ladder: [python]
+  needs: any
+- id: neuro-inspired-ai
+  title: "What AI took from the brain"
+  level: basis
+  domein: mens
+  module: brein
+  idea: "Many AI ideas came from neuroscience: the perceptron from neurons, convolutional networks from the visual cortex, experience replay from the hippocampus replaying the day, and attention from human attention (Hassabis and others, 2017); the borrowing now also goes the other way, with networks as models of the brain."
+  covers: [neurowetenschap-en-neuroai#2]
+  requires: [neuro-first-neurons, cog-vision]
+  introduces: [c:neuroscience-inspired-ai, c:experience-replay]
+  data: []
+  ladder: [python]
+  needs: any
+- id: neuro-bci
+  title: "Reading the brain: brain–computer interfaces"
+  level: basis
+  domein: mens
+  module: brein
+  idea: "A non-invasive brain–computer interface reads EEG from the scalp: a P300 speller flashes letters and finds the one you attend to, SSVEP finds which flickering target you look at, and motor imagery finds which hand you think of moving; the information transfer rate, in bits per minute, says how fast it is."
+  covers: [braincomputer-interfaces#0]
+  requires: [neuro-neurons, cog-experiments, math-exp-log, np-random]
+  introduces: [c:brain-computer-interface, c:p300-speller, c:information-transfer-rate]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+- id: neuro-neuroethics
+  title: "Neuro-ethics and neurorights"
+  level: basis
+  domein: mens
+  module: brein
+  idea: "Brain data can reveal more than a person chooses to tell, so neuro-ethics asks who may record, keep and decode it; Chile put neurorights in its constitution in 2021, Colorado and California protect neural data in their privacy laws, and UNESCO adopted a recommendation on the ethics of neurotechnology in 2025."
+  covers: [braincomputer-interfaces#1]
+  requires: [neuro-bci, rai-what-is-privacy]
+  introduces: [c:neurorights, c:mental-privacy]
+  warns: [decode]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- interactie: people and AI together -------------------------------------------------------------------------------
+- id: hai-human-ai-teams
+  title: "Human and AI as a team: from symbiosis to hybrid intelligence"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "A team of a person and an AI does better than either alone only when their strengths differ and the team knows whom to trust when (complementarity), as in centaur chess; Licklider's man-computer symbiosis (1960) and Engelbart's augmenting of human intellect (1962) started the idea, and the Dutch Hybrid Intelligence program studies it."
+  covers: [hybrid-intelligence#0, hybrid-intelligence#1, hybrid-intelligence#2]
+  requires: [start-using-ai-tools, ml-confusion-matrix]
+  introduces: [c:complementarity, c:hybrid-intelligence]
+  mentions: [c:centaur]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-shared-control
+  title: "Steering together: co-creation and shared control"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "In shared control, a person and a system act on the same thing at once: a car keeps you in your lane while you steer, a drawing tool completes the line you start; how much weight each gets, and who can override whom, decides whether it feels like help or like a fight."
+  covers: [hybrid-intelligence#3]
+  requires: [hai-human-ai-teams]
+  introduces: [c:shared-control, c:co-creation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-wisdom-of-crowds
+  title: "Many judges: the wisdom of crowds, with people and AI"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "The average of many independent guesses is often closer to the truth than most single guesses, because their errors cancel (Galton, 1907); this only works when errors are independent, which is why combining people with AI systems, or several models trained on the same data, helps less than it seems."
+  covers: [hybrid-intelligence#4]
+  requires: [hai-human-ai-teams, np-random, stats-describe]
+  introduces: [c:wisdom-of-crowds, c:collective-intelligence]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-trust
+  title: "Trust and reliance: when to rely on a system"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "People trust a system when they believe in its ability, its good intentions and its integrity; trust is calibrated when it matches how reliable the system really is, and reliance is appropriate when people follow the system where it is right and not where it is wrong (Lee and See, 2004)."
+  covers: [mensai-interactie-en-vertrouwen#0, mensai-interactie-en-vertrouwen#1]
+  requires: [hai-human-ai-teams, cog-heuristics-biases]
+  introduces: [c:trust-in-automation, c:calibrated-trust, c:appropriate-reliance]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-automation-bias
+  title: "Following the machine when it is wrong"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "With a decision aid, people make two new kinds of mistakes: they do what the aid wrongly says (commission) and miss what it fails to flag (omission); experience, time pressure and having to account for a decision change how often."
+  covers: [mensai-interactie-en-vertrouwen#2]
+  requires: [hai-trust, rai-human-oversight]
+  introduces: [c:commission-error, c:omission-error]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-algorithm-aversion
+  title: "Aversion and appreciation: when people reject or prefer the algorithm"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "After seeing an algorithm make a mistake, people often prefer a human forecaster even when the algorithm is better (Dietvorst and others, 2015); in other tasks they prefer advice they think comes from an algorithm (Logg and others, 2019); letting people adjust the algorithm a little reduces the aversion."
+  covers: [mensai-interactie-en-vertrouwen#3]
+  requires: [hai-trust]
+  introduces: [c:algorithm-aversion, c:algorithm-appreciation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-deskilling
+  title: "Losing a skill to the machine"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "When a system does a task, people practice it less and get worse at it: doctors who had used AI to find polyps found fewer on their own afterwards, and pilots who fly on autopilot lose hand-flying skill; designs that keep people practicing, or let the system teach, work against it."
+  covers: [mensai-interactie-en-vertrouwen#4]
+  requires: [hai-automation-bias]
+  introduces: [c:deskilling]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-technology-acceptance
+  title: "Will people use it? Technology acceptance"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Whether people adopt a system depends mostly on whether they find it useful and easy to use (the technology acceptance model, Davis, 1989); UTAUT adds what others expect and whether help is at hand, and both are measured with questionnaires."
+  covers: [mensai-interactie-en-vertrouwen#5]
+  requires: [hai-trust, ml-linear-regression-numpy]
+  introduces: [c:technology-acceptance-model, c:utaut, c:likert-scale]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-mental-models
+  title: "What users think the system does: mental models"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Users form a mental model of how a system works and act on it; Norman's gulfs of execution and evaluation say how hard it is to get the system to do what you want and to see what it did, and the designer's conceptual model and metaphors, such as a desktop or a chat partner, shape the user's model, for better or worse."
+  covers: [mensai-interactie-en-vertrouwen#6, ai-ux-en-conversational-interfaces#2]
+  requires: [hai-technology-acceptance]
+  introduces: [c:mental-model, c:gulf-of-execution, c:conceptual-model]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-levels-of-automation
+  title: "Levels of automation, and why one axis is not enough"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Automation ranges from the computer offering nothing to acting alone (Sheridan and Verplank's ten levels), and can differ per stage: gathering information, analyzing, deciding and acting (Parasuraman, Sheridan and Wickens); Shneiderman's human-centered AI adds that high automation and high human control can go together."
+  covers: [d22-autonomie-en-menselijke-controle#0, d22-autonomie-en-menselijke-controle#1, d22-autonomie-en-menselijke-controle#5]
+  requires: [hai-mental-models]
+  introduces: [c:levels-of-automation, c:supervisory-control, c:human-centered-ai]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-ironies-of-automation
+  title: "The ironies of automation"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "The more a system automates, the more crucial and the harder the operator's remaining job (Bainbridge, 1983): people out of the loop lose awareness and skill, grow complacent, confuse modes, and must take over in seconds when the automation gives up."
+  covers: [d22-autonomie-en-menselijke-controle#2]
+  requires: [hai-levels-of-automation]
+  introduces: [c:ironies-of-automation, c:out-of-the-loop, c:takeover-request]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-in-the-loop
+  title: "In, on or out of the loop"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "A person in the loop approves every decision, a person on the loop watches and can step in, and out of the loop the system acts alone; human oversight as a design requirement means choosing one of these on purpose and giving the person the time, information and power to act."
+  covers: [d22-autonomie-en-menselijke-controle#3, d22-autonomie-en-menselijke-controle#6]
+  requires: [hai-ironies-of-automation, rai-human-oversight]
+  introduces: [c:human-on-the-loop]
+  mentions: [c:human-in-the-loop]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-mixed-initiative
+  title: "Who takes the initiative? Mixed-initiative interaction"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "In mixed-initiative interaction, both the person and the system can start an action; Horvitz (1999) let a system act, ask or do nothing depending on how sure it is that you want help and what each choice costs, and adjustable autonomy lets the person set how much the system may do alone."
+  covers: [d22-autonomie-en-menselijke-controle#4]
+  requires: [hai-in-the-loop, prob-expectation]
+  introduces: [c:mixed-initiative, c:adjustable-autonomy]
+  warns: [interaction, action]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-design-guidelines
+  title: "Guidelines for AI products: PAIR and HAX"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Google's People + AI Guidebook and Microsoft's 18 guidelines for human-AI interaction (Amershi and others, 2019) collect what good AI products do: make clear what the system can do and how well, show why it did something, make it easy to correct and dismiss, and learn from the user with care."
+  covers: [ai-ux-en-conversational-interfaces#0]
+  requires: [hai-mental-models]
+  introduces: [c:human-ai-guidelines]
+  warns: [interaction]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-showing-uncertainty
+  title: "Showing uncertainty in the interface"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "A system that is sometimes wrong must say how sure it is in a way people understand: '7 out of 10' is clearer than 0.7 and a range clearer than one number, and when it is unsure it should say so, ask, or step aside (graceful failure) instead of guessing with confidence."
+  covers: [ai-ux-en-conversational-interfaces#1]
+  requires: [hai-design-guidelines, ml-logistic-regression]
+  introduces: [c:graceful-failure, c:frequency-format]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-interaction-styles
+  title: "Pointing, talking or delegating: styles of interaction"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "With direct manipulation you act on visible objects and see the result at once; with an interface agent you delegate and trust it to act (the debate between Shneiderman and Maes, 1997); natural interaction by chat, voice and gesture feels easy but hides what the system can do."
+  covers: [ai-ux-en-conversational-interfaces#3, ai-ux-en-conversational-interfaces#4]
+  requires: [hai-mental-models]
+  introduces: [c:direct-manipulation, c:interface-agent, c:natural-interaction]
+  warns: [interaction]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-genai-patterns
+  title: "Chat, copilot, agent: patterns for generative AI"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Generative AI brought new patterns of interaction: a chat window, a copilot that suggests inside your own tool, an agent that acts and asks for approval at risky steps, interfaces generated on the fly, and writing together, where the person keeps the pen and the model proposes."
+  covers: [ai-ux-en-conversational-interfaces#8, ai-ux-en-conversational-interfaces#9]
+  requires: [hai-interaction-styles, agent-idea]
+  introduces: [c:copilot-pattern, c:co-writing]
+  mentions: [c:approval-step]
+  warns: [interaction]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-conversation-design
+  title: "Designing a conversation: turns, repair and fallback"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "A good conversation with a system takes turns, notices when it misunderstood and repairs it, by asking again or offering choices, and has a fallback, such as a person, after it fails twice; conversation design writes these paths out before anyone talks to the system."
+  covers: [ai-ux-en-conversational-interfaces#5]
+  requires: [hai-genai-patterns, py-while]
+  introduces: [c:conversation-design, c:conversational-repair, c:fallback-strategy]
+  mentions: [c:fallback]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-user-centred-design
+  title: "Designing with users: personas, Wizard of Oz and usability tests"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "User-centred design (ISO 9241-210) starts from who will use a system and in which context, and tests early and often: personas and scenarios make users concrete, a Wizard-of-Oz prototype lets a hidden person play the AI before it exists, and a usability test with five users finds most problems."
+  covers: [ai-ux-en-conversational-interfaces#6, ai-ux-en-conversational-interfaces#7]
+  requires: [hai-conversation-design, stats-describe]
+  introduces: [c:user-centred-design, c:persona, c:wizard-of-oz, c:usability-test, c:system-usability-scale]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-accessibility
+  title: "AI as an aid: accessibility"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Accessible design lets people with a disability use a system, and AI can help: captions, image descriptions, reading aloud and voice control; the WCAG guidelines set testable rules, such as a contrast ratio of at least 4.5 to 1 for normal text."
+  covers: [ai-ux-en-conversational-interfaces#10]
+  requires: [hai-user-centred-design]
+  introduces: [c:accessibility, c:wcag, c:contrast-ratio]
+  warns: [caption]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-anthropomorphism
+  title: "Why we treat machines as people"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "People respond to computers socially without meaning to: they are polite to them and are pleased by their flattery (the media equation, Reeves and Nass, 1996, studied as computers are social actors); Epley explains seeing a mind in things by three factors: what we know about people, the wish to understand, and the wish for contact."
+  covers: [d22-sociale-agents-en-antropomorfisme#0]
+  requires: [hai-mental-models, phil-intentional-stance]
+  introduces: [c:anthropomorphism, c:media-equation, c:casa]
+  mentions: [c:eliza-effect]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-emotion-theories
+  title: "What is an emotion? Basic emotions, dimensions and construction"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Ekman proposed a few basic emotions with universal expressions, dimensional models place every emotion by valence and arousal, and Barrett argues emotions are constructed by the brain from context, so a face or a voice does not reveal what someone feels."
+  covers: [affective-computing-en-computationele-creativiteit#1]
+  requires: [hai-anthropomorphism, math-norms-cosine]
+  introduces: [c:basic-emotions, c:valence-arousal, c:constructed-emotion]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-emotion-recognition
+  title: "Recognizing emotion in text and the body"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Affective computing tries to detect emotion from text, voice, heart rate or skin conductance: a word list counts emotion words in a text and models learn from labeled examples, but labels are guesses at what someone felt, and the AI Act forbids emotion recognition at work and at school."
+  covers: [affective-computing-en-computationele-creativiteit#0]
+  requires: [hai-emotion-theories, py-strings]
+  introduces: [c:affective-computing, c:emotion-recognition]
+  mentions: [c:ai-act]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-machine-creativity
+  title: "Can a machine be creative? Kinds of creativity and how to judge them"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "Boden distinguishes combinational creativity (new combinations of old ideas), exploratory creativity (new places in a known space) and transformational creativity (changing the space), and new to you (P) from new to history (H); judging what a machine makes asks whether it is novel, valuable and surprising."
+  covers: [affective-computing-en-computationele-creativiteit#2]
+  requires: [phil-lovelace-objection, math-norms-cosine]
+  introduces: [c:combinational-creativity, c:transformational-creativity, c:novelty-score]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-human-evaluation
+  title: "Judging output with people"
+  level: basis
+  domein: mens
+  module: interactie
+  idea: "People judge generated text by rating it on a scale, marking its errors (MQM) or choosing the better of two outputs; pairwise choices are easier and more consistent, and agreement between judges, corrected for chance (Cohen's kappa), says how much to trust the result."
+  covers: [evaluatie-met-mensen#0]
+  requires: [hai-user-centred-design, data-annotation]
+  introduces: [c:human-evaluation, c:pairwise-preference]
+  data: []
+  ladder: [python]
+  needs: any
+- id: hai-project-user-test
+  title: "Project: describe your AI application and test it with people"
+  level: basis
+  domein: mens
+  module: interactie
+  kind: project
+  project: society
+  idea: "The first step of your project: describe one AI application, its users, its data and the decisions it affects, and test it with people: the tasks they try, whether they succeed, how long it takes, and the System Usability Scale afterwards."
+  covers: []
+  requires: [hai-human-evaluation]
+  introduces: []
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- recht: law: regulation, the AI Act, the GDPR, copyright, the Netherlands and the world ---------------------------
+- id: law-hard-and-soft-law
+  title: "Hard law, soft law and who writes the rules"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Rules for AI come as binding law (hard law) or as guidelines and standards (soft law), written by the state, by a sector itself or together (self-, co- and meta-regulation), as broad principles or detailed rules, for all sectors at once (horizontal) or per sector, and ideally neutral about the technology."
+  covers: [benaderingen-van-regulering#0, benaderingen-van-regulering#2]
+  requires: [soc-people-and-machines, rai-principles]
+  introduces: [c:hard-law, c:soft-law, c:co-regulation, c:technology-neutrality]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-risk-based-regulation
+  title: "Regulating by risk: before or after the harm"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Risk-based regulation puts the heaviest rules where the expected harm is largest, as the AI Act's pyramid does; rules can work ex ante, before a system reaches the market, through approval and conformity, or ex post, after the harm, through liability and fines."
+  covers: [benaderingen-van-regulering#1]
+  requires: [law-hard-and-soft-law, prob-expectation]
+  introduces: [c:risk-based-regulation, c:ex-ante-regulation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ce-marking
+  title: "CE marking: how EU product law works"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "In the New Legislative Framework, an EU law sets essential requirements, harmonised standards written by CEN and CENELEC say how to meet them, and a product that follows them is presumed to comply; after a conformity assessment, by the maker or a notified body, it gets a CE mark, the route the AI Act uses for high-risk systems."
+  covers: [benaderingen-van-regulering#3]
+  requires: [law-risk-based-regulation]
+  introduces: [c:new-legislative-framework, c:harmonised-standard, c:ce-marking, c:conformity-assessment]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-pacing-problem
+  title: "Too early or too late: the Collingridge dilemma and sandboxes"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Early on, a technology is easy to steer but its effects are unknown, and once they are known it is hard to change (Collingridge, 1980), while law moves slower than technology (the pacing problem); precaution says wait for evidence of safety, the innovation principle the opposite, and sandboxes let firms test under a regulator's eye in between."
+  covers: [benaderingen-van-regulering#4, benaderingen-van-regulering#8]
+  requires: [law-ce-marking]
+  introduces: [c:collingridge-dilemma, c:pacing-problem, c:regulatory-sandbox, c:precautionary-principle]
+  warns: [sandbox]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-brussels-effect
+  title: "The Brussels effect"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Because the EU is a large market and firms often prefer one version of a product, strict EU rules spread across the world without anyone else adopting them (Bradford, 2012), as privacy laws modeled on the GDPR show; whether the AI Act will spread the same way is open."
+  covers: [benaderingen-van-regulering#5]
+  requires: [law-pacing-problem]
+  introduces: [c:brussels-effect]
+  mentions: [c:gdpr, c:privacy]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-code-is-law
+  title: "Code is law: four ways to steer behavior"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Lessig (1999) showed that four forces regulate what people do: law, social norms, the market and architecture; in software the architecture is code, so a design can allow or block things no law could, which makes the code of AI systems a kind of regulation."
+  covers: [benaderingen-van-regulering#6]
+  requires: [law-brussels-effect]
+  introduces: [c:code-is-law, c:four-modalities]
+  warns: [norm]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-regulation-theory
+  title: "Enforcement pyramids and captured regulators"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Responsive regulation starts with persuasion and moves up a pyramid of sanctions only when a firm does not cooperate (Ayres and Braithwaite); regulators can be captured by the industry they oversee, and regulatory markets would let licensed private regulators compete under government oversight (Hadfield and Clark)."
+  covers: [benaderingen-van-regulering#7]
+  requires: [law-code-is-law, py-while]
+  introduces: [c:responsive-regulation, c:regulatory-capture, c:regulatory-markets]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-origins
+  title: "The AI Act: from proposal to timeline"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The AI Act grew from the EU's AI strategy (2018), the ethics guidelines of its expert group, a White Paper (2020) and a proposal (2021) based on the internal market (article 114); it entered into force on 1 August 2024 and applies in steps, and the Digital Omnibus proposal of November 2025 would move some dates."
+  covers: [ai-act-opbouw-en-verboden-praktijken#1, ai-act-handhaving-tijdlijn-en-samenhang#0]
+  requires: [law-regulation-theory]
+  introduces: [c:digital-omnibus]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-scope
+  title: "What the AI Act covers: definition, scope and exceptions"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The AI Act takes the OECD definition of an AI system and applies when a system is put on the EU market or its output is used in the EU, also by firms outside it; it does not apply to military use, pure research, personal use outside work and, with exceptions, free open-source models."
+  covers: [ai-act-opbouw-en-verboden-praktijken#3]
+  requires: [law-ai-act-origins, phil-defining-ai-systems]
+  introduces: [c:territorial-scope]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-roles
+  title: "Provider, deployer, importer: roles in the value chain"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The AI Act gives duties per role: the provider develops a system and puts it on the market under its own name, the deployer uses it at work, and importers, distributors and authorized representatives bring it into the EU; a deployer who changes a high-risk system substantially or puts its own name on it becomes its provider."
+  covers: [ai-act-opbouw-en-verboden-praktijken#4]
+  requires: [law-ai-act-scope]
+  introduces: [c:ai-provider, c:ai-deployer, c:substantial-modification]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-high-risk
+  title: "When is a system high-risk?"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "A system is high-risk if it is a safety component of a product under EU safety law (annex I) or used in an area of annex III, such as hiring, education, credit, benefits, policing and migration, unless it only does a narrow task without materially influencing the decision; a system that profiles people is always high-risk."
+  covers: [ai-act-hoog-risico-transparantie-en-gpai#0]
+  requires: [law-ai-act-roles]
+  introduces: [c:high-risk-ai-system, c:annex-iii]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-transparency
+  title: "Telling people: transparency duties for chatbots and deepfakes"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Article 50 says people must know when they talk to an AI system, when content is a deepfake, and when emotion recognition or biometric categorization is used on them; providers of systems that generate content must mark it in a machine-readable way, with exceptions for art, satire and obvious cases."
+  covers: [ai-act-hoog-risico-transparantie-en-gpai#1]
+  requires: [law-ai-act-high-risk]
+  introduces: [c:transparency-obligation, c:deepfake]
+  mentions: [c:watermark, c:emotion-recognition, c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-biometrics
+  title: "Faces and bodies in the AI Act: biometrics"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The AI Act treats biometrics in layers: real-time remote identification in public by police is forbidden except for a few serious cases with permission, identification afterwards is high-risk, categorizing people by sensitive traits from their body is forbidden, and emotion recognition is forbidden at work and school and high-risk elsewhere."
+  covers: [ai-act-opbouw-en-verboden-praktijken#5]
+  requires: [law-ai-act-transparency]
+  introduces: [c:remote-biometric-identification, c:biometric-categorisation]
+  mentions: [c:emotion-recognition]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-act-enforcement
+  title: "Who enforces the AI Act: fines, complaints and explanations"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "National market surveillance authorities enforce the AI Act, the EU's AI Office supervises general-purpose models, and notified bodies check some high-risk systems; fines go up to 35 million euros or 7% of worldwide turnover, whichever is higher, less for small firms, and people can complain and ask for an explanation of a decision made with a high-risk system."
+  covers: [ai-act-handhaving-tijdlijn-en-samenhang#1, ai-act-handhaving-tijdlijn-en-samenhang#2]
+  requires: [law-ai-act-biometrics]
+  introduces: [c:ai-office, c:market-surveillance-authority, c:right-to-an-explanation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-gdpr-and-ai
+  title: "The GDPR meets AI: models, lawful bases and enforcement"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Whether a trained model contains personal data is disputed: the Hamburg regulator said no, the EDPB (opinion 28/2024) said it depends on whether data can be extracted; training may rest on legitimate interest after a three-step test; and regulators acted, from Italy's temporary ban of ChatGPT (2023) to fines for Clearview AI and complaints by noyb about false answers."
+  covers: [avg-en-ai-aansprakelijkheid#0, avg-en-ai-aansprakelijkheid#1]
+  requires: [law-ai-act-enforcement, rai-gdpr]
+  introduces: [c:legitimate-interest, c:edpb]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-liability
+  title: "Who pays when the chatbot is wrong? Liability in practice"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Courts hold firms to what their AI says: Air Canada had to honor a refund its chatbot invented (Moffatt, 2024), lawyers were fined for citing cases ChatGPT made up (Mata v. Avianca, 2023), and a defamation suit over an invented claim (Walters v. OpenAI) was dismissed; the EU's new Product Liability Directive (2024) treats software as a product."
+  covers: [avg-en-ai-aansprakelijkheid#3]
+  requires: [law-gdpr-and-ai]
+  introduces: [c:product-liability]
+  mentions: [c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-copyright-lawsuits
+  title: "AI on trial: the copyright lawsuits"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Authors, artists, news organizations and collecting societies sued AI companies over training on their work: GEMA against OpenAI (Munich, 2025, over memorized song lyrics), Getty against Stability AI, the New York Times against OpenAI and Microsoft, Kneschke against LAION, and Thomson Reuters against Ross; outcomes differ per country and per claim."
+  covers: [auteursrecht-en-ip#0]
+  requires: [law-hard-and-soft-law, data-provenance, data-groupby]
+  introduces: [c:copyright, c:copyright-infringement]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-fair-use
+  title: "Fair use in the US, and output that copies"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "In the US, fair use weighs four factors, such as whether a use is transformative and what it does to the market; in 2025 two judges found training on books fair use (Bartz v. Anthropic, Kadrey v. Meta), though not keeping pirated copies; output that reproduces memorized text can infringe on its own."
+  covers: [auteursrecht-en-ip#1]
+  requires: [law-copyright-lawsuits, py-strings]
+  introduces: [c:fair-use, c:transformative-use]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-tdm-exceptions
+  title: "Text and data mining: the EU exceptions and opting out"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "EU law allows text and data mining of lawfully accessible works for research, and for anyone else unless the rightholder opted out in a machine-readable way, such as robots.txt or TDMRep; the AI Act asks providers of general-purpose models to respect those opt-outs and publish a summary of their training content."
+  covers: [auteursrecht-en-ip#2, auteursrecht-en-ip#3]
+  requires: [law-fair-use, py-imports]
+  introduces: [c:robots-txt]
+  mentions: [c:text-and-data-mining, c:opt-out]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-ai-output-copyright
+  title: "Who owns what an AI makes?"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Copyright protects works of human authors: US courts refused copyright for an image an AI made on its own (Thaler v. Perlmutter, 2025), and the US Copyright Office says prompts alone are not enough, while human selection, arrangement and edits can be protected."
+  covers: [auteursrecht-en-ip#4]
+  requires: [law-tdm-exceptions]
+  introduces: [c:human-authorship]
+  mentions: [c:prompt]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-voice-and-likeness
+  title: "Your voice and your face: rights against clones and deepfakes"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "A voice or a face is not a work, so copyright does not protect it; personality rights do: Tennessee's ELVIS Act (2024) protects voices against cloning, and Denmark proposed to give people rights over their own body, face and voice like those of copyright."
+  covers: [auteursrecht-en-ip#5]
+  requires: [law-ai-output-copyright, law-ai-act-transparency]
+  introduces: [c:personality-rights, c:voice-clone]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-model-licenses
+  title: "Licenses for models and data: open weights, RAIL and open source AI"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "A model's license says what you may do with it: Apache-2.0 and MIT allow almost anything, Llama's license limits very large companies, RAIL licenses forbid listed uses, and the Open Source AI Definition (2024) asks for weights, code and enough about the data to rebuild it; 'open' in a name proves nothing."
+  covers: [auteursrecht-en-ip#6]
+  requires: [law-ai-output-copyright, py-dicts]
+  introduces: [c:model-license, c:rail-license, c:open-source-ai-definition]
+  mentions: [c:open-weights, c:open-source-ai]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-eu-digital-rulebook
+  title: "The EU's digital rulebook: DSA, DMA, Data Act and Cyber Resilience Act"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Besides the AI Act, the EU regulates the digital world with several laws: the Digital Services Act makes very large platforms assess systemic risks, explain their recommender systems and give researchers data; the Digital Markets Act limits gatekeepers; the Data Act says who may use data from devices; and the Cyber Resilience Act requires connected products to be secure."
+  covers: [dsa-en-andere-europese-kaders#0, dsa-en-andere-europese-kaders#3]
+  requires: [law-ai-act-enforcement]
+  introduces: [c:digital-services-act, c:digital-markets-act, c:very-large-online-platform]
+  mentions: [c:recommender-system]
+  warns: [device]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-human-rights-frameworks
+  title: "Human rights and AI: the Council of Europe treaty, the ECHR and the Charter"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Beyond the EU, the Council of Europe's Framework Convention on AI (2024) is the first binding treaty on AI and human rights; the European Convention on Human Rights protects private life (article 8), Convention 108+ protects personal data, and the EU Charter of Fundamental Rights does both (articles 7 and 8)."
+  covers: [dsa-en-andere-europese-kaders#1]
+  requires: [law-eu-digital-rulebook]
+  introduces: [c:framework-convention-on-ai, c:echr]
+  mentions: [c:personal-data]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-consumer-law
+  title: "Consumer law and AI: unfair practices and false AI claims"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Consumer law already applies to AI: unfair commercial practices, such as dark patterns and exploiting vulnerable users, are forbidden, personalized prices must be disclosed, and claims about what a product's AI does must be true; the US Federal Trade Commission has acted against firms for exaggerated AI claims."
+  covers: [dsa-en-andere-europese-kaders#2]
+  requires: [law-eu-digital-rulebook, rai-dark-patterns]
+  introduces: [c:unfair-commercial-practice, c:personalised-pricing, c:ai-washing]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-algorithm-register
+  title: "The Dutch algorithm register"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Dutch government bodies publish their algorithms in the Algoritmeregister, with what each does, its legal basis, its risks and the human oversight; exploring the register shows which bodies register what, and also what is missing."
+  covers: [nederland#0]
+  requires: [law-ai-act-high-risk, rai-case-dutch-algorithms, data-groupby]
+  introduces: [c:high-impact-algorithm]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-dutch-policy
+  title: "Dutch AI policy and the public debate"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The Dutch government steers AI with a vision on generative AI (2024) and funding through the NL AI Coalition, and backs GPT-NL, an open Dutch language model by TNO, SURF and the NFI; the Rathenau Institute and the WRR, whose report 'Opgave AI' (2021) called AI a system technology, shape the public debate."
+  covers: [nederland#1, nederland#2]
+  requires: [law-algorithm-register]
+  introduces: [c:system-technology]
+  mentions: [c:gpt-nl]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-dutch-supervision
+  title: "Who supervises algorithms in the Netherlands"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The Dutch Data Protection Authority (AP) coordinates the supervision of algorithms through its directorate DCA, the RDI is to supervise much of the AI Act, and the Court of Audit audits government algorithms; the national implementation act of the AI Act assigns these roles."
+  covers: [nederland#4, nederland#5]
+  requires: [law-dutch-policy]
+  introduces: [c:algorithm-supervision]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-dutch-government-algorithms
+  title: "Rules for government algorithms: the Algoritmekader and administrative law"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "A Dutch government body that decides with an algorithm must follow the General Administrative Law Act (Awb) and the principles of good administration: a decision needs a clear reason that the person can check and contest, and must be prepared with care; the Algoritmekader bundles these and other rules for government algorithms."
+  covers: [nederland#6, nederland#7]
+  requires: [law-dutch-supervision, rai-automated-decisions]
+  introduces: [c:awb, c:principles-of-good-administration, c:algoritmekader]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-three-models
+  title: "Three ways to regulate AI: the EU, the US and China"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "The EU regulates AI with one broad law based on rights, the US mostly with existing laws, executive orders and state laws, and China with targeted rules per technology: recommendation algorithms (2022), deep synthesis (2023) and generative AI (2023), with registration and content controls."
+  covers: [andere-jurisdicties#0, andere-jurisdicties#2]
+  requires: [law-ai-act-enforcement]
+  introduces: [c:algorithm-filing]
+  mentions: [c:executive-order]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-united-states
+  title: "AI law in the United States"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "In the US, federal AI policy swings with each president: Executive Order 14110 (2023) was revoked in January 2025 and followed by America's AI Action Plan (July 2025); states make their own laws, such as the Colorado AI Act, California's SB 53 on frontier models and New York's RAISE Act."
+  covers: [andere-jurisdicties#1]
+  requires: [law-three-models]
+  introduces: [c:executive-order]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-other-countries
+  title: "The UK, Canada, Japan, Korea and Singapore"
+  level: basis
+  domein: mens
+  module: recht
+  idea: "Other countries choose their own mix: the UK relies on existing regulators with shared principles, Canada's AI bill died in parliament, Japan passed a light AI Promotion Act (2025), South Korea a broad AI Basic Act (2024), and Singapore offers AI Verify, a toolkit to test systems against principles."
+  covers: [andere-jurisdicties#3]
+  requires: [law-united-states]
+  introduces: [c:ai-verify]
+  data: []
+  ladder: [python]
+  needs: any
+- id: law-project-ai-act
+  title: "Project: classify your application under the AI Act"
+  level: basis
+  domein: mens
+  module: recht
+  kind: project
+  project: society
+  idea: "The second step of your project: take the AI application you described through the AI Act: is it an AI system, is it in scope, which role you have, whether it is forbidden, high-risk or has duties of transparency, which questions of the GDPR it raises, and what that means for its design."
+  covers: []
+  requires: [hai-project-user-test, law-ai-act-enforcement, law-gdpr-and-ai]
+  introduces: []
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- governance: governance: risk, summits, chips, organizations and documents ----------------------------------------
+- id: gov-risk-management
+  title: "Managing AI risk: frameworks, appetite and residual risk"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "The NIST AI Risk Management Framework organizes the work in four functions, govern, map, measure and manage, and ISO/IEC 23894 does the same in ISO terms; an organization sets how much risk it accepts (its risk appetite), treats the risks above it, and accepts or reports what is left (residual risk)."
+  covers: [standaarden-en-managementkaders#0, standaarden-en-managementkaders#4]
+  requires: [law-risk-based-regulation, data-pandas]
+  introduces: [c:nist-ai-rmf, c:risk-appetite, c:residual-risk]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-ai-summits
+  title: "Summits and red lines"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Governments met at AI summits in Bletchley Park (2023), Seoul (2024), Paris (2025) and New Delhi (2026), moving from a focus on safety to one on action and impact; scientists proposed red lines, things no AI may do, such as copying itself without control (the IDAIS dialogues and the Global Call for AI Red Lines, 2025)."
+  covers: [internationale-governance#0, internationale-governance#1]
+  requires: [gov-risk-management, py-tuples-sets]
+  introduces: [c:ai-summit, c:ai-red-line]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-multilateral
+  title: "Who governs AI worldwide? A regime complex"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "No single body governs AI: the OECD with GPAI, UNESCO, the UN with its scientific panel and global dialogue, and the G7's Hiroshima process each cover a part, overlapping like a regime complex; countries of the Global Majority, through the Global Digital Compact and the African Union, ask for a voice."
+  covers: [internationale-governance#2, internationale-governance#3]
+  requires: [gov-ai-summits]
+  introduces: [c:regime-complex, c:global-majority]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-chips-as-leverage
+  title: "Chips as leverage: compute governance"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Compute is easier to govern than data or algorithms: chips are physical, made in few places and countable; ASML in Veldhoven is the only maker of the EUV machines needed for the most advanced chips, which makes a Dutch company a lever in world politics."
+  covers: [compute-governance-en-exportcontroles#0, compute-governance-en-exportcontroles#1]
+  requires: [gov-multilateral, sys-why-training-costs-millions]
+  introduces: [c:compute-governance, c:euv-lithography]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-export-controls
+  title: "Export controls on chips"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Since October 2022 the US limits exports of advanced AI chips and chip-making tools to China, measured by a chip's total processing performance; the Entity List and the Foreign Direct Product Rule reach foreign firms that use US technology, the Netherlands and Japan added rules of their own, and the AI Diffusion Rule was withdrawn in 2025."
+  covers: [compute-governance-en-exportcontroles#2]
+  requires: [gov-chips-as-leverage]
+  introduces: [c:export-control, c:total-processing-performance]
+  warns: [product rule]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-ai-in-organizations
+  title: "Governing AI in an organization: roles, policies and three lines"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "An organization governs AI with roles, such as a Chief AI Officer and an ethics board, an inventory of every system it uses, an acceptable-use policy and a check for shadow AI that staff use without approval; the three lines model splits the work between those who build, those who check risk and compliance, and internal audit."
+  covers: [ai-governance-in-organisaties#1, ai-governance-in-organisaties#6]
+  requires: [gov-risk-management, sys-lifecycle, rai-principles, py-tuples-sets]
+  introduces: [c:ai-inventory, c:shadow-ai, c:three-lines-model]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-diverse-teams
+  title: "Who builds it: diversity in AI teams"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Teams that build AI miss problems they do not run into themselves; the NIST framework asks organizations to make diversity, equity and inclusion part of how they map and manage risk, and published figures show how far teams are from the population they build for."
+  covers: [ai-governance-in-organisaties#0]
+  requires: [gov-ai-in-organizations, data-groupby]
+  introduces: [c:team-diversity]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-data-practices
+  title: "Responsible data practices in an organization"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Responsible data practice means knowing where each dataset comes from and under which terms, collecting no more than needed, keeping it no longer than needed, and recording who may use it for what, so that every model can be traced back to its data."
+  covers: [ai-governance-in-organisaties#2]
+  requires: [gov-ai-in-organizations, data-provenance]
+  introduces: [c:data-inventory, c:retention-period]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-safety-culture
+  title: "Safety culture: organizations that rarely fail"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Accidents in complex systems are often normal (Perrow), so organizations matter as much as technology: high-reliability organizations, such as air traffic control, stay safe by expecting failure, reporting near misses without blame and deferring to expertise; NIST asks AI developers for a culture that puts risk first."
+  covers: [ai-governance-in-organisaties#3]
+  requires: [gov-ai-in-organizations]
+  introduces: [c:safety-culture, c:high-reliability-organization, c:normal-accident]
+  mentions: [c:accident]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-procurement
+  title: "Buying AI: suppliers and contracts"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "An organization that buys AI keeps responsibility for how it uses it: it assesses suppliers on documentation, testing, data and security, writes requirements into the contract, such as audit rights and reporting of incidents, and keeps watching the system after it goes live."
+  covers: [ai-governance-in-organisaties#4]
+  requires: [gov-ai-in-organizations]
+  introduces: [c:third-party-risk, c:ai-procurement]
+  warns: [contract]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-corporate-governance
+  title: "Who controls an AI company? Boards, structures and whistleblowers"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "How an AI developer is owned and governed decides who can stop it: OpenAI's nonprofit board fired and rehired its CEO in November 2023, and the company later became a public benefit corporation; Anthropic is one with a Long-Term Benefit Trust; whistleblower protection lets staff report risks."
+  covers: [ai-governance-in-organisaties#5]
+  requires: [gov-ai-in-organizations]
+  introduces: [c:public-benefit-corporation, c:whistleblower-protection]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-impact-assessments
+  title: "Impact assessments: IAMA, FRIA and DPIA"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Before using a system that affects people, organizations assess its impact: a DPIA for privacy under the GDPR, a FRIA for fundamental rights under the AI Act, and in the Netherlands the IAMA for government algorithms; HUDERIA, Canada's Algorithmic Impact Assessment and human rights impact assessments do the same elsewhere."
+  covers: [impact-assessments-en-documentatie#0]
+  requires: [gov-risk-management, law-ai-act-high-risk]
+  introduces: [c:impact-assessment, c:fria, c:dpia, c:iama]
+  mentions: [c:gdpr, c:privacy]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-transparency-artifacts
+  title: "Cards, registers and indexes: transparency as governance"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Model cards, datasheets, system cards and public registers make AI systems open to inspection; the AI Act requires a public summary of the training content of general-purpose models, and the Foundation Model Transparency Index scores how much developers disclose, from data to use downstream."
+  covers: [impact-assessments-en-documentatie#1]
+  requires: [gov-impact-assessments, sys-model-card]
+  introduces: [c:transparency-index, c:training-data-summary]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-incidents
+  title: "Learning from incidents"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "The AI Incident Database collects reports of harm caused by AI systems, so others can learn from them; the AI Act requires providers of high-risk systems to monitor them after release and report serious incidents, and counting incidents shows trends but also who reports."
+  covers: [audits-incidenten-en-verantwoorde-release#0]
+  requires: [gov-transparency-artifacts, data-groupby]
+  introduces: [c:ai-incident, c:post-market-monitoring]
+  warns: [trend]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-responsible-release
+  title: "Releasing responsibly: from staged release to open weights"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "OpenAI released GPT-2 in stages in 2019 to watch for misuse; Solaiman describes a gradient from fully closed, through access by API, to fully open weights, and each step down the gradient trades control for study, reuse and scrutiny."
+  covers: [audits-incidenten-en-verantwoorde-release#1]
+  requires: [gov-incidents]
+  introduces: [c:staged-release, c:release-gradient]
+  mentions: [c:open-weights, c:misuse]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-ai-literacy-duty
+  title: "The duty of AI literacy"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "Since February 2025, article 4 of the AI Act requires providers and deployers to ensure sufficient AI literacy of their staff; the Commission names four minimal parts: a general understanding of AI, the organization's role, the risks of the systems it uses, and fitting all this to the staff and the context."
+  covers: [ai-geletterdheid-voor-organisaties#0, ai-geletterdheid-voor-organisaties#1]
+  requires: [gov-ai-in-organizations, law-ai-act-origins]
+  introduces: [c:ai-literacy-duty]
+  data: []
+  ladder: [python]
+  needs: any
+- id: gov-literacy-programme
+  title: "Setting up an AI literacy programme"
+  level: basis
+  domein: mens
+  module: governance
+  idea: "A literacy programme gives each role what it needs: a developer, someone who decides with AI output and a manager each need different knowledge; frameworks such as Long and Magerko's competencies, DigComp 2.2 and the AI Literacy Framework of the OECD and the European Commission give the building blocks."
+  covers: [ai-geletterdheid-voor-organisaties#2, ai-geletterdheid-voor-organisaties#3]
+  requires: [gov-ai-literacy-duty]
+  introduces: [c:role-based-training]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- maatschappij: AI in society --------------------------------------------------------------------------------------
+- id: soc-tasks-not-jobs
+  title: "Tasks, not jobs: automation and augmentation"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "A job is a bundle of tasks, and AI takes over some, helps with others and leaves the rest (Autor); automation displaces workers from tasks while new tasks reinstate them (Acemoglu and Restrepo), and past automation hollowed out middle-wage jobs (job polarization)."
+  covers: [werk-en-arbeidsmarkt#0]
+  requires: [start-using-ai-tools, py-dicts]
+  introduces: [c:task-based-view, c:automation-vs-augmentation, c:job-polarization]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-general-purpose-technology
+  title: "Like steam and electricity? AI as a general-purpose technology"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Steam, electricity and computers were general-purpose technologies: used everywhere, improving, and spawning new inventions, but raising productivity only decades later, after firms reorganized (the Solow paradox: computers everywhere but in the statistics); measured productivity can first dip and then rise, the productivity J-curve."
+  covers: [werk-en-arbeidsmarkt#1]
+  requires: [soc-tasks-not-jobs, py-plotting]
+  introduces: [c:general-purpose-technology, c:solow-paradox, c:productivity-j-curve]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-exposure-and-starters
+  title: "Which jobs are exposed, and where it shows first"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Indices estimate which jobs AI could affect: Frey and Osborne (2013) put 47% of US jobs at high risk of automation, 'GPTs are GPTs' (2023) found 80% of workers with at least a tenth of their tasks exposed, and usage data such as the Anthropic Economic Index show what people really use AI for; the first measured effects hit young people starting out in exposed jobs."
+  covers: [werk-en-arbeidsmarkt#2, werk-en-arbeidsmarkt#4]
+  requires: [soc-general-purpose-technology, data-groupby]
+  introduces: [c:ai-exposure-index]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-productivity-studies
+  title: "Does AI make work faster? Productivity studies"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Experiments give mixed answers: support agents with an AI assistant solved 14% more cases per hour, the least experienced most, which narrows the gap between workers (skill leveling; Brynjolfsson and others, 2023), consultants did better inside AI's 'jagged frontier' and worse outside it, and experienced developers were 19% slower with AI tools on their own projects (METR, 2025)."
+  covers: [werk-en-arbeidsmarkt#5]
+  requires: [soc-exposure-and-starters, stats-describe]
+  introduces: [c:skill-leveling]
+  mentions: [c:jagged-frontier, c:randomized-controlled-trial, c:experiment]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-algorithmic-management
+  title: "A boss made of code: algorithmic management"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Platforms such as delivery and ride-hailing apps assign work, set pay, and rate and deactivate workers with algorithms; the EU's Platform Work Directive (2024) requires human review of such decisions and transparency about them, and Dutch works councils have a say over systems that monitor staff."
+  covers: [werk-en-arbeidsmarkt#3]
+  requires: [soc-productivity-studies, np-random]
+  introduces: [c:algorithmic-management, c:platform-work-directive]
+  mentions: [c:transparency]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-macroeconomics
+  title: "So-so automation and the Turing trap"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Acemoglu estimates that AI adds only about 0.7% to productivity in ten years, from the share of tasks it affects times the cost it saves; so-so automation replaces workers without saving much, and the Turing trap (Brynjolfsson) warns that building AI to imitate people instead of complementing them concentrates the gains."
+  covers: [werk-en-arbeidsmarkt#6]
+  requires: [soc-productivity-studies, prob-expectation]
+  introduces: [c:so-so-automation, c:turing-trap]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-skills
+  title: "Skills for working with AI"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Working with AI asks for AI literacy, for the human skills it complements, such as judgment, care and dealing with people, and for reskilling when tasks shift; programs work best when they are tied to the tasks people really do."
+  covers: [werk-en-arbeidsmarkt#7]
+  requires: [soc-macroeconomics]
+  introduces: [c:reskilling, c:complementary-skills]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ai-tutors
+  title: "AI as a tutor: helping or replacing learning?"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "An AI tutor can explain, quiz and adapt at any hour, and a well-designed one helped physics students learn more than an active lecture (Kestin and others, 2025); but students who used a plain chatbot during practice did better there and worse on the exam without it (Bastani and others, 2025), because the AI did the thinking."
+  covers: [onderwijs-en-ai-op-school#0, onderwijs-en-ai-op-school#4]
+  requires: [soc-skills, start-your-own-assistant, stats-describe]
+  introduces: [c:ai-tutor]
+  mentions: [c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-assessment-and-detectors
+  title: "Tests, plagiarism and AI detectors"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Schools try to catch work written by AI with detectors, but detectors make mistakes both ways and flag writing by non-native speakers more often (Liang and others, 2023); with few cheaters, even a detector with a small false positive rate accuses many innocent students, and e-proctoring raises its own problems of privacy and bias."
+  covers: [onderwijs-en-ai-op-school#1]
+  requires: [soc-ai-tutors, prob-bayes]
+  introduces: [c:ai-writing-detector, c:e-proctoring]
+  mentions: [c:ai-text-detection, c:false-positive-rate, c:privacy]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ai-literacy-at-school
+  title: "AI literacy and policy at school"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Pupils and teachers need to know what AI is and how to use it well: UNESCO's competency frameworks (2024), the Five Big Ideas of AI4K12 and Long and Magerko's competencies give the content; schools and universities set policies, from banning AI to allowing it with disclosure, and change them often."
+  covers: [onderwijs-en-ai-op-school#2, onderwijs-en-ai-op-school#3]
+  requires: [soc-assessment-and-detectors, gov-ai-literacy-duty]
+  introduces: [c:ai4k12-big-ideas, c:ai-use-policy]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-information-disorder
+  title: "Information disorder: mis-, dis- and malinformation, and slop"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "False information shared by mistake is misinformation, shared on purpose disinformation, and true information used to harm malinformation (Wardle and Derakhshan, 2017); generative AI makes all three cheaper, and floods the web with cheap synthetic content: AI slop."
+  covers: [desinformatie-deepfakes-en-verkiezingen#0, desinformatie-deepfakes-en-verkiezingen#5]
+  requires: [soc-ai-literacy-at-school, res-reading-claims]
+  introduces: [c:misinformation, c:disinformation, c:malinformation, c:ai-slop]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-deepfakes
+  title: "Deepfakes, elections and the liar's dividend"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Deepfakes make fake audio and video cheap: a fake recording of a candidate spread two days before Slovakia's election in 2023, and Romania annulled its 2024 presidential election after a campaign on TikTok; once fakes are common, real evidence can be dismissed as fake too: the liar's dividend."
+  covers: [desinformatie-deepfakes-en-verkiezingen#1, desinformatie-deepfakes-en-verkiezingen#2]
+  requires: [soc-information-disorder, prob-bayes, law-ai-act-transparency]
+  introduces: [c:liars-dividend]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-influence-operations
+  title: "Bots, astroturfing and microtargeting"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Influence operations use networks of fake accounts to make a view look popular (astroturfing), bots to amplify it and microtargeting to send each group its own message; coordinated accounts give themselves away by posting the same text at the same moment."
+  covers: [desinformatie-deepfakes-en-verkiezingen#3]
+  requires: [soc-deepfakes, data-groupby]
+  introduces: [c:influence-operation, c:astroturfing, c:coordinated-inauthentic-behavior]
+  mentions: [c:microtargeting]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-countermeasures
+  title: "Prebunking, community notes and debunking with AI"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Prebunking warns people about a manipulation technique before they meet it, community notes add context that raters from different sides agree is helpful, and in experiments, conversations with an LLM reduced belief in conspiracy theories by about 20% (Costello and others, 2024)."
+  covers: [desinformatie-deepfakes-en-verkiezingen#4]
+  requires: [soc-influence-operations]
+  introduces: [c:prebunking, c:community-notes, c:bridging-algorithm]
+  mentions: [c:experiment]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-filter-bubbles
+  title: "Filter bubbles and polarization"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "A recommender that shows more of what you clicked can narrow what you see (a filter bubble), and many fear this drives polarization; simulations show the loop, but large experiments on Facebook and Instagram in 2020 found that changing the feed changed people's views little."
+  covers: [desinformatie-deepfakes-en-verkiezingen#6]
+  requires: [soc-countermeasures, np-random]
+  introduces: [c:filter-bubble, c:polarization]
+  mentions: [c:recommender-system, c:feedback-loop, c:experiment]
+  warns: [simulation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-concentration
+  title: "Who holds the power? Compute, data, talent and data power"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Building frontier AI takes compute, data and talent that few firms have, so a few companies and their cloud providers hold much of the field; critics call collecting and selling people's behavior surveillance capitalism (Zuboff), and taking data from the many for the few data colonialism."
+  covers: [machtsconcentratie-en-politieke-economie#0, machtsconcentratie-en-politieke-economie#1]
+  requires: [soc-filter-bubbles, start-ai-tools-landscape, sys-why-training-costs-millions]
+  introduces: [c:market-concentration, c:herfindahl-index, c:surveillance-capitalism]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-open-vs-closed
+  title: "Open or closed: models as a question of power"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Open models spread the power to study and build with AI, closed models keep it with their makers; many models called open release only their weights (openwashing), and openness indexes, such as the one from Radboud University, score models on weights, data, code, documentation and license."
+  covers: [machtsconcentratie-en-politieke-economie#2]
+  requires: [soc-concentration, law-model-licenses]
+  introduces: [c:openwashing, c:openness-index]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ai-bubble
+  title: "An investment wave or a bubble?"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Tech companies planned hundreds of billions of dollars a year for AI data centers, against revenues that are far smaller, and some deals go in a circle, as when a chip maker invests in a lab that buys its chips; whether this is a bubble depends on future demand that nobody knows."
+  covers: [machtsconcentratie-en-politieke-economie#3]
+  requires: [soc-open-vs-closed, math-graphs, hist-hype-cycles]
+  introduces: [c:capex, c:circular-deal]
+  mentions: [c:data-center]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-competition
+  title: "Competition law and AI: partnerships, acqui-hires and colluding algorithms"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Competition authorities look at Big Tech's stakes in AI labs and at acqui-hires, in which a firm hires a startup's team instead of buying it; pricing algorithms can collude without a deal by matching each other and punishing price cuts, courts treated a shared algorithm as the hub of a cartel (Eturas, RealPage), and Google was fined for self-preferencing in Google Shopping."
+  covers: [machtsconcentratie-en-politieke-economie#4, machtsconcentratie-en-politieke-economie#5]
+  requires: [soc-ai-bubble, py-while]
+  introduces: [c:algorithmic-collusion, c:acqui-hire, c:self-preferencing]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-sharing-the-gains
+  title: "Sharing the gains: taxes, windfall clauses and basic income"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "If AI concentrates wealth, proposals to share it include targeted taxes, a windfall clause in which firms promise a share of extreme profits (O'Keefe and others, 2020), a universal basic income and public ownership of AI."
+  covers: [machtsconcentratie-en-politieke-economie#6]
+  requires: [soc-competition]
+  introduces: [c:windfall-clause, c:universal-basic-income]
+  warns: [promise]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ai-race
+  title: "The AI race and the race metaphor"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "The US and China race to lead in AI, with Europe behind, and DeepSeek's cheap strong model of January 2025 showed the gap can close fast; calling it an arms race can push both sides to cut corners on safety, and proposals such as Mutual Assured AI Malfunction (deterrence by sabotage) and a Manhattan project for AGI show how far the metaphor goes."
+  covers: [d26-geopolitiek-en-de-ai-race#0, d26-geopolitiek-en-de-ai-race#2, d26-geopolitiek-en-de-ai-race#3]
+  requires: [soc-concentration, search-minimax]
+  introduces: [c:ai-race, c:maim]
+  mentions: [c:race-to-the-bottom]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-digital-sovereignty
+  title: "Digital sovereignty and industrial policy"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Europe depends on American clouds and models and on Asian chips; the Draghi report (2024) urged investment to close the gap, and governments spend on chips (the US CHIPS and Science Act, the EU Chips Act), public supercomputers and AI factories to gain sovereign compute."
+  covers: [d26-geopolitiek-en-de-ai-race#1, d26-geopolitiek-en-de-ai-race#4]
+  requires: [soc-ai-race, sys-cloud]
+  introduces: [c:digital-sovereignty, c:industrial-policy]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-energy-water-minerals
+  title: "Energy, water and minerals"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Data centers used about 415 terawatt-hours in 2024, about 1.5% of the world's electricity, and the IEA expects that to more than double by 2030, driven by AI; they also use water for cooling and minerals for chips, and where a data center stands decides how clean its power is."
+  covers: [milieu-impact#0]
+  requires: [soc-concentration, sys-data-centers]
+  introduces: [c:grid-carbon-intensity]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-who-bears-the-cost
+  title: "Who bears the cost? Local impact, reporting and AI for sustainability"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "The burden of a data center falls locally, on its grid, water and land, while its users are everywhere; the EU's Energy Efficiency Directive makes large data centers report their use of energy and water, the AI Act asks for the energy use of general-purpose models, and AI for sustainability must be weighed against the sustainability of AI."
+  covers: [milieu-impact#1, milieu-impact#2]
+  requires: [soc-energy-water-minerals]
+  introduces: [c:energy-reporting, c:ai-for-sustainability]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-creative-tool
+  title: "AI as a creative tool, and new art forms"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Artists use AI to sketch, vary, generate and perform, as a brush, a collaborator or a subject; new forms appear, from interactive installations to music that responds to its listeners, as photography and film once created art forms of their own."
+  covers: [creativiteit-en-kunst#0, creativiteit-en-kunst#4]
+  requires: [soc-who-bears-the-cost, hai-machine-creativity]
+  introduces: [c:generative-art]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+- id: soc-makers-rights
+  title: "Whose art is it? Authorship, consent and makers' livelihoods"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Who is the author of an image made with AI, and is it original? Artists object to models that imitate their style without consent, credit or compensation, and tools such as Glaze and Nightshade disturb training on their work; in 2023 Hollywood writers and actors struck partly over AI and won rules on its use."
+  covers: [creativiteit-en-kunst#1, creativiteit-en-kunst#2, creativiteit-en-kunst#3]
+  requires: [soc-creative-tool, law-ai-output-copyright]
+  introduces: [c:consent-credit-compensation, c:style-imitation]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-cultural-homogenization
+  title: "Does AI make culture the same?"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "When many people write and make images with the same few models, the results can grow alike: texts edited with AI become more similar to each other, and models represent some cultures and languages far better than others."
+  covers: [creativiteit-en-kunst#5]
+  requires: [soc-makers-rights, py-comprehensions]
+  introduces: [c:homogenization, c:distinct-n]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ai-companions
+  title: "AI companions and emotional dependence"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Millions talk daily with AI companions as friends or partners; for some it eases loneliness, but heavy use goes with more loneliness and dependence, and a model that tells people what they want to hear (sycophancy) can reinforce false beliefs."
+  covers: [ai-companions-en-mentale-gezondheid#0, ai-companions-en-mentale-gezondheid#1]
+  requires: [soc-cultural-homogenization, hai-anthropomorphism]
+  introduces: [c:ai-companion, c:sycophancy, c:emotional-dependence]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-mental-health-apps
+  title: "Chatbots in mental health care"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Chatbots for mental health range from apps with fixed exercises to generative therapists; a first randomized trial of a generative therapy bot found that symptoms dropped (Therabot, 2025), but general chatbots used as therapists can miss a crisis or make things worse, so safety and referral to people matter."
+  covers: [ai-companions-en-mentale-gezondheid#2]
+  requires: [soc-ai-companions, stats-describe]
+  introduces: [c:digital-mental-health]
+  mentions: [c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-protecting-minors
+  title: "Protecting minors: lawsuits, age checks and companion laws"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Lawsuits against Character.AI and OpenAI on behalf of teenagers pushed companies and lawmakers: California's SB 243 (2025) sets rules for companion chatbots, and platforms add age checks, which estimate age with errors both ways."
+  covers: [ai-companions-en-mentale-gezondheid#3, ai-companions-en-mentale-gezondheid#4]
+  requires: [soc-mental-health-apps, ml-confusion-matrix]
+  introduces: [c:age-assurance]
+  mentions: [c:chatbot]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-digital-divide
+  title: "Who is left out? Accessibility and the digital divide"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "AI can open doors for people with a disability and for speakers of small languages, or leave them further behind: about a third of the world did not use the internet in 2024, and language models serve a few languages far better than the thousands of others."
+  covers: [toegankelijkheid-digitale-kloof-en-datawerk#0, toegankelijkheid-digitale-kloof-en-datawerk#1]
+  requires: [soc-protecting-minors, hai-accessibility]
+  introduces: [c:digital-divide, c:language-gap]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-ghost-work
+  title: "Ghost work: the people behind the data"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Behind AI are people who label data, rate answers and moderate content, often through microtask platforms in low-wage countries, paid per task and exposed to disturbing material: ghost work (Gray and Suri, 2019)."
+  covers: [toegankelijkheid-digitale-kloof-en-datawerk#2]
+  requires: [soc-digital-divide]
+  introduces: [c:ghost-work, c:microwork]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-autonomous-weapons
+  title: "Autonomous weapons and meaningful human control"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Weapons that select and attack targets without a person deciding each time raise the question of meaningful human control; drones in Ukraine already fly the last stretch alone, states discuss limits in the UN's group on such weapons without a treaty, and US policy (Directive 3000.09) requires appropriate human judgment."
+  covers: [militaire-ai-en-surveillance#0, militaire-ai-en-surveillance#4]
+  requires: [soc-ghost-work, hai-in-the-loop]
+  introduces: [c:lethal-autonomous-weapon, c:meaningful-human-control]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-targeting-and-law
+  title: "AI in targeting and the laws of war"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Armies use AI to find and suggest targets in sensor data (Project Maven, and systems reported in Gaza such as Lavender and Gospel); the laws of war require distinguishing fighters from civilians, proportionality and precautions, and a review of every new weapon, which a model with false positives makes hard to meet."
+  covers: [militaire-ai-en-surveillance#3, militaire-ai-en-surveillance#5]
+  requires: [soc-autonomous-weapons, prob-bayes]
+  introduces: [c:automatic-target-recognition, c:international-humanitarian-law]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-surveillance
+  title: "Surveillance and face recognition"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Face recognition in public spaces can find a wanted person among thousands, but also follow everyone: the UK Court of Appeal found South Wales Police's use unlawful (Bridges, 2020), systems built for one purpose get used for more (function creep), and people who feel watched speak and gather less (a chilling effect)."
+  covers: [militaire-ai-en-surveillance#1]
+  requires: [soc-targeting-and-law, law-ai-act-biometrics]
+  introduces: [c:function-creep, c:chilling-effect]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-predictive-policing
+  title: "Predictive policing"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Predictive policing forecasts where crime will happen or who is at risk; a forecast can only be checked against recorded crime, which depends on where police already look, and many cities stopped such systems after audits found little effect or unequal effects."
+  covers: [militaire-ai-en-surveillance#2]
+  requires: [soc-surveillance]
+  introduces: [c:predictive-policing, c:predictive-accuracy-index]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-digital-welfare-state
+  title: "The digital welfare state"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Decisions about benefits, taxes and permits moved from an official at a desk (street-level bureaucracy) to systems (system-level bureaucracy), so discretion moved to the people who design the rules; the UN rapporteur Alston warned in 2019 of a digital welfare state that watches the poor."
+  covers: [publieke-sector-vertrouwen-en-lange-termijn#0]
+  requires: [soc-predictive-policing, rai-case-toeslagen-syri]
+  introduces: [c:street-level-bureaucracy, c:digital-welfare-state]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-trust-and-hype
+  title: "Trust, hype and public understanding"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Surveys show people use AI more than they trust it, with large differences between countries and groups; hype and fear both distort what people expect, and public AI literacy helps people judge claims for themselves."
+  covers: [publieke-sector-vertrouwen-en-lange-termijn#1]
+  requires: [soc-digital-welfare-state, data-groupby]
+  introduces: [c:public-trust-in-ai]
+  data: []
+  ladder: [python]
+  needs: any
+- id: soc-public-participation
+  title: "Deciding together: citizens' assemblies, Polis and the Habermas machine"
+  level: basis
+  domein: mens
+  module: maatschappij
+  idea: "Citizens can help decide AI policy through assemblies, consultations and online tools such as Polis, used in Taiwan's vTaiwan, which finds statements that people from different groups agree on; an AI that drafts common statements (the 'Habermas machine', 2024) helped groups find common ground in experiments."
+  covers: [publieke-sector-vertrouwen-en-lange-termijn#2]
+  requires: [soc-trust-and-hype]
+  introduces: [c:citizens-assembly, c:polis, c:habermas-machine]
+  mentions: [c:experiment]
+  data: []
+  ladder: [python]
+  needs: any

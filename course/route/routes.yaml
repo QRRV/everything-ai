@@ -197,6 +197,7 @@ routes:
   - lm-bigram-neural
   # ---------- basis: fundament/proeven ----------
   - sys-how-fast
+  - soc-people-and-machines
   # ---------- basis: taal/tekst-verwerken ----------
   - {id: lm-naive-bayes, extra: true}
   # ---------- basis: fundament/onderzoek-basis ----------
@@ -1195,6 +1196,252 @@ routes:
   - {id: sys-flash-attention, extra: true}
   - {id: sys-torch-compile, extra: true}
   - {id: sys-gradient-checkpointing, extra: true}
+- id: mens
+  domein: mens
+  title: "People and society: the basics"
+  title_nl: "Mens en maatschappij: de basis"
+  short: "People and society"
+  short_nl: "Mens en maatschappij"
+  # The basics: docs/onderzoek/reports/Voorstel domein Mens en maatschappij.md (besluit 1.18, advice 6). Its taster is in
+  # the kern (soc-people-and-machines). The lessons of other domains it borrows (the short history of AI and your own
+  # assistant from the extra steps of the kern, ethics, oversight, privacy and the Dutch cases from verantwoord, and the
+  # life cycle, model cards, the cloud and data centers from systemen) come where they are first needed.
+  milestones:
+    - after: soc-public-participation
+      en: "Basics done: you followed AI from the first thinking machines to today's debates about minds and AGI, compared how people and machines think, tested an AI application with people and classified it under the AI Act, and weighed what AI does to work, information, power and the planet."
+      nl: "Basis af: je hebt AI gevolgd van de eerste denkmachines tot de debatten van nu over bewustzijn en AGI, vergeleken hoe mensen en machines denken, een AI-toepassing getest met mensen en ingedeeld volgens de AI Act, en gewogen wat AI doet met werk, informatie, macht en de planeet."
+  steps:
+  # ---------- basis: fundament/start ----------
+  - start-short-history
+  # ---------- basis: mens/geschiedenis-filosofie ----------
+  - hist-before-computers
+  - hist-cybernetics
+  - hist-golden-years
+  - hist-expert-systems
+  - hist-connectionist-revival
+  - hist-statistical-turn
+  - hist-hype-cycles
+  - hist-writing-history
+  - hist-lowlands-ideas
+  - hist-lowlands-institutions
+  - hist-artificial-beings
+  - hist-fiction-and-policy
+  - phil-tribes
+  - phil-defining-ai-systems
+  - phil-imitation-game
+  - phil-chinese-room
+  - phil-turing-test-variants
+  - phil-turing-test-llms
+  - phil-lovelace-objection
+  - phil-symbol-grounding
+  - phil-frame-problem
+  - phil-dreyfus-and-embodiment
+  - phil-brooks
+  - phil-do-llms-understand
+  - phil-mind-positions
+  - phil-hard-problem
+  - phil-intentional-stance
+  - phil-physical-symbol-systems
+  - phil-what-is-agi
+  - phil-levels-of-agi
+  - phil-measuring-intelligence
+  - phil-intelligence-explosion
+  - phil-transhumanism
+  # ---------- basis: mens/cognitie ----------
+  - cog-cognitive-science
+  - cog-marr-levels
+  - cog-experiments
+  - cog-heuristics-biases
+  - cog-two-systems
+  - cog-wason
+  - cog-prospect-theory
+  - cog-fast-frugal
+  - cog-memory-systems
+  - cog-forgetting-curve
+  - cog-concepts-categories
+  - cog-child-development
+  - cog-reading-predictions
+  - cog-language-in-the-brain
+  - cog-language-debates
+  - cog-senses
+  - cog-vision
+  - cog-gestalt
+  - cog-attention-limits
+  - cog-human-and-machine-attention
+  - cog-theory-of-mind
+  - cog-4e-cognition
+  - cog-architectures
+  # ---------- basis: mens/brein ----------
+  - neuro-neurons
+  - neuro-first-neurons
+  - neuro-inspired-ai
+  - neuro-bci
+  # ---------- basis: verantwoord/privacy ----------
+  - rai-what-is-privacy
+  # ---------- basis: mens/brein ----------
+  - neuro-neuroethics
+  # ---------- basis: mens/interactie ----------
+  - hai-human-ai-teams
+  - hai-shared-control
+  - hai-wisdom-of-crowds
+  - hai-trust
+  # ---------- basis: verantwoord/ethiek ----------
+  - rai-two-kinds-of-harm
+  - rai-accountability
+  - rai-human-oversight
+  # ---------- basis: mens/interactie ----------
+  - hai-automation-bias
+  - hai-algorithm-aversion
+  - hai-deskilling
+  - hai-technology-acceptance
+  - hai-mental-models
+  - hai-levels-of-automation
+  - hai-ironies-of-automation
+  - hai-in-the-loop
+  - hai-mixed-initiative
+  - hai-design-guidelines
+  - hai-showing-uncertainty
+  - hai-interaction-styles
+  - hai-genai-patterns
+  - hai-conversation-design
+  - hai-user-centred-design
+  - hai-accessibility
+  - hai-anthropomorphism
+  - hai-emotion-theories
+  - hai-emotion-recognition
+  - hai-machine-creativity
+  # ---------- basis: klassiek-ml/praktijk ----------
+  - data-labels
+  - data-annotation
+  # ---------- basis: mens/interactie ----------
+  - hai-human-evaluation
+  - hai-project-user-test
+  # ---------- basis: verantwoord/ethiek ----------
+  - rai-ethical-theories
+  - rai-principles
+  # ---------- basis: mens/recht ----------
+  - law-hard-and-soft-law
+  - law-risk-based-regulation
+  - law-ce-marking
+  - law-pacing-problem
+  - law-brussels-effect
+  - law-code-is-law
+  - law-regulation-theory
+  - law-ai-act-origins
+  - law-ai-act-scope
+  - law-ai-act-roles
+  - law-ai-act-high-risk
+  - law-ai-act-transparency
+  - law-ai-act-biometrics
+  - law-ai-act-enforcement
+  # ---------- basis: verantwoord/privacy ----------
+  - rai-gdpr
+  # ---------- basis: mens/recht ----------
+  - law-gdpr-and-ai
+  - law-liability
+  - law-copyright-lawsuits
+  - law-fair-use
+  - law-tdm-exceptions
+  - law-ai-output-copyright
+  - law-voice-and-likeness
+  - law-model-licenses
+  - law-eu-digital-rulebook
+  - law-human-rights-frameworks
+  # ---------- basis: verantwoord/ethiek ----------
+  - rai-dark-patterns
+  # ---------- basis: mens/recht ----------
+  - law-consumer-law
+  # ---------- basis: verantwoord/ethiek ----------
+  - rai-automated-decisions
+  - rai-case-toeslagen-syri
+  - rai-case-dutch-algorithms
+  # ---------- basis: mens/recht ----------
+  - law-algorithm-register
+  - law-dutch-policy
+  - law-dutch-supervision
+  - law-dutch-government-algorithms
+  - law-three-models
+  - law-united-states
+  - law-other-countries
+  - law-project-ai-act
+  # ---------- basis: mens/governance ----------
+  - gov-risk-management
+  - gov-ai-summits
+  - gov-multilateral
+  # ---------- basis: systemen/hardware ----------
+  - sys-why-training-costs-millions
+  # ---------- basis: mens/governance ----------
+  - gov-chips-as-leverage
+  - gov-export-controls
+  # ---------- basis: systemen/productie ----------
+  - sys-what-is-an-ml-system
+  - sys-lifecycle
+  # ---------- basis: mens/governance ----------
+  - gov-ai-in-organizations
+  - gov-diverse-teams
+  - gov-data-practices
+  - gov-safety-culture
+  - gov-procurement
+  - gov-corporate-governance
+  - gov-impact-assessments
+  # ---------- basis: systemen/productie ----------
+  - sys-model-card
+  # ---------- basis: mens/governance ----------
+  - gov-transparency-artifacts
+  - gov-incidents
+  - gov-responsible-release
+  - gov-ai-literacy-duty
+  - gov-literacy-programme
+  # ---------- basis: mens/maatschappij ----------
+  - soc-tasks-not-jobs
+  - soc-general-purpose-technology
+  - soc-exposure-and-starters
+  - soc-productivity-studies
+  - soc-algorithmic-management
+  - soc-macroeconomics
+  - soc-skills
+  # ---------- basis: fundament/start ----------
+  - start-your-own-assistant
+  # ---------- basis: mens/maatschappij ----------
+  - soc-ai-tutors
+  - soc-assessment-and-detectors
+  - soc-ai-literacy-at-school
+  - soc-information-disorder
+  - soc-deepfakes
+  - soc-influence-operations
+  - soc-countermeasures
+  - soc-filter-bubbles
+  - soc-concentration
+  - soc-open-vs-closed
+  - soc-ai-bubble
+  - soc-competition
+  - soc-sharing-the-gains
+  - soc-ai-race
+  # ---------- basis: systemen/productie ----------
+  - sys-cloud
+  # ---------- basis: mens/maatschappij ----------
+  - soc-digital-sovereignty
+  # ---------- basis: systemen/hardware ----------
+  - sys-data-centers
+  # ---------- basis: mens/maatschappij ----------
+  - soc-energy-water-minerals
+  - soc-who-bears-the-cost
+  - soc-creative-tool
+  - soc-makers-rights
+  - soc-cultural-homogenization
+  - soc-ai-companions
+  - soc-mental-health-apps
+  - soc-protecting-minors
+  - soc-digital-divide
+  - soc-ghost-work
+  - soc-autonomous-weapons
+  - soc-targeting-and-law
+  - soc-surveillance
+  - soc-predictive-policing
+  - soc-digital-welfare-state
+  - soc-trust-and-hype
+  - soc-public-participation
+
 goals:
 - {id: doel-attention, goal: attn-multi-head, title_nl: "Ik wil attention snappen"}
 - {id: doel-eigen-gpt, goal: gpt-generate, title_nl: "Ik wil zo snel mogelijk mijn eigen GPT"}

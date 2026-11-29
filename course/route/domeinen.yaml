@@ -252,10 +252,9 @@ fundament:
     - {titel: "Waarnemen, denken, doen: een gesimuleerde robot die een lijn volgt", proef: robotica}
     - {titel: "Samenwerken of verraden: een toernooi van strategieën in het prisoner's dilemma", proef: multi-agent}
     - {titel: "AI in een vakgebied: een echte vraag uit de wetenschap met open data", proef: toepassingen}
-    - {titel: "Mens en machine: waar mensen goed in zijn en machines niet (Moravec), en wat de AI Act verbiedt", proef: mens}
     - {titel: "Waarom kan een netwerk alles leren? De universele benaderingsstelling, en een netwerk dat zelfs willekeurige labels uit zijn hoofd leert", proef: dl-verdieping}
     - {titel: "Kies je domein: de kaart van alle domeinen, hun projecten en hoe ze samenhangen", proef: null}
-    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proefles van systemen staat in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast). Zeven komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
+    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proeflessen van systemen en mens staan in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast), en mens en machine (wat moeilijk is voor wie, en wat de AI Act verbiedt, soc-people-and-machines). Zes komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
 
   # ---------------- gedeelde modules: binnengehaald door de domeinen die ze nodig hebben ----------------
   - id: data-bronnen
@@ -1050,7 +1049,7 @@ domeinen:
   titel_en: "People and society"
   kaart: [D1, D9, D22, D26]
   doel: "AI en mensen: geschiedenis en filosofie, hoe mensen denken en wat het brein ons leert, mens-AI-interactie, en recht, governance en maatschappij. Weinig code."
-  proef: nieuw
+  proef: [soc-people-and-machines]
   gebruikt: {basis: [], gevorderd: [wiskunde, signalen-en-meetkunde], expert: []}
   project:
     id: society
