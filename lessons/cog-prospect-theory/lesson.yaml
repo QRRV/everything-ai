@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-prospect-theory
+minutes: 25
+title:
+  en: "Losses weigh more: prospect theory"
+  nl: "Kwijtraken weegt zwaarder: prospect theory"
+goal:
+  en: "value gains and losses the way prospect theory does, explain why people turn down a bet with an expected value of 0 and hold on to what they own, and compute how hyperbolic discounting makes a choice turn around."
+  nl: "winst en kwijtraken waarderen zoals prospect theory dat doet, uitleggen waarom mensen een weddenschap met verwachtingswaarde 0 weigeren en aan bezit vasthouden, en uitrekenen hoe hyperbolic discounting een keuze laat omslaan."
+summary:
+  - en: "People judge an outcome as a gain or a loss from a reference point, and losses weigh about twice as much: the median loss aversion was 2.25 (Tversky and Kahneman, 1992). So most people turn down an even bet of winning or losing 100, although its expected value is 0."
+    nl: "Mensen beoordelen een uitkomst als erop vooruitgaan of erop achteruitgaan ten opzichte van een referentiepunt, en kwijtraken weegt ongeveer twee keer zo zwaar: de mediaan van de loss aversion was 2,25 (Tversky en Kahneman, 1992). Daardoor weigeren de meeste mensen een weddenschap met gelijke kans op 100 winnen of 100 kwijtraken, al is de verwachtingswaarde 0."
+  - en: "People also give extra weight to what is certain (Allais), avoid unknown odds (Ellsberg) and value what they own more: sellers of a mug asked 7.12 dollars, buyers offered 2.87 (Kahneman, Knetsch and Thaler, 1990)."
+    nl: "Mensen laten zekerheid ook zwaarder wegen (Allais), mijden onbekende kansen (Ellsberg) en vinden bezit meer waard: verkopers van een mok vroegen 7,12 dollar, kopers boden 2,87 (Kahneman, Knetsch en Thaler, 1990)."
+  - en: "Hyperbolic discounting, amount / (1 + k × delay), makes a reward lose value steeply over short delays: with k at 0.375, 100 today beats 110 tomorrow, while 110 in 31 days beats 100 in 30. Language models show loss aversion too (Jia and colleagues, 2024)."
+    nl: "Hyperbolic discounting, bedrag / (1 + k × wachttijd), laat de waarde van een beloning snel dalen over korte wachttijden: met k op 0,375 wint 100 vandaag van 110 morgen, terwijl 110 over 31 dagen wint van 100 over 30. Ook language models laten loss aversion zien (Jia en collega's, 2024)."
+can_now:
+  - en: "write the value function of prospect theory, with its extra weight for losses"
+    nl: "de value function van prospect theory schrijven, met de extra zwaarte van kwijtraken"
+    by: value
+  - en: "compute what a later reward is worth now, and from which day a choice turns around"
+    nl: "uitrekenen wat een latere beloning nu waard is, en vanaf welke dag een keuze omslaat"
+    by: present
+  - en: "recognize loss aversion in an everyday choice"
+    nl: "loss aversion herkennen in een alledaagse keuze"
+    by: keep
+further_reading:
+  - en: "[*Prospect Theory: An Analysis of Decision under Risk*](https://doi.org/10.2307/1914185), Daniel Kahneman and Amos Tversky, Econometrica (1979): the value function, the certainty effect and the questions about gains and losses"
+    nl: "[*Prospect Theory: An Analysis of Decision under Risk*](https://doi.org/10.2307/1914185), Daniel Kahneman en Amos Tversky, Econometrica (1979): de value function, het zekerheidseffect en de vragen over winst en kwijtraken (in het Engels)"
+  - en: "[*Advances in prospect theory: Cumulative representation of uncertainty*](https://doi.org/10.1007/BF00122574), Amos Tversky and Daniel Kahneman, Journal of Risk and Uncertainty (1992): the estimates 0.88 and 2.25"
+    nl: "[*Advances in prospect theory: Cumulative representation of uncertainty*](https://doi.org/10.1007/BF00122574), Amos Tversky en Daniel Kahneman, Journal of Risk and Uncertainty (1992): de schattingen 0,88 en 2,25 (in het Engels)"
+  - en: "[*Experimental Tests of the Endowment Effect and the Coase Theorem*](https://doi.org/10.1086/261737), Daniel Kahneman, Jack Knetsch and Richard Thaler, Journal of Political Economy (1990): the mugs and loss aversion"
+    nl: "[*Experimental Tests of the Endowment Effect and the Coase Theorem*](https://doi.org/10.1086/261737), Daniel Kahneman, Jack Knetsch en Richard Thaler, Journal of Political Economy (1990): de mokken en loss aversion (in het Engels)"
+  - en: "[*Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context*](https://arxiv.org/abs/2406.05972), Jingru Jia and colleagues (2024): risk and loss aversion measured in language models"
+    nl: "[*Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context*](https://arxiv.org/abs/2406.05972), Jingru Jia en collega's (2024): risicoaversie en loss aversion gemeten bij language models (in het Engels)"
