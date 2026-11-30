@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-lovelace-objection
+minutes: 25
+title:
+  en: "Can a machine make something new? The Lovelace objection"
+  nl: "Kan een machine iets nieuws maken? Het bezwaar van Lovelace"
+goal:
+  en: "read what Ada Lovelace wrote in 1843 about a machine that originates nothing and how Turing answered in 1950, measure how much of a text by the course's bigram model is new, and say whether new is enough to call a text creative."
+  nl: "lezen wat Ada Lovelace in 1843 schreef over een machine die niets bedenkt en hoe Turing in 1950 antwoordde, meten hoeveel van een tekst van het bigram-model van de course nieuw is, en zeggen of nieuw genoeg is om een tekst creatief te noemen."
+summary:
+  - en: "In 1843, Ada Lovelace added notes to a translated paper about Charles Babbage's Analytical Engine. In Note G, Lovelace wrote that the engine \"has no pretensions whatever to originate anything\": it can do whatever we know how to order it to perform. In 1950, Turing called this \"Lady Lovelace's Objection\" and answered that machines took Turing by surprise with great frequency, because nobody works out all the consequences of what they know."
+    nl: "In 1843 schreef Ada Lovelace aantekeningen bij een vertaald stuk over de Analytical Engine van Charles Babbage. In Note G schreef Lovelace dat de machine geen enkele aanspraak maakt op het bedenken van iets: de machine kan alles doen waarvan wij weten hoe we het moeten opdragen. In 1950 noemde Turing dit \"Lady Lovelace's Objection\" en antwoordde dat machines Turing heel vaak verrasten, omdat niemand alle gevolgen uitwerkt van wat bekend is."
+  - en: "The course's bigram model only draws pairs of characters that occur in the plays, so every pair it writes is old. Yet with seed 1843, every piece of 8 characters it writes is new, as are 9 of its 78 pieces of 3 characters, and 8 of its 15 words, such as Yorckeit, appear nowhere in the plays. Whether a text is new depends on the size of the pieces you look at."
+    nl: "Het bigram-model van de course trekt alleen paren tekens die in de toneelstukken voorkomen, dus is elk paar dat het model schrijft oud. Toch is met seed 1843 elk stukje van 8 tekens nieuw, net als 9 van de 78 stukjes van 3 tekens, en staan 8 van de 15 woorden, zoals Yorckeit, nergens in de toneelstukken. De grootte van de stukjes bepaalt of een tekst nieuw is."
+  - en: "Margaret Boden calls creative what is new, surprising and valuable, and tells P-creative, new to the one who comes up with it, apart from H-creative, new to everyone so far as we know. The model's new words are new to the plays but mean nothing: new alone is not creative."
+    nl: "Margaret Boden noemt iets creatief als het nieuw, verrassend en waardevol is, en onderscheidt P-creatief, nieuw voor wie het bedenkt, van H-creatief, voor zover bekend nieuw voor iedereen. De nieuwe woorden van het model zijn nieuw voor de toneelstukken, maar betekenen niets: nieuw alleen is nog niet creatief."
+can_now:
+  - en: "measure what share of the pieces of a text appear nowhere in a training text, for pieces of any length"
+    nl: "meten welk aandeel van de stukjes van een tekst nergens in een trainingstekst staat, bij stukjes van elke lengte"
+    by: new_share
+  - en: "pick the new words out of a list: the words that a set of known words does not contain"
+    nl: "uit een lijst de nieuwe woorden halen: de woorden die ontbreken in een verzameling bekende woorden"
+    by: new_words
+  - en: "say what Lovelace's objection claims, how Turing answered it, and why new alone is not creative"
+    nl: "zeggen wat het bezwaar van Lovelace beweert, hoe Turing erop antwoordde, en waarom nieuw alleen nog niet creatief is"
+    by: creative
+further_reading:
+  - en: "[*Sketch of the Analytical Engine*](https://psychclassics.yorku.ca/Lovelace/lovelace.htm), Luigi Menabrea, with the notes of Ada Lovelace (1843): Note A on music and Note G on originating anything"
+    nl: "[*Sketch of the Analytical Engine*](https://psychclassics.yorku.ca/Lovelace/lovelace.htm), Luigi Menabrea, met de aantekeningen van Ada Lovelace (1843): Note A over muziek en Note G over iets bedenken (in het Engels)"
+  - en: "[*Computing Machinery and Intelligence*](https://www.dcs.gla.ac.uk/~wpc/grcs/ComputingmachineryandInteligence.pdf), Alan Turing (1950): section 6 on Lady Lovelace's Objection, and the footnote on the word only"
+    nl: "[*Computing Machinery and Intelligence*](https://www.dcs.gla.ac.uk/~wpc/grcs/ComputingmachineryandInteligence.pdf), Alan Turing (1950): paragraaf 6 over Lady Lovelace's Objection, en de voetnoot over het woord only (in het Engels)"
+  - en: "[*Can computer models help us to understand human creativity?*](https://nationalhumanitiescenter.org/on-the-human/2010/05/can-computer-models-help-us-to-understand-human-creativity/), Margaret Boden (2010): new, surprising and valuable, P- and H-creativity, three ways to be creative"
+    nl: "[*Can computer models help us to understand human creativity?*](https://nationalhumanitiescenter.org/on-the-human/2010/05/can-computer-models-help-us-to-understand-human-creativity/), Margaret Boden (2010): nieuw, verrassend en waardevol, P- en H-creativiteit, drie manieren om creatief te zijn (in het Engels)"
