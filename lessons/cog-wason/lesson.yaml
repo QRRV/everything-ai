@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-wason
+minutes: 25
+title:
+  en: "Testing a rule: the Wason selection task"
+  nl: "Een regel testen: de selectietaak van Wason"
+goal:
+  en: "find the cards that can break a rule of the form 'if P, then Q', explain why most people choose others, and measure how much the content of a rule and what people believe change their answers."
+  nl: "vinden welke kaarten een regel van de vorm 'als P, dan Q' kunnen breken, uitleggen waarom de meeste mensen andere kiezen, en meten hoeveel de inhoud van een regel en wat mensen geloven de antwoorden veranderen."
+summary:
+  - en: "Only P together with not-Q breaks a rule 'if P, then Q'. In the Wason selection task, the vowel and the odd number must be turned, but most people choose the vowel and the even number."
+    nl: "Alleen P samen met niet-Q breekt een regel 'als P, dan Q'. Bij de selectietaak van Wason moeten de klinker en het oneven getal om, terwijl de meeste mensen de klinker en het even getal kiezen."
+  - en: "Familiar content helps: with a police officer checking a drinking age, 85.7% of 294 students chose right, against 11.6% with letters and numbers. Belief bias works the other way: invalid but believable conclusions were accepted by 67%, invalid unbelievable ones by 6%."
+    nl: "Bekende inhoud helpt: 85,7% van 294 studenten koos goed bij een politieagent die een leeftijd voor alcohol controleert, tegen 11,6% met letters en getallen. Belief bias werkt de andere kant op: ongeldige maar geloofwaardige conclusies nam 67% aan, ongeldige ongeloofwaardige 6%."
+  - en: "Mental model theory says people picture what makes a statement true and leave out what makes it false. Language models show the same content effects as people (Lampinen and colleagues, 2024)."
+    nl: "Volgens de theorie van mentale modellen stellen mensen zich voor wat een bewering waar maakt, en blijft weg wat de bewering onwaar maakt. Language models laten dezelfde effecten van inhoud zien als mensen (Lampinen en collega's, 2024)."
+can_now:
+  - en: "write the one test that breaks a rule 'if P, then Q', and say which cards are worth turning"
+    nl: "de ene test schrijven waarmee je een regel 'als P, dan Q' breekt, en zeggen welke kaarten het omdraaien waard zijn"
+    by: breaks
+  - en: "measure the effect of logic and the effect of belief on the conclusions people accept"
+    nl: "het effect van logica en het effect van geloof meten op de conclusies die mensen aannemen"
+    by: effects
+  - en: "use the same reasoning on a rule with everyday content"
+    nl: "dezelfde redenering gebruiken bij een regel met alledaagse inhoud"
+    by: skydive
+further_reading:
+  - en: "[*Reasoning about a rule*](https://doi.org/10.1080/14640746808400161), P. C. Wason, Quarterly Journal of Experimental Psychology (1968): the selection task and why people choose P and Q"
+    nl: "[*Reasoning about a rule*](https://doi.org/10.1080/14640746808400161), P. C. Wason, Quarterly Journal of Experimental Psychology (1968): de selectietaak en waarom mensen P en Q kiezen (in het Engels)"
+  - en: "[*On the conflict between logic and belief in syllogistic reasoning*](https://doi.org/10.3758/BF03196976), Jonathan Evans, Julie Barston and Paul Pollard, Memory & Cognition (1983): belief bias in syllogisms"
+    nl: "[*On the conflict between logic and belief in syllogistic reasoning*](https://doi.org/10.3758/BF03196976), Jonathan Evans, Julie Barston en Paul Pollard, Memory & Cognition (1983): belief bias bij syllogismen (in het Engels)"
+  - en: "[*Mental models and human reasoning*](https://doi.org/10.1073/pnas.1012933107), Philip Johnson-Laird, PNAS (2010): reasoning as imagining possibilities"
+    nl: "[*Mental models and human reasoning*](https://doi.org/10.1073/pnas.1012933107), Philip Johnson-Laird, PNAS (2010): redeneren als het voorstellen van mogelijkheden (in het Engels)"
+  - en: "[*Language models show human-like content effects on reasoning tasks*](https://arxiv.org/abs/2207.07051), Andrew Lampinen and colleagues (2024): the selection task and syllogisms put to language models"
+    nl: "[*Language models show human-like content effects on reasoning tasks*](https://arxiv.org/abs/2207.07051), Andrew Lampinen en collega's (2024): de selectietaak en syllogismen voorgelegd aan language models (in het Engels)"
