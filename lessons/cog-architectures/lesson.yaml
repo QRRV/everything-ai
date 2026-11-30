@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-architectures
+minutes: 25
+title:
+  en: "Architectures of the mind: unified theories and a society of agents"
+  nl: "Architecturen van de geest: verenigde theorieën en een samenleving van agents"
+goal:
+  en: "say what a cognitive architecture is and why Newell asked for one, follow how Soar and ACT-R run production rules on a working memory and what the Common Model of Cognition sums up, write when a rule fits and which rule may fire, and tell Minsky's society of mind from a unified theory."
+  nl: "zeggen wat een cognitieve architectuur is en waarom Newell erom vroeg, volgen hoe Soar en ACT-R production rules op een werkgeheugen laten werken en wat het Common Model of Cognition samenvat, schrijven wanneer een regel past en welke regel mag vuren, en de society of mind van Minsky onderscheiden van een verenigde theorie."
+summary:
+  - en: "In 1973, Allen Newell warned that psychology plays twenty questions with nature and never gets real answers, and asked for complete models. In 1990, Newell's book Unified Theories of Cognition asked for one theory of the whole mind, built as a program: a cognitive architecture such as Soar."
+    nl: "In 1973 waarschuwde Allen Newell dat de psychologie twintig vragen speelt met de natuur en nooit echte antwoorden krijgt, en vroeg om volledige modellen. In 1990 vroeg het boek Unified Theories of Cognition van Newell om één theorie van de hele geest, gebouwd als programma: een cognitieve architectuur zoals Soar."
+  - en: "Soar and ACT-R run production rules on a working memory: a rule fits when all its conditions are there, and a rule that fires changes working memory. ACT-R fires one rule at a time; in Soar, all matching rules fire, but only one operator is selected at each step. The Common Model of Cognition (2017, at first called A Standard Model of the Mind) sums up what ACT-R, Sigma and Soar share."
+    nl: "Soar en ACT-R laten production rules werken op een werkgeheugen: een regel past als alle voorwaarden er staan, en een regel die vuurt verandert het werkgeheugen. ACT-R laat één regel tegelijk vuren; in Soar vuren alle passende regels, maar per stap wordt er één operator gekozen. Het Common Model of Cognition (2017, eerst A Standard Model of the Mind genoemd) vat samen wat ACT-R, Sigma en Soar delen."
+  - en: "In The Society of Mind (1986), Marvin Minsky sees a mind as a vast society of simple processes called agents, none of them intelligent on its own: the power of intelligence comes from diversity, not from one perfect principle."
+    nl: "In The Society of Mind (1986) ziet Marvin Minsky een geest als een enorme samenleving van eenvoudige processen, agents genoemd, geen enkele op zichzelf intelligent: de kracht van intelligentie komt uit verscheidenheid, niet uit één perfect principe."
+can_now:
+  - en: "write when a production rule fits what is in working memory"
+    nl: "schrijven wanneer een production rule past bij wat er in het werkgeheugen staat"
+    by: fits
+  - en: "choose which of the rules that fit may fire, by their scores"
+    nl: "kiezen welke van de passende regels mag vuren, op de scores"
+    by: choose
+  - en: "tell Minsky's society of mind from a unified theory of cognition"
+    nl: "de society of mind van Minsky onderscheiden van een verenigde theorie van de cognitie"
+    by: which
+further_reading:
+  - en: "[*You can't play 20 questions with nature and win*](https://www.coli.uni-saarland.de/~crocker/documents/Newell-1973.pdf), Allen Newell (1973), PDF: why small experiments, one at a time, do not add up to a theory"
+    nl: "[*You can't play 20 questions with nature and win*](https://www.coli.uni-saarland.de/~crocker/documents/Newell-1973.pdf), Allen Newell (1973), pdf: waarom kleine experimenten, één voor één, samen nog geen theorie vormen (in het Engels)"
+  - en: "[*Introduction to the Soar Cognitive Architecture*](https://arxiv.org/abs/2205.03854), John Laird, arXiv (2022): working memory, rules, operators and impasses in Soar"
+    nl: "[*Introduction to the Soar Cognitive Architecture*](https://arxiv.org/abs/2205.03854), John Laird, arXiv (2022): werkgeheugen, regels, operators en impasses in Soar (in het Engels)"
+  - en: "[*Soar (cognitive architecture)*](https://en.wikipedia.org/wiki/Soar_%28cognitive_architecture%29) and [*ACT-R*](https://en.wikipedia.org/wiki/ACT-R), English Wikipedia: the two architectures, their rules and how each chooses"
+    nl: "[*Soar (cognitive architecture)*](https://en.wikipedia.org/wiki/Soar_%28cognitive_architecture%29) en [*ACT-R*](https://en.wikipedia.org/wiki/ACT-R), Engelstalige Wikipedia: de twee architecturen, de regels en hoe elk kiest (in het Engels)"
+  - en: "[*Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind), English Wikipedia: Minsky's book and the theory of many simple agents"
+    nl: "[*Society of Mind*](https://en.wikipedia.org/wiki/Society_of_Mind), Engelstalige Wikipedia: het boek van Minsky en de theorie van veel eenvoudige agents (in het Engels)"
