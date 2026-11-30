@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-intelligence-explosion
+minutes: 25
+title:
+  en: "An intelligence explosion? Self-improvement, takeoff and the singularity"
+  nl: "Een intelligentie-explosie? Zelfverbetering, takeoff en de singulariteit"
+goal:
+  en: "explain I. J. Good's argument for an intelligence explosion and what the technological singularity means, describe Bostrom's kinds of superintelligence and takeoff speeds, simulate self-improvement with a while loop for shrinking, constant and growing returns, and turn a steady doubling into months with log2."
+  nl: "het argument van I.J. Good voor een intelligentie-explosie uitleggen en zeggen wat de technologische singulariteit betekent, de soorten superintelligentie en de snelheden van takeoff van Bostrom beschrijven, zelfverbetering simuleren met een while-loop voor afnemende, gelijke en stijgende meeropbrengst, en een gelijkmatige verdubbeling met log2 omrekenen in maanden."
+summary:
+  - en: "In 1965, I. J. Good argued that a machine that surpasses people at every intellectual activity could design even better machines, and called the result an intelligence explosion. Vernor Vinge (1993) called the point after which our models stop working a singularity and expected it between 2005 and 2030; Ray Kurzweil set it at 2045."
+    nl: "In 1965 betoogde I.J. Good dat een machine die mensen in elke intellectuele bezigheid overtreft, nog betere machines kan ontwerpen, en Good noemde de uitkomst een intelligentie-explosie. Vernor Vinge (1993) noemde het punt waarna onze modellen niet meer werken een singulariteit en verwachtte het tussen 2005 en 2030; Ray Kurzweil zette het op 2045."
+  - en: "Nick Bostrom (2014) describes speed, collective and quality superintelligence, and a takeoff from human level to superintelligence that is slow (decades or centuries), moderate (months or years) or fast (minutes to days). Whether it is fast depends on the returns: if each improvement makes the next one bigger, growth explodes; if each makes the next one smaller, as Chalmers and Walsh think possible, the level creeps up or stops at a ceiling."
+    nl: "Nick Bostrom (2014) beschrijft snelheids-, collectieve en kwaliteitssuperintelligentie, en een takeoff van menselijk niveau naar superintelligentie: langzaam (decennia of eeuwen), gematigd (maanden of jaren) of snel (minuten tot dagen). De snelheid hangt af van de meeropbrengst: maakt elke verbetering de volgende groter, dan explodeert de groei; maakt elke verbetering de volgende kleiner, zoals Chalmers en Walsh mogelijk achten, dan kruipt het niveau omhoog of stopt het bij een plafond."
+  - en: "Nobody knows the returns of real AI research. What can be measured, such as METR's time horizon, doubled about every seven months from 2019 and faster since 2024: a steady doubling is fast, but it is not an explosion, and a trend is not a law."
+    nl: "Niemand kent de meeropbrengst van echt AI-onderzoek. Wat wel te meten valt, zoals de time horizon van METR, verdubbelde vanaf 2019 ongeveer elke zeven maanden en sinds 2024 sneller: een gelijkmatige verdubbeling gaat snel, maar is geen explosie, en een trend is geen wet."
+can_now:
+  - en: "simulate a system that improves itself with a while loop, and count the steps to a limit for shrinking, constant and growing returns"
+    nl: "een systeem dat zichzelf verbetert simuleren met een while-loop, en de stappen tot een grens tellen bij afnemende, gelijke en stijgende meeropbrengst"
+    by: takeoff
+  - en: "turn a steady doubling time into the months to a goal with log2"
+    nl: "een gelijkmatige verdubbelingstijd met log2 omrekenen in de maanden tot een doel"
+    by: months
+  - en: "say why experts who agree that AI will help improve AI can still expect a takeoff of years or of days"
+    nl: "zeggen waarom experts die het erover eens zijn dat AI helpt om AI te verbeteren, toch een takeoff van jaren of van dagen kunnen verwachten"
+    by: returns
+further_reading:
+  - en: "[*The Coming Technological Singularity: How to Survive in the Post-Human Era*](https://edoras.sdsu.edu/~vinge/misc/singularity.html), Vernor Vinge (1993): the talk that made the singularity known, with Good's argument and Ulam's memory of von Neumann"
+    nl: "[*The Coming Technological Singularity: How to Survive in the Post-Human Era*](https://edoras.sdsu.edu/~vinge/misc/singularity.html), Vernor Vinge (1993): de voordracht die de singulariteit bekend maakte, met het argument van Good en de herinnering van Ulam aan von Neumann (in het Engels)"
+  - en: "[*The Singularity: A Philosophical Analysis*](https://consc.net/papers/singularity.pdf), David Chalmers (2010): the argument in steps, and what could stop it, such as diminishing returns"
+    nl: "[*The Singularity: A Philosophical Analysis*](https://consc.net/papers/singularity.pdf), David Chalmers (2010): het argument in stappen, en wat het zou kunnen tegenhouden, zoals afnemende meeropbrengst (in het Engels)"
+  - en: "[*The Singularity May Never Be Near*](https://arxiv.org/abs/1602.06462), Toby Walsh (2016): six arguments against a runaway growth of intelligence"
+    nl: "[*The Singularity May Never Be Near*](https://arxiv.org/abs/1602.06462), Toby Walsh (2016): zes argumenten tegen een ontsporende groei van intelligentie (in het Engels)"
+  - en: "[*Measuring AI Ability to Complete Long Tasks*](https://arxiv.org/abs/2503.14499), METR (2025): the time horizon of AI systems, and how fast it doubles"
+    nl: "[*Measuring AI Ability to Complete Long Tasks*](https://arxiv.org/abs/2503.14499), METR (2025): de time horizon van AI-systemen, en hoe snel de time horizon verdubbelt (in het Engels)"
