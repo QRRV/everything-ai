@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-vision
+minutes: 25
+title:
+  en: "From eye to object: how vision works"
+  nl: "Van oog tot object: hoe zien werkt"
+goal:
+  en: "follow light from the retina by way of the thalamus to the visual cortex, explain what a simple cell responds to, build a model of one as a filter of 3 by 3 and slide it over an image, and tell the ventral stream from the dorsal stream."
+  nl: "licht volgen van het netvlies via de thalamus naar de visuele schors, uitleggen waarop een eenvoudige cel reageert, er een model van bouwen als filter van 3 bij 3 en dat model over een afbeelding schuiven, en de ventrale stroom van de dorsale stroom onderscheiden."
+summary:
+  - en: "Light falls on the retina; signals go by way of the thalamus to the primary visual cortex, V1, at the back of the head. Hubel and Wiesel found that most cells there respond to an edge at one angle, in one small part of what the eye sees: simple cells."
+    nl: "Licht valt op het netvlies; signalen gaan via de thalamus naar de primaire visuele schors, V1, achter in het hoofd. Hubel en Wiesel vonden dat de meeste cellen daar reageren op een rand onder één hoek, in één klein deel van wat het oog ziet: eenvoudige cellen."
+  - en: "A model of a simple cell is a filter of 3 by 3: each pixel times the filter's number at the same place, added up. Slid over an image, it gives a map that is large along the edges at the cell's angle, as the first layer of a convolutional network does."
+    nl: "Een model van een eenvoudige cel is een filter van 3 bij 3: elke pixel keer het getal van het filter op dezelfde plek, bij elkaar opgeteld. Over een afbeelding geschoven geeft het filter een kaart die groot is langs de randen onder de hoek van de cel, zoals de eerste layer van een convolutional network doet."
+  - en: "From V1, the ventral stream goes to the temporal lobe, for what an object is, and the dorsal stream to the parietal lobe, for where it is and how to act on it (Ungerleider and Mishkin 1982, Milner and Goodale 1992), as a rough map rather than a strict split."
+    nl: "Vanuit V1 gaat de ventrale stroom naar de slaapkwab, voor wat een object is, en de dorsale stroom naar de wandbeenkwab, voor waar het object is en hoe je ermee omgaat (Ungerleider en Mishkin 1982, Milner en Goodale 1992), als ruwe kaart en niet als strikte scheiding."
+can_now:
+  - en: "compute the response of a model cell to a patch of an image"
+    nl: "de reactie van een modelcel op een stukje van een afbeelding berekenen"
+    by: respond
+  - en: "slide a model cell over an image, and read where it responds"
+    nl: "een modelcel over een afbeelding schuiven, en aflezen waar de cel reageert"
+    by: scan
+  - en: "tell which stream fails when someone can no longer recognize objects"
+    nl: "zeggen welke stroom uitvalt als iemand geen objecten meer herkent"
+    by: streams
+further_reading:
+  - en: "[*Simple cell*](https://en.wikipedia.org/wiki/Simple_cell), English Wikipedia: the cells of Hubel and Wiesel, and how they respond to oriented edges"
+    nl: "[*Simple cell*](https://en.wikipedia.org/wiki/Simple_cell), Engelstalige Wikipedia: de cellen van Hubel en Wiesel, en hoe de cellen op randen met een oriëntatie reageren (in het Engels)"
+  - en: "[*Two-streams hypothesis*](https://en.wikipedia.org/wiki/Two-streams_hypothesis), English Wikipedia: the ventral and the dorsal stream, where the idea comes from, and its criticism"
+    nl: "[*Two-streams hypothesis*](https://en.wikipedia.org/wiki/Two-streams_hypothesis), Engelstalige Wikipedia: de ventrale en de dorsale stroom, waar het idee vandaan komt, en de kritiek (in het Engels)"
+  - en: "[*Neocognitron*](https://en.wikipedia.org/wiki/Neocognitron), English Wikipedia: the network of Fukushima, inspired by Hubel and Wiesel, that led to convolutional networks"
+    nl: "[*Neocognitron*](https://en.wikipedia.org/wiki/Neocognitron), Engelstalige Wikipedia: het netwerk van Fukushima, geïnspireerd op Hubel en Wiesel, dat leidde tot convolutional networks (in het Engels)"
