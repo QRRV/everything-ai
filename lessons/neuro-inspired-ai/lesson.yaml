@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: neuro-inspired-ai
+minutes: 25
+title:
+  en: "What AI took from the brain"
+  nl: "Wat AI van het brein leende"
+goal:
+  en: "name four ideas AI took from the brain, build a memory that keeps the newest experiences, write a learning step and see how replay keeps older experiences from being forgotten, and say how networks now serve as models of the brain."
+  nl: "vier ideeën uit het brein noemen waar AI op voortbouwt, een geheugen bouwen dat de nieuwste ervaringen houdt, een leerstap schrijven en zien hoe replay voorkomt dat oudere ervaringen vergeten raken, en zeggen hoe netwerken nu als model van het brein dienen."
+summary:
+  - en: "Many ideas in AI came from the brain: the neuron became the unit of a network, the simple cells of the visual cortex inspired the neocognitron (Fukushima, 1980) and with it convolutional networks, and attention became a part of networks too. A review by Hassabis and others (2017) names two benefits: inspiration for new methods, and validation of existing ones."
+    nl: "Veel ideeën in AI kwamen uit het brein: het neuron werd de eenheid van een netwerk, de eenvoudige cellen van de visuele schors inspireerden het neocognitron (Fukushima, 1980) en daarmee convolutional networks, en ook aandacht werd een onderdeel van netwerken. Een overzicht van Hassabis en anderen (2017) noemt twee voordelen: inspiratie voor nieuwe methoden, en bevestiging van bestaande."
+  - en: "During sleep, the hippocampus replays the day: cells that fired together at one spot fire together again (Wilson and McNaughton, 1994). Experience replay (Lin, 1992) does something similar in a computer: it stores past experiences and learns from experiences drawn at random. DQN (2015) used a memory of a million frames, \"a very primitive hippocampus\", to learn 49 Atari games."
+    nl: "Tijdens de slaap speelt de hippocampus de dag opnieuw af: cellen die samen vuurden op één plek, vuren opnieuw samen (Wilson en McNaughton, 1994). Experience replay (Lin, 1992) doet iets vergelijkbaars in een computer: eerdere ervaringen bewaren en leren van willekeurig gekozen ervaringen. DQN (2015) gebruikte een geheugen van een miljoen frames, volgens Hassabis en anderen een heel primitieve hippocampus, om 49 Atari-spellen te leren."
+  - en: "A learner that learns only from its newest experiences forgets the older ones when they come in streaks; replay mixes them back in. And the borrowing goes both ways: a network trained to recognize objects predicts how cells in the visual cortex of monkeys respond (Yamins and others, 2014)."
+    nl: "Alleen leren van de nieuwste ervaringen maakt dat oudere ervaringen vergeten raken, als de ervaringen in reeksen komen; replay mengt de oudere er weer tussen. En het lenen gaat twee kanten op: Yamins en anderen (2014) trainden een netwerk om objecten te herkennen, en de bovenste layer voorspelde hoe cellen in de visuele schors van apen reageren."
+can_now:
+  - en: "build a memory that keeps the newest experiences, at most a given number"
+    nl: "een geheugen bouwen dat de nieuwste ervaringen houdt, hoogstens een gegeven aantal"
+    by: remember
+  - en: "write a learning step and compare learning in order with learning with replay"
+    nl: "een leerstap schrijven en leren op volgorde vergelijken met leren met replay"
+    by: learn
+  - en: "say how a network built on ideas from the brain became a model of the brain"
+    nl: "zeggen hoe een netwerk dat op ideeën uit het brein is gebouwd, een model van het brein werd"
+    by: which
+further_reading:
+  - en: "[*Neuroscience-Inspired Artificial Intelligence*](https://doi.org/10.1016/j.neuron.2017.06.011), Hassabis, Kumaran, Summerfield and Botvinick, Neuron (2017): the review behind this lesson"
+    nl: "[*Neuroscience-Inspired Artificial Intelligence*](https://doi.org/10.1016/j.neuron.2017.06.011), Hassabis, Kumaran, Summerfield en Botvinick, Neuron (2017): het overzicht achter deze les (in het Engels)"
+  - en: "[*AI and Neuroscience: A virtuous circle*](https://deepmind.google/discover/blog/ai-and-neuroscience-a-virtuous-circle/), DeepMind blog (2017): the same ideas in a short post"
+    nl: "[*AI and Neuroscience: A virtuous circle*](https://deepmind.google/discover/blog/ai-and-neuroscience-a-virtuous-circle/), blog van DeepMind (2017): dezelfde ideeën in een kort stuk (in het Engels)"
+  - en: "[*From Pixels to Actions*](https://research.google/blog/from-pixels-to-actions-human-level-control-through-deep-reinforcement-learning/), Google Research blog (2015): DQN and its experience replay, inspired by the hippocampus"
+    nl: "[*From Pixels to Actions*](https://research.google/blog/from-pixels-to-actions-human-level-control-through-deep-reinforcement-learning/), blog van Google Research (2015): DQN en de experience replay, geïnspireerd op de hippocampus (in het Engels)"
+  - en: "[*Neocognitron*](https://en.wikipedia.org/wiki/Neocognitron), English Wikipedia: Fukushima's network and how Hubel and Wiesel inspired it"
+    nl: "[*Neocognitron*](https://en.wikipedia.org/wiki/Neocognitron), Engelstalige Wikipedia: het netwerk van Fukushima en hoe Hubel en Wiesel het inspireerden (in het Engels)"
