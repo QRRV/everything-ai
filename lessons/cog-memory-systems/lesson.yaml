@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-memory-systems
+minutes: 25
+title:
+  en: "Memory systems: from a moment to a lifetime"
+  nl: "Geheugensystemen: van een moment tot een leven lang"
+goal:
+  en: "tell sensory memory, working memory and long-term memory apart, and episodic memory, semantic memory, procedural memory and priming within long-term memory, cut a string into chunks, measure a span on test results, and say which memory of an agent a log of conversations is."
+  nl: "sensorisch geheugen, werkgeheugen en langetermijngeheugen uit elkaar houden, en binnen het langetermijngeheugen episodisch geheugen, semantisch geheugen, procedureel geheugen en priming, een string in chunks knippen, een spanne meten op testresultaten, en zeggen welk geheugen van een agent een logboek van gesprekken is."
+summary:
+  - en: "Memory is not one store: sensory memory holds a grid of letters for about half a second (Sperling, 1960), working memory holds what you use at that moment (Baddeley and Hitch, 1974), and long-term memory keeps things from minutes to a lifetime."
+    nl: "Geheugen is niet één opslag: het sensorisch geheugen houdt een raster letters ongeveer een halve seconde vast (Sperling, 1960), het werkgeheugen houdt vast wat je op dat moment gebruikt (Baddeley en Hitch, 1974), en het langetermijngeheugen bewaart dingen van minuten tot een leven lang."
+  - en: "Miller (1956) put the memory span at about seven items, and Cowan (2001) the limit at about four chunks. A chunk is a unit you recognize: 18 binary digits become 6 octal digits, in the lesson's own example."
+    nl: "Miller (1956) schatte de geheugenspanne op ongeveer zeven items, en Cowan (2001) de grens op ongeveer vier chunks. Een chunk is een eenheid met betekenis voor iemand: 18 binaire cijfers worden 6 octale cijfers, in het eigen voorbeeld van de les."
+  - en: "Long-term memory has episodic memory for events, semantic memory for facts and procedural memory for skills, and priming works without your noticing (Tulving and Schacter, 1990). Language agents borrow these words for their memories (Sumers and colleagues, 2024)."
+    nl: "Het langetermijngeheugen heeft episodisch geheugen voor gebeurtenissen, semantisch geheugen voor feiten en procedureel geheugen voor vaardigheden, en priming werkt zonder dat je het merkt (Tulving en Schacter, 1990). Ook agents rond een LLM gebruiken deze woorden (Sumers en collega's, 2024)."
+can_now:
+  - en: "cut a string into pieces of a given size with a slice"
+    nl: "een string met een slice in stukken van een gegeven grootte knippen"
+    by: chunk
+  - en: "measure a span: the longest length at which at least half of the lists come back right"
+    nl: "een spanne meten: de langste lengte waarbij minstens de helft van de lijsten goed terugkomt"
+    by: span
+  - en: "say which memory of an agent a log of earlier conversations is"
+    nl: "zeggen welk geheugen van een agent een logboek van eerdere gesprekken is"
+    by: agent
+further_reading:
+  - en: "[*The magical number 4 in short-term memory: A reconsideration of mental storage capacity*](https://doi.org/10.1017/S0140525X01003922), Nelson Cowan, Behavioral and Brain Sciences (2001): the limit of about four chunks"
+    nl: "[*The magical number 4 in short-term memory: A reconsideration of mental storage capacity*](https://doi.org/10.1017/S0140525X01003922), Nelson Cowan, Behavioral and Brain Sciences (2001): de grens van ongeveer vier chunks (in het Engels)"
+  - en: "[*Priming and human memory systems*](https://pubmed.ncbi.nlm.nih.gov/2296719/), Endel Tulving and Daniel L. Schacter, Science (1990): priming as a memory system of its own"
+    nl: "[*Priming and human memory systems*](https://pubmed.ncbi.nlm.nih.gov/2296719/), Endel Tulving en Daniel L. Schacter, Science (1990): priming als een eigen geheugensysteem (in het Engels)"
+  - en: "[*Cognitive Architectures for Language Agents*](https://arxiv.org/abs/2309.02427), Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan and Thomas L. Griffiths, Transactions on Machine Learning Research (2024): the memories of language agents"
+    nl: "[*Cognitive Architectures for Language Agents*](https://arxiv.org/abs/2309.02427), Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan en Thomas L. Griffiths, Transactions on Machine Learning Research (2024): de geheugens van agents rond een LLM (in het Engels)"
