@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-measuring-intelligence
+minutes: 25
+title:
+  en: "Measuring intelligence: skill, or learning new skills? ARC-AGI"
+  nl: "Intelligentie meten: vaardigheid, of nieuwe vaardigheden leren? ARC-AGI"
+goal:
+  en: "say why Chollet measures intelligence as skill-acquisition efficiency rather than as skill, describe how a task of ARC-AGI works and how its scores developed, solve a task in the style of ARC with a NumPy slice, and score an answer cell by cell with a boolean mask."
+  nl: "zeggen waarom Chollet intelligentie meet als skill-acquisition efficiency en niet als vaardigheid, beschrijven hoe een taak van ARC-AGI werkt en hoe de scores zich ontwikkelden, een taak in de stijl van ARC oplossen met een slice in NumPy, en een antwoord cel voor cel beoordelen met een boolean mask."
+summary:
+  - en: "In 2019, François Chollet argued that skill at a task does not measure intelligence: with unlimited priors, the knowledge a system starts with, or unlimited training data, you can buy almost any skill. Chollet's definition: intelligence is skill-acquisition efficiency, how much new skill a system gets out of its priors and experience over a range of tasks, taking into account how far a new task lies from what the system has seen."
+    nl: "In 2019 betoogde François Chollet dat vaardigheid in een taak geen maat is voor intelligentie: met onbeperkte priors, de kennis waarmee een systeem begint, of onbeperkt training data koop je bijna elke vaardigheid. De definitie van Chollet: intelligentie is skill-acquisition efficiency, hoeveel nieuwe vaardigheid een systeem haalt uit de priors en de ervaring over een reeks taken, rekening houdend met hoe ver een nieuwe taak afligt van wat het systeem al zag."
+  - en: "On that view, Chollet built ARC, now called ARC-AGI: small puzzles on grids of up to 30x30 cells with 10 colors, where a test-taker finds the hidden rule from a few demonstrations and builds the output for a test input, cell by cell. ARC assumes only priors close to Core Knowledge, such as objects, counting and basic geometry, and only an output that is right in every cell counts."
+    nl: "Op basis van de opvatting bouwde Chollet ARC, nu ARC-AGI genoemd: kleine puzzels op roosters tot 30x30 cellen met 10 kleuren, waarbij de deelnemer de verborgen regel uit een paar demonstraties haalt en de uitvoer bij een testinvoer bouwt, cel voor cel. ARC gaat alleen uit van priors dicht bij Core Knowledge, zoals objecten, tellen en eenvoudige meetkunde, en een uitvoer telt alleen als elke cel klopt."
+  - en: "People solve most tasks without practice; programs scored 20 percent in 2020 and 53.5 percent in ARC Prize 2024. In December 2024, OpenAI's o3 reached 75.7 percent after training on the public tasks, and harder versions followed: ARC-AGI-2 in 2025 and ARC-AGI-3, with games, in 2026, on which GPT-6 Astra scored 62.7 percent in September 2026. Chollet and ARC Prize say that a high score on ARC does not mean AGI, and every score depends on its date, version and rules."
+    nl: "Mensen lossen de meeste taken op zonder oefening; programma's haalden 20 procent in 2020 en 53,5 procent bij ARC Prize 2024. In december 2024 haalde o3 van OpenAI 75,7 procent na training op de openbare taken, en er volgden moeilijkere versies: ARC-AGI-2 in 2025 en ARC-AGI-3, met spellen, in 2026, waarop GPT-6 Astra in september 2026 62,7 procent haalde. Volgens Chollet en ARC Prize betekent een hoge score op ARC geen AGI, en elke score hangt af van datum, versie en regels."
+can_now:
+  - en: "solve a task in the style of ARC for a grid of any size with a NumPy slice"
+    nl: "een taak in de stijl van ARC oplossen voor een rooster van elke grootte, met een slice in NumPy"
+    by: solve
+  - en: "score an answer the way ARC does, cell by cell, with a boolean mask"
+    nl: "een antwoord beoordelen zoals ARC dat doet, cel voor cel, met een boolean mask"
+    by: exact
+  - en: "say why skill at a task does not measure intelligence in Chollet's view, and what skill-acquisition efficiency measures instead"
+    nl: "zeggen waarom vaardigheid in een taak volgens Chollet geen maat is voor intelligentie, en wat skill-acquisition efficiency in plaats daarvan meet"
+    by: efficiency
+further_reading:
+  - en: "[*On the Measure of Intelligence*](https://arxiv.org/abs/1911.01547), François Chollet (2019): the definition of intelligence as skill-acquisition efficiency, and the design of ARC with its priors"
+    nl: "[*On the Measure of Intelligence*](https://arxiv.org/abs/1911.01547), François Chollet (2019): de definitie van intelligentie als skill-acquisition efficiency, en het ontwerp van ARC met de priors (in het Engels)"
+  - en: "[*ARC Prize 2024: Technical Report*](https://arxiv.org/abs/2412.04604), François Chollet and others (2024): the competitions from 2020 to 2024, and what the best solutions did"
+    nl: "[*ARC Prize 2024: Technical Report*](https://arxiv.org/abs/2412.04604), François Chollet en anderen (2024): de wedstrijden van 2020 tot 2024, en wat de beste oplossingen deden (in het Engels)"
+  - en: "[*H-ARC: A Robust Estimate of Human Performance on the Abstraction and Reasoning Corpus Benchmark*](https://arxiv.org/abs/2409.01374), Solim LeGris and others (2024): how well 1,729 people did on the public tasks of ARC"
+    nl: "[*H-ARC: A Robust Estimate of Human Performance on the Abstraction and Reasoning Corpus Benchmark*](https://arxiv.org/abs/2409.01374), Solim LeGris en anderen (2024): hoe goed 1.729 mensen het deden op de openbare taken van ARC (in het Engels)"
