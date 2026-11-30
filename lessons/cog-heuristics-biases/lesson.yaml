@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-heuristics-biases
+minutes: 25
+title:
+  en: "Heuristics and biases"
+  nl: "Heuristieken en biases"
+goal:
+  en: "recognize four shortcuts of human judgment, availability, representativeness, anchoring and framing, show with conditional probability why the conjunction fallacy is always wrong, and measure overconfidence by counting how often answers given with a certain confidence were right."
+  nl: "vier vuistregels van het menselijk oordeel herkennen, availability, representativiteit, anchoring en framing, met voorwaardelijke kans laten zien waarom de conjunction fallacy altijd fout is, en overconfidence meten door te tellen hoe vaak antwoorden met een bepaalde zekerheid goed waren."
+summary:
+  - en: "People judge with shortcuts that are usually useful and sometimes lead to systematic errors (Tversky and Kahneman, 1974). What comes to mind easily seems common, the first number pulls an estimate toward it, and the same choice flips when it is put in lives lost instead of lives saved."
+    nl: "Mensen oordelen met vuistregels die meestal nuttig zijn en soms tot systematische fouten leiden (Tversky en Kahneman, 1974). Makkelijk op te roepen voorbeelden lijken vaak voor te komen, het eerste getal trekt een schatting naar zich toe, en dezelfde keuze draait om als je de keuze in doden stelt in plaats van in geredde levens."
+  - en: "In the Linda problem, 85% of 142 students called 'bank teller and feminist' more probable than 'bank teller'. That can never be true: P(T and F) = P(T) × P(F | T), and P(F | T) is at most 1. GPT-3 made the same conjunction fallacy."
+    nl: "Bij het probleem van Linda vond 85% van 142 studenten 'bankmedewerker en feminist' waarschijnlijker dan 'bankmedewerker'. Dat kan nooit kloppen: P(T en F) = P(T) × P(F | T), en P(F | T) is hooguit 1. GPT-3 maakte dezelfde conjunction fallacy."
+  - en: "People are surer than they are right: of the answers given at 80 percent, fewer than 80 percent turn out right. Counting how often you were right at each level of confidence, a conditional probability, shows it."
+    nl: "Mensen zijn zekerder dan terecht is: van de antwoorden die met 80 procent zekerheid gegeven worden, blijkt minder dan 80 procent goed. Tellen hoe vaak je gelijk had bij elk niveau van zekerheid, een voorwaardelijke kans, laat dat zien."
+can_now:
+  - en: "count how many judgments break the conjunction rule, with 'teller and feminist' above 'teller'"
+    nl: "tellen hoeveel oordelen de regel voor een 'en' breken, met 'bankmedewerker en feminist' boven 'bankmedewerker'"
+    by: fallacy
+  - en: "work out the share of right answers at one level of confidence, and see from it whether someone is overconfident"
+    nl: "het deel goede antwoorden bij één niveau van zekerheid uitrekenen, en daaraan zien of iemand overconfident is"
+    by: rate
+  - en: "tell which shortcut is at work in a judgment: availability, anchoring, the conjunction fallacy or overconfidence"
+    nl: "zeggen welke vuistregel in een oordeel aan het werk is: availability, anchoring, de conjunction fallacy of overconfidence"
+    by: shortcut
+further_reading:
+  - en: "[*Judgment under Uncertainty: Heuristics and Biases*](https://pubmed.ncbi.nlm.nih.gov/17835457/), Amos Tversky and Daniel Kahneman, Science (1974): availability, representativeness and anchoring, with the wheel of fortune and the product of 1 to 8"
+    nl: "[*Judgment under Uncertainty: Heuristics and Biases*](https://pubmed.ncbi.nlm.nih.gov/17835457/), Amos Tversky en Daniel Kahneman, Science (1974): availability, representativiteit en anchoring, met het rad van fortuin en het product van 1 tot en met 8 (in het Engels)"
+  - en: "[*The framing of decisions and the psychology of choice*](https://pubmed.ncbi.nlm.nih.gov/7455683/), Amos Tversky and Daniel Kahneman, Science (1981): the Asian disease problem, put in lives saved and in lives lost"
+    nl: "[*The framing of decisions and the psychology of choice*](https://pubmed.ncbi.nlm.nih.gov/7455683/), Amos Tversky en Daniel Kahneman, Science (1981): het probleem van de Aziatische ziekte, gesteld in geredde levens en in doden (in het Engels)"
+  - en: "[*Using cognitive psychology to understand GPT-3*](https://arxiv.org/abs/2206.14576), Marcel Binz and Eric Schulz (2022): the Linda problem and other classic tests, put to a language model"
+    nl: "[*Using cognitive psychology to understand GPT-3*](https://arxiv.org/abs/2206.14576), Marcel Binz en Eric Schulz (2022): het probleem van Linda en andere klassieke tests, voorgelegd aan een language model (in het Engels)"
