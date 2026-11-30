@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-forgetting-curve
+minutes: 25
+title:
+  en: "Forgetting and remembering: Ebbinghaus, spacing and testing"
+  nl: "Vergeten en onthouden: Ebbinghaus, spreiden en overhoren"
+goal:
+  en: "read a forgetting curve of savings, name the serial position effect and its link with long prompts, say what the spacing effect and the testing effect are, compute savings, and compute the chance to recall a word from a half-life."
+  nl: "een vergeetcurve van besparingen lezen, het seriepositie-effect noemen en het verband met lange prompts, zeggen wat het spreidingseffect en het testeffect zijn, besparingen berekenen, en de kans om een woord terug te halen berekenen uit een halfwaardetijd."
+summary:
+  - en: "Ebbinghaus measured forgetting with savings, the share of the learning time that relearning saves: 0.58 after 20 minutes, 0.34 after a day and 0.21 after 31 days. A replication in 2015 found a similar curve (Murre and Dros)."
+    nl: "Ebbinghaus mat vergeten met besparingen, het deel van de leertijd dat opnieuw leren bespaart: 0,58 na 20 minuten, 0,34 na een dag en 0,21 na 31 dagen. Een herhaling in 2015 vond een vergelijkbare curve (Murre en Dros)."
+  - en: "People recall the first and the last items of a list best, the serial position effect, and language models use information at the start and the end of a long prompt best (Liu and colleagues, 2024)."
+    nl: "Mensen halen de eerste en de laatste items van een lijst het best terug, het seriepositie-effect, en LLM's gebruiken informatie aan het begin en het eind van een lange prompt het best (Liu en collega's, 2024)."
+  - en: "Study spread out over time lasts longer than study in one go, and the best gap grows with the time until the test (Cepeda and colleagues, 2008). Recalling lasts longer than rereading (Roediger and Karpicke, 2006). Duolingo models the chance to recall a word with a half-life (Settles and Meeder, 2016)."
+    nl: "Gespreid leren houdt langer stand dan leren in één keer, en het beste gat groeit met de tijd tot de toets (Cepeda en collega's, 2008). Ophalen houdt langer stand dan opnieuw lezen (Roediger en Karpicke, 2006). Duolingo beschrijft de kans om een woord terug te halen met een halfwaardetijd (Settles en Meeder, 2016)."
+can_now:
+  - en: "compute savings from the time of learning and the time of relearning"
+    nl: "een besparing berekenen uit de tijd van leren en de tijd van opnieuw leren"
+    by: savings
+  - en: "compute the chance to recall a word with a half-life, as a power of 2"
+    nl: "de kans om een woord terug te halen berekenen met een halfwaardetijd, als macht van 2"
+    by: recall
+  - en: "say where in a long prompt language models use information worst"
+    nl: "zeggen waar in een lange prompt LLM's informatie het slechtst gebruiken"
+    by: middle
+further_reading:
+  - en: "[*Replication and Analysis of Ebbinghaus' Forgetting Curve*](https://doi.org/10.1371/journal.pone.0120644), Jaap M. J. Murre and Joeri Dros, PLoS One (2015): Ebbinghaus's experiment done again, with the data of both"
+    nl: "[*Replication and Analysis of Ebbinghaus' Forgetting Curve*](https://doi.org/10.1371/journal.pone.0120644), Jaap M. J. Murre en Joeri Dros, PLoS One (2015): het experiment van Ebbinghaus opnieuw gedaan, met de gegevens van beide (in het Engels)"
+  - en: "[*Spacing effects in learning: a temporal ridgeline of optimal retention*](https://doi.org/10.1111/j.1467-9280.2008.02209.x), Nicholas J. Cepeda and colleagues, Psychological Science (2008): how the best gap depends on the time until the test"
+    nl: "[*Spacing effects in learning: a temporal ridgeline of optimal retention*](https://doi.org/10.1111/j.1467-9280.2008.02209.x), Nicholas J. Cepeda en collega's, Psychological Science (2008): hoe het beste gat afhangt van de tijd tot de toets (in het Engels)"
+  - en: "[*A Trainable Spaced Repetition Model for Language Learning*](https://aclanthology.org/P16-1174/), Burr Settles and Brendan Meeder, ACL (2016): the half-life model of Duolingo"
+    nl: "[*A Trainable Spaced Repetition Model for Language Learning*](https://aclanthology.org/P16-1174/), Burr Settles en Brendan Meeder, ACL (2016): het model met halfwaardetijden van Duolingo (in het Engels)"
