@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-turing-test-llms
+minutes: 25
+title:
+  en: "Language models in the Turing test"
+  nl: "Language models in de Turingtest"
+goal:
+  en: "read the numbers of a three-party Turing test from 2025, in which judges picked GPT-4.5 as the person more often than the real people, check with a simulation of judges who guess whether a result is above chance, and say what passing shows and what it does not."
+  nl: "de getallen lezen van een Turingtest met drie partijen uit 2025, waarin beoordelaars GPT-4.5 vaker als de mens kozen dan de echte mensen, met een simulatie van beoordelaars die gokken controleren of een uitslag boven toeval ligt, en zeggen wat slagen laat zien en wat niet."
+summary:
+  - en: "In 2025, Cameron Jones and Benjamin Bergen played Turing's own game with three parties: 284 people chatted for five minutes at the same time with a person and a machine, and said which one was the person. GPT-4.5, told to act as a young, introverted person who knows internet culture, was picked as the person in 73% of the games, more often than the real people; LLaMa with the same persona in 56%, ELIZA from 1966 in 23%."
+    nl: "In 2025 speelden Cameron Jones en Benjamin Bergen het spel van Turing zelf, met drie partijen: 284 mensen chatten vijf minuten tegelijk met een mens en een machine, en zeiden wie van de twee de mens was. GPT-4.5, met de opdracht om te doen als een jonge, introverte persoon met verstand van internetcultuur, werd in 73% van de spellen als de mens gekozen, vaker dan de echte mensen; LLaMa met dezelfde persona in 56%, ELIZA uit 1966 in 23%."
+  - en: "A judge who guesses picks each witness half the time, so 50% is chance, and a share above 50% can still be luck. A simulation shows it: in 10,000 studies of 147 games with judges who guess, the machine was never picked 111 times, the score of GPT-4.5 with Prolific. With 108 games, guessing reached the 49 picks of LLaMa with the undergraduates in about 86% of the studies."
+    nl: "Gokt een beoordelaar, dan kiest de beoordelaar elke getuige in de helft van de gevallen, dus is 50% toeval, en ook een aandeel boven 50% kan toeval zijn. Een simulatie laat het zien: in 10.000 onderzoeken van 147 spellen met beoordelaars die gokken werd de machine nooit 111 keer gekozen, de score van GPT-4.5 bij Prolific. Bij 108 spellen haalde gokken de 49 keer van LLaMa bij de studenten in ongeveer 86% van de onderzoeken."
+  - en: "The authors call the Turing test a test of humanlikeness, not a direct test of intelligence. The judges mostly made small talk or asked about feelings, only 12% asked about knowledge and reasoning, and they judged on the way a witness wrote. Passing says that judges could not tell the machine from a person in short chats, not that it thinks."
+    nl: "De onderzoekers noemen de Turingtest een test van menselijkheid, geen directe test van intelligentie. De beoordelaars praatten vooral over koetjes en kalfjes of vroegen naar gevoelens, en letten op de manier van schrijven; slechts 12% vroeg naar kennis en redeneren. Slagen betekent dat beoordelaars in korte chats de machine niet van een mens konden onderscheiden, niet dat de machine denkt."
+can_now:
+  - en: "simulate many studies with judges who guess at once, with a seed and an array of 0s and 1s"
+    nl: "veel onderzoeken met beoordelaars die gokken in één keer simuleren, met een seed en een array van nullen en enen"
+    by: guessing
+  - en: "count in what share of the simulated studies guessing does as well as a real result, and tell whether the result is above chance"
+    nl: "tellen in welk aandeel van de gesimuleerde onderzoeken gokken net zo goed scoort als een echte uitslag, en zeggen of de uitslag boven toeval ligt"
+    by: share_at_least
+  - en: "say what a passed Turing test shows about a machine, and what it does not show"
+    nl: "zeggen wat een gehaalde Turingtest over een machine laat zien, en wat niet"
+    by: meaning
+further_reading:
+  - en: "[*Large Language Models Pass the Turing Test*](https://arxiv.org/html/2503.23674), Cameron Jones and Benjamin Bergen (2025): the study of this lesson, with its prompts and the games"
+    nl: "[*Large Language Models Pass the Turing Test*](https://arxiv.org/html/2503.23674), Cameron Jones en Benjamin Bergen (2025): het onderzoek van deze les, met de prompts en de spellen (in het Engels)"
+  - en: "[*AI Can Seem More Human Than Real Humans*](https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds), UC San Diego Today: a short account of the study"
+    nl: "[*AI Can Seem More Human Than Real Humans*](https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds), UC San Diego Today: een kort verslag van het onderzoek (in het Engels)"
