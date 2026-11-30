@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-do-llms-understand
+minutes: 25
+title:
+  en: "Do language models understand? Parrots and octopuses"
+  nl: "Begrijpen language models iets? Papegaaien en octopussen"
+goal:
+  en: "follow Bender and Koller's octopus test and the stochastic parrot, build an octopus that answers new messages with replies it overheard, and say what both sides of the debate about understanding claim."
+  nl: "de octopustest van Bender en Koller en de stochastische papegaai volgen, een programma schrijven dat zoals een octopus nieuwe berichten beantwoordt met afgeluisterde antwoorden, en zeggen wat beide kanten van het debat over begrijpen beweren."
+summary:
+  - en: "In 2020, Emily Bender and Alexander Koller separated form, any observable realization of language, from meaning, the relation between the form and something outside language. In their octopus test, an octopus that overhears two people on two islands learns to answer as one of them: small talk works, but once A needs help with something in the world, such as a bear, it fails. In 2021, Bender, Timnit Gebru and two co-authors called language models stochastic parrots."
+    nl: "In 2020 scheidden Emily Bender en Alexander Koller vorm, elke waarneembare verschijning van taal, van betekenis, de relatie tussen de vorm en iets buiten de taal. In de octopustest van Bender en Koller leert een octopus die twee mensen op twee eilanden afluistert te antwoorden als een van beiden: praatjes lukken, maar zodra A hulp nodig heeft met iets in de wereld, zoals een beer, faalt de octopus. In 2021 noemden Bender, Timnit Gebru en twee medeauteurs language models stochastische papegaaien."
+  - en: "The course's octopus counts, for a new message, how many words each overheard message shares with it, and answers with B's reply to the first one with the most. To small talk it answers as B would; to a catapult and to a bear it answers `Cool idea, great job!`, since the words `a` and `i` match."
+    nl: "De octopus van de course telt bij een nieuw bericht hoeveel woorden elk afgeluisterd bericht ermee deelt, en antwoordt met het antwoord van B op het eerste bericht met de meeste gedeelde woorden. Op praatjes antwoordt de octopus zoals B zou doen; op een katapult en op een beer antwoordt de octopus `Cool idea, great job!`, omdat de woorden `a` en `i` overeenkomen."
+  - en: "Others point to what models can do. In a 2022 survey of researchers in natural language processing, 51% agreed that a model trained only on text could understand language in some non-trivial sense, and 49% disagreed. The debate turns on what words such as understanding, explaining and choosing freely mean."
+    nl: "Anderen wijzen op wat modellen kunnen. In een enquête uit 2022 onder onderzoekers in natural language processing vond 51% dat een model dat alleen op tekst getraind is taal in een niet-triviale zin zou kunnen begrijpen, en 49% niet. Het debat draait om wat woorden als begrijpen, uitleggen en vrij kiezen betekenen."
+can_now:
+  - en: "count how many words of one message occur in another"
+    nl: "tellen hoeveel woorden van het ene bericht in een ander bericht voorkomen"
+    by: overlap
+  - en: "build an octopus that answers with the reply to the overheard message that shares the most words"
+    nl: "een programma schrijven dat antwoordt met het antwoord op het afgeluisterde bericht met de meeste gedeelde woorden"
+    by: reply
+  - en: "say what the octopus test and the stochastic parrot claim, and what the other side of the debate answers"
+    nl: "zeggen wat de octopustest en de stochastische papegaai beweren, en wat de andere kant van het debat antwoordt"
+    by: debate
+further_reading:
+  - en: "[*Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data*](https://aclanthology.org/2020.acl-main.463/), Emily Bender and Alexander Koller (2020): form and meaning, and the octopus test"
+    nl: "[*Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data*](https://aclanthology.org/2020.acl-main.463/), Emily Bender en Alexander Koller (2020): vorm en betekenis, en de octopustest (in het Engels)"
+  - en: "[*On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?*](https://doi.org/10.1145/3442188.3445922), Emily Bender, Timnit Gebru and two co-authors (2021): the stochastic parrot, and the costs and risks of ever bigger models"
+    nl: "[*On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?*](https://doi.org/10.1145/3442188.3445922), Emily Bender, Timnit Gebru en twee medeauteurs (2021): de stochastische papegaai, en de kosten en risico's van steeds grotere modellen (in het Engels)"
+  - en: "[*The Debate Over Understanding in AI's Large Language Models*](https://arxiv.org/abs/2210.13966), Melanie Mitchell and David Krakauer (2023): both sides of the debate, the survey, and modes of understanding"
+    nl: "[*The Debate Over Understanding in AI's Large Language Models*](https://arxiv.org/abs/2210.13966), Melanie Mitchell en David Krakauer (2023): beide kanten van het debat, de enquête, en manieren van begrijpen (in het Engels)"
