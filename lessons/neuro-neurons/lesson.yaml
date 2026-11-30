@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: neuro-neurons
+minutes: 25
+title:
+  en: "Neurons, synapses and brain areas"
+  nl: "Neuronen, synapsen en hersengebieden"
+goal:
+  en: "name the parts of a biological neuron, say what an action potential is and why it is all or nothing, follow how synapses pass a signal on, give the numbers of neurons and synapses in a brain and what Brodmann's areas are, and write a neuron that adds up its input, leaks and fires."
+  nl: "de onderdelen van een biologisch neuron noemen, zeggen wat een actiepotentiaal is en waarom deze alles of niets is, volgen hoe synapsen een signaal doorgeven, de aantallen neuronen en synapsen in een brein geven en zeggen wat de gebieden van Brodmann zijn, en een neuron schrijven dat de input optelt, lekt en vuurt."
+summary:
+  - en: "A neuron collects signals on its dendrites, adds them up in its cell body and, when its voltage climbs from about −70 mV to the threshold of about −55 mV, fires an action potential, a spike of about +30 mV, along its axon. By the all-or-none law, a stronger input gives no higher spikes, but more of them."
+    nl: "Een neuron verzamelt signalen op de dendrieten, telt de signalen op in het cellichaam en vuurt, als de spanning van ongeveer −70 mV tot de grens van ongeveer −55 mV stijgt, een actiepotentiaal over het axon: een spike tot ongeveer +30 mV. Volgens de alles-of-nietswet geeft een sterkere input geen hogere spikes, maar meer spikes."
+  - en: "In 1907, Louis Lapicque modeled the membrane as a capacitor with a resistor: the input adds up, charge leaks away, and at the threshold the neuron fires and starts again. A weak input never fires a leaky neuron; a strong input makes it fire more often."
+    nl: "In 1907 modelleerde Louis Lapicque het membraan als een condensator met een weerstand: de input telt op, lading lekt weg, en bij de grens vuurt het neuron en begint het opnieuw. Een zwakke input laat een lekkend neuron nooit vuren; een sterke input laat het vaker vuren."
+  - en: "At a synapse, a neuron passes the signal on, mostly with neurotransmitters; synapses are stronger or weaker, and inhibitory ones push the voltage down. A human brain has about 86 billion neurons (Azevedo and colleagues, 2009) and perhaps 100 trillion synapses, in areas such as the 52 that Brodmann mapped in 1909."
+    nl: "Bij een synaps geeft een neuron het signaal door, meestal met neurotransmitters; synapsen zijn sterker of zwakker, en remmende synapsen duwen de spanning omlaag. Een menselijk brein heeft ongeveer 86 miljard neuronen (Azevedo en collega's, 2009) en misschien 100 biljoen synapsen, in gebieden, zoals de 52 gebieden die Brodmann in 1909 in kaart bracht."
+can_now:
+  - en: "write how the voltage of a leaky neuron changes in one millisecond"
+    nl: "schrijven hoe de spanning van een lekkend neuron in één milliseconde verandert"
+    by: update
+  - en: "count how often a neuron fires at a weak and at a strong input"
+    nl: "tellen hoe vaak een neuron vuurt bij een zwakke en bij een sterke input"
+    by: spikes
+  - en: "say what a stronger input changes in the spikes of a neuron"
+    nl: "zeggen wat een sterkere input verandert aan de spikes van een neuron"
+    by: which
+further_reading:
+  - en: "[*Lapicque's introduction of the integrate-and-fire model neuron (1907)*](https://www.columbia.edu/cu/neurotheory/Larry/AbbottBrResBul99.pdf), L. F. Abbott, Brain Research Bulletin (1999), PDF: the model of a neuron as a capacitor and a resistor, a hundred years on"
+    nl: "[*Lapicque's introduction of the integrate-and-fire model neuron (1907)*](https://www.columbia.edu/cu/neurotheory/Larry/AbbottBrResBul99.pdf), L. F. Abbott, Brain Research Bulletin (1999), pdf: het model van een neuron als condensator met weerstand, honderd jaar later (in het Engels)"
+  - en: "[*Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain*](https://pubmed.ncbi.nlm.nih.gov/19226510/), Azevedo and colleagues (2009), abstract on PubMed: how the 86 billion neurons were counted"
+    nl: "[*Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain*](https://pubmed.ncbi.nlm.nih.gov/19226510/), Azevedo en collega's (2009), samenvatting op PubMed: hoe de 86 miljard neuronen geteld zijn (in het Engels)"
+  - en: "[*Synapse*](https://en.wikipedia.org/wiki/Synapse) and [*Brodmann area*](https://en.wikipedia.org/wiki/Brodmann_area), English Wikipedia: chemical and electrical synapses, and the 52 areas of the cortex"
+    nl: "[*Synapse*](https://en.wikipedia.org/wiki/Synapse) en [*Brodmann area*](https://en.wikipedia.org/wiki/Brodmann_area), Engelstalige Wikipedia: chemische en elektrische synapsen, en de 52 gebieden van de hersenschors (in het Engels)"
