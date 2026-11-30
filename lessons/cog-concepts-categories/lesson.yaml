@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-concepts-categories
+minutes: 25
+title:
+  en: "Concepts and categories: prototypes and exemplars"
+  nl: "Begrippen indelen: prototypes en exemplaren"
+goal:
+  en: "say why some members of a kind are better examples than others, name the basic level, compute the similarity of two items, and compute the chance of a kind with the exemplar model and the prototype model."
+  nl: "zeggen waarom sommige leden van een soort betere voorbeelden zijn dan andere, het basisniveau noemen, de gelijkenis van twee items berekenen, en de kans op een soort berekenen met het exemplaarmodel en het prototypemodel."
+summary:
+  - en: "Not every member of a kind is an equally good example: in Rosch's ratings of furniture, chair and sofa came first and a telephone last, and good examples share many attributes with the other members (Rosch and Mervis, 1975)."
+    nl: "Niet elk lid van een soort is een even goed voorbeeld: in de beoordelingen van meubels door Rosch kwamen stoel en bank bovenaan en een telefoon onderaan, en goede voorbeelden delen veel eigenschappen met de andere leden (Rosch en Mervis, 1975)."
+  - en: "The basic level, such as chair between furniture and kitchen chair, is the most general level whose members still share many attributes; people name and picture things there most easily (Rosch and colleagues, 1976)."
+    nl: "Het basisniveau, zoals stoel tussen meubel en keukenstoel, is het algemeenste niveau waarop de leden nog veel eigenschappen delen; daar benoemen mensen dingen en zien mensen dingen voor zich het makkelijkst (Rosch en collega's, 1976)."
+  - en: "A prototype model compares a new item with one typical example per kind, an exemplar model with every stored example, as k-nearest neighbors does. In the test of Medin and Schaffer (1978), people learned 1010 more easily than 1110, as the exemplar model predicted."
+    nl: "Een prototypemodel vergelijkt een nieuw item met één typisch voorbeeld per soort, een exemplaarmodel met elk bewaard voorbeeld, zoals k-nearest neighbors doet. In de test van Medin en Schaffer (1978) leerden mensen 1010 makkelijker dan 1110, zoals het exemplaarmodel voorspelde."
+can_now:
+  - en: "compute the similarity of two items as s to the power of the number of features in which they differ"
+    nl: "de gelijkenis van twee items berekenen als s tot de macht van het aantal eigenschappen waarin de items verschillen"
+    by: similarity
+  - en: "compute the chance of a kind with the exemplar model, and with the prototype model as the same formula with one example per kind"
+    nl: "de kans op een soort berekenen met het exemplaarmodel, en met het prototypemodel als dezelfde formule met één voorbeeld per soort"
+    by: chance
+  - en: "say why an item close to the prototype can still be hard to learn"
+    nl: "zeggen waarom een item dicht bij het prototype toch moeilijk te leren kan zijn"
+    by: close
+further_reading:
+  - en: "[*Prototype theory*](https://en.wikipedia.org/wiki/Prototype_theory), English Wikipedia: Rosch's ratings, family resemblance, the basic level and the debate with exemplar models"
+    nl: "[*Prototype theory*](https://en.wikipedia.org/wiki/Prototype_theory), Engelstalige Wikipedia: de beoordelingen van Rosch, familiegelijkenis, het basisniveau en het debat met exemplaarmodellen (in het Engels)"
+  - en: "[*Prototypical Networks for Few-shot Learning*](https://arxiv.org/abs/1703.05175), Jake Snell, Kevin Swersky and Richard S. Zemel (2017): a prototype per class as the mean of its examples, in a space a network learns"
+    nl: "[*Prototypical Networks for Few-shot Learning*](https://arxiv.org/abs/1703.05175), Jake Snell, Kevin Swersky en Richard S. Zemel (2017): een prototype per klasse als gemiddelde van de voorbeelden, in een door een netwerk geleerde ruimte (in het Engels)"
