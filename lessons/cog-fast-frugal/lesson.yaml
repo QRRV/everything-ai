@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-fast-frugal
+minutes: 25
+title:
+  en: "Fast and frugal: simple heuristics that work"
+  nl: "Snel en zuinig: eenvoudige heuristieken die werken"
+goal:
+  en: "choose with take-the-best which of two municipalities has more inhabitants, compare it with counting and with weighing all cues on new cases, write a fast-and-frugal tree, and say in which environments a simple heuristic fits."
+  nl: "met take-the-best kiezen welke van twee gemeenten meer inwoners heeft, de heuristiek bij nieuwe gevallen vergelijken met tellen en met het wegen van alle aanwijzingen, een fast-and-frugal tree schrijven, en zeggen in welke omgevingen een eenvoudige heuristiek past."
+summary:
+  - en: "Take-the-best looks at yes-or-no cues from the most valid to the least, and stops at the first cue on which two options differ. On 83 German cities it chose the larger city as often as a multiple regression: 65.8% against 65.7% (Gigerenzer and Goldstein, 1996)."
+    nl: "Take-the-best bekijkt ja-of-nee-aanwijzingen van de meest betrouwbare naar de minst betrouwbare, en stopt bij de eerste aanwijzing waarin twee opties verschillen. Bij 83 Duitse steden koos de heuristiek even vaak de grotere stad als een meervoudige regressie: 65,8% tegenover 65,7% (Gigerenzer en Goldstein, 1996)."
+  - en: "On the 32 largest Dutch municipalities, a linear regression on all four cues is best on the municipalities it was fitted on (71.1%), and worst on new ones (62.0%), below take-the-best (67.7%) and counting (70.2%), in the lesson's own computation."
+    nl: "Bij de 32 grootste Nederlandse gemeenten doet een lineaire regressie op alle vier de aanwijzingen het best bij de gemeenten waarop de regressie is afgesteld (71,1%), en het slechtst bij nieuwe (62,0%), onder take-the-best (67,7%) en tellen (70,2%), in de eigen berekening van de les."
+  - en: "Ecological rationality asks in which environments a strategy succeeds or fails (Gigerenzer and Brighton, 2009). A fast-and-frugal tree asks one question at a time with an exit at each, like the three questions with which Green and Mehr (1997) sent patients to the coronary care unit."
+    nl: "Ecologische rationaliteit vraagt in welke omgevingen een strategie slaagt of faalt (Gigerenzer en Brighton, 2009). Een fast-and-frugal tree stelt één vraag tegelijk met een uitgang bij elke vraag, zoals de drie vragen waarmee Green en Mehr (1997) patiënten naar de hartbewaking stuurden."
+can_now:
+  - en: "write take-the-best, which stops at the first cue that differs"
+    nl: "take-the-best schrijven, dat stopt bij de eerste aanwijzing die verschilt"
+    by: ttb
+  - en: "write a fast-and-frugal tree with an exit at each question"
+    nl: "een fast-and-frugal tree schrijven met een uitgang bij elke vraag"
+    by: place
+  - en: "say in which environment a simple heuristic does worse than weighing all cues"
+    nl: "zeggen in welke omgeving een eenvoudige heuristiek het slechter doet dan alle aanwijzingen wegen"
+    by: where
+further_reading:
+  - en: "[*Reasoning the fast and frugal way: Models of bounded rationality*](https://www.dangoldstein.com/papers/FastFrugalPsychReview.pdf), Gerd Gigerenzer and Daniel Goldstein, Psychological Review (1996): take-the-best and the German cities"
+    nl: "[*Reasoning the fast and frugal way: Models of bounded rationality*](https://www.dangoldstein.com/papers/FastFrugalPsychReview.pdf), Gerd Gigerenzer en Daniel Goldstein, Psychological Review (1996): take-the-best en de Duitse steden (in het Engels)"
+  - en: "[*Homo Heuristicus: Why Biased Minds Make Better Inferences*](https://doi.org/10.1111/j.1756-8765.2008.01006.x), Gerd Gigerenzer and Henry Brighton, Topics in Cognitive Science (2009): ecological rationality and predicting new cases"
+    nl: "[*Homo Heuristicus: Why Biased Minds Make Better Inferences*](https://doi.org/10.1111/j.1756-8765.2008.01006.x), Gerd Gigerenzer en Henry Brighton, Topics in Cognitive Science (2009): ecologische rationaliteit en het voorspellen van nieuwe gevallen (in het Engels)"
+  - en: "[*What alters physicians' decisions to admit to the coronary care unit?*](https://pubmed.ncbi.nlm.nih.gov/9300001/), L. Green and D. R. Mehr, The Journal of Family Practice (1997): the simple rule for the coronary care unit"
+    nl: "[*What alters physicians' decisions to admit to the coronary care unit?*](https://pubmed.ncbi.nlm.nih.gov/9300001/), L. Green en D. R. Mehr, The Journal of Family Practice (1997): de eenvoudige regel voor de hartbewaking (in het Engels)"
