@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-what-is-agi
+minutes: 25
+title:
+  en: "Narrow, general, super: what AGI means and how you would test it"
+  nl: "Smal, algemeen, super: wat AGI betekent en hoe je het zou testen"
+goal:
+  en: "say what narrow AI, AGI and superintelligence mean, list in Python where a system reaches people's level and call it narrow, general or super by a stated rule, and say what tests and the word AI-complete add."
+  nl: "zeggen wat smalle AI, AGI en superintelligentie betekenen, in Python opsommen waar een systeem het niveau van mensen haalt en het systeem smal, algemeen of super noemen volgens een regel, en zeggen wat tests en het woord AI-complete toevoegen."
+summary:
+  - en: "Most AI systems are narrow: good at one task or a few, such as chess or translating. Artificial general intelligence, AGI, would learn and carry out most of the intellectual tasks a person can, at human level or better; superintelligence would be far better than the best people in practically every field. Nobody agrees on one definition of AGI: OpenAI's charter ties it to most economically valuable work, Legg and Hutter to achieving goals in a wide range of environments."
+    nl: "De meeste AI-systemen zijn smal: goed in één taak of een paar, zoals schaken of vertalen. Algemene kunstmatige intelligentie, AGI, zou de meeste denktaken van mensen kunnen leren en uitvoeren, op menselijk niveau of beter; superintelligentie zou op vrijwel elk gebied veel beter zijn dan de beste mensen. Er bestaat geen definitie van AGI waarover iedereen het eens is: het charter van OpenAI koppelt AGI aan het meeste economisch waardevolle werk, Legg en Hutter aan doelen halen in veel verschillende omgevingen."
+  - en: "Since nobody agrees on a definition, people propose tests. Nils Nilsson (2005) proposed the employment test: can machines do the jobs people do, and what share of them? Steve Wozniak doubted in 2007 that a robot would ever make a cup of coffee; Adams, Goertzel and others turned that into a test, walking into an unfamiliar house and making coffee, a special case of the employment test."
+    nl: "Niemand is het eens over een definitie, dus stellen mensen tests voor. Nils Nilsson (2005) stelde de employment test voor, een banentest: kunnen machines de banen van mensen doen, en welk deel van de banen? Steve Wozniak twijfelde in 2007 of een robot ooit een kop koffie zou zetten; Adams, Goertzel en anderen maakten er een test van, een onbekend huis binnenlopen en koffie zetten, een speciaal geval van de banentest."
+  - en: "A problem is called AI-complete when solving it would take general intelligence at human level, as people said of seeing or understanding a language as well as a person. The word is informal and has no proof behind it, and translating, once an example, is something today's chatbots do fairly well. Where to draw the line between narrow and general is a choice, and different rules give different answers."
+    nl: "Een probleem heet AI-complete als je voor de oplossing algemene intelligentie op menselijk niveau nodig hebt, zoals gezegd werd van zien of een taal begrijpen zoals een mens. Het woord is informeel en er staat geen bewijs achter. Vertalen gold ooit als voorbeeld, en de chatbots van nu vertalen vrij goed. De lijn tussen smal en algemeen is een keuze, en andere regels geven andere antwoorden."
+can_now:
+  - en: "list the tasks on which a system reaches a skilled person's level, and see why a narrow system gets a short list"
+    nl: "de taken opsommen waarbij een systeem het niveau van een geoefend mens haalt, en zien waarom een smal systeem een korte lijst krijgt"
+    by: matched
+  - en: "call a system narrow, general or super by a stated rule, and explain why another rule could draw the line elsewhere"
+    nl: "een systeem smal, algemeen of super noemen volgens een regel die je zelf noemt, en uitleggen waarom een andere regel de lijn ergens anders kan trekken"
+    by: kind
+  - en: "say what it means to call a problem AI-complete, and why nobody can prove it"
+    nl: "zeggen wat het betekent om een probleem AI-complete te noemen, en waarom niemand dat kan bewijzen"
+    by: complete
+further_reading:
+  - en: "[*Human-Level Artificial Intelligence? Be Serious!*](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/General%20Essays/AIMag26-04-HLAI.pdf), Nils Nilsson, AI Magazine (2005): the employment test, and why it asks for more than the Turing test"
+    nl: "[*Human-Level Artificial Intelligence? Be Serious!*](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/General%20Essays/AIMag26-04-HLAI.pdf), Nils Nilsson, AI Magazine (2005): de banentest, en waarom de banentest meer vraagt dan de Turingtest (in het Engels)"
+  - en: "[*A Collection of Definitions of Intelligence*](https://arxiv.org/pdf/0706.3639), Shane Legg and Marcus Hutter (2007): many definitions of intelligence side by side, from dictionaries, psychologists and AI researchers, and one sentence that sums them up"
+    nl: "[*A Collection of Definitions of Intelligence*](https://arxiv.org/pdf/0706.3639), Shane Legg en Marcus Hutter (2007): veel definities van intelligentie naast elkaar, uit woordenboeken, van psychologen en van AI-onderzoekers, en één zin die alles samenvat (in het Engels)"
