@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-human-and-machine-attention
+minutes: 20
+title:
+  en: "Attention in people and in neural networks"
+  nl: "Aandacht bij mensen en in neural networks"
+goal:
+  en: "explain feature integration theory and the difference between a search on one feature and a search on two, write a model of a search that looks at one item after another, and compute the weighted average that attention in a transformer takes over all inputs at once."
+  nl: "feature integration theory uitleggen en het verschil tussen zoeken op één eigenschap en zoeken op twee, een model schrijven van zoeken item voor item, en het gewogen gemiddelde berekenen dat attention in een transformer over alle inputs tegelijk neemt."
+summary:
+  - en: "In feature integration theory (Treisman and Gelade, 1980), basic features such as color, size and shape are registered all at once, and focused attention is needed to bind them into one object."
+    nl: "Volgens feature integration theory (Treisman en Gelade, 1980) worden eenvoudige eigenschappen als kleur, grootte en vorm allemaal tegelijk opgepikt, en is gerichte aandacht nodig om deze eigenschappen tot één voorwerp te binden."
+  - en: "A target with one feature of its own pops out, however many items there are; a target that differs only by a combination of two features is found one item at a time, so the search takes longer with every extra item."
+    nl: "Een doel met een eigen eigenschap springt eruit, hoeveel items er ook zijn. Verschilt een doel alleen door een combinatie van twee eigenschappen, dan zoek je item voor item, en elk extra item maakt het zoeken langer."
+  - en: "Attention in a transformer is a weighted average over all inputs at once: every input gets a weight, and nothing is searched one at a time. The same word names a different thing."
+    nl: "Attention in een transformer is een gewogen gemiddelde over alle inputs tegelijk: elke input krijgt een weight, en er wordt niets één voor één doorzocht. Hetzelfde woord staat voor iets anders."
+can_now:
+  - en: "write a model of a search on two features that looks at one item after another"
+    nl: "een model schrijven van zoeken op twee eigenschappen, item voor item"
+    by: looks
+  - en: "compute a weighted average over all inputs at once, as attention in a transformer does"
+    nl: "een gewogen gemiddelde over alle inputs tegelijk berekenen, zoals attention in een transformer doet"
+    by: blend
+  - en: "tell attention in people and attention in a transformer apart"
+    nl: "aandacht bij mensen en attention in een transformer uit elkaar houden"
+    by: which
+further_reading:
+  - en: "[*Feature integration theory*](https://en.wikipedia.org/wiki/Feature_integration_theory), English Wikipedia: the two stages, feature search and conjunction search"
+    nl: "[*Feature integration theory*](https://en.wikipedia.org/wiki/Feature_integration_theory), Engelstalige Wikipedia: de twee fasen, zoeken op één eigenschap en zoeken op een combinatie (in het Engels)"
+  - en: "[*Feature Integration Theory*](https://pressbooks.cuny.edu/sensationandperception/chapter/feature-integration-theory/), in an open textbook on sensation and perception: how reaction times grow, or stay the same, with more distractors"
+    nl: "[*Feature Integration Theory*](https://pressbooks.cuny.edu/sensationandperception/chapter/feature-integration-theory/), in een open studieboek over waarneming: hoe reactietijden groeien, of gelijk blijven, met meer afleiders (in het Engels)"
+  - en: "[*Attention Is All You Need*](https://arxiv.org/html/1706.03762v7), the paper that describes the transformer: the definition of attention as a weighted sum of the values"
+    nl: "[*Attention Is All You Need*](https://arxiv.org/html/1706.03762v7), het paper dat de transformer beschrijft: de definitie van attention als gewogen gemiddelde van de values (in het Engels)"
