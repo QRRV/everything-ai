@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: neuro-first-neurons
+minutes: 25
+title:
+  en: "The first artificial neuron and Hebbian learning"
+  nl: "Het eerste logische neuron en hebbiaans leren"
+goal:
+  en: "say what a McCulloch-Pitts neuron is and how networks of them compute logic, write the test with which such a neuron fires, write the rule of Hebb that lets a weight grow when two cells fire together, and say why the plain rule lets weights grow without limit."
+  nl: "zeggen wat een McCulloch-Pitts-neuron is en hoe netwerken ervan logica uitrekenen, de test schrijven waarmee zo'n neuron vuurt, de regel van Hebb schrijven, waarmee een weight groeit als twee cellen samen vuren, en zeggen waarom de gewone regel de weights onbeperkt laat groeien."
+summary:
+  - en: "In 1943, Warren McCulloch and Walter Pitts modeled a neuron as a unit that is on or off: it fires when enough of its excitatory inputs are on, and a single inhibitory input that is on stops it. With the limit 2 and two inputs, it is an and; with the limit 1, an or; and networks of such units can compute logical statements."
+    nl: "In 1943 modelleerden Warren McCulloch en Walter Pitts een neuron als een eenheid die aan of uit staat: de eenheid vuurt als genoeg prikkelende inputs aanstaan, en één remmende input die aanstaat houdt de eenheid tegen. Met de grens 2 en twee inputs is het een EN, met de grens 1 een OF, en netwerken van zulke eenheden kunnen logische formules uitrekenen."
+  - en: "In 1949, Donald Hebb proposed in *The Organization of Behavior* that a connection grows stronger when the cell before it repeatedly takes part in firing the cell after it. As a formula: the weight grows by a rate times the activity on both sides, so it needs no teacher. The phrase \"cells that fire together wire together\" is from 1992, not from Hebb."
+    nl: "In 1949 stelde Donald Hebb in *The Organization of Behavior* voor dat een verbinding sterker wordt als de zendende cel herhaaldelijk meedoet aan het vuren van de ontvangende cel. Als formule: de weight groeit met een rate keer de activiteit aan beide kanten, dus is er geen leraar nodig. De zin \"cells that fire together wire together\" is van 1992, niet van Hebb."
+  - en: "Long-term potentiation, shown by Bliss and Lømo in 1973, gave Hebb's proposal support in real synapses. The plain rule only lets weights grow, without limit; Oja's rule of 1982 keeps them in bounds."
+    nl: "Bliss en Lømo toonden in 1973 langetermijnpotentiëring aan, en dat gaf het voorstel van Hebb steun in echte synapsen. De gewone regel laat weights alleen groeien, zonder grens; de regel van Oja uit 1982 houdt de weights binnen de perken."
+can_now:
+  - en: "write when a McCulloch-Pitts neuron fires, with excitatory and inhibitory inputs"
+    nl: "schrijven wanneer een McCulloch-Pitts-neuron vuurt, met prikkelende en remmende inputs"
+    by: fires
+  - en: "let a weight grow with the rule of Hebb over a list of moments"
+    nl: "een weight laten groeien met de regel van Hebb over een lijst momenten"
+    by: train
+  - en: "say why the plain rule of Hebb lets a weight grow without limit"
+    nl: "zeggen waarom de gewone regel van Hebb een weight onbeperkt laat groeien"
+    by: which
+further_reading:
+  - en: "[*A Logical Calculus of the Ideas Immanent in Nervous Activity*](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), English Wikipedia: the paper of 1943, its assumptions and what its nets can compute"
+    nl: "[*A Logical Calculus of the Ideas Immanent in Nervous Activity*](https://en.wikipedia.org/wiki/A_Logical_Calculus_of_the_Ideas_Immanent_in_Nervous_Activity), Engelstalige Wikipedia: de paper uit 1943, de aannames en wat de netten kunnen uitrekenen (in het Engels)"
+  - en: "[*Hebbian theory*](https://en.wikipedia.org/wiki/Hebbian_theory), English Wikipedia: Hebb's postulate and the theory built on it"
+    nl: "[*Hebbian theory*](https://en.wikipedia.org/wiki/Hebbian_theory), Engelstalige Wikipedia: het postulaat van Hebb en de theorie erachter (in het Engels)"
+  - en: "[*Firing and wiring*](https://languagelog.ldc.upenn.edu/nll/?p=25194), Mark Liberman, Language Log (2016): where \"cells that fire together wire together\" comes from"
+    nl: "[*Firing and wiring*](https://languagelog.ldc.upenn.edu/nll/?p=25194), Mark Liberman, Language Log (2016): waar \"cells that fire together wire together\" vandaan komt (in het Engels)"
+  - en: "[*Oja's rule*](https://en.wikipedia.org/wiki/Oja%27s_rule), English Wikipedia: how a small change keeps the weights of Hebbian learning in bounds"
+    nl: "[*Oja's rule*](https://en.wikipedia.org/wiki/Oja%27s_rule), Engelstalige Wikipedia: hoe een kleine aanpassing de weights van hebbiaans leren binnen de perken houdt (in het Engels)"
