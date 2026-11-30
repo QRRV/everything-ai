@@ -322,7 +322,7 @@ def text_connections():
     mo.md(r"""
     ## Afronding
 
-    **Samenhang.** In [Vergeten en onthouden: Ebbinghaus, spreiden en overhoren](/course/open/cog-forgetting-curve?lang=nl) hield het geheugen het geleerde vast en raakte het geleerde weer kwijt; het exemplaarmodel neemt aan dat elk voorbeeld in het geheugen blijft, en het prototypemodel bewaart alleen een samenvatting. Bij [Vraag het de buren: k-nearest neighbors](/course/open/ml-knn?lang=nl) stemden de dichtstbijzijnde voorbeelden; hier telt elk voorbeeld mee, de nabije zwaarder dan de verre. In *Leren als een kind: kernkennis, Piaget en Vygotski* zie je wat baby's al lijken te weten, en hoe kinderen leren.
+    **Samenhang.** In [Vergeten en onthouden: Ebbinghaus, spreiden en overhoren](/course/open/cog-forgetting-curve?lang=nl) hield het geheugen het geleerde vast en raakte het geleerde weer kwijt; het exemplaarmodel neemt aan dat elk voorbeeld in het geheugen blijft, en het prototypemodel bewaart alleen een samenvatting. Bij [Vraag het de buren: k-nearest neighbors](/course/open/ml-knn?lang=nl) stemden de dichtstbijzijnde voorbeelden; hier telt elk voorbeeld mee, de nabije zwaarder dan de verre. In *Leren als een kind: core knowledge, Piaget en Vygotski* zie je wat baby's al lijken te weten, en hoe kinderen leren.
     """)
     return
 
