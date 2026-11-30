@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-marr-levels
+minutes: 25
+title:
+  en: "Three levels of explanation: Marr"
+  nl: "Drie niveaus van verklaring: Marr"
+goal:
+  en: "explain any system that processes information at Marr's three levels, what it computes and why, how, and in what, write the column addition of a child and a cash register with a carry, and test how a representation decides what a function can see."
+  nl: "elk systeem dat informatie verwerkt verklaren op de drie niveaus van Marr, wat het berekent en waarom, hoe, en waarin, het kolomsgewijs optellen van een kind en een kassa schrijven met onthouden, en testen hoe een representatie bepaalt wat een functie kan zien."
+summary:
+  - en: "David Marr's book on vision (1982) names three levels at which any system that processes information must be understood: the computational theory, what it computes and why; the representation and algorithm, how; and the hardware implementation, in what. The levels are coupled, but only loosely."
+    nl: "Het boek van David Marr over het zien (1982) noemt drie niveaus waarop je elk systeem moet begrijpen dat informatie verwerkt: de computationele theorie, wat het systeem berekent en waarom; de representatie en het algoritme, hoe; en de hardware-implementatie, waarin. De niveaus hangen samen, maar los."
+  - en: "Marr's example is a cash register: it computes addition, because buying nothing should cost nothing, the order should not matter and a refund should cancel an item. Its algorithm adds the ones first and carries when a sum exceeds 9, as a child with pencil and paper may do, in very different hardware."
+    nl: "Het voorbeeld van Marr is een kassa: de kassa telt op, omdat niets kopen niets hoort te kosten, de volgorde niet uit hoort te maken en terugbrengen een aankoop hoort op te heffen. Het algoritme telt eerst de eenheden op en onthoudt 1 als een som boven 9 komt, zoals een kind met pen en papier misschien ook doet, in heel andere hardware."
+  - en: "A representation makes some information explicit and pushes other information into the background: in decimal, a power of 10 is easy to see, and in binary, a power of 2. Marr's theory of vision goes from the image through the primal sketch and the 2½-D sketch to 3-D models."
+    nl: "Een representatie maakt bepaalde informatie expliciet en duwt andere informatie naar de achtergrond: tientallig zie je makkelijk een macht van 10, en binair een macht van 2. De theorie van Marr over het zien gaat van het beeld via de primal sketch en de 2½-D sketch naar 3-D modellen."
+can_now:
+  - en: "write column addition with a carry as an algorithm, and say which level of Marr it belongs to"
+    nl: "kolomsgewijs optellen met onthouden schrijven als algoritme, en zeggen bij welk niveau van Marr het hoort"
+    by: columns
+  - en: "test the same function on two representations of a number, and explain what each makes easy to see"
+    nl: "dezelfde functie testen op twee representaties van een getal, en uitleggen wat elke representatie makkelijk zichtbaar maakt"
+    by: zeros
+  - en: "tell, for two systems with the same answers, at which of Marr's levels they are known to be the same"
+    nl: "voor twee systemen met dezelfde antwoorden zeggen op welk niveau van Marr vaststaat dat de twee hetzelfde zijn"
+    by: levels
+further_reading:
+  - en: "[*Vision*, chapter 1: *The philosophy and the approach*](https://www.cnbc.cmu.edu/braingroup/papers/Marr-1982.Chapter%201.pdf), David Marr (1982): the three levels, the cash register and the representations of a number, in Marr's own words"
+    nl: "[*Vision*, hoofdstuk 1: *The philosophy and the approach*](https://www.cnbc.cmu.edu/braingroup/papers/Marr-1982.Chapter%201.pdf), David Marr (1982): de drie niveaus, de kassa en de representaties van een getal, in de eigen woorden van Marr (in het Engels)"
+  - en: "[*David Marr*](https://shimon-edelman.github.io/marr/marr.html), Shimon Edelman and Lucia M. Vaina (2001): a short life of Marr and an overview of the theory of vision"
+    nl: "[*David Marr*](https://shimon-edelman.github.io/marr/marr.html), Shimon Edelman en Lucia M. Vaina (2001): een kort levensverhaal van Marr en een overzicht van de theorie over het zien (in het Engels)"
