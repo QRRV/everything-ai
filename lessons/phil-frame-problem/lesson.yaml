@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-frame-problem
+minutes: 25
+title:
+  en: "The frame problem"
+  nl: "Het frame problem"
+goal:
+  en: "follow the problem McCarthy and Hayes named in 1969, count the frame axioms a logic of actions needs for a blocks world, write the one line of code that keeps every fact an action leaves alone, and say what the wider frame problem of the philosophers asks."
+  nl: "het probleem volgen dat McCarthy en Hayes in 1969 een naam gaven, tellen hoeveel frame axioms een logica van handelingen nodig heeft voor een blokkenwereld, in één regel code elk feit bewaren dat een handeling met rust laat, en zeggen wat het bredere frame problem van de filosofen vraagt."
+summary:
+  - en: "A system that reasons about actions in logic must also be told what an action does not change. In 1969, John McCarthy and Patrick Hayes wrote that with n actions and m fluents this might take mn conditions, and called the difficulty the frame problem. The rules that state a non-change are called frame axioms: painting a block does not move it, and moving it does not paint it."
+    nl: "Een systeem dat in logica redeneert over handelingen moet ook te horen krijgen wat een handeling niet verandert. In 1969 schreven John McCarthy en Patrick Hayes dat dit met n handelingen en m fluents misschien mn voorwaarden kost, en noemden de moeilijkheid het frame problem. De regels die zeggen dat iets niet verandert heten frame axioms: een blok verven verplaatst het blok niet, en een blok verplaatsen verft het niet."
+  - en: "The course's blocks world with 3 blocks has 6 facts and 18 actions, each changing 1 fact, so a logic needs 90 frame axioms, and with 5 blocks 360 of the 400 pairs. A program can say only what an action changes and keep every other fact, a default Shanahan calls the common sense law of inertia; the technical frame problem is now more or less solved."
+    nl: "De blokkenwereld van de course met 3 blokken heeft 6 feiten en 18 handelingen. Elke handeling verandert 1 feit, dus heeft een logica 90 frame axioms nodig, en met 5 blokken 360 van de 400 paren. Een programma kan alleen zeggen wat een handeling verandert en elk ander feit bewaren, een standaardaanname die Shanahan de common sense law of inertia noemt; het technische frame problem is inmiddels min of meer opgelost."
+  - en: "Philosophers took the name to a wider question: how does a system find what matters for an action without first going through all that does not? Dennett's robot R2D1 sat outside the room with the bomb, busy ignoring thousands of implications it had judged irrelevant. That wider problem is still debated."
+    nl: "Filosofen namen de naam mee naar een bredere vraag: hoe vindt een systeem wat ertoe doet bij een handeling, zonder eerst alles na te gaan wat er niet toe doet? De robot R2D1 van Dennett zat buiten de kamer met de bom, druk bezig met het negeren van duizenden gevolgen die de robot irrelevant vond. Over dit bredere probleem gaat het debat nog door."
+can_now:
+  - en: "work out the state of a world after an action that changes some facts and leaves the rest alone"
+    nl: "uitrekenen wat de stand van een wereld is na een handeling die een paar feiten verandert en de rest met rust laat"
+    by: apply
+  - en: "count the frame axioms a logic of actions needs for a world with a given set of actions and facts"
+    nl: "tellen hoeveel frame axioms een logica van handelingen nodig heeft voor een wereld met gegeven handelingen en feiten"
+    by: frame_axioms
+  - en: "say what the frame problem of McCarthy and Hayes is, how a program gets around it, and what the wider frame problem of the philosophers asks"
+    nl: "zeggen wat het frame problem van McCarthy en Hayes is, hoe een programma eromheen komt, en wat het bredere frame problem van de filosofen vraagt"
+    by: relevance
+further_reading:
+  - en: "[*Some Philosophical Problems from the Standpoint of Artificial Intelligence*](https://www-formal.stanford.edu/jmc/mcchay69/mcchay69.html), John McCarthy and Patrick Hayes (1969): situations, fluents, and the section that names the frame problem"
+    nl: "[*Some Philosophical Problems from the Standpoint of Artificial Intelligence*](https://www-formal.stanford.edu/jmc/mcchay69/mcchay69.html), John McCarthy en Patrick Hayes (1969): situaties, fluents, en het deel dat het frame problem een naam geeft (in het Engels)"
+  - en: "[*The Frame Problem*](https://plato.stanford.edu/entries/frame-problem/), Murray Shanahan, Stanford Encyclopedia of Philosophy: frame axioms, the common sense law of inertia, and the wider problem of relevance"
+    nl: "[*The Frame Problem*](https://plato.stanford.edu/entries/frame-problem/), Murray Shanahan, Stanford Encyclopedia of Philosophy: frame axioms, de common sense law of inertia, en het bredere probleem van wat relevant is (in het Engels)"
+  - en: "[*Cognitive Wheels: The Frame Problem of AI*](https://www.cs.sfu.ca/~vaughan/teaching/415/papers/dennett-cognitivewheels.html), Daniel Dennett: the robots R1, R1D1 and R2D1, and why the frame problem is wider than logic"
+    nl: "[*Cognitive Wheels: The Frame Problem of AI*](https://www.cs.sfu.ca/~vaughan/teaching/415/papers/dennett-cognitivewheels.html), Daniel Dennett: de robots R1, R1D1 en R2D1, en waarom het frame problem breder is dan logica (in het Engels)"
