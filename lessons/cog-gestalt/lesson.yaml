@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-gestalt
+minutes: 20
+title:
+  en: "Seeing the whole: Gestalt principles"
+  nl: "Het geheel zien: gestaltprincipes"
+goal:
+  en: "name the Gestalt principles of proximity, similarity, continuity and closure, write proximity and similarity as rules that group a row of dots, and say what happens when two principles disagree."
+  nl: "de gestaltprincipes nabijheid, gelijkheid, voortzetting en geslotenheid noemen, nabijheid en gelijkheid schrijven als regels die een rij stippen in groepen verdelen, en zeggen wat er gebeurt als twee principes elkaar tegenspreken."
+summary:
+  - en: "People see wholes before parts: things that are close together or alike form a group, a line that follows one direction stays one line, and an outline with gaps is seen as closed. These Gestalt principles go back to Max Wertheimer, Wolfgang Köhler and Kurt Koffka, in the early 20th century."
+    nl: "Mensen zien een geheel eerder dan de delen: wat dicht bij elkaar staat of op elkaar lijkt, vormt een groep, een lijn in één richting blijft één lijn, en een omtrek met openingen zie je als gesloten. Deze gestaltprincipes gaan terug op Max Wertheimer, Wolfgang Köhler en Kurt Koffka, in het begin van de twintigste eeuw."
+  - en: "A computer sees no groups in a list of positions: proximity becomes a rule with a gap between neighbors, and similarity a rule with a step between shades. Unlike k-means, such a rule needs no number of groups in advance; the number follows from the dots."
+    nl: "Een computer ziet geen groepen in een lijst posities: nabijheid wordt een regel met een afstand tussen buren, en gelijkheid een regel met een stap tussen tinten. Anders dan bij k-means hoef je het aantal groepen niet vooraf te kiezen; het aantal volgt uit de stippen."
+  - en: "When two principles point to different groups, either one can win, depending on the figure. A convolutional network trained on photos showed closure without a rule for it (arXiv, 2019)."
+    nl: "Wijzen twee principes naar verschillende groepen, dan kan elk van de twee winnen, afhankelijk van de figuur. In 2019 liet een convolutional network dat van foto's leerde geslotenheid zien, zonder ingebouwde regel voor geslotenheid (arXiv)."
+can_now:
+  - en: "group a row of dots by proximity, with a gap between neighbors"
+    nl: "een rij stippen in groepen verdelen op nabijheid, met een afstand tussen buren"
+    by: groups
+  - en: "group a row of shades by similarity, with a step between neighbors"
+    nl: "een rij tinten in groepen verdelen op gelijkheid, met een stap tussen buren"
+    by: alike
+  - en: "say what happens when two Gestalt principles point to different groups"
+    nl: "zeggen wat er gebeurt als twee gestaltprincipes naar verschillende groepen wijzen"
+    by: conflict
+further_reading:
+  - en: "[*Principles of grouping*](https://en.wikipedia.org/wiki/Principles_of_grouping), English Wikipedia: the Gestalt laws of grouping, with a figure for each, and what happens when they disagree"
+    nl: "[*Principles of grouping*](https://en.wikipedia.org/wiki/Principles_of_grouping), Engelstalige Wikipedia: de gestaltwetten van groepering, met een figuur bij elke wet, en wat er gebeurt als de wetten elkaar tegenspreken (in het Engels)"
+  - en: "[*Gestalt Principles of Perception*](https://openstax.org/books/psychology/pages/5-6-gestalt-principles-of-perception), OpenStax Psychology: figure and ground, proximity, similarity, continuity and closure, in a free textbook"
+    nl: "[*Gestalt Principles of Perception*](https://openstax.org/books/psychology/pages/5-6-gestalt-principles-of-perception), OpenStax Psychology: figuur en grond, nabijheid, gelijkheid, voortzetting en geslotenheid, in een gratis studieboek (in het Engels)"
+  - en: "[*Neural Networks Trained on Natural Scenes Exhibit Gestalt Closure*](https://arxiv.org/abs/1903.01069), arXiv (2019): a convolutional network that shows closure without being told"
+    nl: "[*Neural Networks Trained on Natural Scenes Exhibit Gestalt Closure*](https://arxiv.org/abs/1903.01069), arXiv (2019): een convolutional network dat geslotenheid laat zien, zonder ingebouwde regel voor geslotenheid (in het Engels)"
