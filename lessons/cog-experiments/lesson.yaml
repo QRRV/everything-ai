@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-experiments
+minutes: 25
+title:
+  en: "Measuring a mind: reaction times and brain scans"
+  nl: "Een geest meten: reactietijden en hersenscans"
+goal:
+  en: "explain how reaction times give a clue about the steps of a mind, fit a line through the reaction times of mental rotation to find how fast a person turns a picture in the head, and choose between EEG, MEG and fMRI by what each is sharp about."
+  nl: "uitleggen hoe reactietijden een aanwijzing geven over de stappen van een geest, een lijn passen door de reactietijden van mentale rotatie om te vinden hoe snel iemand een afbeelding in het hoofd draait, en kiezen tussen EEG, MEG en fMRI op basis van waar elke meting scherp over is."
+summary:
+  - en: "Psychologists cannot watch a thought, but they can time it. In the experiment of Shepard and Metzler (1971), the time to see that two drawings show the same object grew in a straight line with the angle between them: about 1 second at 0 degrees and 4 to 6 seconds at 180 degrees, as if people turn a picture in their head."
+    nl: "Een gedachte kun je niet zien, wel timen. In het experiment van Shepard en Metzler (1971) groeide de tijd om te zien dat twee tekeningen hetzelfde voorwerp tonen in een rechte lijn met de hoek tussen de twee: ongeveer 1 seconde bij 0 graden en 4 tot 6 seconden bij 180 graden, alsof mensen een afbeelding in het hoofd draaien."
+  - en: "A line through the reaction times has a start, the time for seeing and answering, and a speed of turning, roughly 60 degrees per second on average. The line fits mental rotation, but does not prove it: more eye movements could give the same line."
+    nl: "Een lijn door de reactietijden heeft een begin, de tijd voor zien en antwoorden, en een snelheid van draaien, gemiddeld ongeveer 60 graden per seconde. De lijn past bij mentale rotatie, en bewijst mentale rotatie niet: meer oogbewegingen kunnen dezelfde lijn geven."
+  - en: "Brain scans look at the implementation. EEG (Berger, 1924) and MEG follow changes within milliseconds and are vague about where; fMRI follows the oxygen in the blood, sharp to about a millimeter, and seconds late."
+    nl: "Hersenscans kijken naar de implementatie. EEG (Berger, 1924) en MEG volgen veranderingen binnen milliseconden en zijn vaag over waar; fMRI volgt de zuurstof in het bloed, scherp tot op ongeveer een millimeter, en seconden te laat."
+can_now:
+  - en: "write the line of mental rotation, a start plus the angle divided by a speed, for a list of angles"
+    nl: "de lijn van mentale rotatie schrijven, een begin plus de hoek gedeeld door een snelheid, voor een lijst hoeken"
+    by: rotation
+  - en: "find the speed that fits a person's reaction times best, with the residuals and the lowest loss"
+    nl: "de snelheid vinden waarbij de lijn het best past bij de reactietijden van iemand, met de residuen en de laagste loss"
+    by: speed
+  - en: "choose between EEG, MEG and fMRI for a question about when or about where in the brain"
+    nl: "kiezen tussen EEG, MEG en fMRI voor een vraag over wanneer of over waar in het brein"
+    by: method
+further_reading:
+  - en: "[*Mental rotation*](https://plato.stanford.edu/archives/fall2014/entries/mental-imagery/mental-rotation.html), Nigel J.T. Thomas, Stanford Encyclopedia of Philosophy (2014): the experiment of Shepard and Metzler, and the debate about what it shows"
+    nl: "[*Mental rotation*](https://plato.stanford.edu/archives/fall2014/entries/mental-imagery/mental-rotation.html), Nigel J.T. Thomas, Stanford Encyclopedia of Philosophy (2014): het experiment van Shepard en Metzler, en het debat over wat het experiment laat zien (in het Engels)"
+  - en: "[*How Hans Berger's quest for telepathy spurred modern brain science*](https://www.sciencenews.org/article/hans-berger-telepathy-neuroscience-brain-eeg), Laura Sanders, Science News (2021): how the EEG came about"
+    nl: "[*How Hans Berger's quest for telepathy spurred modern brain science*](https://www.sciencenews.org/article/hans-berger-telepathy-neuroscience-brain-eeg), Laura Sanders, Science News (2021): hoe het EEG ontstond (in het Engels)"
+  - en: "[*What is MEG?*](https://ki.se/en/research/research-infrastructure-and-environments/core-facilities-for-research/natmeg-core-facility/what-is-meg), Karolinska Institutet: what MEG measures, how weak the fields are, and the shielded room"
+    nl: "[*What is MEG?*](https://ki.se/en/research/research-infrastructure-and-environments/core-facilities-for-research/natmeg-core-facility/what-is-meg), Karolinska Institutet: wat MEG meet, hoe zwak de velden zijn, en de afgeschermde kamer (in het Engels)"
