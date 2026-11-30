@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-symbol-grounding
+minutes: 25
+title:
+  en: "Where do symbols get their meaning? Symbol grounding"
+  nl: "Hoe krijgen symbolen betekenis? Symbol grounding"
+goal:
+  en: "follow Harnad's question of how symbols get their meaning, take a trip through a dictionary written as a graph until the trip goes round, and find how few seen words are enough to tie every word of the dictionary to the world."
+  nl: "de vraag van Harnad volgen hoe symbolen betekenis krijgen, een tocht maken door een woordenboek als graaf tot de tocht rondgaat, en uitzoeken hoe weinig geziene woorden genoeg zijn om elk woord van het woordenboek vast te maken aan de wereld."
+summary:
+  - en: "In 1990, Stevan Harnad asked how symbols can mean anything when a system only handles them by their shapes and links them to other symbols. A dictionary shows the problem: learning Chinese from a Chinese/Chinese dictionary alone is a merry-go-round from one meaningless symbol to the next. Harnad called this the symbol grounding problem, and proposed that a few symbols be grounded in what the senses pick up, after which definitions can do the rest: \"zebra\" = \"horse\" & \"stripes\"."
+    nl: "In 1990 vroeg Stevan Harnad hoe symbolen iets kunnen betekenen als een systeem symbolen alleen op grond van de vorm bewerkt en aan andere symbolen koppelt. Een woordenboek laat het probleem zien: Chinees leren uit alleen een woordenboek Chinees-Chinees is een draaimolen van het ene betekenisloze symbool naar het volgende. Harnad noemde dit het symbol grounding problem, en stelde voor dat een paar symbolen vastzitten aan wat de zintuigen opvangen; omschrijvingen doen dan de rest: \"zebra\" = \"horse\" & \"stripes\"."
+  - en: "Written as a directed graph, the course's dictionary of 15 words has an edge from each word to the words of its definition. Every trip that follows the first word of each definition ends in a loop, such as living and alive. Five seen words, one in each of the five loops, are enough to learn all 15 words from definitions, and four words never are."
+    nl: "Als gerichte graaf heeft het woordenboek van de course met 15 woorden een edge van elk woord naar de woorden van de omschrijving. Elke tocht langs het eerste woord van elke omschrijving eindigt in een rondje, zoals living en alive. Vijf geziene woorden, één in elk van de vijf rondjes, zijn genoeg om alle 15 woorden uit omschrijvingen te leren, en vier woorden zijn nooit genoeg."
+  - en: "A language model that learned from text alone links tokens only to other tokens. Bender and Koller argued in 2020 that a system trained only on form has no way to learn meaning. Models that also learn from images, and robots that act in the world, are proposed answers, and the debate goes on."
+    nl: "Een language model dat alleen van tekst leerde koppelt tokens uitsluitend aan andere tokens. Bender en Koller betoogden in 2020 dat een systeem dat alleen op vorm getraind is geen manier heeft om betekenis te leren. Modellen die ook van beelden leren, en robots die in de wereld handelen, zijn voorgestelde antwoorden, en het debat is nog gaande."
+can_now:
+  - en: "follow a trip through a dictionary stored as a graph, word by word, until the trip comes back to a word it passed"
+    nl: "een tocht door een woordenboek volgen dat als graaf bewaard is, woord voor woord, tot de tocht terugkomt bij een woord dat al langskwam"
+    by: follow
+  - en: "work out which words of a dictionary can be learned from definitions when a few words are seen"
+    nl: "uitrekenen welke woorden van een woordenboek je uit omschrijvingen kunt leren als een paar woorden gezien zijn"
+    by: learnable
+  - en: "say what the symbol grounding problem asks, which answer Harnad proposed, and why the question comes back for language models"
+    nl: "zeggen wat het symbol grounding problem vraagt, welk antwoord Harnad voorstelde, en waarom de vraag terugkomt bij language models"
+    by: text-only
+further_reading:
+  - en: "[*The Symbol Grounding Problem*](https://arxiv.org/abs/cs/9906002), Stevan Harnad (1990): the Chinese/Chinese dictionary, the merry-go-round, and grounding in what the senses pick up"
+    nl: "[*The Symbol Grounding Problem*](https://arxiv.org/abs/cs/9906002), Stevan Harnad (1990): het woordenboek Chinees-Chinees, de draaimolen, en symbolen die vastzitten aan wat de zintuigen opvangen (in het Engels)"
+  - en: "[*Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data*](https://aclanthology.org/2020.acl-main.463/), Emily Bender and Alexander Koller (2020): why a system trained only on form cannot learn meaning"
+    nl: "[*Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data*](https://aclanthology.org/2020.acl-main.463/), Emily Bender en Alexander Koller (2020): waarom een systeem dat alleen op vorm getraind is geen betekenis kan leren (in het Engels)"
