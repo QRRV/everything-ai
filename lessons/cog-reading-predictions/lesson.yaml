@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: cog-reading-predictions
+minutes: 25
+title:
+  en: "Reading is predicting: surprisal and garden paths"
+  nl: "Lezen is voorspellen: surprisal en garden-path sentences"
+goal:
+  en: "explain what surprisal is and how reading time grows with it, recognize a garden-path sentence, compute the surprisal of each word of a sentence with a bigram model, and find the word with the largest surprisal."
+  nl: "uitleggen wat surprisal is en hoe de leestijd met surprisal groeit, een garden-path sentence herkennen, de surprisal van elk woord van een zin met een bigram-model berekenen, en het woord met de grootste surprisal vinden."
+summary:
+  - en: "Surprisal is minus the log of the probability of a word after the words before it. Reading time grows in a straight line with surprisal: Smith and Levy (2013) found the effect over six orders of magnitude in predictability, and Shain and colleagues (2024) found support for it in six reading datasets."
+    nl: "Surprisal is min de log van de kans op een woord na de voorgaande woorden. De leestijd groeit lineair met surprisal: Smith en Levy (2013) vonden het effect over zes ordes van grootte in voorspelbaarheid, en Shain en collega's (2024) vonden er steun voor in zes datasets met leestijden."
+  - en: "A garden-path sentence, such as \"The horse raced past the barn fell.\", attributed to Thomas Bever (1970), leads the reader down a wrong reading; at fell, readers have to start over."
+    nl: "Een garden-path sentence, zoals \"The horse raced past the barn fell.\", toegeschreven aan Thomas Bever (1970), zet de lezer op een verkeerd spoor; bij fell moet de lezer opnieuw beginnen."
+  - en: "A bigram model gives each word a probability from the counts of the words that followed the word before; with the lesson's made-up counts, fell after barn has a surprisal of about 3.0 nats, the largest of its sentence."
+    nl: "Een bigram-model geeft elk woord een kans uit de tellingen van de woorden na het vorige woord; met de verzonnen tellingen van de les heeft fell na barn een surprisal van ongeveer 3,0 nats, de grootste van de zin."
+can_now:
+  - en: "compute the surprisal of each word of a sentence from bigram counts"
+    nl: "de surprisal van elk woord van een zin uit bigram-tellingen berekenen"
+    by: surprisals
+  - en: "find the word of a sentence with the largest surprisal"
+    nl: "het woord van een zin met de grootste surprisal vinden"
+    by: stumble
+  - en: "say how reading times compare for words that get 10 times less likely each time"
+    nl: "zeggen hoe de leestijden zich verhouden voor woorden met een telkens 10 keer kleinere kans"
+    by: steps
+further_reading:
+  - en: "[*The effect of word predictability on reading time is logarithmic*](https://www.mit.edu/~rplevy/papers/smith-levy-2013-cognition.pdf), Smith and Levy (2013): reading times from eye tracking and self-paced reading, against the surprisal of a trigram model"
+    nl: "[*The effect of word predictability on reading time is logarithmic*](https://www.mit.edu/~rplevy/papers/smith-levy-2013-cognition.pdf), Smith en Levy (2013): leestijden uit eye tracking en self-paced reading, tegenover de surprisal van een trigram-model (in het Engels)"
+  - en: "[*Garden-path sentence*](https://en.wikipedia.org/wiki/Garden_path_effect), English Wikipedia: the classic examples, the readings and the eye movements of repair"
+    nl: "[*Garden-path sentence*](https://en.wikipedia.org/wiki/Garden_path_effect), Engelstalige Wikipedia: de klassieke voorbeelden, de lezingen en de oogbewegingen bij het herstel (in het Engels)"
+  - en: "[*Large-scale evidence for logarithmic effects of word predictability on reading time*](https://pmc.ncbi.nlm.nih.gov/articles/PMC10927576), Shain and colleagues (2024): six reading data sets and language models from n-grams to GPT-3"
+    nl: "[*Large-scale evidence for logarithmic effects of word predictability on reading time*](https://pmc.ncbi.nlm.nih.gov/articles/PMC10927576), Shain en collega's (2024): zes datasets met leestijden en language models van n-grammen tot GPT-3 (in het Engels)"
