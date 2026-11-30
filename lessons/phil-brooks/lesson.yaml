@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-brooks
+minutes: 25
+title:
+  en: "Intelligence without representation: Brooks and nouvelle AI"
+  nl: "Intelligentie zonder representatie: Brooks en nouvelle AI"
+goal:
+  en: "see how Rodney Brooks built robots from levels of simple behavior instead of from a model of the world, write the lowest level of a mowing robot and the rule that lets a higher level take over, and say what Dreyfus thought such robots still miss."
+  nl: "zien hoe Rodney Brooks robots bouwde uit niveaus van eenvoudig gedrag in plaats van uit een model van de wereld, het onderste niveau van een maairobot schrijven en de regel waarmee een hoger niveau het overneemt, en zeggen wat zulke robots volgens Dreyfus nog missen."
+summary:
+  - en: "The usual way to build a robot sliced the problem into sensing, a model of the world, planning and acting. In 1986, Rodney Brooks sliced it by behavior instead: levels of competence such as avoiding objects, wandering and exploring, each going from the sensors to the motors, where a higher level can take over from a lower one and the lower levels keep running."
+    nl: "De gebruikelijke manier om een robot te bouwen sneed het probleem in plakken: waarnemen, een model van de wereld, plannen en handelen. In 1986 sneed Rodney Brooks het probleem in gedragingen: niveaus zoals voorwerpen ontwijken, rondzwerven en verkennen. Elk niveau gaat van de sensoren naar de motoren, een hoger niveau kan het overnemen van een lager niveau, en de lagere niveaus blijven werken."
+  - en: "In Intelligence without representation (1991), Brooks argued that explicit models of the world get in the way and that it is better to use the world as its own model; the approach is called nouvelle AI. The course's mowing robot needs no map, since the cut grass shows where it has been: level 0 alone cuts 24 of the garden's 45 cells, and with level 1 on top all 45 are cut after 53 steps."
+    nl: "In een paper uit 1991 betoogde Brooks dat expliciete modellen van de wereld in de weg zitten en dat het beter werkt om de wereld als het eigen model te gebruiken; de aanpak heet nouvelle AI. De maairobot van de course heeft geen kaart nodig, want het gemaaide gras laat zien waar de robot geweest is: niveau 0 maait 24 van de 45 cellen van de tuin, en met niveau 1 erbovenop zijn na 53 stappen alle 45 gemaaid."
+  - en: "Hubert Dreyfus called Brooks's approach an important advance, but held that the robots respond only to fixed features of the environment, not to context or changing significance, and so get around the frame problem without solving it."
+    nl: "Hubert Dreyfus noemde de aanpak van Brooks een belangrijke vooruitgang, maar vond dat de robots alleen op vaste eigenschappen van de omgeving reageren, en niet op context of op betekenis die verandert. Zo omzeilen de robots het frame problem zonder het op te lossen."
+can_now:
+  - en: "write the lowest level of a robot: a rule that goes from what the sensors see straight to an action"
+    nl: "het onderste niveau van een robot schrijven: een regel die rechtstreeks van wat de sensoren zien naar een handeling gaat"
+    by: avoid
+  - en: "combine levels of behavior so that the highest level that says something takes over"
+    nl: "niveaus van gedrag samenvoegen zodat het hoogste niveau dat iets zegt het overneemt"
+    by: subsume
+  - en: "say what Brooks meant by using the world as its own model, and what Dreyfus thought such robots still miss"
+    nl: "zeggen wat Brooks bedoelde met de wereld als het eigen model gebruiken, en wat zulke robots volgens Dreyfus nog missen"
+    by: critique
+further_reading:
+  - en: "[*Intelligence without representation*](https://doi.org/10.1016/0004-3702%2891%2990053-M), Rodney Brooks (1991): models of the world get in the way, layers of behavior, and the parable of artificial flight"
+    nl: "[*Intelligence without representation*](https://doi.org/10.1016/0004-3702%2891%2990053-M), Rodney Brooks (1991): modellen van de wereld zitten in de weg, niveaus van gedrag, en de gelijkenis van de vliegmachines (in het Engels)"
+  - en: "[*A Robust Layered Control System for a Mobile Robot*](https://hdl.handle.net/1721.1/6432), Rodney Brooks, MIT AI Memo 864 (1985): the levels of competence and how a higher level takes over, open at MIT"
+    nl: "[*A Robust Layered Control System for a Mobile Robot*](https://hdl.handle.net/1721.1/6432), Rodney Brooks, MIT AI Memo 864 (1985): de niveaus van bekwaamheid en hoe een hoger niveau het overneemt, vrij te lezen bij het MIT (in het Engels)"
+  - en: "[*Why Heideggerian AI Failed and How Fixing it Would Require Making it More Heideggerian*](https://doi.org/10.1080/09515080701239510), Hubert Dreyfus (2007): Brooks's robots as stage one of Heideggerian AI, and what they miss"
+    nl: "[*Why Heideggerian AI Failed and How Fixing it Would Require Making it More Heideggerian*](https://doi.org/10.1080/09515080701239510), Hubert Dreyfus (2007): de robots van Brooks als eerste fase van Heideggeriaanse AI, en wat de robots missen (in het Engels)"
