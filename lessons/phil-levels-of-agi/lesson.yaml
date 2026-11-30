@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: phil-levels-of-agi
+minutes: 25
+title:
+  en: "Levels of AGI: performance and generality"
+  nl: "Levels of AGI: prestatie en algemeenheid"
+goal:
+  en: "say how Levels of AGI rates a system on performance and on generality, turn a percentile into a level in Python, measure on what share of the tasks a system reaches a level, and say why autonomy is a separate question."
+  nl: "zeggen hoe Levels of AGI een systeem indeelt naar prestatie en naar algemeenheid, in Python een percentiel omzetten in een niveau, meten bij welk deel van de taken een systeem een niveau haalt, en zeggen waarom autonomie een aparte vraag is."
+summary:
+  - en: "In 2023, Meredith Ringel Morris and seven colleagues at Google DeepMind proposed Levels of AGI. Instead of one line between narrow and general, it asks two questions: performance, how well a system does a task compared with people, and generality, the range of tasks on which it reaches a level. Performance has five levels above No AI: Emerging, Competent (at least the 50th percentile of skilled adults), Expert (90th), Virtuoso (99th, later renamed Exceptional) and Superhuman (better than all people)."
+    nl: "In 2023 stelden Meredith Ringel Morris en zeven collega's bij Google DeepMind Levels of AGI voor. In plaats van één grens tussen smal en algemeen stelt het kader twee vragen: prestatie, hoe goed een systeem een taak doet vergeleken met mensen, en algemeenheid, de reeks taken waarbij het systeem een niveau haalt. Prestatie heeft vijf niveaus boven geen AI: Emerging, Competent (minstens het 50e percentiel van vakkundige volwassenen), Expert (90e), Virtuoso (99e, later Exceptional genoemd) en Superhuman (beter dan alle mensen)."
+  - en: "The two questions give a grid. The paper puts SHRDLU at Emerging Narrow AI, Deep Blue and AlphaGo at Virtuoso and AlphaFold at Superhuman, and the chatbots of 2023, such as ChatGPT, Bard and Llama 2, at Emerging AGI; every general cell above that was not yet achieved. A Competent AGI reaches at least the 50th percentile on most cognitive tasks, and may be better on some."
+    nl: "De twee vragen geven een rooster. De paper zet SHRDLU bij Emerging Narrow AI, Deep Blue en AlphaGo bij Virtuoso en AlphaFold bij Superhuman, en de chatbots van 2023, zoals ChatGPT, Bard en Llama 2, bij Emerging AGI; elke algemene cel daarboven was nog niet bereikt. Een Competent AGI haalt bij de meeste denktaken minstens het 50e percentiel, en mag bij sommige taken beter zijn."
+  - en: "Six principles sit behind the grid, among them looking at what a system can do rather than how it works, at non-physical tasks, and at potential rather than deployment. A separate scale runs from AI as a Tool to AI as an Agent: how much a system does on its own is a choice people make, apart from its level. The authors call their placements approximate, since nobody has agreed on a benchmark of tasks yet."
+    nl: "Achter het rooster staan zes principes, zoals kijken naar wat een systeem kan in plaats van hoe het werkt, naar niet-fysieke taken, en naar wat een systeem zou kunnen in plaats van wat er al gebruikt wordt. Een aparte schaal loopt van AI als gereedschap tot AI als agent: mensen kiezen hoeveel een systeem zelf doet, los van het niveau. De auteurs noemen de eigen plaatsingen bij benadering, omdat een benchmark van taken waar iedereen het over eens is nog ontbreekt."
+can_now:
+  - en: "turn a percentile of skilled adults into a level of performance, from Emerging to Superhuman"
+    nl: "een percentiel van vakkundige volwassenen omzetten in een niveau van prestatie, van Emerging tot Superhuman"
+    by: level
+  - en: "measure on what share of the tasks a system reaches a level, and place it in the grid as narrow or general"
+    nl: "meten bij welk deel van de taken een systeem een niveau haalt, en het systeem in het rooster plaatsen als smal of algemeen"
+    by: breadth
+  - en: "explain why a high level of capability does not decide how much a system does on its own"
+    nl: "uitleggen waarom een hoog niveau van kunnen niet beslist hoeveel een systeem zelf doet"
+    by: autonomy
+further_reading:
+  - en: "[*Position: Levels of AGI for Operationalizing Progress on the Path to AGI*](https://proceedings.mlr.press/v235/morris24b.html), Meredith Ringel Morris and others, ICML (2024): the grid, the six principles and the levels of autonomy, with the paper's own examples"
+    nl: "[*Position: Levels of AGI for Operationalizing Progress on the Path to AGI*](https://proceedings.mlr.press/v235/morris24b.html), Meredith Ringel Morris en anderen, ICML (2024): het rooster, de zes principes en de niveaus van autonomie, met de voorbeelden uit de paper (in het Engels)"
