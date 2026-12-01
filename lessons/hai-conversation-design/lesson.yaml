@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-conversation-design
+minutes: 25
+title:
+  en: "Designing a conversation: turns, repair and fallback"
+  nl: "Een gesprek ontwerpen: beurten, herstel en fallback"
+goal:
+  en: "say what conversation design, conversational repair and a fallback strategy are, write a conversation with a made-up bot that asks again after a miss and hands over to a person after two, and offer a choice of stations that look like what the person typed."
+  nl: "zeggen wat gespreksontwerp, gespreksherstel en een fallbackstrategie zijn, een gesprek met een verzonnen bot schrijven dat na een misser opnieuw vraagt en na twee missers overdraagt aan een mens, en een keuze aanbieden uit stations die lijken op wat de reiziger typte."
+summary:
+  - en: "A conversation goes in turns. In 10 languages, Stivers and others (2009) found that people avoid talking at the same time and keep the silence between turns short. A system that talks asks one thing per turn, and makes clear what kind of answer fits."
+    nl: "Een gesprek gaat in beurten. In 10 talen vonden Stivers en anderen (2009) dat mensen vermijden om tegelijk te praten, en de stilte tussen twee beurten kort houden. Een goede chatbot vraagt één ding per beurt, en maakt duidelijk wat voor antwoord past."
+  - en: "Misunderstandings are part of every conversation: in 12 languages, people ask what the other meant about once every 1.4 minutes, and they prefer the most specific question. In a study of Ashktorab and others (2019), 203 people preferred a chatbot that offers a few options over seven other repairs. A post of Google Developers advises a bot to ask again in fewer words, then with examples, instead of repeating the same sentence."
+    nl: "Misverstanden horen bij elk gesprek: in 12 talen vragen mensen ongeveer eens per 1,4 minuut wat de ander bedoelde, en het liefst zo gericht mogelijk. In een studie van Ashktorab en anderen (2019) kozen 203 mensen het liefst een chatbot met een paar opties, boven zeven andere manieren van herstel. Een blogpost van Google Developers raadt een bot aan om de vraag opnieuw te stellen in minder woorden, en daarna met voorbeelden, in plaats van dezelfde zin te herhalen."
+  - en: "When repair keeps failing, a fallback strategy takes over, such as a person, a menu or another way to the goal. Once the repair had failed, people in the study of Ashktorab and others wanted a person involved, and in a Dutch study of Braggaar and others (2023), handing over to a person gave the most trust. Conversation design writes all these paths out before anyone talks to the system: by your run, 3 of six made-up chats ended with a person."
+    nl: "Als herstel steeds mislukt, neemt een fallbackstrategie het over, zoals een mens, een menu of een andere weg naar het doel. Na mislukt herstel wilden mensen in de studie van Ashktorab en anderen een mens erbij, en in een Nederlandse studie van Braggaar en anderen (2023) gaf overdragen aan een mens het meeste vertrouwen. Gespreksontwerp schrijft al deze paden uit voordat iemand met het systeem praat: met je run eindigden 3 van zes verzonnen chats bij een mens."
+can_now:
+  - en: "write a conversation with a made-up bot as a while loop that asks again after a miss and hands over to a person after the second miss, or when the person asks for one"
+    nl: "een gesprek met een verzonnen bot schrijven als while-loop: de bot vraagt na een misser opnieuw, en draagt over aan een mens na de tweede misser, of als de reiziger om een mens vraagt"
+    by: run
+  - en: "offer a repair with a choice: the known answers that begin like what the person typed"
+    nl: "herstel met een keuze aanbieden: de bekende antwoorden die beginnen zoals wat de reiziger typte"
+    by: options
+  - en: "say what a chatbot should do when its repair has failed twice"
+    nl: "zeggen wat een chatbot moet doen als het herstel twee keer mislukt is"
+    by: which
+further_reading:
+  - en: "[*Resilient Chatbots: Repair Strategy Preferences for Conversational Breakdowns*](https://doi.org/10.1145/3290605.3300484), Ashktorab and others, CHI 2019: 203 people compare eight ways in which a chatbot can repair a misunderstanding"
+    nl: "[*Resilient Chatbots: Repair Strategy Preferences for Conversational Breakdowns*](https://doi.org/10.1145/3290605.3300484), Ashktorab en anderen, CHI 2019: 203 mensen vergelijken acht manieren waarop een chatbot een misverstand kan herstellen (in het Engels)"
+  - en: "[*Universal Principles in the Repair of Communication Problems*](https://doi.org/10.1371/journal.pone.0136100), Dingemanse and others, PLoS ONE 2015: how people in 12 languages ask what the other meant"
+    nl: "[*Universal Principles in the Repair of Communication Problems*](https://doi.org/10.1371/journal.pone.0136100), Dingemanse en anderen, PLoS ONE 2015: hoe mensen in 12 talen vragen wat de ander bedoelde (in het Engels)"
+  - en: "[*Universals and cultural variation in turn-taking in conversation*](https://doi.org/10.1073/pnas.0903616106), Stivers and others, PNAS 2009: the gaps between turns in 10 languages"
+    nl: "[*Universals and cultural variation in turn-taking in conversation*](https://doi.org/10.1073/pnas.0903616106), Stivers en anderen, PNAS 2009: de stiltes tussen beurten in 10 talen (in het Engels)"
