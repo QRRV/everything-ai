@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-risk-based-regulation
+minutes: 30
+title:
+  en: "Regulating by risk: before or after the harm"
+  nl: "Reguleren naar risico: vooraf of achteraf"
+goal:
+  en: "compute the expected harm of a use of AI, put it in a class of risk, and say when rules before the market work better than liability after the harm."
+  nl: "de verwachte schade van een toepassing van AI uitrekenen, de toepassing in een risicoklasse plaatsen, en zeggen wanneer regels voordat een systeem op de markt komt beter werken dan aansprakelijkheid achteraf."
+summary:
+  - en: "Risk is the chance that something causes harm, combined with how bad that harm would be, and the AI Act defines it the same way in Article 3(2). One way to combine the two is the expected value: the severity of each harm times its probability, added up over the harms of a use. A rare harm that is very bad can then weigh as much as a common one that is small. In this lesson, the severity runs from 1 to 100, and eight made-up uses of AI run from 0.001 for a game opponent to 30 for social scoring, a factor of 30,000."
+    nl: "Risico is de kans dat iets schade veroorzaakt, gecombineerd met hoe ernstig de schade zou zijn, en de AI Act definieert risico ook zo in artikel 3, lid 2. Een manier om de twee te combineren is de verwachtingswaarde: de ernst van elke schade keer de kans, opgeteld over de schades van een toepassing. Een zeldzame, heel ernstige schade weegt dan net zo zwaar als een veelvoorkomende kleine schade. In deze les loopt de ernst van 1 tot 100, en acht verzonnen toepassingen van AI lopen van 0,001 bij een tegenstander in een game tot 30 bij sociale scoring, een factor 30.000."
+  - en: "A risk-based approach regulates AI according to how much harm a use can cause: a ban for some practices, strict requirements for high-risk uses, duties of transparency for others, and nothing new for the rest, as recital 26 of the AI Act asks. The Act does not compute a score: it lists kinds of use, such as hiring and credit. Where the limits between the classes lie is a choice. With the course's limits, 3 uses are minimal, 1 is limited, 3 are high and 1 is unacceptable; with lower limits, 3 of the 8 move up a class, while the uses stay the same. Cox (2008) found that typical risk matrices compare less than 10% of random pairs of hazards correctly."
+    nl: "Een risicogebaseerde aanpak reguleert AI naar de schade die een toepassing kan veroorzaken: een verbod voor sommige praktijken, strenge eisen voor toepassingen met een hoog risico, transparantieplichten voor andere, en niets nieuws voor de rest, zoals overweging 26 van de AI Act vraagt. De wet rekent geen score uit: de wet somt soorten gebruik op, zoals werving en krediet. De plek van de grenzen tussen de klassen is een keuze. Met de grenzen van de course zijn 3 toepassingen minimaal, 1 beperkt, 3 hoog en 1 onaanvaardbaar; met lagere grenzen gaan 3 van de 8 een klasse omhoog, terwijl de toepassingen hetzelfde blijven. Cox (2008) vond dat gangbare risicomatrices minder dan 10% van willekeurige paren gevaren goed vergelijken."
+  - en: "Ex ante regulation acts before the harm, with checks and approval before a product reaches the market; ex post regulation acts after it, with liability and fines, and deters only when those who cause harm expect to pay. Shavell (1984) named four determinants: what the state and the parties know, whether parties can pay the full damage, whether they would be sued, and the costs of running each system. With your liability_cost, a large company expects to pay 90% of the harm it causes, a small start-up 9%, and a harm spread thin costs its maker 1%. The EU uses both: the AI Act's checks and fines, and from 9 December 2026 new rules on liability for defective products, software included. Not legal advice: the texts as they stood on 1 December 2026."
+    nl: "Regulering vooraf werkt voordat er schade is, met controles en goedkeuring voordat een product op de markt komt; regulering achteraf werkt na de schade, met aansprakelijkheid en boetes, en schrikt alleen af als wie schade veroorzaakt verwacht te betalen. Shavell (1984) noemde vier factoren: wat de staat en de partijen weten, of partijen de volledige schade kunnen betalen, of partijen voor de rechter zouden komen, en de kosten van elk systeem. Met je liability_cost verwacht een groot bedrijf 90% te betalen van de schade die het bedrijf veroorzaakt, een kleine start-up 9%, en dun verspreide schade kost de maker 1%. De EU gebruikt allebei: de controles en boetes van de AI Act, en vanaf 9 december 2026 nieuwe regels over aansprakelijkheid voor producten met een gebrek, software inbegrepen. Geen juridisch advies: de teksten zoals de teksten er op 1 december 2026 bij stonden."
+can_now:
+  - en: "compute the expected harm of a use from the probability and the severity of each harm"
+    nl: "de verwachte schade van een toepassing uitrekenen uit de kans en de ernst van elke schade"
+    by: expected_harm
+  - en: "put a score in its class of risk, and show that the limits decide as much as the score"
+    nl: "een score in de bijbehorende risicoklasse plaatsen, en laten zien dat de grenzen net zoveel beslissen als de score"
+    by: risk_class
+  - en: "work out what liability alone makes a company pay, and say when it falls short"
+    nl: "uitrekenen wat aansprakelijkheid alleen een bedrijf laat betalen, en zeggen wanneer dat tekortschiet"
+    by: liability_cost
+  - en: "choose between rules before the market and liability after the harm, with the four determinants of Shavell"
+    nl: "kiezen tussen regels voordat een systeem op de markt komt en aansprakelijkheid achteraf, met de vier factoren van Shavell"
+    by: regime
+further_reading:
+  - en: "[*Liability for Harm versus Regulation of Safety*](https://doi.org/10.1086/467745), Shavell, The Journal of Legal Studies 1984: when liability after the harm works better than rules before it, and when not"
+    nl: "[*Liability for Harm versus Regulation of Safety*](https://doi.org/10.1086/467745), Shavell, The Journal of Legal Studies 1984: wanneer aansprakelijkheid na de schade beter werkt dan regels vooraf, en wanneer niet (in het Engels)"
+  - en: "[*What's Wrong with Risk Matrices?*](https://doi.org/10.1111/j.1539-6924.2008.01030.x), Cox, Risk Analysis 2008: why tables of rough classes can rank risks worse than chance"
+    nl: "[*What's Wrong with Risk Matrices?*](https://doi.org/10.1111/j.1539-6924.2008.01030.x), Cox, Risk Analysis 2008: waarom tabellen met grove klassen risico's slechter dan toeval kunnen ordenen (in het Engels)"
+  - en: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), AI Act Service Desk of the European Commission: the definition of risk, and the other definitions of the AI Act"
+    nl: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), AI Act Service Desk van de Europese Commissie: de definitie van risico, en de andere definities van de AI Act (in het Engels)"
