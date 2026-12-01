@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-technology-acceptance
+minutes: 25
+title:
+  en: "Will people use it? Technology acceptance"
+  nl: "Gaan mensen het gebruiken? Technology acceptance"
+goal:
+  en: "say what the technology acceptance model, UTAUT and a Likert scale are, score a questionnaire with one score for each person, find with gradient descent the weights that predict from such scores how strongly people intend to use a system, and say what to improve first when people find a system easy but not useful."
+  nl: "zeggen wat het technology acceptance model, UTAUT en een Likert-schaal zijn, een vragenlijst scoren met één score per persoon, met gradient descent de weights vinden waarmee zulke scores voorspellen hoe graag mensen een systeem willen gebruiken, en zeggen wat je als eerste verbetert als mensen een systeem makkelijk maar niet nuttig vinden."
+summary:
+  - en: "In the technology acceptance model, Fred Davis (1989) explained whether people use a system from two beliefs: how useful they find it and how easy to use. At IBM, a regression of use on both beliefs gave usefulness a weight of 0.57 and ease of use 0.07: ease of use mostly works through usefulness, and \"no amount of ease of use can compensate for a system that does not perform a useful function.\""
+    nl: "In het technology acceptance model verklaarde Fred Davis (1989) of mensen een systeem gebruiken uit twee overtuigingen: hoe nuttig mensen het systeem vinden en hoe makkelijk in het gebruik. Bij IBM gaf een regressie van gebruik op beide overtuigingen het nut een weight van 0,57 en het gebruiksgemak 0,07: gebruiksgemak werkt vooral via nut, en volgens Davis maakt geen enkel gebruiksgemak een systeem zonder nuttige functie goed."
+  - en: "In UTAUT, Venkatesh, Morris, Davis and Davis (2003) combined eight models into four things: performance expectancy, effort expectancy and social influence act on the intention to use a system, and facilitating conditions act on use itself. UTAUT accounted for 69% of the differences in intention, against 17% to 53% for the eight models on their own."
+    nl: "In UTAUT brachten Venkatesh, Morris, Davis en Davis (2003) acht modellen samen tot vier dingen: prestatieverwachting, inspanningsverwachting en sociale invloed werken op de intentie om een systeem te gebruiken, en faciliterende omstandigheden werken op het gebruik zelf. UTAUT verklaarde 69% van de verschillen in intentie, tegen 17% tot 53% voor de acht modellen apart."
+  - en: "Both are measured with a Likert scale: statements rated on the same steps, from 1 to 5 in the work of Likert (1932) and from 1 to 7 in the work of Davis, with the mean of the answers as the score of a person. In the studies of AI tools in this lesson, the expected gain came out strongest and ease of use weak, and later studies add trust and risk; a questionnaire measures what people say, not what they do."
+    nl: "Beide worden gemeten met een Likert-schaal: stellingen met dezelfde stappen, van 1 tot 5 bij Likert (1932) en van 1 tot 7 bij Davis, met het gemiddelde van de antwoorden als score van een persoon. In het onderzoek naar AI-tools in deze les kwam de verwachte opbrengst als sterkste naar voren en het gebruiksgemak als zwak, en later onderzoek voegt vertrouwen en risico toe; een vragenlijst meet wat mensen zeggen, niet wat mensen doen."
+can_now:
+  - en: "score a questionnaire with Likert-scale statements, one score for each person"
+    nl: "een vragenlijst met stellingen op een Likert-schaal scoren, één score per persoon"
+    by: scores
+  - en: "find the weights that predict from the scores how strongly people intend to use a system"
+    nl: "de weights vinden waarmee de scores voorspellen hoe graag mensen een systeem willen gebruiken"
+    by: fit
+  - en: "say what to improve first when people find a system easy to use but not useful"
+    nl: "zeggen wat je als eerste verbetert als mensen een systeem makkelijk vinden maar niet nuttig"
+    by: which
+further_reading:
+  - en: "[*Perceived usefulness, perceived ease of use, and user acceptance of information technology*](https://doi.org/10.2307/249008), Fred Davis, *MIS Quarterly* (1989): the two beliefs, the statements that measure them, and the studies at IBM and with students"
+    nl: "[*Perceived usefulness, perceived ease of use, and user acceptance of information technology*](https://doi.org/10.2307/249008), Fred Davis, *MIS Quarterly* (1989): de twee overtuigingen, de stellingen waarmee Davis de overtuigingen mat, en de onderzoeken bij IBM en met studenten (in het Engels)"
+  - en: "[*User acceptance of information technology: toward a unified view*](https://doi.org/10.2307/30036540), Viswanath Venkatesh, Michael Morris, Gordon Davis and Fred Davis, *MIS Quarterly* (2003): eight models compared, and UTAUT built from their parts"
+    nl: "[*User acceptance of information technology: toward a unified view*](https://doi.org/10.2307/30036540), Viswanath Venkatesh, Michael Morris, Gordon Davis en Fred Davis, *MIS Quarterly* (2003): acht modellen naast elkaar, en UTAUT gebouwd uit de onderdelen (in het Engels)"
+  - en: "[*The drivers of acceptance of artificial intelligence-powered care pathways among medical professionals: web-based survey study*](https://doi.org/10.2196/33368), Lisa Cornelissen and colleagues, *JMIR Formative Research* (2022): 67 medical professionals in the Netherlands and care pathways run with AI"
+    nl: "[*The drivers of acceptance of artificial intelligence-powered care pathways among medical professionals: web-based survey study*](https://doi.org/10.2196/33368), Lisa Cornelissen en collega's, *JMIR Formative Research* (2022): 67 medische professionals in Nederland en zorgpaden met AI (in het Engels)"
+  - en: "[*Investigating clinicians' intentions and influencing factors for using an intelligence-enabled diagnostic clinical decision support system in health care systems: cross-sectional survey*](https://doi.org/10.2196/62732), Rui Zheng and colleagues, *Journal of Medical Internet Research* (2025): 247 clinicians, a system that supports diagnosis with AI, and the risk they saw"
+    nl: "[*Investigating clinicians' intentions and influencing factors for using an intelligence-enabled diagnostic clinical decision support system in health care systems: cross-sectional survey*](https://doi.org/10.2196/62732), Rui Zheng en collega's, *Journal of Medical Internet Research* (2025): 247 clinici, een systeem dat met AI helpt bij de diagnose, en het risico in de ogen van de clinici (in het Engels)"
