@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-showing-uncertainty
+minutes: 25
+title:
+  en: "Showing uncertainty in the interface"
+  nl: "Onzekerheid laten zien in de interface"
+goal:
+  en: "write a chance as a count out of a group of cases, count the dots of a prediction drawn as 20 dots to find the chance that a bus comes by a given minute, say what a frequency format and graceful failure are, and choose what an AI product shows when its model is unsure."
+  nl: "een kans schrijven als een aantal uit een groep gevallen, de stippen van een voorspelling als 20 stippen tellen voor de kans dat een bus uiterlijk op een bepaalde minuut komt, zeggen wat een frequentieformaat en graceful failure zijn, en kiezen wat een AI-product laat zien als het model twijfelt."
+summary:
+  - en: "A model such as logistic regression gives a probability, and the product decides how to show it. People read the same chance in different ways: when 750 people in five cities were asked what \"a 30% chance of rain tomorrow\" means, two-thirds in New York chose rain on 30% of the days like tomorrow, as forecasters mean it, and only one third to one fifth in Amsterdam, Athens, Berlin and Milan. Saying what a chance is out of, such as days like tomorrow, makes the misunderstanding much smaller."
+    nl: "Een model zoals logistische regressie geeft een kans, en het product beslist hoe het deze kans laat zien. Mensen lezen dezelfde kans op verschillende manieren: 750 mensen in vijf steden kregen de vraag wat \"30% kans op regen morgen\" betekent, en in New York koos twee derde voor regen op 30% van de dagen zoals morgen, zoals weerdiensten het bedoelen, terwijl in Amsterdam, Athene, Berlijn en Milaan slechts een derde tot een vijfde dat deed. Zeggen uit welke groep een kans komt, zoals dagen zoals morgen, maakt het misverstand veel kleiner."
+  - en: "People follow a count out of a group, a frequency format, more easily than a probability: in a study of Gigerenzer and Hoffrage (1995), 46% of the answers with counts reached the result by the right steps, against 16% with probabilities. So 0.68 becomes 7 out of 10. One number also hides how wide a prediction is. Kay and others (2016) drew the prediction of a bus app as 20 dots: people count the dots up to the minute they care about, and with 20 dots their answers spread less than with a smooth curve. Made-up line 12 comes within 8 minutes in only 10 of its 20 dots, 0.5, while its middle dot says 9 minutes."
+    nl: "Mensen volgen een aantal uit een groep, een frequentieformaat, makkelijker dan een kans: in een onderzoek van Gigerenzer en Hoffrage (1995) kwam met aantallen 46% van de antwoorden langs de goede stappen bij de uitkomst, met kansen 16%. Een kans van 0,68 wordt zo 7 van de 10. Eén getal verbergt ook hoe breed een voorspelling is. Kay en anderen (2016) tekenden de voorspelling van een bus-app als 20 stippen: mensen tellen de stippen tot de minuut waar het om gaat, en met 20 stippen liepen de antwoorden minder uiteen dan bij een vloeiende kromme. De verzonnen lijn 12 komt in slechts 10 van de 20 stippen binnen 8 minuten, 0,5, terwijl de middelste stip 9 minuten zegt."
+  - en: "When a model is unsure, such as near a probability of 0.5, a product should not guess with confidence. Graceful failure means saying that the system is unsure or cannot help, and offering a way forward, such as asking for more input or letting the person take over. The People + AI Guidebook of Google PAIR advises explaining why no result came and offering other paths, and warns that a misleadingly high confidence can make users accept a result blindly. The made-up plant app shows its three likeliest plants and a tip to take a sharper photo."
+    nl: "Een product hoort niet zelfverzekerd te gokken als het model twijfelt, zoals bij een kans rond 0,5. Bij graceful failure zegt het systeem dat het twijfelt of niet kan helpen, en biedt het een weg verder, zoals om meer invoer vragen of de mens het laten overnemen. Het People + AI Guidebook van Google PAIR raadt aan om uit te leggen waarom er geen uitkomst kwam en andere wegen te bieden, en waarschuwt dat een misleidend hoge zekerheid gebruikers een uitkomst blind kan laten aannemen. De verzonnen planten-app toont de drie waarschijnlijkste planten en een tip om een scherpere foto te maken."
+can_now:
+  - en: "write a probability as a count out of a group of cases, such as 7 out of 10"
+    nl: "een kans schrijven als een aantal uit een groep gevallen, zoals 7 van de 10"
+    by: out_of
+  - en: "count the dots of a prediction to find the chance that a bus comes by a given minute"
+    nl: "de stippen van een voorspelling tellen voor de kans dat een bus uiterlijk op een bepaalde minuut komt"
+    by: chance_by
+  - en: "choose what an AI product shows when its model is unsure, with graceful failure"
+    nl: "kiezen wat een AI-product laat zien als het model twijfelt, met graceful failure"
+    by: which
+further_reading:
+  - en: "[*When(ish) is My Bus? User-centered Visualizations of Uncertainty in Everyday, Mobile Predictive Systems*](https://doi.org/10.1145/2858036.2858558), Matthew Kay and others, *CHI 2016*: the bus app, the dots and the online study with 541 participants"
+    nl: "[*When(ish) is My Bus? User-centered Visualizations of Uncertainty in Everyday, Mobile Predictive Systems*](https://doi.org/10.1145/2858036.2858558), Matthew Kay en anderen, *CHI 2016*: de bus-app, de stippen en het online onderzoek met 541 deelnemers (in het Engels)"
+  - en: "[*'A 30% Chance of Rain Tomorrow': How Does the Public Understand Probabilistic Weather Forecasts?*](https://doi.org/10.1111/j.1539-6924.2005.00608.x), Gigerenzer and others, *Risk Analysis*, 2005: 750 people in five cities, and the readings they chose"
+    nl: "[*'A 30% Chance of Rain Tomorrow': How Does the Public Understand Probabilistic Weather Forecasts?*](https://doi.org/10.1111/j.1539-6924.2005.00608.x), Gigerenzer en anderen, *Risk Analysis*, 2005: 750 mensen in vijf steden, en de lezingen waarvoor de mensen kozen (in het Engels)"
+  - en: "[*Errors + Graceful Failure*](https://pair.withgoogle.com/chapter/errors-failing/) and [*Explainability + Trust*](https://pair.withgoogle.com/chapter/explainability-trust/), People + AI Guidebook, Google PAIR: how an AI product can fail well, and ways to show how sure a model is"
+    nl: "[*Errors + Graceful Failure*](https://pair.withgoogle.com/chapter/errors-failing/) en [*Explainability + Trust*](https://pair.withgoogle.com/chapter/explainability-trust/), People + AI Guidebook, Google PAIR: hoe een AI-product goed kan falen, en manieren om te laten zien hoe zeker een model is (in het Engels)"
