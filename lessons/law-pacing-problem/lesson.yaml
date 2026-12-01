@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-pacing-problem
+minutes: 30
+title:
+  en: "Too early or too late: the Collingridge dilemma and sandboxes"
+  nl: "Te vroeg of te laat: het Collingridge-dilemma en sandboxes"
+goal:
+  en: "compute how much is known about a new technology's harms over time, find the years in which a law can still change it, and say by when work on a law must start."
+  nl: "uitrekenen hoeveel er door de tijd bekend is over de schade van een nieuwe technologie, de jaren vinden waarin een wet de technologie nog kan veranderen, en zeggen wanneer het werk aan een wet uiterlijk moet beginnen."
+summary:
+  - en: "David Collingridge described the dilemma in 1980: early on, a technology can be controlled, but not enough is known about its harms to justify it; by the time the harms are apparent, control has become costly and slow. Gary Marchant calls the second problem the pacing problem: technology develops faster than laws and regulators can keep up with. In the course's made-up technology, what is known grows with use, and enough is known once the use adds up to 80% of the 160 thousand user-years that show the harms well enough. Without a sandbox, that happens in year 5; the share of the needed evidence stops at 1, since more use cannot make it more than all."
+    nl: "David Collingridge beschreef het dilemma in 1980: in het begin is een technologie te beheersen, alleen is er dan te weinig bekend over de schade om ingrijpen te rechtvaardigen; als de schade duidelijk is, is ingrijpen duur en traag geworden. Gary Marchant noemt het tweede probleem het pacing problem: technologie ontwikkelt zich sneller dan wetten en toezichthouders kunnen bijhouden. In de verzonnen technologie van de course groeit wat bekend is met het gebruik, en er is genoeg bekend zodra het gebruik samen 80% is van de 160 duizend gebruikersjaren waarmee de schade goed genoeg zichtbaar wordt. Zonder sandbox gebeurt dat in jaar 5; het deel van het benodigde bewijs stopt bij 1, want meer gebruik maakt het bewijs niet groter dan alles."
+  - en: "A law can only change a technology in a window: the years in which enough is known and a change still costs no more than a budget. In the made-up technology, a change costs 7 million euros by year 5, more than the budget of 5, so without a sandbox no year is open. A regulatory sandbox lets a company test an innovative AI system for a limited time under the supervision of a regulator; the tests in years 1 and 2 bring enough evidence by year 3, when a change costs 2 million, and open years 3 and 4. The AI Act asks every member state to have at least one AI regulatory sandbox operational by 2 August 2027, a year later than first planned."
+    nl: "Een wet kan een technologie alleen veranderen in een venster: de jaren waarin genoeg bekend is en een wijziging nog niet meer kost dan een budget. In de verzonnen technologie kost een wijziging in jaar 5 al 7 miljoen euro, meer dan het budget van 5, zodat er zonder sandbox geen enkel jaar open is. Met een regulatory sandbox kan een bedrijf een innovatief AI-systeem een beperkte tijd testen onder toezicht van een toezichthouder; de tests in jaar 1 en 2 leveren genoeg bewijs op in jaar 3, als een wijziging 2 miljoen kost, en openen jaar 3 en 4. De AI Act vraagt elke lidstaat om uiterlijk op 2 augustus 2027 ten minste één regulatory sandbox voor AI te laten werken, een jaar later dan eerst gepland."
+  - en: "Counting back from the window by the years that a law takes gives the last year in which work on it must start: a law of 2 years must start by year 2, when 70% of the needed evidence is in, and one of 5 years comes too late. So a lawmaker must often decide on incomplete evidence. The precautionary principle, in the Rio Declaration of 1992 and in the Treaty on the Functioning of the European Union, says that a lack of full scientific certainty should not be a reason to postpone protective measures; the EU's innovation principle asks what a law does to innovation. The numbers are made up by the course, and real evidence about harms does not grow at a fixed rate. Not legal advice: the texts as they stood on 1 December 2026."
+    nl: "Tel je vanaf het venster terug met het aantal jaren dat een wet duurt, dan vind je het laatste jaar waarin het werk aan de wet moet beginnen: een wet van 2 jaar moet uiterlijk in jaar 2 beginnen, als 70% van het benodigde bewijs binnen is, en een wet van 5 jaar komt te laat. Een wetgever moet vaak beslissen op onvolledig bewijs. Het voorzorgsbeginsel staat in de Verklaring van Rio uit 1992 en in het Verdrag betreffende de werking van de Europese Unie, en zegt dat het ontbreken van volledige wetenschappelijke zekerheid geen reden is om beschermende maatregelen uit te stellen; het innovatiebeginsel van de EU vraagt wat een wet met innovatie doet. De getallen zijn verzonnen door de course, en echt bewijs over schade groeit niet in een vast tempo. Geen juridisch advies: de teksten zoals de teksten er op 1 december 2026 bij stonden."
+can_now:
+  - en: "compute for each year the share of the needed evidence about a technology's harms that its use has brought"
+    nl: "per jaar uitrekenen welk deel van het benodigde bewijs over de schade van een technologie het gebruik opleverde"
+    by: known
+  - en: "find the years in which enough is known and a change to a technology is still affordable"
+    nl: "de jaren vinden waarin genoeg bekend is en een wijziging van een technologie nog betaalbaar is"
+    by: window
+  - en: "say by which year work on a law must start to take effect in time"
+    nl: "zeggen in welk jaar het werk aan een wet uiterlijk moet beginnen om op tijd te gelden"
+    by: start_by
+  - en: "explain which side of the Collingridge dilemma a regulatory sandbox works on"
+    nl: "uitleggen op welke kant van het Collingridge-dilemma een regulatory sandbox werkt"
+    by: sandbox
+further_reading:
+  - en: "[*Article 57: AI regulatory sandboxes*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-57), AI Act Service Desk of the European Commission: what member states must set up, with the changes of the Digital Omnibus"
+    nl: "[*Article 57: AI regulatory sandboxes*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-57), AI Act Service Desk van de Europese Commissie: wat lidstaten moeten opzetten, met de wijzigingen van de Digital Omnibus (in het Engels)"
+  - en: "[*Regulatory sandbox lessons learned report*](https://www.fca.org.uk/publications/research/regulatory-sandbox-lessons-learned-report), Financial Conduct Authority, October 2017: what the first year of a regulatory sandbox taught the regulator"
+    nl: "[*Regulatory sandbox lessons learned report*](https://www.fca.org.uk/publications/research/regulatory-sandbox-lessons-learned-report), Financial Conduct Authority, oktober 2017: wat het eerste jaar van een regulatory sandbox de toezichthouder leerde (in het Engels)"
+  - en: "[*Rio Declaration on Environment and Development*](https://www.cbd.int/doc/ref/rio-declaration.shtml), on the site of the Convention on Biological Diversity: Principle 15, the precautionary approach"
+    nl: "[*Rio Declaration on Environment and Development*](https://www.cbd.int/doc/ref/rio-declaration.shtml), op de site van het Verdrag inzake biologische diversiteit: beginsel 15, de voorzorgsaanpak (in het Engels)"
