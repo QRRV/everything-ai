@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: neuro-bci
+minutes: 25
+title:
+  en: "Reading the brain: brain-computer interfaces"
+  nl: "Het brein lezen: brain-computer interfaces"
+goal:
+  en: "say what a brain-computer interface is, average noisy pieces of EEG until a P300 appears, count the bits of one choice and see why a speller has a best number of flashes."
+  nl: "zeggen wat een brain-computer interface is, het gemiddelde nemen van stukken EEG vol ruis tot er een P300 verschijnt, de bits van één keuze tellen en zien waarom een speller een beste aantal flitsen heeft."
+summary:
+  - en: "A brain-computer interface turns brain activity into commands without muscles. A P300 speller (Farwell and Donchin, 1988) flashes the rows and columns of a grid of letters; the row and column with the chosen letter give a P300, a positive wave about 300 ms after the flash. SSVEP finds which flickering target someone looks at, and motor imagery finds which hand someone thinks of moving."
+    nl: "Een brain-computer interface zet hersenactiviteit om in opdrachten, zonder spieren. Een P300-speller (Farwell en Donchin, 1988) laat de rijen en kolommen van een rooster met letters oplichten; de rij en de kolom met de gekozen letter geven een P300, een positieve golf zo'n 300 ms na de flits. SSVEP vindt naar welk flikkerend doel iemand kijkt, en het inbeelden van een beweging laat zien aan welke hand iemand denkt."
+  - en: "After one flash, the P300 is lost in the background EEG. Averaging the pieces after many flashes makes the noise smaller with the square root of their number, so 64 flashes give 8 times less noise, while the P300 stays."
+    nl: "Na één flits verdwijnt de P300 in het EEG op de achtergrond. Het gemiddelde nemen van de stukken na veel flitsen maakt de ruis kleiner met de wortel uit het aantal flitsen, dus geven 64 flitsen 8 keer zo weinig ruis, terwijl de P300 blijft."
+  - en: "The information transfer rate counts how fast a BCI works: log2 of the number of options for a perfect choice, less what mistakes cost, times the choices per minute. More rounds of flashes mean fewer mistakes but slower letters, so there is a best number of rounds; electrodes in the cortex decoded speech at 62 words per minute (Willett and others, 2023)."
+    nl: "De information transfer rate telt hoe snel een BCI werkt: log2 van het aantal opties voor een perfecte keuze, min wat fouten kosten, maal het aantal keuzes per minuut. Meer rondes flitsen geven minder fouten maar tragere letters, dus bestaat er een beste aantal rondes; elektroden in de schors zetten spraak om met 62 woorden per minuut (Willett en anderen, 2023)."
+can_now:
+  - en: "average noisy pieces of EEG so that a P300 rises out of the noise"
+    nl: "het gemiddelde nemen van stukken EEG vol ruis, zodat een P300 boven de ruis uitkomt"
+    by: average
+  - en: "count the bits of one choice from the number of options and the share that comes out right"
+    nl: "de bits van één keuze tellen uit het aantal opties en het deel dat goed uitvalt"
+    by: bits
+  - en: "compare brain-computer interfaces by their information transfer rate"
+    nl: "brain-computer interfaces vergelijken op de information transfer rate"
+    by: which
+further_reading:
+  - en: "[*Brain-computer interfaces for communication and control*](https://pubmed.ncbi.nlm.nih.gov/12048038/), Wolpaw and others, Clinical Neurophysiology (2002): the review behind the definition and the formula"
+    nl: "[*Brain-computer interfaces for communication and control*](https://pubmed.ncbi.nlm.nih.gov/12048038/), Wolpaw en anderen, Clinical Neurophysiology (2002): het overzicht achter de definitie en de formule (in het Engels)"
+  - en: "[*Talking off the top of your head*](https://digitalcommons.usf.edu/psy_facpub/293), Farwell and Donchin (1988): the P300 speller of this lesson"
+    nl: "[*Talking off the top of your head*](https://digitalcommons.usf.edu/psy_facpub/293), Farwell en Donchin (1988): de P300-speller uit deze les (in het Engels)"
+  - en: "[*Advances in P300 brain-computer interface spellers*](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2022.1077717/full), Pan and others, Frontiers in Human Neuroscience (2022): what came after"
+    nl: "[*Advances in P300 brain-computer interface spellers*](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2022.1077717/full), Pan en anderen, Frontiers in Human Neuroscience (2022): wat erna kwam (in het Engels)"
+  - en: "[*A high-performance speech neuroprosthesis*](https://ideas.repec.org/a/nat/nature/v620y2023i7976d10.1038_s41586-023-06377-x.html), Willett and others, Nature (2023): the abstract of the speech BCI with 62 words per minute"
+    nl: "[*A high-performance speech neuroprosthesis*](https://ideas.repec.org/a/nat/nature/v620y2023i7976d10.1038_s41586-023-06377-x.html), Willett en anderen, Nature (2023): de samenvatting van de spraak-BCI met 62 woorden per minuut (in het Engels)"

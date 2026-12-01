@@ -760,14 +760,15 @@ lessons:
   ladder: [python]
   needs: any
 - id: neuro-bci
-  title: "Reading the brain: brain–computer interfaces"
+  title: "Reading the brain: brain-computer interfaces"
   level: basis
   domein: mens
   module: brein
-  idea: "A non-invasive brain–computer interface reads EEG from the scalp: a P300 speller flashes letters and finds the one you attend to, SSVEP finds which flickering target you look at, and motor imagery finds which hand you think of moving; the information transfer rate, in bits per minute, says how fast it is."
+  idea: "A non-invasive brain-computer interface reads EEG from the scalp: a P300 speller flashes letters and finds the one you attend to, SSVEP finds which flickering target you look at, and motor imagery finds which hand you think of moving; the information transfer rate, in bits per minute, says how fast it is."
   covers: [braincomputer-interfaces#0]
   requires: [neuro-neurons, cog-experiments, math-exp-log, np-random]
   introduces: [c:brain-computer-interface, c:p300-speller, c:information-transfer-rate]
+  mentions: [c:visual-cortex]
   data: []
   ladder: [python, numpy]
   needs: any

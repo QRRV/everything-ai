@@ -314,7 +314,7 @@ def text_connections():
     mo.md(r"""
     ## Wrap-up
 
-    **How this connects.** In [The first artificial neuron and Hebbian learning](/course/open/neuro-first-neurons?lang=en), you built the neuron of McCulloch and Pitts, the first idea in the list of borrowings. In [From eye to object: how vision works](/course/open/cog-vision?lang=en), simple cells responded to an edge at one angle, at one place: the cells that convolutional networks took as their model. In *Reading the brain: brain–computer interfaces*, you turn things round: instead of building machines like brains, you use machines to read what a brain does.
+    **How this connects.** In [The first artificial neuron and Hebbian learning](/course/open/neuro-first-neurons?lang=en), you built the neuron of McCulloch and Pitts, the first idea in the list of borrowings. In [From eye to object: how vision works](/course/open/cog-vision?lang=en), simple cells responded to an edge at one angle, at one place: the cells that convolutional networks took as their model. In *Reading the brain: brain-computer interfaces*, you turn things round: instead of building machines like brains, you use machines to read what a brain does.
     """)
     return
 
