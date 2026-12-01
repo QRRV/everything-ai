@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-project-user-test
+minutes: 40
+title:
+  en: "Project: describe your AI application and test it with people"
+  nl: "Project: je AI-toepassing, beschreven en getest met mensen"
+goal:
+  en: "describe an AI application of your own choice with its users, data, decisions and tasks, test it with people, and compute the success rate and the task time of each task and the SUS score of each tester."
+  nl: "een AI-toepassing naar keuze beschrijven met de gebruikers, de data, de beslissingen en de taken, de toepassing testen met mensen, en per taak het slagingspercentage en de taaktijd uitrekenen, en per tester de SUS-score."
+summary:
+  - en: "Usability, in the words of ISO 9241-11 (1998), is the extent to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use. A test with people measures each of the three: whether a tester finishes a task, how long it takes, and how it felt afterwards, with the ten statements of the System Usability Scale. Before the test, you write down the application, its users, its data, the decisions it affects, and at least three tasks with a clear end."
+    nl: "Usability is volgens ISO 9241-11 (1998) de mate waarin bepaalde gebruikers met een product bepaalde doelen bereiken, effectief, efficiënt en tevreden, in een bepaalde omgeving van gebruik. Een test met mensen meet alle drie: of een tester een taak afrondt, hoe lang de taak duurt, en hoe het achteraf voelde, met de tien stellingen van de System Usability Scale. Voor de test schrijf je de toepassing op, met de gebruikers, de data, de beslissingen waar de toepassing invloed op heeft, en minstens drie taken met een duidelijk eind."
+  - en: "The success rate is the share of the attempts at a task that succeeded; over 1189 tasks from 115 usability tests, Sauro (2011) found an average of 78%. Task times are positively skewed, as Sauro and Lewis (2010) found in 61 tasks: a few testers take far longer, so the median says more than the mean. The course times only the attempts that succeeded, since a tester who gives up early would make a task look fast, and the failure already counts in the success rate."
+    nl: "Het slagingspercentage is het deel van de pogingen bij een taak dat slaagde; over 1189 taken uit 115 usabilitytests vond Sauro (2011) gemiddeld 78%. Taaktijden zijn scheef naar rechts, zoals Sauro en Lewis (2010) in 61 taken zagen: een paar testers doen er veel langer over, en daardoor zegt de mediaan meer dan het gemiddelde. De course meet alleen de geslaagde pogingen. Geeft een tester vroeg op, dan lijkt een taak snel, en de mislukking telt al mee in het slagingspercentage."
+  - en: "In the made-up test of TownBot, a chatbot of a town, your success_rate gives 1 for task 1, 0.6 for task 2 and 0.8 for task 3: 12 of the 15 attempts succeeded. Your task_time gives 110 seconds for task 2; with the two testers who gave up, it would drop to 95. The mean SUS score is 67, the median 75. Your description, success_rate and task_time are in your project now, and the module on law takes the same application through the AI Act and the GDPR."
+    nl: "Neem de verzonnen test van TownBot, een chatbot van een gemeente. Je success_rate geeft daar 1 voor taak 1, 0,6 voor taak 2 en 0,8 voor taak 3: 12 van de 15 pogingen slaagden. Je task_time geeft 110 seconden voor taak 2; tel je ook de twee mislukte pogingen mee, dan zakt de tijd naar 95. De gemiddelde SUS-score is 67, de mediaan 75. Je beschrijving, success_rate en task_time staan nu in je project, en de module over recht haalt dezelfde toepassing door de AI Act en de AVG."
+can_now:
+  - en: "describe an AI application with its users, data, decisions and tasks for a test"
+    nl: "een AI-toepassing beschrijven met de gebruikers, de data, de beslissingen en de taken voor een test"
+    by: application
+  - en: "compute the success rate of a task from the attempts of a test"
+    nl: "het slagingspercentage van een taak uitrekenen uit de pogingen van een test"
+    by: success
+  - en: "compute the median time of the attempts at a task that succeeded"
+    nl: "de mediane tijd uitrekenen van de geslaagde pogingen bij een taak"
+    by: timing
+  - en: "say what the numbers of a small test with people can show, and what they cannot"
+    nl: "zeggen wat de getallen van een kleine test met mensen kunnen laten zien, en wat niet"
+    by: claim
+further_reading:
+  - en: "[*Success Rate: The Simplest Usability Metric*](https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/), Nielsen, Nielsen Norman Group 2001: what counts as success, and partial success"
+    nl: "[*Success Rate: The Simplest Usability Metric*](https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/), Nielsen, Nielsen Norman Group 2001: wat telt als succes, en half succes (in het Engels)"
+  - en: "[*What Is A Good Task-Completion Rate?*](https://measuringu.com/task-completion/), Sauro, MeasuringU 2011: the average of 78% over 1189 tasks"
+    nl: "[*What Is A Good Task-Completion Rate?*](https://measuringu.com/task-completion/), Sauro, MeasuringU 2011: het gemiddelde van 78% over 1189 taken (in het Engels)"
+  - en: "[*Average Task Times in Usability Tests: What to Report?*](https://measuringu.com/article/average-task-times-in-usability-tests-what-to-report/), Sauro and Lewis, CHI 2010: why task times are skewed, and which average to give"
+    nl: "[*Average Task Times in Usability Tests: What to Report?*](https://measuringu.com/article/average-task-times-in-usability-tests-what-to-report/), Sauro en Lewis, CHI 2010: waarom taaktijden scheef zijn, en welk gemiddelde je geeft (in het Engels)"
