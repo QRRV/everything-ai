@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-shared-control
+minutes: 25
+title:
+  en: "Steering together: co-creation and shared control"
+  nl: "Samen sturen: co-creatie en shared control"
+goal:
+  en: "say what shared control and co-creation are, mix how a person and a system steer with a share for each, and let the person take over by steering harder than a limit."
+  nl: "zeggen wat shared control en co-creatie zijn, mengen hoe een mens en een systeem sturen met een aandeel voor elk, en de mens het laten overnemen door harder te sturen dan een grens."
+summary:
+  - en: "In shared control, a person and a system act on the same thing at once, such as a lane-keeping system that steers while you steer; in the EU, new cars must have one since 2024, and the driver must be able to override it. In co-creation, a person and an AI make something together, such as a drawing that sketch-rnn helps finish, and the person stays in charge of the result."
+    nl: "Bij shared control werken een mens en een systeem tegelijk aan hetzelfde, zoals een rijstrooksysteem dat meestuurt terwijl jij stuurt; in de EU moeten nieuwe auto's sinds 2024 zo'n systeem hebben, en moet de bestuurder het kunnen overrulen. Bij co-creatie maken een mens en een AI samen iets, zoals een tekening waarvan sketch-rnn het einde voorstelt, en houdt de mens de regie over het resultaat."
+  - en: "A simple way to share control is a mix: the system gets a share from 0 to 1, and the person the rest. Mixing two safe plans can give an unsafe one: when one passes an obstacle on the left and the other on the right, the mix goes straight at it."
+    nl: "Een eenvoudige manier om de besturing te delen is een mix: het systeem krijgt een aandeel van 0 tot 1, en de mens de rest. Twee veilige plannen mengen kan een onveilig plan opleveren: gaat de een links langs een obstakel en de ander rechts, dan gaat de mix er recht op af."
+  - en: "On a made-up drive, no share keeps a tired person on the road and still lets the person steer around an obstacle. A limit above which the person takes over does both, as long as it sits above how hard a tired person drifts and below how hard a person swerves."
+    nl: "Op een verzonnen rit houdt geen enkel aandeel een vermoeide mens op de weg en laat het de mens toch om een obstakel heen sturen. Met een grens waarboven de mens het overneemt lukt allebei, zolang de grens boven het afdrijven van een vermoeide mens ligt en onder een uitwijking."
+can_now:
+  - en: "mix how a person and a system steer, with a share for the system"
+    nl: "mengen hoe een mens en een systeem sturen, met een aandeel voor het systeem"
+    by: blend
+  - en: "let a person override a system by steering harder than a limit"
+    nl: "een mens een systeem laten overrulen door harder te sturen dan een grens"
+    by: steer
+  - en: "say where a limit for taking over should sit"
+    nl: "zeggen waar een grens voor het overnemen moet liggen"
+    by: which
+further_reading:
+  - en: "[*A policy-blending formalism for shared control*](https://publications.ri.cmu.edu/storage/publications/pub_files/2013/5/assistive_teleop_IJRR.pdf), Anca Dragan and Siddhartha Srinivasa, *The International Journal of Robotics Research* (2013): mixing with a share that depends on how sure the robot is"
+    nl: "[*A policy-blending formalism for shared control*](https://publications.ri.cmu.edu/storage/publications/pub_files/2013/5/assistive_teleop_IJRR.pdf), Anca Dragan en Siddhartha Srinivasa, *The International Journal of Robotics Research* (2013): mengen met een aandeel dat afhangt van hoe zeker de robot is (in het Engels)"
+  - en: "[*Generalized Shared Control versus Classical Shared Control: Illustrative Examples*](https://arxiv.org/abs/1611.09490), Pete Trautman (2016): why a mix of two safe plans can be unsafe"
+    nl: "[*Generalized Shared Control versus Classical Shared Control: Illustrative Examples*](https://arxiv.org/abs/1611.09490), Pete Trautman (2016): waarom een mix van twee veilige plannen onveilig kan zijn (in het Engels)"
+  - en: "[*Teaching Machines to Draw*](https://www.research.google/blog/teaching-machines-to-draw/), David Ha (2017): sketch-rnn finishing drawings that people start"
+    nl: "[*Teaching Machines to Draw*](https://www.research.google/blog/teaching-machines-to-draw/), David Ha (2017): sketch-rnn maakt tekeningen af waar mensen aan begonnen (in het Engels)"
+  - en: "[*Haptic shared control: smoothly shifting control authority?*](https://doi.org/10.1007/s10111-011-0192-5), David Abbink, Mark Mulder and Erwin Boer, *Cognition, Technology & Work* (2012): shared control that the driver feels on the steering wheel"
+    nl: "[*Haptic shared control: smoothly shifting control authority?*](https://doi.org/10.1007/s10111-011-0192-5), David Abbink, Mark Mulder en Erwin Boer, *Cognition, Technology & Work* (2012): shared control met krachten op het stuur, voelbaar voor de bestuurder (in het Engels)"
