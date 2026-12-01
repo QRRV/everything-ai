@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-machine-creativity
+minutes: 25
+title:
+  en: "Can a machine be creative? Kinds of creativity and how to judge them"
+  nl: "Kan een machine creatief zijn? Soorten creativiteit en hoe je creativiteit beoordeelt"
+goal:
+  en: "tell Boden's combinational, exploratory and transformational creativity apart, give an output a novelty score as its distance to the nearest known example, set that against a value that people give, and say what both numbers miss."
+  nl: "de combinatorische, exploratieve en transformationele creativiteit van Boden uit elkaar houden, een output een novelty score geven als de afstand tot het dichtstbijzijnde bekende voorbeeld, de score afzetten tegen een waarde van mensen, en zeggen wat beide getallen missen."
+summary:
+  - en: "Margaret Boden (1998) calls a creative idea novel, surprising and valuable, and tells three kinds apart: combinational creativity joins familiar ideas in an unfamiliar way, exploratory creativity finds a new place within the rules of a style, and transformational creativity changes the rules, so that new things become possible. Boden found programs of the exploratory kind the most successful, and expected the evaluation of new ideas to be harder for AI than their generation."
+    nl: "Margaret Boden (1998) noemt een creatief idee nieuw, verrassend en waardevol, en houdt drie soorten uit elkaar: combinatorische creativiteit voegt bekende ideeën op een onbekende manier samen, exploratieve creativiteit vindt een nieuwe plek binnen de regels van een stijl, en transformationele creativiteit verandert de regels, zodat er nieuwe dingen mogelijk worden. Volgens Boden werkten programma's van de exploratieve soort het best, en zou het beoordelen van nieuwe ideeën voor AI moeilijker zijn dan het bedenken ervan."
+  - en: "Ritchie (2007) judges a program by the novelty and the quality of its output, measured against the examples it knew. A novelty score is often the distance to the nearest known examples, as in the novelty search of Lehman and Stanley (2011), and quality is rated by people. With ideas from GPT-4, the stories of 293 writers were rated more novel and more useful, but more alike (Doshi and Hauser, 2024), and readers could not tell poems by ChatGPT 3.5 from poems by people (Porter and Machery, 2024)."
+    nl: "Ritchie (2007) beoordeelt een programma op de nieuwheid en de kwaliteit van de output, gemeten tegen de bekende voorbeelden van het programma. Een novelty score is vaak de afstand tot de dichtstbijzijnde bekende voorbeelden, zoals bij de novelty search van Lehman en Stanley (2011), en kwaliteit beoordelen mensen. Met ideeën van GPT-4 kregen de verhalen van 293 schrijvers hogere cijfers voor nieuwheid en bruikbaarheid, en tegelijk leken de verhalen meer op elkaar (Doshi en Hauser, 2024), en lezers konden gedichten van ChatGPT niet onderscheiden van gedichten van mensen (Porter en Machery, 2024)."
+  - en: "With your novelty, eight made-up tunes get their distance to the nearest of six known tunes: the copy A scores 0 and the jumble D 6.6. With your creative, C, E, F and H are new enough and good enough. But H is a known tune one step higher, which a listener hears at once and the distance misses, and surprise has no number at all."
+    nl: "Met je novelty krijgt elk van acht verzonnen melodieën de afstand tot de dichtstbijzijnde van zes bekende melodieën: de kopie A scoort 0 en het rommeltje D 6,6. Met je creative zijn C, E, F en H nieuw genoeg en goed genoeg. Maar H is een bekende melodie één toon hoger, wat een luisteraar meteen hoort en de afstand mist, en verrassing heeft helemaal geen getal."
+can_now:
+  - en: "give an output a novelty score: its distance to the nearest known example"
+    nl: "een output een novelty score geven: de afstand tot het dichtstbijzijnde bekende voorbeeld"
+    by: novelty
+  - en: "count an output as creative only when its novelty and its value both reach their bar"
+    nl: "een output alleen creatief noemen als de nieuwheid en de waarde allebei de drempel halen"
+    by: creative
+  - en: "tell combinational, exploratory and transformational creativity apart"
+    nl: "combinatorische, exploratieve en transformationele creativiteit uit elkaar houden"
+    by: kind
+further_reading:
+  - en: "[*Creativity and artificial intelligence*](https://doi.org/10.1016/S0004-3702(98)00055-1), Boden, Artificial Intelligence 1998: the three kinds of creativity, and what computer models of each can do"
+    nl: "[*Creativity and artificial intelligence*](https://doi.org/10.1016/S0004-3702(98)00055-1), Boden, Artificial Intelligence 1998: de drie soorten creativiteit, en wat computermodellen van elke soort kunnen (in het Engels)"
+  - en: "[*Some empirical criteria for attributing creativity to a computer program*](https://doi.org/10.1007/s11023-007-9066-2), Ritchie, Minds and Machines 2007: novelty, quality and typicality, measured against the inspiring set"
+    nl: "[*Some empirical criteria for attributing creativity to a computer program*](https://doi.org/10.1007/s11023-007-9066-2), Ritchie, Minds and Machines 2007: nieuwheid, kwaliteit en typicaliteit, gemeten tegen de inspiring set (in het Engels)"
+  - en: "[*Generative AI enhances individual creativity but reduces the collective diversity of novel content*](https://doi.org/10.1126/sciadv.adn5290), Doshi and Hauser, Science Advances 2024: better stories with AI ideas, and more alike"
+    nl: "[*Generative AI enhances individual creativity but reduces the collective diversity of novel content*](https://doi.org/10.1126/sciadv.adn5290), Doshi en Hauser, Science Advances 2024: met ideeën van AI worden de verhalen beter, en meer gelijk aan elkaar (in het Engels)"
