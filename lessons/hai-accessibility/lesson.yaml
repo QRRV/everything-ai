@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-accessibility
+minutes: 25
+title:
+  en: "AI as an aid: accessibility"
+  nl: "AI als hulpmiddel: toegankelijkheid"
+goal:
+  en: "say what accessibility, WCAG and the contrast ratio are, name how AI helps people with a disability and where it shuts people out, and compute the relative luminance of a color and the contrast ratio of text on its background."
+  nl: "zeggen wat toegankelijkheid, WCAG en de contrastverhouding zijn, noemen hoe AI mensen met een beperking helpt en waar AI mensen buitensluit, en de relatieve luminantie van een kleur en de contrastverhouding van tekst op een achtergrond berekenen."
+summary:
+  - en: "About 1 in 6 people live with a significant disability, and many more meet a limitation for a while. Accessibility is how well all of them can use a product or service. AI helps as an aid: automatic captions since 2009, apps that describe what a camera sees and read text aloud, and Be My AI, which offers a sighted volunteer when it cannot answer."
+    nl: "Ongeveer 1 op de 6 mensen leeft met een ernstige beperking, en nog veel meer mensen hebben een tijd lang een belemmering. Toegankelijkheid is hoe goed al deze mensen een product of dienst kunnen gebruiken. AI helpt als hulpmiddel: automatische ondertiteling sinds 2009, apps die beschrijven wat een camera ziet en tekst voorlezen, en Be My AI, dat een ziende vrijwilliger aanbiedt als een antwoord niet lukt."
+  - en: "AI can shut people out as well: speech systems trained on typical speech fail for many people with a speech impairment, and blind and low-vision users gave AI descriptions of photos 2.43 out of 4 for trust. So test an aid with the people who use it."
+    nl: "AI kan mensen ook buitensluiten: spraaksystemen die op gewone spraak getraind zijn, schieten tekort voor veel mensen met een spraakstoornis, en blinde en slechtziende gebruikers gaven AI-beschrijvingen van foto's 2,43 op 4 voor vertrouwen. Test een hulpmiddel dus met de mensen die het hulpmiddel gebruiken."
+  - en: "WCAG makes accessibility testable. Normal text needs a contrast ratio of at least 4.5 to 1 with its background, and large text 3 to 1: the relative luminance of the lighter color plus 0.05, divided by the relative luminance of the darker color plus 0.05. By your luminance and contrast, three of six made-up color pairs of a bus app fail, among them a gray with 4.48 to 1, one step away from passing. In February 2026, WebAIM found low-contrast text on 83.9% of a million home pages."
+    nl: "WCAG maakt toegankelijkheid toetsbaar. Gewone tekst heeft een contrastverhouding van minstens 4,5 op 1 met de achtergrond nodig, en grote tekst 3 op 1: de relatieve luminantie van de lichtste kleur plus 0,05, gedeeld door de relatieve luminantie van de donkerste kleur plus 0,05. Met je luminance en contrast halen drie van zes verzonnen kleurparen van een busapp de grens niet, waaronder een grijs met 4,48 op 1, één stap van de grens. In februari 2026 vond WebAIM tekst met te weinig contrast op 83,9% van een miljoen homepages."
+can_now:
+  - en: "compute the contrast ratio of WCAG for two relative luminances, in either order"
+    nl: "de contrastverhouding van WCAG berekenen voor twee relatieve luminanties, in willekeurige volgorde"
+    by: contrast
+  - en: "compute the relative luminance of a color from its red, green and blue, with each channel made linear and weighed as the eye sees it"
+    nl: "de relatieve luminantie van een kleur berekenen uit rood, groen en blauw, met elk kanaal lineair gemaakt en gewogen zoals het oog het kanaal ziet"
+    by: luminance
+  - en: "say how AI can make descriptions of images doable, and why people should check them"
+    nl: "zeggen hoe AI beschrijvingen van afbeeldingen haalbaar kan maken, en waarom mensen de beschrijvingen moeten controleren"
+    by: which
+further_reading:
+  - en: "[*Understanding SC 1.4.3: Contrast (Minimum)*](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), W3C: why 4.5 to 1, and the formulas of the contrast ratio and the relative luminance"
+    nl: "[*Understanding SC 1.4.3: Contrast (Minimum)*](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), W3C: waarom 4,5 op 1, en de formules van de contrastverhouding en de relatieve luminantie (in het Engels)"
+  - en: "[*The WebAIM Million*](https://webaim.org/projects/million/), WebAIM 2026: the most common accessibility failures on a million home pages, year after year"
+    nl: "[*The WebAIM Million*](https://webaim.org/projects/million/), WebAIM 2026: de meest voorkomende toegankelijkheidsfouten op een miljoen homepages, jaar na jaar (in het Engels)"
+  - en: "[*Investigating Use Cases of AI-Powered Scene Description Applications for Blind and Low Vision People*](https://doi.org/10.1145/3613904.3642211), Gonzalez, Collins, Bennett and Azenkot, CHI 2024: a two-week study of AI descriptions with 16 blind and low-vision people"
+    nl: "[*Investigating Use Cases of AI-Powered Scene Description Applications for Blind and Low Vision People*](https://doi.org/10.1145/3613904.3642211), Gonzalez, Collins, Bennett en Azenkot, CHI 2024: een studie van twee weken naar AI-beschrijvingen met 16 blinde en slechtziende mensen (in het Engels)"
