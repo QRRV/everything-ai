@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-design-guidelines
+minutes: 25
+title:
+  en: "Guidelines for AI products: PAIR and HAX"
+  nl: "Richtlijnen voor AI-producten: PAIR en HAX"
+goal:
+  en: "say what human-AI guidelines are and name the four phases of the 18 guidelines of Amershi and others, count for each phase what an AI product misses, work out the share of the guidelines that apply which a product follows, and choose a plan that fits the guidelines."
+  nl: "zeggen wat richtlijnen voor mens-AI-interactie zijn en de vier fasen van de 18 richtlijnen van Amershi en anderen noemen, per fase tellen wat een AI-product mist, uitrekenen welk deel van de richtlijnen die gelden een product volgt, en een plan kiezen dat bij de richtlijnen past."
+summary:
+  - en: "An AI system is wrong now and then, and can change as it learns, so research teams and companies wrote design rules for AI products. Amershi and others (2019), a team at Microsoft, started from 168 potential guidelines and kept 18, in four phases of a person's time with a product: initially, such as making clear what the system can do and how well; during interaction; when wrong, such as easy dismissal and correction, and saying why; and over time, such as learning with care and telling users what changes."
+    nl: "Een AI-systeem zit af en toe fout, en kan veranderen terwijl het leert, en onderzoeksteams en bedrijven schreven ontwerpregels voor AI-producten. Amershi en anderen (2019), een team bij Microsoft, begonnen met 168 mogelijke richtlijnen en hielden er 18 over, in vier fasen van de tijd die iemand met een product werkt: aan het begin, zoals duidelijk maken wat het systeem kan en hoe goed; tijdens de interactie; bij een fout, zoals makkelijk negeren en verbeteren, en zeggen waarom; en na verloop van tijd, zoals voorzichtig leren en melden wat er verandert."
+  - en: "49 practitioners checked 20 popular AI products against the guidelines and found 313 examples of a guideline applied, 277 of one broken, 89 in between and 106 where a guideline did not apply. Saying why the system did what it did was among the guidelines broken most often. In this lesson, four made-up products all miss the most over time: 13 of the 28 guidelines of that phase together."
+    nl: "49 professionals keken 20 populaire AI-producten na op de richtlijnen, en vonden 313 voorbeelden van een toegepaste richtlijn, 277 van een geschonden richtlijn, 89 ertussenin en 106 waar een richtlijn niet van toepassing was. Zeggen waarom het systeem deed wat het deed hoorde bij de richtlijnen die het vaakst werden geschonden. In deze les missen vier verzonnen producten allemaal het meest na verloop van tijd: samen 13 van de 28 richtlijnen van deze fase."
+  - en: "A guideline that does not apply is neither followed nor missed, so a share of the guidelines followed leaves those out: the made-up voice assistant follows 7 of the 14 that apply, 0.5, and would get 0.39 out of all 18. Guidelines can pull against each other, and a review shows a team what to fix rather than a grade; Microsoft's HAX Toolkit helps a team choose, and Google's People + AI Guidebook advises being clear from the start about what a product can and cannot do."
+    nl: "Bij een richtlijn die niet van toepassing is valt niets te volgen of te missen, en een deel van de gevolgde richtlijnen laat deze richtlijnen weg: de verzonnen spraakassistent volgt 7 van de 14 richtlijnen die gelden, 0,5, en zou 0,39 krijgen van alle 18. Richtlijnen kunnen elkaar tegenwerken, en een review laat een team zien wat er aan te pakken valt in plaats van een cijfer; de HAX Toolkit van Microsoft helpt een team kiezen, en het People + AI Guidebook van Google raadt aan om vanaf het begin duidelijk te zijn over wat een product wel en niet kan."
+can_now:
+  - en: "count for each phase of a review how many guidelines an AI product misses"
+    nl: "per fase van een review tellen hoeveel richtlijnen een AI-product mist"
+    by: missing
+  - en: "work out the share of the guidelines that apply which a product follows, leaving out those that do not apply"
+    nl: "uitrekenen welk deel van de richtlijnen die gelden een product volgt, zonder de richtlijnen die niet van toepassing zijn"
+    by: share
+  - en: "choose a plan for an AI product that fits the guidelines when users are confused by a change"
+    nl: "een plan voor een AI-product kiezen dat bij de richtlijnen past als een verandering gebruikers in verwarring brengt"
+    by: which
+further_reading:
+  - en: "[*Guidelines for Human-AI Interaction*](https://doi.org/10.1145/3290605.3300233), Saleema Amershi and others, *CHI 2019*: the 18 guidelines, how they were made, and the test on 20 AI products"
+    nl: "[*Guidelines for Human-AI Interaction*](https://doi.org/10.1145/3290605.3300233), Saleema Amershi en anderen, *CHI 2019*: de 18 richtlijnen, hoe de richtlijnen tot stand kwamen, en de test op 20 AI-producten (in het Engels)"
+  - en: "[*People + AI Guidebook*](https://pair.withgoogle.com/guidebook-v2/chapters), Google PAIR: six chapters on designing AI products, from what users need to errors"
+    nl: "[*People + AI Guidebook*](https://pair.withgoogle.com/guidebook-v2/chapters), Google PAIR: zes hoofdstukken over het ontwerpen van AI-producten, van wat gebruikers nodig hebben tot fouten (in het Engels)"
