@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-user-centred-design
+minutes: 25
+title:
+  en: "Designing with users: personas, Wizard of Oz and usability tests"
+  nl: "Ontwerpen met gebruikers: persona's, Wizard of Oz en usabilitytests"
+goal:
+  en: "say what human-centered design, a persona, a Wizard of Oz test, usability testing and the System Usability Scale are, compute the SUS score of one tester, and compute how many test users find a share of the problems of a design."
+  nl: "zeggen wat human-centered design, een persona, een Wizard of Oz-test, usability testing en de System Usability Scale zijn, de SUS-score van één tester berekenen, en berekenen hoeveel testgebruikers een deel van de problemen van een ontwerp vinden."
+summary:
+  - en: "Makers know their system too well. Human-centered design starts from the people who will use a system, involves them early and improves the design in rounds, as Gould and Lewis described in 1985 and the standard ISO 9241-210 describes today. Personas keep a team focused on the same users: made-up but concrete, and built from research with real users."
+    nl: "Makers kennen het eigen systeem te goed. Human-centered design begint bij de mensen voor wie een systeem bedoeld is, betrekt de gebruikers vroeg en verbetert het ontwerp in rondes, zoals Gould en Lewis in 1985 beschreven en de norm ISO 9241-210 nu beschrijft. Persona's houden een team bij dezelfde gebruikers: verzonnen maar concreet, en gebouwd op onderzoek met echte gebruikers."
+  - en: "An AI system that does not exist yet can be tested with a Wizard of Oz test: a hidden person plays the system. Kelley used it in 1984 for a program that would understand typed English, and built the program from what 15 people typed. Afterwards, the testers hear what really happened."
+    nl: "Je kunt een AI-systeem dat nog niet bestaat testen met een Wizard of Oz-test: een verborgen mens speelt het systeem. Kelley gebruikte de methode in 1984 voor een programma dat getypt Engels zou begrijpen, en bouwde het programma uit wat 15 mensen typten. Na afloop horen de testers wat er echt gebeurde."
+  - en: "In 11 studies, one test user found on average 31% of the problems, and five users find about 85%: by your testers_needed, 80% takes 5 users and 99% takes 13. So Nielsen advises three rounds of five users instead of one of fifteen. The System Usability Scale turns ten answers into one score from 0 to 100, with 68 as the average of 500 products: by your sus, three of six made-up testers scored above it."
+    nl: "In 11 studies vond één testgebruiker gemiddeld 31% van de problemen, en vijf gebruikers vinden er ongeveer 85%: met je testers_needed kost 80% vijf gebruikers en 99% kost er 13. Nielsen raadt drie rondes van vijf gebruikers aan, in plaats van één ronde van vijftien. De System Usability Scale maakt van tien antwoorden één score van 0 tot 100, met 68 als gemiddelde van 500 producten: met je sus scoorden drie van zes verzonnen testers hoger."
+can_now:
+  - en: "compute the SUS score of one tester from ten answers, with the even statements reversed and a skipped statement counted as the middle of the scale"
+    nl: "de SUS-score van één tester berekenen uit tien antwoorden, met de even stellingen omgedraaid en een overgeslagen stelling geteld als het midden van de schaal"
+    by: sus
+  - en: "compute with a while loop how many test users find at least a given share of the problems of a design"
+    nl: "met een while-loop berekenen hoeveel testgebruikers minstens een gegeven deel van de problemen van een ontwerp vinden"
+    by: testers_needed
+  - en: "say how a team can test an AI system that does not exist yet"
+    nl: "zeggen hoe een team een AI-systeem kan testen dat nog niet bestaat"
+    by: which
+further_reading:
+  - en: "[*Why You Only Need to Test with 5 Users*](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/), Nielsen, Nielsen Norman Group 2000: why three small tests find more than one big test"
+    nl: "[*Why You Only Need to Test with 5 Users*](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/), Nielsen, Nielsen Norman Group 2000: waarom drie kleine tests meer vinden dan één grote test (in het Engels)"
+  - en: "[*An iterative design methodology for user-friendly natural language office information applications*](https://doi.org/10.1145/357417.357420), Kelley, ACM Transactions on Office Information Systems 1984: a description of the OZ paradigm, with a hidden person behind the program"
+    nl: "[*An iterative design methodology for user-friendly natural language office information applications*](https://doi.org/10.1145/357417.357420), Kelley, ACM Transactions on Office Information Systems 1984: de beschrijving van het OZ-paradigma, met een verborgen mens achter het programma (in het Engels)"
+  - en: "[*A mathematical model of the finding of usability problems*](https://doi.org/10.1145/169059.169166), Nielsen and Landauer, INTERCHI 1993: the formula behind the five users, from 11 studies"
+    nl: "[*A mathematical model of the finding of usability problems*](https://doi.org/10.1145/169059.169166), Nielsen en Landauer, INTERCHI 1993: de formule achter de vijf gebruikers, uit 11 studies (in het Engels)"
