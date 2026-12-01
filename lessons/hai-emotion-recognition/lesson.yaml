@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-emotion-recognition
+minutes: 25
+title:
+  en: "Recognizing emotion in text and the body"
+  nl: "Emotie herkennen in tekst en lichaam"
+goal:
+  en: "say what affective computing and emotion recognition are, count the emotion words in a text with a word list, find the minutes of a raised heart rate, and say why both measure signals and not what someone feels, and what the AI Act bans."
+  nl: "zeggen wat affective computing en emotieherkenning zijn, de emotiewoorden in een tekst tellen met een woordenlijst, de minuten met een verhoogde hartslag vinden, en zeggen waarom allebei signalen meten en niet wat iemand voelt, en wat de AI Act verbiedt."
+summary:
+  - en: "Affective computing, in the words of Picard (1997), is computing that relates to, arises from, or deliberately influences emotions. Emotion recognition estimates an emotion from signals: a word list such as the NRC Emotion Lexicon counts emotion words in a text, a model learns from texts that readers have labeled, such as the 58,009 comments of GoEmotions, and a program reads the body, as in the study of Picard, Vyzas and Healey (2001) with 81% on eight states of one person."
+    nl: "Affective computing is volgens Picard (1997) rekenen dat met emoties te maken heeft, eruit voortkomt of emoties bewust beïnvloedt. Emotieherkenning schat een emotie uit signalen: een woordenlijst zoals de NRC Emotion Lexicon telt emotiewoorden in een tekst, een model leert van teksten die lezers een label gaven, zoals de 58.009 reacties van GoEmotions, en een programma leest het lichaam, zoals in de studie van Picard, Vyzas en Healey (2001) met 81% goed op acht gevoelens van één persoon."
+  - en: "Every one of these signals is a guess at what someone felt. Five readers all chose the writer's own emotion for only about half of 1001 texts (Troiano and others, 2019), a word list counts \"not happy\" as happy, and a fast heartbeat fits fear, joy and the stairs alike. The AI Act bans emotion recognition from biometric data at work and at school since 2 February 2025, apart from medical or safety reasons."
+    nl: "Elk van deze signalen is een gok naar wat iemand voelde. Vijf lezers kozen allemaal de eigen emotie van de schrijver bij maar ongeveer de helft van 1001 teksten (Troiano en anderen, 2019), een woordenlijst telt `not happy` als blij, en een snelle hartslag past bij angst, blijdschap en de trap. De AI Act verbiedt sinds 2 februari 2025 emotieherkenning uit biometrische gegevens op het werk en op school, behalve om medische redenen of voor de veiligheid."
+  - en: "With your count, a text becomes clean words in lower case without punctuation, and the words of a made-up word list are counted by emotion: 10 emotion words in six made-up messages, three of them counted wrong by any reader. With your raised, a made-up half hour of heart rate gives 11 minutes above the resting rate plus 20, for the stairs, a fright and good news, and none for sad news."
+    nl: "Met je count wordt een tekst schone woorden in kleine letters zonder leestekens, en worden de woorden van een verzonnen woordenlijst per emotie geteld: 10 emotiewoorden in zes verzonnen berichten, waarvan elke lezer er drie anders zou tellen. Met je raised geeft een verzonnen halfuur hartslag 11 minuten boven de rusthartslag plus 20, bij de trap, een schrik en goed nieuws, en geen enkele bij verdrietig nieuws."
+can_now:
+  - en: "count the words of each emotion in a text with a word list, after writing each word in lower case and without punctuation"
+    nl: "de woorden van elke emotie in een tekst tellen met een woordenlijst, nadat je elk woord in kleine letters en zonder leestekens schrijft"
+    by: count
+  - en: "find the minutes in which the heart beats more than a margin above its resting rate"
+    nl: "de minuten vinden waarin het hart meer dan een marge boven de rusthartslag slaat"
+    by: raised
+  - en: "say which emotion recognition the AI Act bans, and which it leaves alone"
+    nl: "zeggen welke emotieherkenning de AI Act verbiedt, en welke de wet met rust laat"
+    by: ban
+further_reading:
+  - en: "[*Toward machine emotional intelligence: analysis of affective physiological state*](https://doi.org/10.1109/34.954607), Picard, Vyzas and Healey, IEEE Transactions on Pattern Analysis and Machine Intelligence 2001: eight emotional states from four signals of the body"
+    nl: "[*Toward machine emotional intelligence: analysis of affective physiological state*](https://doi.org/10.1109/34.954607), Picard, Vyzas en Healey, IEEE Transactions on Pattern Analysis and Machine Intelligence 2001: acht gevoelens uit vier signalen van het lichaam (in het Engels)"
+  - en: "[*GoEmotions: A Dataset of Fine-Grained Emotions*](https://doi.org/10.18653/v1/2020.acl-main.372), Demszky and others, ACL 2020: 58,009 comments, each labeled by three raters"
+    nl: "[*GoEmotions: A Dataset of Fine-Grained Emotions*](https://doi.org/10.18653/v1/2020.acl-main.372), Demszky en anderen, ACL 2020: 58.009 reacties, elk met labels van drie beoordelaars (in het Engels)"
+  - en: "[*Regulation (EU) 2024/1689*](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), the AI Act on EUR-Lex: Article 5(1)(f) and recital 44 on emotion recognition"
+    nl: "[*Regulation (EU) 2024/1689*](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), de AI Act op EUR-Lex: het verbod in 5(1)(f) en overweging 44 over emotieherkenning (in het Engels)"
