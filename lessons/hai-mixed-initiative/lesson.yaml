@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-mixed-initiative
+minutes: 25
+title:
+  en: "Who takes the initiative? Mixed-initiative interaction"
+  nl: "Wie neemt het initiatief? Mixed-initiative interaction"
+goal:
+  en: "say what mixed-initiative interaction and adjustable autonomy mean, work out the expected value of acting, asking and doing nothing, and say what a helper does when the person sets its thresholds."
+  nl: "zeggen wat mixed-initiative interaction en adjustable autonomy betekenen, de verwachtingswaarde van handelen, vragen en niets doen uitrekenen, en zeggen wat een assistent doet als de mens de drempels instelt."
+summary:
+  - en: "In mixed-initiative interaction, both the person and the system can take the lead. Horvitz (1999) describes LookOut, a helper that reads an email and estimates p, the chance that you want an appointment; \"Depending on the inferred probability—and on an assessment of the expected costs and benefits of action\", it does nothing, asks you, or acts."
+    nl: "Bij mixed-initiative interaction kunnen zowel de mens als het systeem het initiatief nemen. Horvitz (1999) beschrijft LookOut, een assistent die een e-mail leest en p schat, de kans dat je een afspraak wilt; afhankelijk van deze kans, en van wat handelen naar verwachting kost en oplevert, doet de assistent niets, vraagt de assistent het je, of handelt de assistent."
+  - en: "Each option has a value when the person wants help and when not, and its expected value is p times the first plus 1 − p times the second. With the made-up values of this lesson, doing nothing wins below p = 0.5, asking from 0.5 to 0.75, and acting from 0.75 on: where the helper is unsure, a question is worth more than a guess. At a threshold p*, two options have the same expected value."
+    nl: "Elke keuze heeft een waarde als de mens hulp wil en een waarde als de mens geen hulp wil, en de verwachtingswaarde is p keer de eerste plus 1 − p keer de tweede. Met de verzonnen waarden van deze les wint niets doen onder p = 0,5, vragen van 0,5 tot 0,75, en handelen vanaf 0,75: waar de assistent twijfelt, is een vraag meer waard dan een gok. Bij een drempel p* hebben twee keuzes dezelfde verwachtingswaarde."
+  - en: "With adjustable autonomy, how much a system may do by itself can change, set by the person or by the situation. Scerri, Pynadath and Tambe (2002) studied assistants called Friday: \"a user may fail to respond\", and one Friday \"delayed a meeting almost 50 times, each time by 5 minutes.\" In this lesson, three made-up persons set their own thresholds, and get between 5 and 9 questions out of 20 emails."
+    nl: "Bij adjustable autonomy kan veranderen hoeveel een systeem zelf mag doen, ingesteld door de mens of door de situatie. Scerri, Pynadath en Tambe (2002) bestudeerden assistenten met de naam Friday: een mens geeft soms geen antwoord, en één Friday stelde een vergadering bijna vijftig keer uit, telkens met 5 minuten. In deze les stellen drie verzonnen mensen elk de eigen drempels in, en krijgen tussen 5 en 9 vragen bij 20 e-mails."
+can_now:
+  - en: "work out the expected value of an option from its two values and the chance that the person wants help"
+    nl: "de verwachtingswaarde van een keuze uitrekenen uit de twee waarden en de kans dat de mens hulp wil"
+    by: expected
+  - en: "say whether a helper acts, asks or does nothing, given the thresholds that a person set"
+    nl: "zeggen of een assistent handelt, vraagt of niets doet, bij de drempels die een mens heeft ingesteld"
+    by: mode
+  - en: "choose when an assistant should decide by itself and when it should hand the decision to its person"
+    nl: "kiezen wanneer een assistent zelf moet beslissen en wanneer de assistent de beslissing aan de mens moet geven"
+    by: which
+further_reading:
+  - en: "[*Principles of Mixed-Initiative User Interfaces*](https://doi.org/10.1145/302979.303030), Eric Horvitz, *Proceedings of CHI '99* (1999): the paper with LookOut, and with the threshold p* between acting and doing nothing"
+    nl: "[*Principles of Mixed-Initiative User Interfaces*](https://doi.org/10.1145/302979.303030), Eric Horvitz, *Proceedings of CHI '99* (1999): het paper over LookOut, met de drempel p* tussen handelen en niets doen (in het Engels)"
+  - en: "[*Towards Adjustable Autonomy for the Real World*](https://doi.org/10.1613/jair.1037), Paul Scerri, David V. Pynadath and Milind Tambe, *Journal of Artificial Intelligence Research* (2002): the assistants called Friday, and what went wrong when they decided alone or waited for an answer"
+    nl: "[*Towards Adjustable Autonomy for the Real World*](https://doi.org/10.1613/jair.1037), Paul Scerri, David V. Pynadath en Milind Tambe, *Journal of Artificial Intelligence Research* (2002): de assistenten met de naam Friday, en wat er misging als de assistenten zelf beslisten of op een antwoord wachtten (in het Engels)"
