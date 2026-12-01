@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-levels-of-automation
+minutes: 25
+title:
+  en: "Levels of automation, and why one axis is not enough"
+  nl: "Niveaus van automatisering, en waarom één as niet genoeg is"
+goal:
+  en: "say what a level of automation, supervisory control and human-centered AI are, work out which suggestions of an AI system are carried out at level 5, where it waits for approval, and at level 6, where it acts unless a person objects in time, and say why one scale from manual to automatic does not describe a system."
+  nl: "zeggen wat een automatiseringsniveau, supervisory control en human-centered AI zijn, uitrekenen welke voorstellen van een AI-systeem worden uitgevoerd op niveau 5, waar het systeem op akkoord wacht, en op niveau 6, waar het systeem handelt tenzij een mens op tijd bezwaar maakt, en zeggen waarom één schaal van handmatig tot automatisch een systeem niet beschrijft."
+summary:
+  - en: "Sheridan and Verplank (1978) described ten levels of automation, which Parasuraman, Sheridan and Wickens (2000) give from \"The computer offers no assistance\" at level 1 to \"The computer decides everything, acts autonomously, ignoring the human\" at level 10. At level 5, the system acts if a person approves; at level 6, it acts unless a person objects in time. In this lesson, an analyst looks at 12 of 20 suggestions to block a payment in time: level 5 lets 6 frauds through, level 6 blocks 2 payments that are fine, and level 7 blocks 4."
+    nl: "Sheridan en Verplank (1978) beschreven tien niveaus van automatisering. Parasuraman, Sheridan en Wickens (2000) geven de niveaus van een computer zonder enige hulp op niveau 1 tot een computer die alles beslist en zelf handelt, zonder op de mens te letten, op niveau 10. Op niveau 5 handelt het systeem als een mens akkoord geeft; op niveau 6 handelt het systeem, tenzij een mens op tijd bezwaar maakt. In deze les bekijkt een analist 12 van 20 voorstellen om een betaling te blokkeren op tijd: niveau 5 laat 6 fraudes door, niveau 6 blokkeert 2 betalingen die in orde zijn, en niveau 7 blokkeert er 4."
+  - en: "A task has four stages: gathering information, analyzing it, choosing a decision and carrying it out, and a system can have a different level in each. As systems do more by themselves, people move to supervisory control (Sheridan, 1992): they set goals, watch and step in. Sheridan wrote in 2014 that decision support tools for air traffic controllers at levels 2 to 5 were appearing, and that much research points to some level between full automation and full human control as best."
+    nl: "Een taak heeft vier fasen: informatie verzamelen, de informatie analyseren, een besluit kiezen en het besluit uitvoeren, en een systeem kan in elke fase een ander niveau hebben. Hoe meer systemen zelf doen, hoe meer mensen overgaan op supervisory control (Sheridan, 1992): mensen stellen doelen, kijken mee en grijpen in. Sheridan schreef in 2014 dat er hulpmiddelen voor luchtverkeersleiders op de niveaus 2 tot 5 verschenen, en dat veel onderzoek wijst op een niveau tussen volledige automatisering en volledige controle door de mens als het beste."
+  - en: "Shneiderman (2020) calls the one scale of Sheridan and Verplank \"widely cited, but mind-limiting\", since it suggests that more automation means less human control. Two axes show more: airbags and pacemakers are high in automation and low in human control, bicycle riding and piano playing the other way round, and elevators and digital cameras high in both. Human-centered AI aims at that last quarter: high automation, with people who can see what the system does, steer it and step in."
+    nl: "Shneiderman (2020) noemt de ene schaal van Sheridan en Verplank veel geciteerd, maar beperkend voor het denken, omdat de schaal suggereert dat meer automatisering minder controle door de mens betekent. Twee assen laten meer zien: airbags en pacemakers hebben veel automatisering en weinig controle door de mens, fietsen en piano spelen juist andersom, en liften en digitale camera's hebben van allebei veel. Human-centered AI mikt op dat laatste kwart: veel automatisering, met mensen die kunnen zien wat het systeem doet, het systeem kunnen sturen en kunnen ingrijpen."
+can_now:
+  - en: "work out which suggestions of a system are carried out when it waits for the approval of a person"
+    nl: "uitrekenen welke voorstellen van een systeem worden uitgevoerd als het systeem op akkoord van een mens wacht"
+    by: consent
+  - en: "work out which suggestions of a system are carried out when it acts unless a person objects in time"
+    nl: "uitrekenen welke voorstellen van een systeem worden uitgevoerd als het systeem handelt tenzij een mens op tijd bezwaar maakt"
+    by: veto
+  - en: "choose a level of automation for a task from what its mistakes cost and how much attention people have"
+    nl: "een automatiseringsniveau voor een taak kiezen op grond van wat de fouten kosten en hoeveel aandacht mensen hebben"
+    by: which
+further_reading:
+  - en: "[*A model for types and levels of human interaction with automation*](https://doi.org/10.1109/3468.844354), Raja Parasuraman, Thomas Sheridan and Christopher Wickens, *IEEE Transactions on Systems, Man, and Cybernetics* (2000): the ten levels, and the four stages in which each can differ"
+    nl: "[*A model for types and levels of human interaction with automation*](https://doi.org/10.1109/3468.844354), Raja Parasuraman, Thomas Sheridan en Christopher Wickens, *IEEE Transactions on Systems, Man, and Cybernetics* (2000): de tien niveaus, en de vier fasen waarin elk niveau kan verschillen (in het Engels)"
+  - en: "[*Human-centered artificial intelligence: reliable, safe & trustworthy*](https://doi.org/10.1080/10447318.2020.1741118), Ben Shneiderman, *International Journal of Human-Computer Interaction* (2020): two axes instead of one, with examples in each quarter"
+    nl: "[*Human-centered artificial intelligence: reliable, safe & trustworthy*](https://doi.org/10.1080/10447318.2020.1741118), Ben Shneiderman, *International Journal of Human-Computer Interaction* (2020): twee assen in plaats van één, met voorbeelden in elk kwart (in het Engels)"
