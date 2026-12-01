@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-human-evaluation
+minutes: 25
+title:
+  en: "Judging output with people"
+  nl: "Output beoordelen met mensen"
+goal:
+  en: "say how people judge generated text with a score, marked errors or a choice between two outputs, add up the weighted errors of a translation as MQM does, turn scores into choices, and say why choices agree more often."
+  nl: "zeggen hoe mensen gegenereerde tekst beoordelen met een score, gemarkeerde fouten of een keuze tussen twee outputs, de gewogen fouten van een vertaling optellen zoals MQM doet, scores omzetten in keuzes, en zeggen waarom keuzes vaker overeenkomen."
+summary:
+  - en: "People judge generated text in three ways: with a score on a scale, such as fluency and adequacy from 1 to 5, with marked errors, as in MQM, or with a choice between two outputs for the same input. Scores are the most common, but judges each read a scale their own way: in 2007, Callison-Burch and colleagues found a kappa of only 0.250 for fluency and 0.226 for adequacy, against 0.373 for ranking whole sentences, and ranking took 20 seconds a sentence against 26."
+    nl: "Mensen beoordelen gegenereerde tekst op drie manieren: met een score op een schaal, zoals vloeiendheid en adequaatheid van 1 tot 5, met gemarkeerde fouten, zoals bij MQM, of met een keuze tussen twee outputs voor dezelfde input. Scores komen het meest voor, maar elke beoordelaar leest een schaal op een eigen manier: in 2007 vonden Callison-Burch en collega's een kappa van slechts 0,250 voor vloeiendheid en 0,226 voor adequaatheid, tegen 0,373 voor het rangschikken van hele zinnen, en rangschikken kostte 20 seconden per zin tegen 26."
+  - en: "In MQM, trained translators mark each error with its kind and severity, and the score adds up the weights: 5 for a major error, 1 for a minor one, 0.1 for a minor error of punctuation and 25 for a passage left untranslated. Freitag and colleagues (2021) found that MQM by professional translators ranked the systems quite differently from the WMT crowd workers, with the translations by people on top. Van der Lee and colleagues (2019) found that only 12.5% of the papers with a human evaluation reported how well the judges agreed."
+    nl: "Bij MQM markeren getrainde vertalers elke fout met de soort en de ernst, en de score telt de weights op: 5 voor een ernstige fout, 1 voor een kleine, 0,1 voor een kleine fout in de interpunctie en 25 voor een stuk dat onvertaald bleef. Freitag en collega's (2021) zagen dat MQM door professionele vertalers de systemen heel anders rangschikte dan de crowd workers van de WMT, met de vertalingen van mensen bovenaan. Van der Lee en collega's (2019) zagen dat slechts 12,5% van de papers met een human evaluation rapporteerde hoe goed de beoordelaars het eens waren."
+  - en: "With your penalty, system B makes 3 errors and system A 7, yet B's penalty adds up to 11 and A's to 7, since two errors of B change the meaning. With your prefer, two made-up raters, one stricter than the other, give the same score in only 1 of 20 cases, yet make the same choice on 9 of the 10 questions: a kappa of 0.83 for the choices, against -0.25 for the scores."
+    nl: "Met je penalty maakt systeem B 3 fouten en systeem A 7, en toch komt B uit op 11 en A op 7, want twee fouten van B veranderen de betekenis. Met je prefer geven twee verzonnen beoordelaars, één strenger dan de ander, slechts in 1 van de 20 gevallen dezelfde score, en toch bij 9 van de 10 vragen dezelfde keuze: een kappa van 0,83 voor de keuzes, tegen -0,25 voor de scores."
+can_now:
+  - en: "add up the weighted errors of a translation, as MQM does"
+    nl: "de gewogen fouten van een vertaling optellen, zoals MQM doet"
+    by: penalty
+  - en: "turn the scores of a rater into a choice between two outputs for each question"
+    nl: "de scores van een beoordelaar omzetten in een keuze tussen twee outputs per vraag"
+    by: prefer
+  - en: "choose how to ask people about an output: a score, marked errors or a choice between two"
+    nl: "kiezen hoe je mensen naar een output vraagt: een score, gemarkeerde fouten of een keuze tussen twee"
+    by: method
+further_reading:
+  - en: "[*(Meta-) Evaluation of Machine Translation*](https://aclanthology.org/W07-0718/), Callison-Burch and colleagues, WMT 2007: scores and rankings compared, with how well the judges agreed"
+    nl: "[*(Meta-) Evaluation of Machine Translation*](https://aclanthology.org/W07-0718/), Callison-Burch en collega's, WMT 2007: scores en rangschikkingen vergeleken, met hoe goed de beoordelaars het eens waren (in het Engels)"
+  - en: "[*Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation*](https://doi.org/10.1162/tacl_a_00437), Freitag and colleagues, TACL 2021: MQM by professional translators against crowd workers"
+    nl: "[*Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation*](https://doi.org/10.1162/tacl_a_00437), Freitag en collega's, TACL 2021: MQM door professionele vertalers tegenover crowd workers (in het Engels)"
+  - en: "[*Best practices for the human evaluation of automatically generated text*](https://doi.org/10.18653/v1/W19-8643), van der Lee and colleagues, INLG 2019: how papers judge generated text, and advice"
+    nl: "[*Best practices for the human evaluation of automatically generated text*](https://doi.org/10.18653/v1/W19-8643), Van der Lee en collega's, INLG 2019: hoe papers gegenereerde tekst beoordelen, en adviezen (in het Engels)"

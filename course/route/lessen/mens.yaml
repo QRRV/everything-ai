@@ -1011,7 +1011,7 @@ lessons:
   covers: [ai-ux-en-conversational-interfaces#5]
   requires: [hai-genai-patterns, py-while]
   introduces: [c:conversation-design, c:conversational-repair, c:fallback-strategy]
-  mentions: [c:fallback]
+  mentions: [c:fallback, c:pairwise-comparison]
   data: []
   ladder: [python]
   needs: any
@@ -1099,7 +1099,7 @@ lessons:
   idea: "People judge generated text by rating it on a scale, marking its errors (MQM) or choosing the better of two outputs; pairwise choices are easier and more consistent, and agreement between judges, corrected for chance (Cohen's kappa), says how much to trust the result."
   covers: [evaluatie-met-mensen#0]
   requires: [hai-user-centred-design, data-annotation]
-  introduces: [c:human-evaluation, c:pairwise-preference]
+  introduces: [c:human-evaluation, c:pairwise-comparison, c:mqm]
   data: []
   ladder: [python]
   needs: any
