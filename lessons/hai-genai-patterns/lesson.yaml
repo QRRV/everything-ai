@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-genai-patterns
+minutes: 25
+title:
+  en: "Chat, copilot, agent: patterns for generative AI"
+  nl: "Chat, copilot, agent: patronen voor generatieve AI"
+goal:
+  en: "say what the copilot pattern and co-writing are, write at which steps a made-up agent stops to ask its user first, count which share of a co-written text the person typed, and say how a model that leans one way can shift what people write with it."
+  nl: "zeggen wat het copilotpatroon en samen schrijven zijn, schrijven bij welke stappen een verzonnen agent stopt om eerst de gebruiker te vragen, tellen welk deel van een samen geschreven tekst de schrijver zelf typte, en zeggen hoe een model met een voorkeur kan verschuiven wat mensen ermee schrijven."
+summary:
+  - en: "Generative AI comes in several patterns: a chat in a window of its own, a copilot that suggests inside the tool you already use, an agent that acts step by step, an interface that a model generates for each question, and writing together. In a study by Peng and others (2023), 45 hired programmers with GitHub Copilot wrote an HTTP server in 71.17 minutes on average, against 160.89 minutes for 50 programmers without it; the study did not look at the quality of the code."
+    nl: "Generatieve AI komt in een paar patronen: een chat in een eigen venster, een copilot met voorstellen in de tool die je al gebruikt, een agent die stap voor stap handelt, een interface die een model voor elke vraag maakt, en samen schrijven. In een studie van Peng en anderen (2023) schreven 45 ingehuurde programmeurs met GitHub Copilot een HTTP-server in gemiddeld 71,17 minuten, tegen 160,89 minuten voor 50 programmeurs zonder Copilot; de kwaliteit van de code onderzocht de studie niet."
+  - en: "In co-writing, the model proposes and the person keeps the pen. In CoAuthor, 63 writers wrote with GPT-3 in 1,445 sessions, and could accept, dismiss or edit suggestions, five at a time. Jakesch and others (2023) had 1,506 people write a post on whether social media is good for society: a model that favored social media made them 2.04 times more likely to argue that it is good, and shifted their views in a survey afterwards. The authors call this latent persuasion."
+    nl: "Bij samen schrijven stelt het model voor en houdt de mens de pen vast. In CoAuthor schreven 63 schrijvers met GPT-3 in 1445 sessies, met telkens vijf voorstellen om over te nemen, weg te klikken of aan te passen. Jakesch en anderen (2023) lieten 1506 mensen een bericht schrijven over de vraag of sociale media goed zijn voor de samenleving. Mensen met een model dat sociale media steunde betoogden 2,04 keer zo vaak dat sociale media goed zijn, en in een vragenlijst achteraf waren de meningen verschoven. De auteurs noemen dit latent persuasion: verborgen overtuiging."
+  - en: "An agent acts for its user, and stops to ask at approval steps. A white paper of OpenAI calls asking the user before risky actions a standard way to limit egregious failures, and warns that a user who must approve many decisions has to approve each one quickly. So an agent asks at steps that cost money, send something or cannot be undone, and not at every step: by your ask_first, a made-up agent asked 7 times in 16 steps at a limit of 50 euros. Google Research tested generated interfaces in 2025: such an interface can take a minute or more, and contain mistakes."
+    nl: "Een agent handelt voor de gebruiker, en stopt bij approval steps om te vragen. Een white paper van OpenAI noemt toestemming vragen bij riskante stappen een gangbare manier om ernstige fouten te beperken, en waarschuwt dat iemand die veel beslissingen moet goedkeuren elke goedkeuring snel moet geven. Een agent vraagt het best bij stappen die geld kosten, iets versturen of niet terug te draaien zijn, en niet bij elke stap: met je ask_first vroeg een verzonnen agent 7 keer in 16 stappen bij een grens van 50 euro. Google Research testte in 2025 gegenereerde interfaces: zo'n interface kan een minuut of langer duren, en fouten bevatten."
+can_now:
+  - en: "write at which steps a made-up agent stops to ask its user first: each step that costs more than a limit or cannot be undone"
+    nl: "schrijven bij welke stappen een verzonnen agent eerst de gebruiker vraagt: elke stap die meer kost dan een grens of niet terug te draaien is"
+    by: ask_first
+  - en: "count which share of a co-written text the person typed, apart from the suggestions of the model, accepted or edited"
+    nl: "tellen welk deel van een samen geschreven tekst de schrijver zelf typte, zonder de voorstellen van het model, overgenomen of aangepast"
+    by: own_share
+  - en: "say how a model that leans one way can shift what people write with it, and what they think"
+    nl: "zeggen hoe een model met een voorkeur kan verschuiven wat mensen ermee schrijven, en wat mensen denken"
+    by: which
+further_reading:
+  - en: "[*The Impact of AI on Developer Productivity: Evidence from GitHub Copilot*](https://arxiv.org/abs/2302.06590), Peng and others, 2023: the study with 95 hired programmers and one HTTP server"
+    nl: "[*The Impact of AI on Developer Productivity: Evidence from GitHub Copilot*](https://arxiv.org/abs/2302.06590), Peng en anderen, 2023: de studie met 95 ingehuurde programmeurs en één HTTP-server (in het Engels)"
+  - en: "[*Co-Writing with Opinionated Language Models Affects Users' Views*](https://doi.org/10.1145/3544548.3581196), Jakesch and others, CHI 2023: how a model that leans one way shifts what people write and think"
+    nl: "[*Co-Writing with Opinionated Language Models Affects Users' Views*](https://doi.org/10.1145/3544548.3581196), Jakesch en anderen, CHI 2023: hoe een model met een voorkeur verschuift wat mensen schrijven en denken (in het Engels)"
+  - en: "[*Practices for Governing Agentic AI Systems*](https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf), Shavit and others, OpenAI: when an agent should ask its user, and how approvals can turn into a rubber stamp"
+    nl: "[*Practices for Governing Agentic AI Systems*](https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf), Shavit en anderen, OpenAI: wanneer een agent de gebruiker moet vragen, en hoe goedkeuren een automatisme kan worden (in het Engels)"
