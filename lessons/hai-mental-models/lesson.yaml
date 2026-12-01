@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-mental-models
+minutes: 25
+title:
+  en: "What users think the system does: mental models"
+  nl: "Wat gebruikers denken dat het systeem doet: mentale modellen"
+goal:
+  en: "say what a mental model, the gulf of execution and a conceptual model are, find for each kind of object how often an AI system is wrong, work out what users with different mental models earn in a game where a wrong answer accepted costs more than a right one earns, and say what helps people build a mental model that works with an AI system."
+  nl: "zeggen wat een mentaal model, de gulf of execution en een conceptueel model zijn, per soort object uitzoeken hoe vaak een AI-systeem fout zit, uitrekenen wat gebruikers met verschillende mentale modellen verdienen in een spel waarin een overgenomen fout antwoord meer kost dan een goed antwoord oplevert, en zeggen wat mensen helpt aan een mentaal model dat werkt met een AI-systeem."
+summary:
+  - en: "People form a mental model of the systems they use, and act on it. Norman (1983) found such models incomplete and often wrong, but functional. When posts of friends were missing from the News Feed, many of the 40 Facebook users in the study of Eslami and colleagues (2015) blamed the friends, since 62.5% did not know that an algorithm picked the posts. And the valve theory of the thermostat is wrong, yet it predicts correctly that a higher setting burns more fuel."
+    nl: "Mensen vormen een mentaal model van de systemen die mensen gebruiken, en handelen daarnaar. Volgens Norman (1983) zijn zulke modellen onvolledig en vaak fout, maar bruikbaar. Veel van de 40 gebruikers van Facebook in het onderzoek van Eslami en collega's (2015) gaven vrienden de schuld van ontbrekende berichten in de News Feed, want 62,5% wist niet dat een algoritme de berichten koos. En de kraantheorie van de thermostaat klopt niet, maar voorspelt wel goed dat een hogere stand meer brandstof kost."
+  - en: "Hutchins, Hollan and Norman (1985) described two gulfs between what a person wants and a system: the gulf of execution, working out how to make the system do it, and the gulf of evaluation, working out what it did. A designer has a conceptual model in mind, often with a metaphor such as the desktop of the Xerox Star (1981) or a chat partner, and reaches the user only through the system image. In the study of Khadpe and colleagues (2020), the same chatbot got a higher intention to adopt, 4.25 against 3.42 on five steps, when it was described as a toddler or a teenager than as a professional or an executive."
+    nl: "Hutchins, Hollan en Norman (1985) beschreven twee gulfs tussen wat iemand wil en een systeem: de gulf of execution, uitzoeken hoe je het systeem iets laat doen, en de gulf of evaluation, uitzoeken wat het systeem deed. Een ontwerper heeft een conceptueel model in gedachten, vaak met een metafoor, zoals het bureaublad van de Xerox Star (1981) of een gesprekspartner, en bereikt de gebruiker alleen via het systeembeeld. In het onderzoek van Khadpe en collega's (2020) kreeg dezelfde chatbot een hogere intentie om de chatbot te gebruiken, 4,25 tegen 3,42 op vijf stappen, als een peuter of een tiener dan als een professional of een reisdirecteur."
+  - en: "For an AI system, the most useful mental model is often a map of where it goes wrong. In the game of Bansal and colleagues (2019), the AI is right on 80% of the objects; a right answer accepted earns 4 cents, and a wrong one costs 16. Accepting every answer earns nothing there. In this lesson, a user who does the hollow squares by hand earns 2.2 cents per object, and a user who knows every mistake 3.2. People build such a map more easily when the errors fall in a group they can recognize."
+    nl: "Bij een AI-systeem is het nuttigste mentale model vaak een kaart van waar het systeem fout zit. In het spel van Bansal en collega's (2019) heeft de AI bij 80% van de objecten gelijk; een overgenomen goed antwoord levert 4 cent op, en een overgenomen fout antwoord kost 16 cent. Elk antwoord overnemen levert daar niets op. In deze les verdient een gebruiker die de holle vierkanten zelf doet 2,2 cent per object, en een gebruiker die elke fout kent 3,2. Mensen bouwen zo'n kaart makkelijker als de fouten vallen in een groep die mensen herkennen."
+can_now:
+  - en: "find for each kind of input how often an AI system is wrong"
+    nl: "per soort invoer uitzoeken hoe vaak een AI-systeem fout zit"
+    by: error_rate
+  - en: "work out what the choices of a user earn when a wrong answer accepted costs more than a right one earns"
+    nl: "uitrekenen wat de keuzes van een gebruiker opleveren als een overgenomen fout antwoord meer kost dan een goed antwoord oplevert"
+    by: earnings
+  - en: "say what helps people build a mental model that works with an AI system"
+    nl: "zeggen wat mensen helpt aan een mentaal model dat werkt met een AI-systeem"
+    by: which
+further_reading:
+  - en: "[*Direct manipulation interfaces*](https://doi.org/10.1207/s15327051hci0104_2), Edwin Hutchins, James Hollan and Donald Norman, *Human-Computer Interaction* (1985): the gulfs of execution and evaluation, and how an interface bridges them"
+    nl: "[*Direct manipulation interfaces*](https://doi.org/10.1207/s15327051hci0104_2), Edwin Hutchins, James Hollan en Donald Norman, *Human-Computer Interaction* (1985): de gulf of execution en de gulf of evaluation, en hoe een interface de gulfs overbrugt (in het Engels)"
+  - en: "[*Conceptual metaphors impact perceptions of human-AI collaboration*](https://doi.org/10.1145/3415234), Pranav Khadpe and colleagues, *Proceedings of the ACM on Human-Computer Interaction* (2020): the same chatbot under four metaphors, and how strongly people intended to use it"
+    nl: "[*Conceptual metaphors impact perceptions of human-AI collaboration*](https://doi.org/10.1145/3415234), Pranav Khadpe en collega's, *Proceedings of the ACM on Human-Computer Interaction* (2020): dezelfde chatbot met vier metaforen, en hoe graag mensen de chatbot wilden gebruiken (in het Engels)"
+  - en: "[*Reasoning about invisible algorithms in news feeds*](https://doi.org/10.1145/2702123.2702556), the end of the title of the paper by Motahhare Eslami and colleagues, CHI (2015): 40 Facebook users, and what they thought when posts of friends were missing"
+    nl: "[*Reasoning about invisible algorithms in news feeds*](https://doi.org/10.1145/2702123.2702556), het slot van de titel van het paper van Motahhare Eslami en collega's, CHI (2015): 40 gebruikers van Facebook, en wat deelnemers dachten bij ontbrekende berichten van vrienden (in het Engels)"
+  - en: "[*Tell me more? The effects of mental model soundness on personalizing an intelligent agent*](https://doi.org/10.1145/2207676.2207678), Todd Kulesza, Simone Stumpf, Margaret Burnett and Irwin Kwan, CHI (2012): 62 people, five days with a music recommender, and a tutorial on how it works"
+    nl: "[*Tell me more? The effects of mental model soundness on personalizing an intelligent agent*](https://doi.org/10.1145/2207676.2207678), Todd Kulesza, Simone Stumpf, Margaret Burnett en Irwin Kwan, CHI (2012): 62 mensen, vijf dagen met een systeem dat muziek aanbeveelt, en een tutorial over hoe het systeem werkt (in het Engels)"
