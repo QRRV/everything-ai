@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-wisdom-of-crowds
+minutes: 25
+title:
+  en: "Many judges: the wisdom of crowds, with people and AI"
+  nl: "Veel beoordelaars: de wijsheid van de menigte, met mensen en AI"
+goal:
+  en: "say what the wisdom of crowds and collective intelligence are, work out how far the average of many guesses lies from the truth and how many single judges it beats, and say why an error that all judges share does not cancel."
+  nl: "zeggen wat de wijsheid van de menigte en collectieve intelligentie zijn, uitrekenen hoe ver het gemiddelde van veel schattingen van de waarheid af ligt en hoeveel losse beoordelaars het verslaat, en zeggen waarom een fout van alle beoordelaars samen niet wegvalt."
+summary:
+  - en: "Galton (1907) wrote about 787 guesses of what an ox would weigh: the middlemost guess was less than 1% off, and the average, which Galton worked out later, was right to the pound. The wisdom of crowds is the effect that the average of many independent guesses often lies closer to the truth than most of the single guesses, because their errors cancel."
+    nl: "Galton (1907) schreef over 787 schattingen van hoe zwaar een os zou zijn: de middelste schatting zat er minder dan 1% naast, en het gemiddelde, later door Galton uitgerekend, klopte tot op het pond. De wijsheid van de menigte is het effect dat het gemiddelde van veel onafhankelijke schattingen vaak dichter bij de waarheid ligt dan de meeste losse schattingen, omdat de fouten elkaar opheffen."
+  - en: "Only independent errors cancel. An error that all judges share, such as the same wrong hint, the same training data or each other's answers, stays in the average, however many judges you add. On one leaderboard, language models agreed 60% of the time when both were wrong (Kim and colleagues, 2025)."
+    nl: "Alleen onafhankelijke fouten heffen elkaar op. Een gedeelde fout blijft in het gemiddelde zitten, hoeveel beoordelaars je ook toevoegt: denk aan dezelfde verkeerde tip, dezelfde training data of elkaars antwoorden. Op één leaderboard gaven language models in 60% van de gevallen hetzelfde antwoord als allebei de modellen fout zaten (Kim en anderen, 2025)."
+  - en: "In a made-up crowd of 20 judges, the average beats 18 of them; when all 20 are 90 too high, it beats only 12. A judge with an own error, such as a person who decides without seeing the answer of the AI, adds more to a crowd than one more model trained on the same data."
+    nl: "In een verzonnen menigte van 20 beoordelaars verslaat het gemiddelde er 18; schatten alle 20 beoordelaars 90 te hoog, dan verslaat het gemiddelde er nog 12. Een beoordelaar met een eigen fout voegt meer toe aan een menigte dan nog een model op dezelfde data, bijvoorbeeld iemand die oordeelt zonder eerst het antwoord van de AI te zien."
+can_now:
+  - en: "work out how far the average of many guesses lies from the truth"
+    nl: "uitrekenen hoe ver het gemiddelde van veel schattingen van de waarheid af ligt"
+    by: crowd
+  - en: "count how many single judges the average of a crowd beats"
+    nl: "tellen hoeveel losse beoordelaars het gemiddelde van een menigte verslaat"
+    by: beaten
+  - en: "say which judge adds the most to a crowd"
+    nl: "zeggen welke beoordelaar het meest toevoegt aan een menigte"
+    by: which
+further_reading:
+  - en: "[*Vox populi*](https://doi.org/10.1038/075450a0), Francis Galton, *Nature* (1907): the 787 guesses of the ox, in two pages"
+    nl: "[*Vox populi*](https://doi.org/10.1038/075450a0), Francis Galton, *Nature* (1907): de 787 schattingen van de os, in twee pagina's (in het Engels)"
+  - en: "[*Revisiting Francis Galton's forecasting competition*](https://arxiv.org/abs/1410.3989), Kenneth Wallis, *Statistical Science* (2014): the slips in Galton's numbers, and the average that was right to the pound"
+    nl: "[*Revisiting Francis Galton's forecasting competition*](https://arxiv.org/abs/1410.3989), Kenneth Wallis, *Statistical Science* (2014): de vergissingen in de getallen van Galton, en het gemiddelde dat tot op het pond klopte (in het Engels)"
+  - en: "[*How social influence can undermine the wisdom of crowd effect*](https://doi.org/10.1073/pnas.1008636108), Jan Lorenz, Heiko Rauhut, Frank Schweitzer and Dirk Helbing, *PNAS* (2011): what happens when judges see each other's answers"
+    nl: "[*How social influence can undermine the wisdom of crowd effect*](https://doi.org/10.1073/pnas.1008636108), Jan Lorenz, Heiko Rauhut, Frank Schweitzer en Dirk Helbing, *PNAS* (2011): wat er gebeurt als beoordelaars elkaars antwoorden zien (in het Engels)"
+  - en: "[*Correlated errors in large language models*](https://arxiv.org/abs/2506.07962), Elliot Kim, Avi Garg, Kenny Peng and Nikhil Garg (2025): how often more than 350 language models make the same mistakes"
+    nl: "[*Correlated errors in large language models*](https://arxiv.org/abs/2506.07962), Elliot Kim, Avi Garg, Kenny Peng en Nikhil Garg (2025): hoe vaak meer dan 350 language models dezelfde fouten maken (in het Engels)"
