@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: hai-algorithm-aversion
+minutes: 25
+title:
+  en: "Aversion and appreciation: when people reject or prefer the algorithm"
+  nl: "Afkeer en waardering: wanneer mensen het algoritme afwijzen of verkiezen"
+goal:
+  en: "say what algorithm aversion and algorithm appreciation are, work out how much more error a human makes than a model and how far people move toward a piece of advice, and say which step brings people back to a better algorithm."
+  nl: "zeggen wat algorithm aversion en algorithm appreciation zijn, uitrekenen hoeveel groter de fout van een mens is dan de fout van een model en hoe ver mensen opschuiven naar een advies, en zeggen welke stap mensen terugbrengt bij een beter algoritme."
+summary:
+  - en: "Algorithm aversion is the tendency of people to stop trusting an algorithm after seeing it make a mistake, even when it is still more accurate than a human. In five studies by Dietvorst, Simmons and Massey, people who had seen a model at work chose it less often over an inferior human forecaster, although 610 of the 741 people who saw both saw the model do better."
+    nl: "Algorithm aversion is de neiging om een algoritme niet meer te vertrouwen na het zien van een fout van het algoritme, ook als het algoritme nog steeds beter voorspelt dan een mens. In vijf onderzoeken van Dietvorst, Simmons en Massey kozen mensen het model minder vaak boven een slechtere menselijke voorspeller nadat de mensen het model aan het werk hadden gezien, terwijl 610 van de 741 mensen met beide voorspellers in beeld het model beter zagen voorspellen."
+  - en: "Algorithm appreciation is the tendency of people to follow advice more when they think it comes from an algorithm than when the same advice comes from people. In a study by Logg, Minson and Moore, the same advice moved people 0.45 of the way from their first estimate with the label algorithm, and 0.30 with the label other people; experts took little advice from any source."
+    nl: "Algorithm appreciation is de neiging om een advies meer te volgen als het advies van een algoritme lijkt te komen dan als hetzelfde advies van mensen komt. In een onderzoek van Logg, Minson en Moore schoof hetzelfde advies mensen met het label algoritme 0,45 van de afstand op vanaf de eerste schatting, en met het label andere mensen 0,30; experts namen van geen enkele bron veel advies aan."
+  - en: "Compare average errors, not single misses: one big early mistake can make the better forecaster look worse for a while. A little control helps: when people could adjust each forecast of a model by up to 10 percentiles, 76% used it, against 32% when they could not. Radiologists with an AI that was better than 78% of them did not get better on average, because they gave its predictions too little weight."
+    nl: "Vergelijk gemiddelde fouten, niet losse missers: één grote fout aan het begin kan de betere voorspeller een tijd slechter laten lijken. Een beetje zeggenschap helpt: met de mogelijkheid om elke voorspelling van een model tot 10 percentiel aan te passen gebruikte 76% het model, tegen 32% zonder deze mogelijkheid. Radiologen met een AI die beter was dan 78% van de radiologen werden gemiddeld niet beter, omdat de radiologen de voorspellingen van de AI te weinig meetelden."
+can_now:
+  - en: "work out how much more error a human makes than a model, as a share"
+    nl: "uitrekenen hoeveel groter de fout van een mens is dan de fout van een model, als deel"
+    by: extra
+  - en: "work out how far a group of people moved from a first estimate toward the same advice"
+    nl: "uitrekenen hoe ver een groep mensen vanaf een eerste schatting opschoof naar hetzelfde advies"
+    by: woa
+  - en: "say which step brings people back to an algorithm that is better than they are"
+    nl: "zeggen welke stap mensen terugbrengt bij een algoritme dat beter is dan de mensen zelf"
+    by: which
+further_reading:
+  - en: "[*Algorithm aversion: people erroneously avoid algorithms after seeing them err*](https://doi.org/10.1037/xge0000033), Berkeley Dietvorst, Joseph Simmons and Cade Massey, *Journal of Experimental Psychology: General* (2015): the five studies in which seeing a model at work made people choose it less often"
+    nl: "[*Algorithm aversion: people erroneously avoid algorithms after seeing them err*](https://doi.org/10.1037/xge0000033), Berkeley Dietvorst, Joseph Simmons en Cade Massey, *Journal of Experimental Psychology: General* (2015): de vijf onderzoeken waarin mensen een model minder vaak kozen nadat de mensen het model aan het werk zagen (in het Engels)"
+  - en: "[*Algorithm appreciation: people prefer algorithmic to human judgment*](https://doi.org/10.1016/j.obhdp.2018.12.005), Jennifer Logg, Julia Minson and Don Moore, *Organizational Behavior and Human Decision Processes* (2019): the same advice with the label algorithm or other people, and the experts who took little advice"
+    nl: "[*Algorithm appreciation: people prefer algorithmic to human judgment*](https://doi.org/10.1016/j.obhdp.2018.12.005), Jennifer Logg, Julia Minson en Don Moore, *Organizational Behavior and Human Decision Processes* (2019): hetzelfde advies met het label algoritme of andere mensen, en de experts met weinig oor voor advies (in het Engels)"
+  - en: "[*Overcoming algorithm aversion: people will use imperfect algorithms if they can (even slightly) modify them*](https://doi.org/10.1287/mnsc.2016.2643), Berkeley Dietvorst, Joseph Simmons and Cade Massey, *Management Science* (2018): how being allowed to adjust a model brings people back to it"
+    nl: "[*Overcoming algorithm aversion: people will use imperfect algorithms if they can (even slightly) modify them*](https://doi.org/10.1287/mnsc.2016.2643), Berkeley Dietvorst, Joseph Simmons en Cade Massey, *Management Science* (2018): hoe aanpassen mensen terugbrengt bij een model (in het Engels)"
+  - en: "[*Combining human expertise with artificial intelligence: experimental evidence from radiology*](https://doi.org/10.3386/w31422), Nikhil Agarwal, Alex Moehring, Pranav Rajpurkar and Tobias Salz, NBER Working Paper 31422: 227 radiologists who gave the predictions of an AI too little weight (a working paper)"
+    nl: "[*Combining human expertise with artificial intelligence: experimental evidence from radiology*](https://doi.org/10.3386/w31422), Nikhil Agarwal, Alex Moehring, Pranav Rajpurkar en Tobias Salz, NBER Working Paper 31422: 227 radiologen die de voorspellingen van een AI te weinig meetelden (een werkversie, in het Engels)"
