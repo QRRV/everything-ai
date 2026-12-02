@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-code-is-law
+minutes: 30
+title:
+  en: "Code is law: four ways to steer behavior"
+  nl: "Code is law: vier manieren om gedrag te sturen"
+goal:
+  en: "compute what a fake photo costs a maker under law, market and norms, what share of users still make it under a fine and when code refuses, and which harmless requests a word filter blocks."
+  nl: "uitrekenen wat een nepfoto een maker kost onder de wet, de markt en de normen, welk deel van de gebruikers de foto nog maakt met een boete en als de code weigert, en welke onschuldige opdrachten een woordfilter blokkeert."
+summary:
+  - en: "Lawrence Lessig wrote in 1999 that behavior is regulated by four kinds of constraints: law, social norms, the market and architecture, together the four modalities. Law and norms punish afterward, and only those who are caught; a market regulates by price. In the course's made-up law against fake news photos, a fine of 200 euros with a chance of 2 in 100 of being caught counts for 200 × 0.02 = 4 euros. With a price of 1 euro and shame worth 3 euros, a fake photo costs a maker 8 euros, and five of ten made-up users still make it, against seven without the law."
+    nl: "Lawrence Lessig schreef in 1999 dat gedrag geregeld wordt door vier soorten beperkingen: de wet, sociale normen, de markt en architectuur, samen de vier modaliteiten. Wet en normen straffen achteraf, en alleen wie gepakt wordt; een markt regelt via de prijs. In de verzonnen wet van de course tegen nepnieuwsfoto's telt een boete van 200 euro bij een kans van 2 op 100 om gepakt te worden voor 200 × 0,02 = 4 euro. Met een prijs van 1 euro en schaamte ter waarde van 3 euro kost een nepfoto een maker 8 euro, en vijf van de tien verzonnen gebruikers maken de foto toch, tegen zeven zonder de wet."
+  - en: "On the internet, the architecture is software, and Lessig put it in three words: code is law. Code works before the act, for everyone, and no one has to be caught; OpenAI wrote that its approach for GPT-4 involves training the model to refuse certain requests. In the course, the fine stops 2 of the 7 users who would make the photo, and a refusal in the code of the image generator stops all of them. Code is blunt and has authors: a word filter of AOL refused the town name Scunthorpe in 1996, and the course's filter of the words `fire` and `fake` blocks three of five harmless requests, while one harmful request gets through."
+    nl: "Op internet is de architectuur software, en Lessig vatte het samen in drie woorden: code is law. Code werkt al voordat iemand iets doet, voor iedereen, en niemand hoeft gepakt te worden; volgens OpenAI hoort bij de aanpak voor GPT-4 dat het model bepaalde opdrachten leert te weigeren. In de course houdt de boete 2 van de 7 mogelijke makers tegen, en een weigering in de code van de beeldgenerator houdt alle 7 tegen. Code is grof en heeft auteurs: een woordfilter van AOL weigerde in 1996 de plaatsnaam Scunthorpe, en het filter van de course met de woorden `fire` en `fake` blokkeert drie van de vijf onschuldige opdrachten, terwijl één schadelijke opdracht erdoor komt."
+  - en: "Law can also steer code. Lessig: \"Architecture becomes the tool of law when the direct action of the law alone would not be as effective.\" Article 25 of the GDPR asks for data protection by design and by default, and since 2 August 2026, Article 50(2) of the AI Act asks providers of AI systems that make synthetic audio, images, video or text to mark the outputs in a machine-readable format; the Digital Omnibus on AI gave systems already on the market until 2 December 2026. To see how a behavior is steered, name the four forces, ask how often law and norms bite, whom the code stops and who writes it. Not legal advice: the texts as they stood on 2 December 2026."
+    nl: "Een wet kan ook code sturen. Volgens Lessig wordt architectuur een instrument van de wet als de wet zelf minder zou bereiken. Artikel 25 van de AVG vraagt om gegevensbescherming door ontwerp en door standaardinstellingen, en sinds 2 augustus 2026 vraagt artikel 50, lid 2, van de AI Act aanbieders van AI-systemen die synthetische audio, beelden, video of tekst maken om de uitvoer in een machineleesbaar formaat te markeren; systemen die al op de markt waren kregen van de Digital Omnibus over AI tot 2 december 2026. Zo zie je hoe gedrag gestuurd wordt: noem de vier krachten, en vraag hoe vaak wet en normen toeslaan, wie door de code tegengehouden wordt en wie de code schrijft. Geen juridisch advies: de teksten zoals de teksten er op 2 december 2026 bij stonden."
+can_now:
+  - en: "compute what an act costs under law, market and norms, with a fine that counts only as far as people are caught"
+    nl: "uitrekenen wat een daad kost onder de wet, de markt en de normen, met een boete die alleen telt voor zover mensen gepakt worden"
+    by: cost
+  - en: "compute the share of people who still act when law makes an act cost more and when code makes it impossible"
+    nl: "uitrekenen welk deel van de mensen toch doorgaat als de wet een daad duurder maakt en als code de daad onmogelijk maakt"
+    by: share
+  - en: "find the harmless requests that a word filter blocks"
+    nl: "vinden welke onschuldige opdrachten een woordfilter blokkeert"
+    by: overblocked
+  - en: "explain how a law can steer behavior through code, as Article 50 of the AI Act does with marks in what AI makes"
+    nl: "uitleggen hoe een wet gedrag kan sturen via code, zoals artikel 50 van de AI Act doet met markeringen in wat AI maakt"
+    by: steer
+further_reading:
+  - en: "[*Code: Version 2.0*](https://lessig.org/product/codev2), Lawrence Lessig, 2006: the book with the four modalities and \"code is law\", free to read under a Creative Commons license"
+    nl: "[*Code: Version 2.0*](https://lessig.org/product/codev2), Lawrence Lessig, 2006: het boek met de vier modaliteiten en code is law, gratis te lezen onder een Creative Commons-licentie (in het Engels)"
+  - en: "[*Code Is Law: On Liberty in Cyberspace*](https://www.harvardmagazine.com/2000/01/code-is-law-html), Lawrence Lessig, Harvard Magazine, 2000: a short essay on code as a regulator, and on who writes it"
+    nl: "[*Code Is Law: On Liberty in Cyberspace*](https://www.harvardmagazine.com/2000/01/code-is-law-html), Lawrence Lessig, Harvard Magazine, 2000: een kort essay over code als regelgever, en over wie de code schrijft (in het Engels)"
+  - en: "[*Article 50: Transparency obligations for providers and deployers of certain AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50), AI Act Service Desk of the European Commission: the rule on marking what AI makes"
+    nl: "[*Article 50: Transparency obligations for providers and deployers of certain AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50), AI Act Service Desk van de Europese Commissie: de regel over het markeren van wat AI maakt (in het Engels)"
