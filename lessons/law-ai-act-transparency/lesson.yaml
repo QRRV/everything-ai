@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-ai-act-transparency
+minutes: 30
+title:
+  en: "Telling people: transparency duties for chatbots and deepfakes"
+  nl: "Mensen informeren: transparantieverplichtingen voor chatbots en deepfakes"
+goal:
+  en: "tell which duties of Article 50 of the AI Act hold for an AI system or a piece of content: telling people they deal with AI, marking content for machines, informing people who are read, and labeling deepfakes."
+  nl: "zeggen welke plichten uit artikel 50 van de AI Act gelden voor een AI-systeem of een stuk content: mensen laten weten dat het AI is, content markeren voor machines, bekeken mensen informeren en deepfakes van een label voorzien."
+summary:
+  - en: "Article 50 of the AI Act holds for systems with and without a high risk, and asks that people know when AI is at work. By paragraph 1, the provider of a system meant to interact directly with people makes sure that they learn that they deal with an AI system, unless that is obvious to a person who is reasonably well-informed, observant and circumspect. By paragraph 2, the provider of a system that makes synthetic audio, images, video or text marks the output in a format that machines can read, so that it is detectable as made or changed by AI; a system that only helps with standard editing, or does not substantially change its input, needs no mark."
+    nl: "Artikel 50 van de AI Act geldt voor systemen met en zonder hoog risico, en vraagt dat mensen weten wanneer er AI aan het werk is. Volgens lid 1 zorgt de aanbieder van een systeem dat rechtstreeks met mensen praat dat mensen horen dat het een AI-systeem is, tenzij dat duidelijk is voor iemand die redelijk geïnformeerd, oplettend en omzichtig is. Volgens lid 2 markeert de aanbieder van een systeem dat synthetisch geluid, beeld, video of tekst maakt de output in een formaat dat machines kunnen lezen, zodat te zien is dat AI de output maakte of veranderde; een systeem dat alleen helpt bij gewone correcties, of de invoer niet wezenlijk verandert, heeft geen markering nodig."
+  - en: "The other two duties are for the deployer. By paragraph 3, the deployer of an emotion recognition or biometric categorization system informs the people the system reads. By paragraph 4, the deployer discloses a deepfake, a picture, sound or video that looks like real people, objects, places or events and would falsely appear authentic; for an evidently artistic, satirical or fictional work, only in a way that does not hamper the work. A text made with AI that informs the public on matters of public interest gets a notice too, unless a person reviewed it and someone holds editorial responsibility. A mark for machines does not replace the notice for people. In code, these duties are conditions with `in`, `!=`, `and` and `not`, and a list built with `append`."
+    nl: "De andere twee plichten zijn voor de gebruiksverantwoordelijke. Volgens lid 3 informeert de gebruiksverantwoordelijke van een systeem voor emotieherkenning of biometrische categorisering de mensen die het systeem bekijkt. Volgens lid 4 maakt de gebruiksverantwoordelijke een deepfake bekend: een afbeelding, geluidsopname of video die lijkt op echte mensen, voorwerpen, plekken of gebeurtenissen en ten onrechte voor echt zou doorgaan; bij een duidelijk artistiek, satirisch of fictief werk alleen op een manier die het werk niet hindert. Een tekst die met AI is gemaakt en het publiek informeert over zaken van algemeen belang krijgt ook een melding, tenzij een mens de tekst nakeek en iemand de redactionele verantwoordelijkheid draagt. Een markering voor machines vervangt de melding voor mensen niet. In code zijn deze plichten voorwaarden met `in`, `!=`, `and` en `not`, en een lijst die met `append` groeit."
+  - en: "By paragraph 5, the information comes in a clear and distinguishable way, at the latest at the first interaction or exposure, and follows the rules on accessibility. Article 50 applies from 2 August 2026; by the Digital Omnibus on AI, providers of systems that make content and were already on the market before that date had until 2 December 2026 for the mark of paragraph 2. Article 50 comes on top of the rules for high-risk systems, and a person who uses AI for personal, non-professional purposes is not a deployer. Not legal advice: the AI Act as it read on 27 July 2026."
+    nl: "Volgens lid 5 komt de informatie duidelijk en herkenbaar, uiterlijk bij de eerste interactie of blootstelling, en volgt de informatie de regels voor toegankelijkheid. Artikel 50 geldt vanaf 2 augustus 2026; door de Digital Omnibus over AI hadden aanbieders van systemen die content maken en al voor 2 augustus 2026 op de markt waren tot 2 december 2026 voor de markering van lid 2. Artikel 50 komt bovenop de regels voor systemen met een hoog risico, en wie AI voor persoonlijk, niet-beroepsmatig gebruik inzet, is geen gebruiksverantwoordelijke. Geen juridisch advies: de AI Act zoals de wet op 27 juli 2026 luidde."
+can_now:
+  - en: "say whether Article 50(1) asks that people learn they deal with an AI system, from whether it talks with them and whether that is obvious"
+    nl: "zeggen of artikel 50, lid 1, vraagt dat mensen horen dat het om een AI-systeem gaat, aan de hand van of het systeem met mensen praat en of dat duidelijk is"
+    by: must_tell
+  - en: "list the duties of Article 50(1) to (3) for a system with a function that builds a list"
+    nl: "de plichten uit artikel 50, lid 1 tot en met 3, voor een systeem opsommen met een functie die een lijst opbouwt"
+    by: notices
+  - en: "tell when a piece of content is a deepfake that its deployer discloses, and when an artistic work gets a light label"
+    nl: "zeggen wanneer een gebruiksverantwoordelijke een stuk content als deepfake bekendmaakt, en wanneer een kunstwerk een licht label krijgt"
+    by: label
+  - en: "explain when people have to hear that a voice on the phone is AI"
+    nl: "uitleggen wanneer mensen moeten horen dat een stem aan de telefoon AI is"
+    by: basis
+further_reading:
+  - en: "[*Article 50: Transparency obligations for providers and deployers of certain AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50), AI Act Service Desk of the European Commission: the whole article, with the change of 2026 marked"
+    nl: "[*Article 50: Transparency obligations for providers and deployers of certain AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50), AI Act Service Desk van de Europese Commissie: het hele artikel, met de wijziging van 2026 gemarkeerd (in het Engels)"
+  - en: "[*Guidelines on Transparency of AI-generated Content*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/resource/guidelines-transparency-ai-generated-content), AI Act Service Desk: the Commission's guidelines on Article 50"
+    nl: "[*Guidelines on Transparency of AI-generated Content*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/resource/guidelines-transparency-ai-generated-content), AI Act Service Desk: de richtsnoeren van de Commissie bij artikel 50 (in het Engels)"
+  - en: "[*Timeline for the Implementation of the EU AI Act*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act), AI Act Service Desk: from when each part of the Act applies"
+    nl: "[*Timeline for the Implementation of the EU AI Act*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act), AI Act Service Desk: vanaf wanneer elk deel van de wet geldt (in het Engels)"

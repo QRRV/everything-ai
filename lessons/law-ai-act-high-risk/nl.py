@@ -346,7 +346,7 @@ def text_connections():
     mo.md(r"""
     ## Afronding
 
-    **Samenhang.** In [Aanbieder, gebruiksverantwoordelijke, importeur: rollen in de waardeketen](/course/open/law-ai-act-roles?lang=nl) zag je wie welke rol heeft rond een AI-systeem; hier zag je wanneer een systeem een hoog risico heeft, en dus wanneer de zwaarste plichten van deze rollen gelden. Met je `way_out` hebben vier van de tien soorten systemen een uitweg uit bijlage III, de vier kleine taken zonder profilering. Met je `high_risk` hebben zeven van de twaalf systemen een hoog risico, twee via bijlage I en vijf via bijlage III. Met je `high_risk_names` staat de risicoprofiler op de lijst, hoewel het systeem alleen een beoordeling voorbereidt, omdat het mensen profileert. In *Mensen informeren: transparantieplichten voor chatbots en deepfakes* kijk je naar plichten voor systemen met en zonder hoog risico.
+    **Samenhang.** In [Aanbieder, gebruiksverantwoordelijke, importeur: rollen in de waardeketen](/course/open/law-ai-act-roles?lang=nl) zag je wie welke rol heeft rond een AI-systeem; hier zag je wanneer een systeem een hoog risico heeft, en dus wanneer de zwaarste plichten van deze rollen gelden. Met je `way_out` hebben vier van de tien soorten systemen een uitweg uit bijlage III, de vier kleine taken zonder profilering. Met je `high_risk` hebben zeven van de twaalf systemen een hoog risico, twee via bijlage I en vijf via bijlage III. Met je `high_risk_names` staat de risicoprofiler op de lijst, hoewel het systeem alleen een beoordeling voorbereidt, omdat het mensen profileert. In *Mensen informeren: transparantieverplichtingen voor chatbots en deepfakes* kijk je naar plichten voor systemen met en zonder hoog risico.
     """)
     return
 
