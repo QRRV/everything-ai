@@ -1241,7 +1241,8 @@ lessons:
   idea: "The AI Act gives duties per role: the provider develops a system and puts it on the market under its own name, the deployer uses it at work, and importers, distributors and authorized representatives bring it into the EU; a deployer who changes a high-risk system substantially or puts its own name on it becomes its provider."
   covers: [ai-act-opbouw-en-verboden-praktijken#4]
   requires: [law-ai-act-scope]
-  introduces: [c:ai-provider, c:ai-deployer, c:substantial-modification]
+  introduces: [c:provider, c:deployer, c:substantial-modification]
+  warns: [provider]
   data: []
   ladder: [python]
   needs: any
@@ -1353,7 +1354,7 @@ lessons:
   covers: [auteursrecht-en-ip#2, auteursrecht-en-ip#3]
   requires: [law-fair-use, py-imports]
   introduces: [c:robots-txt]
-  mentions: [c:text-and-data-mining, c:opt-out]
+  mentions: [c:text-and-data-mining, c:opt-out, c:provider]
   data: []
   ladder: [python]
   needs: any
@@ -1731,6 +1732,7 @@ lessons:
   covers: [ai-geletterdheid-voor-organisaties#0, ai-geletterdheid-voor-organisaties#1]
   requires: [gov-ai-in-organizations, law-ai-act-origins]
   introduces: [c:ai-literacy-duty]
+  mentions: [c:provider, c:deployer]
   data: []
   ladder: [python]
   needs: any

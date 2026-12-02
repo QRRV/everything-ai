@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-ai-act-roles
+minutes: 30
+title:
+  en: "Provider, deployer, importer: roles in the value chain"
+  nl: "Aanbieder, gebruiksverantwoordelijke, importeur: rollen in de waardeketen"
+goal:
+  en: "give each party around an AI system its roles under the AI Act, and tell when a change after the system was placed on the market makes a party its new provider."
+  nl: "elke partij rond een AI-systeem de rollen volgens de AI Act geven, en zeggen wanneer een wijziging nadat het systeem op de markt is gebracht een partij de nieuwe aanbieder maakt."
+summary:
+  - en: "The AI Act gives its duties to operators: providers, product manufacturers, deployers, authorized representatives, importers and distributors. By Article 3, the provider develops an AI system, or has one developed, and places it on the market or puts it into service under its own name or trademark; the deployer uses an AI system under its authority, outside purely personal use. Most duties fall on the provider, and a deployer of a high-risk system has duties of its own, such as using it as its instructions say and keeping its logs for at least six months (Article 26)."
+    nl: "De AI Act geeft de plichten aan operatoren: aanbieders, productfabrikanten, gebruiksverantwoordelijken, gemachtigden, importeurs en distributeurs. Volgens artikel 3 ontwikkelt de aanbieder een AI-systeem, of laat het ontwikkelen, en brengt het onder de eigen naam of het eigen merk op de markt of stelt het in gebruik; de gebruiksverantwoordelijke gebruikt een AI-systeem onder eigen verantwoordelijkheid, buiten zuiver persoonlijk gebruik. De meeste plichten liggen bij de aanbieder, en een gebruiksverantwoordelijke van een systeem met een hoog risico heeft eigen plichten, zoals het systeem volgens de gebruiksaanwijzing gebruiken en de logs minstens zes maanden bewaren (artikel 26)."
+  - en: "An importer is established in the EU and places on the market a system with the name of a firm outside the EU; a distributor makes a system available on the EU market and is neither its provider nor its importer; an authorized representative acts for a provider outside the EU under a written mandate. One party can have more than one role, such as a hospital that builds and uses its own system, and a person whose application a system scores has none. In code, a distributor is a party that sells and does not make or import, joined with `and` and `not`."
+    nl: "Een importeur is in de EU gevestigd en brengt een systeem op de markt met de naam van een bedrijf buiten de EU; een distributeur biedt een systeem in de EU op de markt aan en is niet de aanbieder of de importeur; een gemachtigde handelt met een schriftelijk mandaat voor een aanbieder buiten de EU. Eén partij kan meer dan één rol hebben, zoals een ziekenhuis met een eigen systeem voor eigen gebruik, en iemand van wie een systeem de sollicitatie scoort heeft geen rol. In code is een distributeur een partij die verkoopt en niet maakt of importeert, verbonden met `and` en `not`."
+  - en: "By Article 25(1), any distributor, importer, deployer or other third party becomes the provider of a high-risk system when it puts its own name on it, makes a substantial modification that keeps it high-risk, or changes the intended purpose of a system so that it becomes high-risk. The provider before then stops being the provider of that system, but has to cooperate with documents, known limits and technical access. Following a chain of changes, the last party that became the provider has its duties. Not legal advice: the AI Act as it read on 27 July 2026."
+    nl: "Elke distributeur, importeur, gebruiksverantwoordelijke of andere derde wordt volgens artikel 25, lid 1, de aanbieder van een systeem met een hoog risico als de partij de eigen naam op het systeem zet, een substantiële wijziging doorvoert waarna het risico hoog blijft, of het beoogde doel van een systeem zo verandert dat het risico hoog wordt. De vorige aanbieder is dan niet langer de aanbieder van dat systeem, en moet meewerken met documenten, bekende beperkingen en technische toegang. In een keten van wijzigingen heeft de laatste partij die aanbieder werd de plichten. Geen juridisch advies: de AI Act zoals de wet op 27 juli 2026 luidde."
+can_now:
+  - en: "give each party around an AI system its roles, from what it does with the system, and see that one party can have two roles or none"
+    nl: "elke partij rond een AI-systeem de rollen geven aan de hand van wat de partij met het systeem doet, en zien dat één partij twee rollen kan hebben of geen"
+    by: roles
+  - en: "tell when a change to a system after it was placed on the market makes the party that makes it the provider, by Article 25(1)"
+    nl: "zeggen wanneer een wijziging aan een systeem nadat het op de markt is gebracht de partij met de wijziging de aanbieder maakt, volgens artikel 25, lid 1"
+    by: becomes_provider
+  - en: "follow a chain of changes with a loop and a function from the course, and give the provider at its end"
+    nl: "een keten van wijzigingen volgen met een loop en een functie van de course, en de aanbieder aan het eind geven"
+    by: provider_of
+  - en: "explain what happens to the first provider when a deployer makes a substantial modification to a high-risk system"
+    nl: "uitleggen wat er met de eerste aanbieder gebeurt als een gebruiksverantwoordelijke een substantiële wijziging doorvoert aan een systeem met een hoog risico"
+    by: basis
+further_reading:
+  - en: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), AI Act Service Desk of the European Commission: the definitions of provider, deployer, importer, distributor and the other terms of the Act"
+    nl: "[*Article 3: Definitions*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3), AI Act Service Desk van de Europese Commissie: de definities van aanbieder, gebruiksverantwoordelijke, importeur, distributeur en de andere begrippen van de wet (in het Engels)"
+  - en: "[*Article 25: Responsibilities along the AI value chain*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-25), AI Act Service Desk: when another party becomes the provider of a high-risk system, with the changes of 2026 marked"
+    nl: "[*Article 25: Responsibilities along the AI value chain*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-25), AI Act Service Desk: wanneer een andere partij de aanbieder wordt van een systeem met een hoog risico, met de wijzigingen van 2026 gemarkeerd (in het Engels)"
+  - en: "[*Article 26: Obligations of deployers of high-risk AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26), AI Act Service Desk: the duties of a deployer of a high-risk system"
+    nl: "[*Article 26: Obligations of deployers of high-risk AI systems*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26), AI Act Service Desk: de plichten van een gebruiksverantwoordelijke van een systeem met een hoog risico (in het Engels)"
