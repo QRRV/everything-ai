@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-ai-output-copyright
+minutes: 30
+title:
+  en: "Who owns what an AI makes?"
+  nl: "Van wie is wat een AI maakt?"
+goal:
+  en: "say why copyright asks for a human author, what the US Copyright Office protects in work made with AI and how courts elsewhere decide, and work out with Python which parts of a work can be protected."
+  nl: "zeggen waarom het auteursrecht om een menselijke auteur vraagt, wat het Amerikaanse Copyright Office beschermt in werk dat met AI gemaakt is en hoe rechters elders beslissen, en met Python uitzoeken welke delen van een werk beschermd kunnen zijn."
+summary:
+  - en: "Copyright protects the works of human authors. On 18 March 2025, the D.C. Circuit held in Thaler v. Perlmutter that the Copyright Act of 1976 requires a human author in the first instance, for an image that Stephen Thaler's Creativity Machine made on its own; the Supreme Court declined the case on 2 March 2026. The court left room for work made by or with the help of AI, and did not decide whether Thaler, who built and ran the machine, could have been the author."
+    nl: "Het auteursrecht beschermt de werken van menselijke auteurs. Op 18 maart 2025 besliste het D.C. Circuit in Thaler tegen Perlmutter dat de Copyright Act van 1976 in de eerste plaats een menselijke auteur eist, voor een beeld dat de Creativity Machine van Stephen Thaler zelf maakte; het Hooggerechtshof nam de zaak op 2 maart 2026 niet in behandeling. Het hof liet ruimte voor werk dat met of door AI gemaakt is, en besliste niet of Thaler als bouwer van de machine zelf de auteur had kunnen zijn."
+  - en: "The US Copyright Office wrote on 29 January 2025, in Part 2 of its report on copyright and AI, that prompts alone are not enough: protection needs a person who determined enough of the expression, such as a work of the person's own that is still visible, a creative selection and arrangement, or creative changes. For Zarya of the Dawn, the Office registered the text and the arrangement, not the images made with Midjourney; Théâtre D'opéra Spatial, made with 624 prompts, was refused and is in court; A Single Piece of American Cheese was registered for the selection and arrangement of parts that an AI redrew."
+    nl: "Het Amerikaanse Copyright Office schreef op 29 januari 2025, in deel 2 van het rapport over auteursrecht en AI, dat alleen prompts niet genoeg zijn: bescherming vraagt om een mens die genoeg van de expressie bepaalde, zoals eigen werk dat nog zichtbaar is, een creatieve selectie en ordening, of creatieve veranderingen. Bij Zarya of the Dawn registreerde het Office de tekst en de ordening, niet de beelden van Midjourney; Théâtre D'opéra Spatial, gemaakt met 624 prompts, werd geweigerd en ligt bij de rechter; A Single Piece of American Cheese werd geregistreerd voor de selectie en ordening van delen die een AI opnieuw tekende."
+  - en: "Elsewhere, courts decide in their own ways: the Beijing Internet Court saw the user who chose over 150 prompts in Stable Diffusion as the author (27 November 2023), a court in Prague saw a prompt as only a theme or an idea, and the UK, which protects computer-generated works, proposed on 18 March 2026 to remove that protection. In Python, each work is a list of steps, and each step a dictionary with the keys `part`, `by` and `act`; a step counts when a person did it and it is not a prompt, a part can be protected when one of its steps counts, and the other parts are disclaimed. Not legal advice: the sources as they stood on 2 December 2026."
+    nl: "Elders beslissen rechters op een eigen manier: de internetrechtbank van Peking zag de gebruiker die meer dan 150 prompts koos in Stable Diffusion als auteur (27 november 2023), een rechtbank in Praag zag een prompt als niet meer dan een thema of een idee, en het VK, dat door een computer gemaakte werken beschermt, stelde op 18 maart 2026 voor om deze bescherming te schrappen. In Python is elk werk een lijst met stappen, en elke stap een dictionary met de keys `part`, `by` en `act`; een stap telt als een mens de stap zette en de stap geen prompt is, een deel kan beschermd zijn als een stap van het deel telt, en de andere delen worden uitgesloten. Geen juridisch advies: de bronnen zoals de bronnen er op 2 december 2026 bij stonden."
+can_now:
+  - en: "say whether a step in making a work is human authorship, and why a prompt alone is not"
+    nl: "zeggen of een stap bij het maken van een werk menselijk auteurschap is, en waarom alleen een prompt niet genoeg is"
+    by: authored
+  - en: "list the parts of a work made with AI that can be protected, each once"
+    nl: "opsommen welke delen van een werk dat met AI gemaakt is beschermd kunnen zijn, elk deel één keer"
+    by: protected
+  - en: "list the parts that an application for copyright has to leave out"
+    nl: "opsommen welke delen een aanvraag voor auteursrecht moet uitsluiten"
+    by: to_disclaim
+  - en: "say what a writer can register for a picture book with pictures made by an AI"
+    nl: "zeggen wat een schrijver kan registreren bij een prentenboek met plaatjes van een AI"
+    by: basis
+further_reading:
+  - en: "US Court of Appeals for the D.C. Circuit (2025), [*Thaler v. Perlmutter*](https://law.justia.com/cases/federal/appellate-courts/cadc/23-5233/23-5233-2025-03-18.html): the ruling of 18 March 2025 that the Copyright Act requires a human author"
+    nl: "Amerikaans hof van beroep voor het D.C. Circuit (2025), [*Thaler v. Perlmutter*](https://law.justia.com/cases/federal/appellate-courts/cadc/23-5233/23-5233-2025-03-18.html): het arrest van 18 maart 2025 dat de Copyright Act een menselijke auteur eist (in het Engels)"
+  - en: "US Copyright Office (2025), [*Copyright Office Releases Part 2 of Artificial Intelligence Report*](https://copyright.gov/newsnet/2025/1060.html): what the report of 29 January 2025 says about prompts, selection and arrangement"
+    nl: "US Copyright Office (2025), [*Copyright Office Releases Part 2 of Artificial Intelligence Report*](https://copyright.gov/newsnet/2025/1060.html): wat het rapport van 29 januari 2025 zegt over prompts, selectie en ordening (in het Engels)"
+  - en: "US Copyright Office (2023), [*Zarya of the Dawn*](https://www.copyright.gov/docs/zarya-of-the-dawn.pdf): the letter of 21 February 2023 that kept the text and arrangement of a comic, and left out its images made with Midjourney"
+    nl: "US Copyright Office (2023), [*Zarya of the Dawn*](https://www.copyright.gov/docs/zarya-of-the-dawn.pdf): de brief van 21 februari 2023 waarin de tekst en de ordening van een strip beschermd bleven, en de beelden van Midjourney niet (in het Engels)"
+  - en: "Kluwer Copyright Blog (2024), [*Beijing Internet Court grants copyright to AI-generated image for the first time*](https://legalblogs.wolterskluwer.com/copyright-blog/beijing-internet-court-grants-copyright-to-ai-generated-image-for-the-first-time/): the ruling of 27 November 2023 in Li v. Liu"
+    nl: "Kluwer Copyright Blog (2024), [*Beijing Internet Court grants copyright to AI-generated image for the first time*](https://legalblogs.wolterskluwer.com/copyright-blog/beijing-internet-court-grants-copyright-to-ai-generated-image-for-the-first-time/): het vonnis van 27 november 2023 in Li tegen Liu (in het Engels)"
