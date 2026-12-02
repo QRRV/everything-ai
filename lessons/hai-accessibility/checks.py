@@ -150,7 +150,7 @@ STUDY = {"people": 1.3, "share": 16, "low_contrast": 83.9, "low_contrast_2025": 
 
 _UI = "font-family:var(--ea-font-ui);font-size:0.82rem;color:var(--ea-ink-2);margin-top:0.3rem;max-width:var(--ea-measure)"
 _LOSS_UI = "font-family:var(--ea-font-ui);font-size:0.82rem;color:var(--ea-loss-text);margin-top:0.3rem;max-width:var(--ea-measure)"
-_SVG = "width:100%;max-width:330px;height:auto;font-family:var(--ea-font-ui);font-variant-numeric:tabular-nums"
+_SVG = "width:100%;max-width:580px;height:auto;font-family:var(--ea-font-ui);font-variant-numeric:tabular-nums"
 _MONO = "var(--ea-font-code)"
 
 
