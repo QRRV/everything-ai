@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-algorithm-register
+minutes: 30
+title:
+  en: "The Dutch algorithm register"
+  nl: "Het Nederlandse algoritmeregister"
+goal:
+  en: "read the open data of the Dutch Algorithm Register with pandas: the share of each group, the organizations with the most descriptions, and how often a field is empty, and say what an empty field does and does not tell you."
+  nl: "de open data van het Nederlandse Algoritmeregister met pandas lezen: het deel van elke groep, de organisaties met de meeste beschrijvingen, en hoe vaak een veld leeg is, en zeggen wat een leeg veld je wel en niet vertelt."
+summary:
+  - en: "Since December 2022, every Dutch government organization can publish its algorithms in the Algorithm Register, at algoritmes.overheid.nl, led by the Ministry of the Interior (BZK). Its guide of May 2025 starts from publish, unless, and sorts algorithms into four categories: A, high-risk AI systems as the AI Act defines them, which belong in the register in any case; B, high-impact algorithms, used in a process with direct consequences for people or organizations and with a significant effect on the outcome, such as a risk scan; C, algorithms published for other reasons, such as public debate; and D, exceptions such as investigation, enforcement, defense and intelligence, published partly or not at all. What organizations submit is open data under CC0."
+    nl: "Sinds december 2022 kan elke Nederlandse overheidsorganisatie de eigen algoritmes publiceren in het Algoritmeregister, op algoritmes.overheid.nl, onder leiding van het ministerie van Binnenlandse Zaken en Koninkrijksrelaties (BZK). De handreiking van mei 2025 gaat uit van publiceren, tenzij, en deelt algoritmes in vier categorieën in: A, hoog-risico AI-systemen volgens de AI Act, en deze systemen horen hoe dan ook in het register; B, impactvolle algoritmes, gebruikt in een proces met directe gevolgen voor mensen of organisaties en met een significant effect op de uitkomst, zoals een risicoscan; C, algoritmes met een andere reden om te publiceren, zoals het publieke debat; en D, uitzonderingen zoals opsporing, handhaving, defensie en inlichtingen, gedeeltelijk of helemaal niet gepubliceerd. Wat organisaties aanleveren is open data onder CC0."
+  - en: "On 2 December 2026, the register held 1,683 descriptions of 359 organizations: 45 high-risk AI systems, 733 impactful algorithms and 905 other ones, and almost two in three came from municipalities. No field is required by law yet, and the website hides some empty fields, such as an empty lawful basis; the download holds every field. In the download, an impact assessment is missing from 53.3% of the high-risk AI systems, a lawful basis from 26.7% and the risks from 15.6%. An empty field only says that nothing was written there: an assessment can have been done and not written down, or not have been needed. Each organization chooses its category itself, and what is not in the register at all, the download cannot show. Not legal advice: the sources as the course read them on 2 December 2026."
+    nl: "Op 2 december 2026 stonden er 1.683 beschrijvingen van 359 organisaties in het register: 45 hoog-risico AI-systemen, 733 impactvolle algoritmes en 905 overige, en bijna twee op de drie kwamen van gemeenten. Geen enkel veld is al wettelijk verplicht, en de website verbergt sommige lege velden, zoals een lege wettelijke basis; de download bevat elk veld. In de download ontbreekt een impacttoets bij 53,3% van de hoog-risico AI-systemen, een wettelijke basis bij 26,7% en de risico's bij 15,6%. Een leeg veld zegt alleen dat er niets in staat: een toets kan gedaan zijn zonder dat iemand de toets opschreef, of niet nodig geweest zijn. Elke organisatie kiest de eigen categorie, en de download kan niet laten zien wat helemaal niet in het register staat. Geen juridisch advies: de bronnen zoals de course deze bronnen op 2 december 2026 las."
+  - en: "In pandas, `100 * register.groupby(by).size() / len(register)` gives the share of each group in percent. `register[register[\"kind\"] == kind][\"organization\"].value_counts().head(n)` keeps the rows of one kind, counts each organization, the most frequent first, and keeps the first `n`. A column of 0s and 1s has the share of 1s as its mean, so `100 * (1 - register.groupby(by)[field].mean())` gives per group the share of empty fields in percent. A share of a small group, such as the 45 high-risk AI systems, rests on few descriptions, and dividing by all rows instead of the rows of the group makes a small group look complete."
+    nl: "In pandas geeft `100 * register.groupby(by).size() / len(register)` het deel van elke groep in procenten. `register[register[\"kind\"] == kind][\"organization\"].value_counts().head(n)` houdt de rijen van één soort over, telt elke organisatie, de vaakste eerst, en houdt de eerste `n` over. Een kolom met nullen en enen heeft het deel enen als gemiddelde, en `100 * (1 - register.groupby(by)[field].mean())` geeft per groep het deel lege velden in procenten. Een deel van een kleine groep, zoals de 45 hoog-risico AI-systemen, rust op weinig beschrijvingen, en delen door alle rijen in plaats van de rijen van de groep laat een kleine groep er volledig uitzien."
+can_now:
+  - en: "give the share of each group of a table in percent, with groupby and the number of rows"
+    nl: "het deel van elke groep van een tabel in procenten geven, met groupby en het aantal rijen"
+    by: share
+  - en: "find the organizations of one kind with the most rows, with a filter, value_counts and head"
+    nl: "de organisaties van één soort met de meeste rijen vinden, met een filter, value_counts en head"
+    by: top
+  - en: "give per group how often a field is empty, from a column of 0s and 1s"
+    nl: "per groep geven hoe vaak een veld leeg is, uit een kolom met nullen en enen"
+    by: missing
+  - en: "say what an empty field in the Algorithm Register does and does not tell you"
+    nl: "zeggen wat een leeg veld in het Algoritmeregister je wel en niet vertelt"
+    by: basis
+further_reading:
+  - en: "[The Algorithm Register](https://algoritmes.overheid.nl) of the Dutch government, where you can search the descriptions and download them all, in Dutch"
+    nl: "[Het Algoritmeregister](https://algoritmes.overheid.nl) van de Nederlandse overheid, waar je de beschrijvingen kunt doorzoeken en allemaal kunt downloaden"
+  - en: "BZK (2025), [*Handreiking Algoritmeregister*](https://algoritmes.overheid.nl/api/media/uploads/BZK-Handreiking-Algoritmeregister-Mei25.pdf): the guide that says which algorithms go in the register, in Dutch"
+    nl: "BZK (2025), [*Handreiking Algoritmeregister*](https://algoritmes.overheid.nl/api/media/uploads/BZK-Handreiking-Algoritmeregister-Mei25.pdf): de handreiking die zegt welke algoritmes in het register horen"
+  - en: "BZK (2024), [*Handleiding Publicatiestandaard*](https://algoritmes.overheid.nl/api/media/uploads/24006-BZK-Handleiding-Publicatiestandaard-T.pdf): the fields of a description, and which ones the website always shows, in Dutch"
+    nl: "BZK (2024), [*Handleiding Publicatiestandaard*](https://algoritmes.overheid.nl/api/media/uploads/24006-BZK-Handleiding-Publicatiestandaard-T.pdf): de velden van een beschrijving, en welke velden de website altijd laat zien"
