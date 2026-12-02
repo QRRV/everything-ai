@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-fair-use
+minutes: 30
+title:
+  en: "Fair use in the US, and output that copies"
+  nl: "Fair use in de VS, en output die kopieert"
+goal:
+  en: "say how a US court weighs fair use and what two judges found about training on books in June 2025, and measure with Python how many words in a row an output copies from a source."
+  nl: "zeggen hoe een Amerikaanse rechter fair use afweegt en wat twee rechters in juni 2025 vonden over trainen op boeken, en met Python meten hoeveel woorden op een rij een output uit een bron kopieert."
+summary:
+  - en: "Fair use is a US legal doctrine that allows using copyrighted work without permission in some cases, judged on four factors such as the purpose of the use and its effect on the market for the original. Section 107 of the US Copyright Act names purposes such as criticism, comment, news reporting, teaching, scholarship and research, and four factors: the purpose and character of the use, including whether it is commercial; the nature of the copyrighted work; the amount used, compared with the whole work; and the effect of the use on the market for the original. A use is transformative when it adds something new, with another purpose, and does not take the place of the original."
+    nl: "Fair use is een Amerikaanse rechtsleer die gebruik van auteursrechtelijk beschermd werk zonder toestemming in sommige gevallen toestaat, beoordeeld op vier factoren, zoals het doel van het gebruik en het effect op de markt voor het origineel. Sectie 107 van de Amerikaanse auteurswet noemt doelen zoals kritiek, commentaar, nieuwsverslaggeving, onderwijs, wetenschap en onderzoek, en vier factoren: het doel en de aard van het gebruik, ook of het gebruik commercieel is; de aard van het beschermde werk; hoeveel er gebruikt is, tegenover het hele werk; en het effect van het gebruik op de markt voor het origineel. Een gebruik is transformatief als het gebruik iets nieuws toevoegt, met een ander doel, en niet de plaats van het origineel inneemt."
+  - en: "In Bartz v. Anthropic, Judge William Alsup found on 23 June 2025 that training Claude on books was exceedingly transformative, and that scanning print books that Anthropic bought was fair use too, but not keeping over seven million pirated copies in a central library; Anthropic settled with the authors for 1.5 billion dollars, approved on 20 July 2026. In Kadrey v. Meta, Judge Vince Chhabria found on 25 June 2025 that training Llama on books was fair use, since the authors brought no evidence of harm to the market for their books, and Llama gave back no meaningful amount of them. Neither ruling was about output that copies, and the settlement in Bartz left claims about outputs open. Not legal advice: the sources as they stood on 2 December 2026."
+    nl: "In Bartz tegen Anthropic vond rechter William Alsup op 23 juni 2025 het trainen van Claude op boeken buitengewoon transformatief, en ook het scannen van zelf gekochte papieren boeken was fair use, het bewaren van meer dan zeven miljoen illegale kopieën in een centrale bibliotheek niet; Anthropic schikte met de auteurs voor 1,5 miljard dollar, goedgekeurd op 20 juli 2026. In Kadrey tegen Meta vond rechter Vince Chhabria op 25 juni 2025 het trainen van Llama op boeken fair use, omdat de auteurs geen bewijs brachten van schade aan de markt voor de boeken, en Llama geen betekenisvol deel van de boeken teruggaf. Geen van beide oordelen ging over output die kopieert, en de schikking in Bartz liet claims over output open. Geen juridisch advies: de bronnen zoals de bronnen er op 2 december 2026 bij stonden."
+  - en: "`text.split()` cuts a text into a list of words at every space, and a run of `n` words is a slice of that list, the `n` words from a place on; a text of 8 words has 8 − 3 + 1 = 6 runs of 3 words. Counting the runs of an output that a source has too, each place in the output counted, and finding the longest run of words in a row that both share, give a simple measure of how much an output copies word for word. Short runs are ordinary language, and a long run rarely happens by chance; still, a long shared run is evidence of copying, not a ruling: a court asks which work was copied, whether it is protected, and whether fair use allows the copy."
+    nl: "`text.split()` knipt een tekst bij elke spatie in een lijst woorden, en een reeks van `n` woorden is een slice van deze lijst, de `n` woorden vanaf een plaats; een tekst van 8 woorden heeft 8 − 3 + 1 = 6 reeksen van 3 woorden. Een eenvoudige maat voor hoeveel een output woord voor woord kopieert: tel de reeksen van de output met een plek in een bron, elke plaats in de output apart, en zoek de langste reeks woorden op een rij in beide teksten. Korte reeksen zijn gewone taal, en een lange reeks ontstaat zelden toevallig; toch is een lange gedeelde reeks bewijs van kopiëren, geen oordeel: een rechter vraagt welk werk gekopieerd is, of het werk beschermd is, en of fair use de kopie toestaat."
+can_now:
+  - en: "cut a text into words and list every run of n words in a row"
+    nl: "een tekst in woorden knippen en elke reeks van n woorden op een rij geven"
+    by: runs
+  - en: "count how many runs of an output a source has too, each place counted"
+    nl: "tellen hoeveel reeksen van een output ook in een bron staan, elke plaats apart"
+    by: shared
+  - en: "find how many words in a row an output copies from a source at most"
+    nl: "vinden hoeveel woorden een output ten hoogste op een rij uit een bron kopieert"
+    by: longest_run
+  - en: "say why Meta won Kadrey v. Meta, and what the ruling left open about output"
+    nl: "zeggen waarom Meta de zaak Kadrey tegen Meta won, en wat het oordeel over output openliet"
+    by: basis
+further_reading:
+  - en: "United States Code (2024), [*17 U.S.C. § 107: Limitations on exclusive rights: Fair use*](https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec107.htm): the text of the law with the four factors"
+    nl: "United States Code (2024), [*17 U.S.C. § 107: Limitations on exclusive rights: Fair use*](https://www.govinfo.gov/content/pkg/USCODE-2024-title17/html/USCODE-2024-title17-chap1-sec107.htm): de tekst van de wet met de vier factoren (in het Engels)"
+  - en: "United States District Court for the Northern District of California (2025), [*Bartz v. Anthropic: Order on Fair Use*](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_24-cv-05417/pdf/USCOURTS-cand-3_24-cv-05417-0.pdf): the ruling of Judge Alsup about training, bought books and pirated copies"
+    nl: "Amerikaanse federale rechtbank voor het noordelijke district van Californië (2025), [*Bartz v. Anthropic: Order on Fair Use*](https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_24-cv-05417/pdf/USCOURTS-cand-3_24-cv-05417-0.pdf): het oordeel van rechter Alsup over training, gekochte boeken en illegale kopieën (in het Engels)"
+  - en: "US Copyright Office (2025), [*Kadrey v. Meta Platforms, Inc.*](https://www.copyright.gov/fair-use/summaries/Kadrey-v-Meta-Platforms-Inc-788-F-Supp-3d-1028-ND-Cal-2025.pdf): a summary of the ruling of Judge Chhabria in the Fair Use Index"
+    nl: "US Copyright Office (2025), [*Kadrey v. Meta Platforms, Inc.*](https://www.copyright.gov/fair-use/summaries/Kadrey-v-Meta-Platforms-Inc-788-F-Supp-3d-1028-ND-Cal-2025.pdf): een samenvatting van het oordeel van rechter Chhabria in de Fair Use Index (in het Engels)"
