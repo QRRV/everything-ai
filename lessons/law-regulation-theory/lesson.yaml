@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-regulation-theory
+minutes: 30
+title:
+  en: "Enforcement pyramids and captured regulators"
+  nl: "Handhavingspiramides en ingepalmde toezichthouders"
+goal:
+  en: "compute the step of an enforcement pyramid at which a regulator stands each month, the step at which a firm that weighs only money gives in, and the rule a regulator picks when the firms count more than the public."
+  nl: "uitrekenen op welke trede van een handhavingspiramide een toezichthouder elke maand staat, bij welke trede een bedrijf dat alleen naar geld kijkt toegeeft, en welke regel een toezichthouder kiest als de bedrijven zwaarder tellen dan het publiek."
+summary:
+  - en: "In 1992, Ian Ayres and John Braithwaite published Responsive Regulation. A regulator starts with persuasion, moves up a pyramid of heavier sanctions only while a firm keeps breaking the rules, and moves back down once it cooperates. The example pyramid runs from persuasion through a warning letter, a civil penalty and a criminal penalty to suspending and revoking a license. Braithwaite: \"The pyramid is firm yet forgiving in its demands for compliance.\" In 2023, the Italian Garante stopped ChatGPT, set measures, and let it return within a month once OpenAI made changes."
+    nl: "In 1992 publiceerden Ian Ayres en John Braithwaite het boek Responsive Regulation. Een toezichthouder begint met overtuigen en gaat alleen een trede hoger op een piramide van zwaardere sancties zolang een bedrijf de regels blijft overtreden; zodra het bedrijf meewerkt, gaat de toezichthouder weer omlaag. De voorbeeldpiramide loopt van overtuigen via een waarschuwingsbrief, een bestuurlijke boete en een strafrechtelijke sanctie tot het schorsen en intrekken van een vergunning. Volgens Braithwaite is de piramide streng maar vergevingsgezind. In 2023 stopte de Italiaanse Garante ChatGPT en noemde maatregelen; nadat OpenAI de dienst had aangepast, kwam ChatGPT binnen een maand terug."
+  - en: "Most cases end at the base, and the display of the pyramid itself channels a rational firm down to it, as long as the top is heavy enough. In the course, a firm that wins 30 thousand euros a year by breaking a rule gives in at the civil penalty, which costs it 50; a firm that wins 20000 gives in at no step, since even revoking the license costs it only 10000. The closeness that lets a regulator persuade also invites regulatory capture: a regulator that ends up serving the firms it should supervise. George Stigler wrote in 1971 that, as a rule, regulation is acquired by the industry."
+    nl: "De meeste zaken eindigen onderaan, en alleen al doordat de piramide zichtbaar is, stuurt de piramide een rationeel bedrijf naar de onderkant, zolang de top zwaar genoeg is. In de course geeft een bedrijf dat 30 duizend euro per jaar wint door een regel te overtreden toe bij de bestuurlijke boete, een trede van 50; een bedrijf dat 20000 wint geeft bij geen enkele trede toe, want zelfs het intrekken van de vergunning kost het bedrijf niet meer dan 10000. De nabijheid waardoor een toezichthouder kan overtuigen maakt ook regulatory capture mogelijk: een toezichthouder die de bedrijven gaat dienen waarop de toezichthouder toezicht moet houden. George Stigler schreef in 1971 dat regulering in de regel verworven wordt door de bedrijfstak."
+  - en: "In the course, a regulator that weighs the firms and the public the same picks a rule of audits, and one that counts each euro for the firms twice picks no rule at all. Gillian Hadfield and Jack Clark propose regulatory markets: a government sets the outcomes, licenses private regulators and audits them, and each firm buys its regulation from one of them and may switch. They name the risk themselves, private regulators that collaborate with the companies to cheat on government goals, and answer with licenses that can be suspended or revoked: a pyramid one level up. Not legal advice: the texts as they stood on 2 December 2026."
+    nl: "In de course kiest een toezichthouder die de bedrijven en het publiek even zwaar laat tellen een regel met audits, en een toezichthouder die elke euro voor de bedrijven dubbel telt helemaal geen regel. Gillian Hadfield en Jack Clark stellen regulatory markets voor: de overheid legt de uitkomsten vast, geeft private toezichthouders een vergunning en controleert de toezichthouders, en elk bedrijf koopt de regulering bij een van deze toezichthouders en mag overstappen. Het gevaar noemen de auteurs zelf: private toezichthouders die met de bedrijven samenspannen om de doelen van de overheid te omzeilen; het antwoord is een vergunning die geschorst of ingetrokken kan worden, een piramide één niveau hoger. Geen juridisch advies: de teksten zoals de teksten er op 2 december 2026 bij stonden."
+can_now:
+  - en: "follow a regulator up and down an enforcement pyramid, one step up while a firm refuses and one step down once it cooperates"
+    nl: "een toezichthouder volgen op en neer over een handhavingspiramide, een trede omhoog zolang een bedrijf weigert en een trede omlaag zodra het bedrijf meewerkt"
+    by: respond
+  - en: "find the step at which a firm that weighs only money gives in, and see when no step is heavy enough"
+    nl: "vinden bij welke trede een bedrijf dat alleen naar geld kijkt toegeeft, en zien wanneer geen enkele trede zwaar genoeg is"
+    by: escalate
+  - en: "show how a regulator that counts the firms more drifts toward weaker rules, the danger of regulatory capture"
+    nl: "laten zien hoe een toezichthouder die de bedrijven zwaarder laat tellen opschuift naar zwakkere regels, het gevaar van regulatory capture"
+    by: choose
+  - en: "explain how regulatory markets would work, which way they can pull a private regulator, and what holds it back"
+    nl: "uitleggen hoe regulatory markets zouden werken, welke kant zo'n markt een private toezichthouder op kan trekken, en wat de toezichthouder tegenhoudt"
+    by: markets
+further_reading:
+  - en: "[*Responsive Regulation and Developing Economies*](https://johnbraithwaite.com/wp-content/uploads/2016/03/Responsive_Regulation_2006.pdf), John Braithwaite, World Development, 2006: the enforcement pyramid explained by one of its authors"
+    nl: "[*Responsive Regulation and Developing Economies*](https://johnbraithwaite.com/wp-content/uploads/2016/03/Responsive_Regulation_2006.pdf), John Braithwaite, World Development, 2006: de handhavingspiramide uitgelegd door een van de bedenkers (in het Engels)"
+  - en: "[*Regulatory Markets: The Future of AI Governance*](https://arxiv.org/abs/2304.04914), Gillian K. Hadfield and Jack Clark, 2026: the proposal of licensed private regulators for AI, with its risks"
+    nl: "[*Regulatory Markets: The Future of AI Governance*](https://arxiv.org/abs/2304.04914), Gillian K. Hadfield en Jack Clark, 2026: het voorstel van private toezichthouders met een vergunning voor AI, met de risico's (in het Engels)"
+  - en: "[*Oversight of A.I.: Rules for Artificial Intelligence*](https://www.govinfo.gov/content/pkg/CHRG-118shrg52706/html/CHRG-118shrg52706.htm), hearing in the US Senate, 16 May 2023: the proposal of a licensing agency for AI, and the warning about capture"
+    nl: "[*Oversight of A.I.: Rules for Artificial Intelligence*](https://www.govinfo.gov/content/pkg/CHRG-118shrg52706/html/CHRG-118shrg52706.htm), hoorzitting in de Amerikaanse Senaat, 16 mei 2023: het voorstel van een agentschap dat vergunningen geeft voor AI, en de waarschuwing over regulatory capture (in het Engels)"
