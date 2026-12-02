@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: law-ai-act-scope
+minutes: 30
+title:
+  en: "What the AI Act covers: definition, scope and exceptions"
+  nl: "Wat de AI Act omvat: definitie, reikwijdte en uitzonderingen"
+goal:
+  en: "tell whether the AI Act covers a system: whether it is an AI system, whether it reaches the EU through its market, its user or its output, and whether an exception of Article 2 puts it outside."
+  nl: "zeggen of de AI Act voor een systeem geldt: of het een AI-systeem is, of het de EU bereikt via de markt, de gebruiker of de output, en of een uitzondering uit artikel 2 het systeem buiten de wet zet."
+summary:
+  - en: "Article 3(1) of the AI Act defines an AI system as a machine-based system that infers, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions; it follows the definition that the OECD revised in November 2023. A system that only follows rules that people wrote infers nothing and is not an AI system, so the first question of the Act is the definition."
+    nl: "Artikel 3, punt 1, van de AI Act noemt een AI-systeem een systeem op basis van een machine dat uit de input die het krijgt afleidt hoe het output maakt, zoals voorspellingen, content, aanbevelingen of beslissingen; de definitie volgt de tekst die de OESO in november 2023 herzag. Een systeem met alleen regels die mensen schreven leidt niets af en is geen AI-systeem; de eerste vraag van de wet gaat dus over de definitie."
+  - en: "Article 2(1) lists to whom the Act applies: providers that place an AI system on the EU market or put it into service there, wherever they are established; deployers established or located in the EU; and providers and deployers in a third country when the output of the system is used in the EU. Recital 22 gives the reason for that last point: to prevent the circumvention of the regulation. The places that count are the market, the user and the output, not the country of the maker; in code, that is a loop over three keys, with in on a list of the 27 member states."
+    nl: "Artikel 2, lid 1, somt op voor wie de wet geldt: aanbieders die een AI-systeem in de EU op de markt brengen of in gebruik nemen, waar de aanbieder ook gevestigd is; gebruiksverantwoordelijken in de EU; en aanbieders en gebruiksverantwoordelijken in een derde land als de output van het systeem in de EU wordt gebruikt. Overweging 22 geeft de reden voor dat laatste punt: voorkomen dat bedrijven om de verordening heen werken. Het gaat om drie plaatsen: de markt, de gebruiker en de output, niet om het land van de maker; in code is dat een loop over drie keys, met in op een lijst van de 27 lidstaten."
+  - en: "Article 2 also lists exceptions: areas outside the scope of Union law; systems used only for military, defense or national security purposes; systems developed and put into service only for scientific research, and research and testing before a system is placed on the market, though testing in real world conditions stays covered; the duties of a person who uses AI for a purely personal activity; and free and open-source systems, unless they are high-risk, a prohibited practice of Article 5 or under a transparency duty of Article 50. Of the course's twelve made-up systems, the Act covers seven. Not legal advice: the AI Act as it read on 27 July 2026."
+    nl: "Artikel 2 noemt ook uitzonderingen: terreinen buiten het Unierecht; systemen alleen voor militaire doeleinden, defensie of nationale veiligheid; systemen die alleen voor wetenschappelijk onderzoek zijn ontwikkeld en in gebruik genomen, en onderzoek en testen voordat een systeem op de markt komt, al blijft testen onder reële omstandigheden onder de wet vallen; de plichten van iemand die AI gebruikt voor een zuiver persoonlijke activiteit; en vrije opensourcesystemen, tenzij het om hoog risico gaat, om een verboden praktijk uit artikel 5 of om een transparantieplicht uit artikel 50. Van de twaalf verzonnen systemen van de course geldt de wet voor zeven. Geen juridisch advies: de AI Act zoals de wet op 27 juli 2026 luidde."
+can_now:
+  - en: "tell from where a system is placed on the market, where its user is and where its output is used whether the AI Act reaches it, whatever the country of its maker"
+    nl: "aan de hand van waar een systeem op de markt komt, waar de gebruiker zit en waar de output wordt gebruikt zeggen of de AI Act het systeem bereikt, wat het land van de maker ook is"
+    by: reaches
+  - en: "name the exceptions of Article 2, and see that open source puts a system outside only when it is not high-risk, not prohibited and has no transparency duty"
+    nl: "de uitzonderingen van artikel 2 noemen, en zien dat open source een systeem alleen buiten de wet zet als het systeem geen hoog risico heeft, geen verboden praktijk is en geen transparantieplicht heeft"
+    by: exception
+  - en: "put the definition, the territorial scope and the exceptions together in one condition, joined by `and`"
+    nl: "de definitie, de territoriale reikwijdte en de uitzonderingen samenvoegen in één voorwaarde, verbonden door `and`"
+    by: covered
+  - en: "explain why the AI Act follows a system to where it is used in the EU, and not to where its maker sits"
+    nl: "uitleggen waarom de AI Act een systeem volgt naar waar het systeem in de EU wordt gebruikt, en niet naar waar de maker zit"
+    by: basis
+further_reading:
+  - en: "[*Article 2: Scope*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2), AI Act Service Desk of the European Commission: the whole article on scope, with the changes of 2026 marked"
+    nl: "[*Article 2: Scope*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2), AI Act Service Desk van de Europese Commissie: het hele artikel over de reikwijdte, met de wijzigingen van 2026 gemarkeerd (in het Engels)"
+  - en: "[*Recital 22*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-22), AI Act Service Desk: why the Act reaches firms outside the EU whose output is used in the EU"
+    nl: "[*Recital 22*](https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-22), AI Act Service Desk: waarom de wet geldt voor bedrijven buiten de EU met output die in de EU wordt gebruikt (in het Engels)"
+  - en: "[*Explanatory memorandum on the updated OECD definition of an AI system*](https://oecd.ai/en/ai-publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system), OECD.AI, March 2024: why the OECD changed its definition in 2023"
+    nl: "[*Explanatory memorandum on the updated OECD definition of an AI system*](https://oecd.ai/en/ai-publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system), OECD.AI, maart 2024: waarom de OESO de definitie in 2023 aanpaste (in het Engels)"
