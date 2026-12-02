@@ -654,7 +654,7 @@ lessons:
   requires: [rai-bias-lifecycle, data-provenance]
   introduces: [c:data-card, c:fair-principles, c:data-statement]
   uses: [c:datasheet, c:data-provenance, c:license, c:consent, c:representation-bias, c:missing-value, c:model, c:training, py:dataframe, py:pandas-select-filter, py:boolean-mask, py:value-counts, py:isna, py:min-max, py:len, py:for, py:list, py:arithmetic, py:print, py:comment, py:variable, py:underscore-name, py:string-literal, py:import, py:import-as, q:predict, q:choice, q:exercise-with-check, q:run-cell]
-  mentions: [c:fairness, c:paper, c:metadata, c:data-governance, c:language-variety, c:ai-act, c:digital-omnibus, c:high-risk-ai-system]
+  mentions: [c:fairness, c:paper, c:metadata, c:data-governance, c:language-variety, c:ai-act, c:digital-omnibus, c:high-risk-ai-system, c:annex-iii]
   data: [uci-adult]
   ladder: [python]
   needs: any
@@ -684,7 +684,7 @@ lessons:
   covers: [xai-begrippen-en-het-recht-op-uitleg#1, xai-begrippen-en-het-recht-op-uitleg#2]
   requires: [rai-kinds-of-explanation]
   introduces: [c:reason-code, c:contrastive-explanation, c:right-to-explanation]
-  mentions: [c:gdpr, c:personal-data, c:ai-act, c:high-risk-ai-system]
+  mentions: [c:gdpr, c:personal-data, c:ai-act, c:high-risk-ai-system, c:annex-iii]
   data: [uci-adult]
   ladder: [python, numpy]
   needs: any
@@ -1270,7 +1270,7 @@ lessons:
   covers: [red-teaming-provenance-en-securitykaders#2, red-teaming-provenance-en-securitykaders#3]
   requires: [rai-red-teaming, rai-owasp-lists]
   introduces: [c:dual-use]
-  mentions: [c:red-teaming, c:ai-safety-institute, c:ai-act, c:digital-omnibus, c:high-risk-ai-system]
+  mentions: [c:red-teaming, c:ai-safety-institute, c:ai-act, c:digital-omnibus, c:high-risk-ai-system, c:annex-iii]
   data: []
   ladder: [python]
   needs: any
