@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-assessment-and-detectors
+minutes: 25
+title:
+  en: "Tests, plagiarism and AI detectors"
+  nl: "Toetsen, plagiaat en AI-detectors"
+goal:
+  en: "explain what an AI writing detector does, why detectors make mistakes both ways and flag writers of English as a second language more often, why with few cheaters even a small false positive rate accuses many innocent students, and what online proctoring asks of students, and use Python to count the false flags of a detector per group, work out the share of innocent students among the flagged ones, and count the essays that at least a number of detectors flag."
+  nl: "uitleggen wat een AI-detector voor tekst doet, waarom detectors fouten maken in beide richtingen en schrijvers met Engels als tweede taal vaker aanmerken, waarom bij weinig fraudeurs zelfs een kleine false positive rate veel onschuldige studenten beschuldigt, en wat online proctoring van studenten vraagt, en met Python de onterechte meldingen van een detector per groep tellen, het aandeel onschuldige studenten onder de aangemerkte studenten berekenen, en tellen hoeveel essays door minstens een aantal detectors worden aangemerkt."
+summary:
+  - en: "An AI writing detector gives a text a score for how likely it is that AI wrote it, and flags the text from a threshold on. It can be wrong both ways: OpenAI withdrew its classifier in July 2023 for its low accuracy, after it caught 26 percent of AI text and flagged 9 percent of human text, and Weber-Wulff and others found the tools they tested neither accurate nor reliable. Turnitin advises using a score to start a conversation, not to draw a conclusion."
+    nl: "Een AI-detector voor tekst geeft een tekst een score voor de kans dat AI de tekst schreef, en merkt de tekst aan vanaf een drempel. De detector kan zich in beide richtingen vergissen: OpenAI trok de eigen classifier in juli 2023 terug wegens de lage trefzekerheid, nadat de classifier 26 procent van de AI-tekst betrapte en 9 procent van de tekst van mensen aanmerkte, en Weber-Wulff en anderen vonden de geteste tools onbetrouwbaar. Turnitin raadt aan een score te gebruiken om een gesprek te beginnen, niet om een conclusie te trekken."
+  - en: "Liang and others ran seven detectors on 91 TOEFL essays by students in China and on 88 essays by US students in eighth grade, all written by people. The US essays came out nearly perfect, but the detectors flagged 61.22 percent of the TOEFL essays on average; at least one detector flagged 89 of the 91, and all seven agreed on 18. Simple, predictable words look like AI to a detector: richer words brought the TOEFL essays down to 11.77 percent, and simpler words brought the US essays up to 56.65 percent."
+    nl: "Liang en anderen lieten zeven detectors los op 91 TOEFL-essays van studenten in China en op 88 essays van Amerikaanse leerlingen uit het achtste leerjaar, allemaal door mensen geschreven. De Amerikaanse essays kwamen er bijna foutloos uit. Van de TOEFL-essays merkten de detectors gemiddeld 61,22 procent aan; minstens één detector merkte 89 van de 91 aan, en alle zeven waren het eens over 18. Eenvoudige, voorspelbare woorden lijken voor een detector op AI: rijkere woorden brachten de TOEFL-essays terug naar 11,77 procent, en simpelere woorden brachten de Amerikaanse essays naar 56,65 procent."
+  - en: "With few cheaters, Bayes' rule turns a small false positive rate into many false alarms. Of 1,000 students with 50 cheaters, a detector that catches 90 percent and wrongly flags 1 percent of the rest flags 45 cheaters and 9.5 innocent students: 17 percent of the flags are wrong, by the course's own sum, 46 percent at 4 percent false flags, and 97 percent with the rates of OpenAI's classifier and 1 cheater in 100. Online proctoring watches students at home through the webcam, which raises questions of privacy and bias; at VU Amsterdam, the human rights institute found no discrimination in one case, but said software like this could indeed lead to it."
+    nl: "Bij weinig fraudeurs maakt de regel van Bayes van een kleine false positive rate veel valse meldingen. Van 1.000 studenten met 50 fraudeurs merkt een detector met 90 procent betrapt en 1 procent onterechte meldingen bij de rest 45 fraudeurs en 9,5 onschuldige studenten aan: 17 procent van de meldingen klopt niet, volgens een som van de course, 46 procent bij 4 procent onterechte meldingen, en 97 procent met de cijfers van de classifier van OpenAI en 1 fraudeur op de 100. Online proctoring bekijkt studenten thuis via de webcam, met vragen over privacy en bias; bij de VU in Amsterdam vond het College voor de Rechten van de Mens in één geval geen discriminatie, maar volgens het College kan zulke software wel tot discriminatie leiden."
+  - en: "In Python, `score >= threshold` counts a score from the threshold on; `innocent / (innocent + caught)` gives the share of flagged students who did not cheat; and `flags.count(True) >= needed` tells whether at least a number of detectors flag an essay. In the made-up data, the detector flags 60 percent of the essays by writers of English as a second language and 5 percent of those by native speakers, and at least one of seven detectors flags 98 percent of the essays."
+    nl: "In Python telt `score >= threshold` een score vanaf de drempel; geeft `innocent / (innocent + caught)` het aandeel aangemerkte studenten zonder fraude; en zegt `flags.count(True) >= needed` of minstens een aantal detectors een essay aanmerkt. In de verzonnen data merkt de detector 60 procent van de essays van schrijvers met Engels als tweede taal aan en 5 procent van de essays van moedertaalsprekers, en merkt minstens één van zeven detectors 98 procent van de essays aan."
+can_now:
+  - en: "count how often a detector wrongly flags the texts of each group"
+    nl: "tellen hoe vaak een detector de teksten van elke groep onterecht aanmerkt"
+    by: false_flags
+  - en: "work out with Bayes' rule how many flagged students are innocent"
+    nl: "met de regel van Bayes berekenen hoeveel aangemerkte studenten onschuldig zijn"
+    by: innocent_share
+  - en: "count the texts that at least a number of detectors flag"
+    nl: "tellen hoeveel teksten door minstens een aantal detectors worden aangemerkt"
+    by: flagged_by
+  - en: "judge a plan to use an AI detector, and say why a score does not prove fraud"
+    nl: "een plan voor een AI-detector beoordelen, en zeggen waarom een score alleen een vermoeden is"
+    by: recall
+further_reading:
+  - en: "Weixin Liang and others (2023), [the study of seven AI detectors on essays by writers of English as a second language](https://arxiv.org/html/2304.02819v3): how the detectors flagged TOEFL essays, and why"
+    nl: "Weixin Liang en anderen (2023), [het onderzoek naar zeven AI-detectors op essays van schrijvers met Engels als tweede taal](https://arxiv.org/html/2304.02819v3): hoe de detectors TOEFL-essays aanmerkten, en waarom (in het Engels)"
+  - en: "Debora Weber-Wulff and others (2023), [*Testing of detection tools for AI-generated text*](https://doi.org/10.1007/s40979-023-00146-z): 14 tools tested, and why none of them is reliable"
+    nl: "Debora Weber-Wulff en anderen (2023), [*Testing of detection tools for AI-generated text*](https://doi.org/10.1007/s40979-023-00146-z): 14 tools getest, en waarom geen enkele tool betrouwbaar is (in het Engels)"
+  - en: "OpenAI (2023), [*New AI classifier for indicating AI-written text*](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text): the classifier, its limits, and why it was withdrawn"
+    nl: "OpenAI (2023), [*New AI classifier for indicating AI-written text*](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text): de classifier, de grenzen ervan, en waarom de classifier werd teruggetrokken (in het Engels)"
