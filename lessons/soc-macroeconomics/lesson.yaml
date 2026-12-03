@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-macroeconomics
+minutes: 25
+title:
+  en: "So-so automation and the Turing trap"
+  nl: "So-so automation en de Turingval"
+goal:
+  en: "explain why Acemoglu's estimate of what AI adds to productivity is small, how automation displaces labor and new tasks bring it back, and what so-so automation and the Turing trap are, and use Python to work out the growth of total factor productivity from the share of tasks AI takes on, add up the effects of technologies on labor demand, and compute the expected change in wages under a plan."
+  nl: "uitleggen waarom de schatting van Acemoglu voor wat AI toevoegt aan de productiviteit klein is, hoe automatisering arbeid verdringt en nieuwe taken arbeid terugbrengen, en wat so-so automation en de Turingval zijn, en met Python de groei van de totale factorproductiviteit uitrekenen uit het deel van de taken dat AI overneemt, de effecten van technologieën op de vraag naar arbeid optellen, en de verwachte verandering in lonen onder een plan berekenen."
+summary:
+  - en: "In 2024, the economist Daron Acemoglu estimated what AI adds to the US economy with a simple sum: the share of all tasks AI takes on, times the cost it saves there. About 20 percent of tasks are exposed to AI, and AI can profitably take on 23 percent of those, so 4.6 percent of all tasks. With an overall cost saving of 14.4 percent in these tasks, total factor productivity grows no more than about 0.66 percent in ten years. Acemoglu expects small wage rises at most, and a larger gap between capital and labor income."
+    nl: "In 2024 schatte de econoom Daron Acemoglu wat AI toevoegt aan de economie van de VS met een eenvoudige som: het deel van alle taken dat AI overneemt, keer de besparing op de kosten van deze taken. Ongeveer 20 procent van de taken is blootgesteld aan AI, en AI kan 23 procent daarvan met winst uitvoeren: 4,6 procent van alle taken. Met een besparing op alle kosten van 14,4 procent in deze taken groeit de totale factorproductiviteit met niet meer dan ongeveer 0,66 procent in tien jaar. Acemoglu verwacht hooguit kleine loonstijgingen, en een grotere kloof tussen inkomen uit kapitaal en inkomen uit arbeid."
+  - en: "Daron Acemoglu and Pascual Restrepo split what automation does to labor demand into a productivity effect, positive, and a displacement effect, negative: the pie grows, but labor gets a smaller slice. New tasks bring labor back with a reinstatement effect. So-so automation, such as many automated customer services, replaces workers but adds little productivity, so it brings displacement with hardly any gain."
+    nl: "Daron Acemoglu en Pascual Restrepo splitsen het effect van automatisering op de vraag naar arbeid in een productiviteitseffect, positief, en een verdringingseffect, negatief: de taart wordt groter, alleen krijgt arbeid een kleiner stuk. Nieuwe taken brengen arbeid terug met het effect van nieuwe taken. So-so automation, zoals veel geautomatiseerde klantenservice, vervangt werkenden en voegt weinig productiviteit toe, en brengt zo verdringing met nauwelijks winst."
+  - en: "Erik Brynjolfsson calls the path of AI built to replace people the Turing trap: as machines become better substitutes for human labor, workers lose bargaining power, and the gains go to those who own the machines. Augmentation, technology that helps people, keeps more of the gains with workers and creates new work, as the airplane created pilots. According to Brynjolfsson, firms and policy now favor automation, for example through a tax code that encourages investment in capital over labor."
+    nl: "Erik Brynjolfsson noemt de weg van AI gebouwd om mensen te vervangen de Turingval: hoe beter machines menselijk werk vervangen, hoe minder onderhandelingsmacht werkenden hebben, en de winst gaat naar de eigenaren van de machines. Augmentatie, technologie als hulp voor mensen, laat meer van de winst bij werkenden en maakt nieuw werk, zoals het vliegtuig het beroep van piloot maakte. Volgens Brynjolfsson geven bedrijven en beleid nu de voorkeur aan automatisering, bijvoorbeeld via belastingen met een voordeel voor investeringen in kapitaal boven arbeid."
+  - en: "In Python, `exposed * profitable` gives the share of all tasks AI takes on, and that share times the saving gives the growth of TFP; `productivity + displacement + reinstatement` gives the effect of a technology on labor demand; and `total += probability * change` inside a loop over the outcomes of a plan gives the expected change. In the made-up data, a kiosk and a callbot lower labor demand, and the workers can expect 3 percent less from automating and 3 percent more from augmenting."
+    nl: "In Python geeft `exposed * profitable` het deel van alle taken dat AI overneemt, en dat deel keer de besparing geeft de groei van de TFP; geeft `productivity + displacement + reinstatement` het effect van een technologie op de vraag naar arbeid; en geeft `total += probability * change` in een `for`-regel over de uitkomsten van een plan de verwachte verandering. In de verzonnen data verlagen een kiosk en een callbot de vraag naar arbeid, en kunnen de werkenden 3 procent minder verwachten van automatiseren en 3 procent meer van augmentatie."
+can_now:
+  - en: "work out the growth of total factor productivity from the share of tasks AI takes on and the cost it saves there"
+    nl: "de groei van de totale factorproductiviteit uitrekenen uit het deel van de taken dat AI overneemt en de besparing op de kosten van deze taken"
+    by: tfp_gain
+  - en: "add up the productivity, displacement and reinstatement effects of a technology on labor demand"
+    nl: "het productiviteitseffect, het verdringingseffect en het effect van nieuwe taken van een technologie op de vraag naar arbeid optellen"
+    by: labor_effects
+  - en: "compute what workers can expect from a plan, each outcome weighed by its probability"
+    nl: "berekenen wat werkenden van een plan kunnen verwachten, met elke uitkomst gewogen naar de kans"
+    by: expected_change
+  - en: "tell so-so automation from augmentation, and say what the Turing trap is"
+    nl: "so-so automation onderscheiden van augmentatie, en zeggen wat de Turingval is"
+    by: recall
+further_reading:
+  - en: "Daron Acemoglu (2024), [*The Simple Macroeconomics of AI*](https://www.nber.org/papers/w32487): the sum of tasks and cost savings behind the estimate of about 0.66 percent in ten years"
+    nl: "Daron Acemoglu (2024), [*The Simple Macroeconomics of AI*](https://www.nber.org/papers/w32487): de som van taken en kostenbesparingen achter de schatting van ongeveer 0,66 procent in tien jaar (in het Engels)"
+  - en: "Daron Acemoglu and Pascual Restrepo (2019), [*Automation and New Tasks*](https://www.aeaweb.org/doi/10.1257/jep.33.2.3): the displacement, productivity and reinstatement effects, and so-so technologies"
+    nl: "Daron Acemoglu en Pascual Restrepo (2019), [*Automation and New Tasks*](https://www.aeaweb.org/doi/10.1257/jep.33.2.3): het verdringingseffect, het productiviteitseffect, het effect van nieuwe taken, en so-so-technologieën (in het Engels)"
+  - en: "Erik Brynjolfsson (2022), [*The Turing Trap*](https://arxiv.org/abs/2201.04200): why AI aimed at imitating people can weaken workers, and why augmentation creates more value"
+    nl: "Erik Brynjolfsson (2022), [*The Turing Trap*](https://arxiv.org/abs/2201.04200): waarom AI gericht op het nadoen van mensen werkenden zwakker kan maken, en waarom augmentatie meer waarde maakt (in het Engels)"
