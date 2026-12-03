@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gov-incidents
+minutes: 25
+title:
+  en: "Learning from incidents"
+  nl: "Leren van incidenten"
+goal:
+  en: "explain how incident databases, the post-market monitoring and the reporting of serious incidents under the AI Act help to learn from what goes wrong with AI systems, and use Python to count reports per group, work out the deadline for a report, and split a count by who reported."
+  nl: "uitleggen hoe incidentdatabases, de monitoring na het in de handel brengen en het melden van ernstige incidenten onder de AI Act helpen om te leren van wat er misgaat met AI-systemen, en met Python meldingen per groep tellen, de termijn voor een melding uitrekenen, en een telling splitsen naar wie er meldde."
+summary:
+  - en: "An AI incident is an event in which an AI system is involved in harm, or nearly in harm, to people, property or the environment. The AI Incident Database, introduced in November 2020 after the example of aviation and computer security, collects reports from anyone, often news articles, and joins the reports about one event into one incident; on 3 December 2026, the newest had number 1858. Since November 2023, the OECD monitor reads the news by itself and separates incidents from hazards, events that could plausibly lead to one."
+    nl: "Een AI-incident is een gebeurtenis waarbij een AI-systeem betrokken is bij schade, of bijna schade, aan mensen, eigendom of het milieu. De AI Incident Database, gestart in november 2020 naar het voorbeeld van de luchtvaart en de computerbeveiliging, verzamelt meldingen van iedereen, vaak nieuwsartikelen, en voegt de meldingen over één gebeurtenis samen tot één incident; op 3 december 2026 had het nieuwste nummer 1858. Sinds november 2023 leest de monitor van de OESO zelf het nieuws, en onderscheidt incidenten van hazards: gebeurtenissen met een redelijke kans op een incident."
+  - en: "Under the AI Act, every provider of a high-risk AI system watches the system after release with a post-market monitoring system, and reports each serious incident to the market surveillance authority of the Member State where it happened: as soon as it knows of a link with the system, and at the latest 15 days after it becomes aware, 2 days for critical infrastructure or a widespread infringement, and 10 days after a death. A first report may be incomplete. The rules on which systems are high-risk apply from 2 December 2027 for most of them. Not legal advice."
+    nl: "Onder de AI Act houdt elke aanbieder van een AI-systeem met een hoog risico het systeem na het in de handel brengen in de gaten met een systeem voor monitoring, en meldt elk ernstig incident bij de markttoezichtautoriteit van de lidstaat van het incident: zodra het verband met het systeem bekend is, en uiterlijk 15 dagen na de ontdekking, 2 dagen bij kritieke infrastructuur of een wijdverbreide inbreuk, en 10 dagen na een overlijden. Een eerste melding mag onvolledig zijn. De regels over welke systemen een hoog risico hebben, gelden voor de meeste vanaf 2 december 2027. Geen juridisch advies."
+  - en: "A count of incidents shows a trend, and it shows who reports. The AI Index counted 233 incidents in the AI Incident Database for 2024 and 362 for 2025, and warns that the coverage leans toward English-language news and well-known cases. An editor of the database called the rise in part a reflection of more attention from the media. The numbers of earlier years keep changing as late reports come in."
+    nl: "Een telling van incidenten toont een trend, en ook wie er meldt. De AI Index telde in de AI Incident Database 233 incidenten over 2024 en 362 over 2025, met de waarschuwing dat de dekking leunt op Engelstalig nieuws en bekende gevallen. Een redacteur van de database zag in de groei voor een deel meer aandacht van de media. De aantallen van eerdere jaren veranderen nog, als er late meldingen binnenkomen."
+  - en: "In Python, `reports.groupby(column).size()` gives the number of reports in each group of a column; `kind in urgent` holds for a kind in the list of urgent kinds, which get 2 days; and `reports[reports[\"source\"] == source]` keeps the reports of one source, to count per year. The made-up registry grew from 3 reports in 2019 to 27 in 2025, and the news sent 16 of the 27 of 2025, against 1 of the 3 in 2019."
+    nl: "In Python geeft `reports.groupby(column).size()` het aantal meldingen in elke groep van een kolom; `kind in urgent` klopt voor een soort in de lijst met soorten met haast, met 2 dagen; en `reports[reports[\"source\"] == source]` houdt de meldingen van één bron over, om per jaar te tellen. Het verzonnen register groeide van 3 meldingen in 2019 naar 27 in 2025, en het nieuws stuurde 16 van de 27 van 2025, tegen 1 van de 3 in 2019."
+can_now:
+  - en: "count the reports of an incident registry in each group of a column"
+    nl: "de meldingen van een incidentregister tellen in elke groep van een kolom"
+    by: count
+  - en: "work out the most days a provider has to report a serious incident under the AI Act"
+    nl: "uitrekenen hoeveel dagen een aanbieder hoogstens heeft om een ernstig incident te melden onder de AI Act"
+    by: deadline
+  - en: "split a count of incidents by who reported them"
+    nl: "een telling van incidenten splitsen naar de bron van elke melding"
+    by: by_source
+  - en: "say why a rising count of incidents can mean more attention as well as more harm"
+    nl: "zeggen waarom een stijgend aantal incidenten kan wijzen op meer aandacht, naast meer schade"
+    by: attention
+further_reading:
+  - en: "Sean McGregor (2020), [*Preventing Repeated Real World AI Failures by Cataloging Incidents: The AI Incident Database*](https://arxiv.org/abs/2011.08512): why AI needs an incident database, after aviation and computer security"
+    nl: "Sean McGregor (2020), [*Preventing Repeated Real World AI Failures by Cataloging Incidents: The AI Incident Database*](https://arxiv.org/abs/2011.08512): waarom AI een incidentdatabase nodig heeft, naar het voorbeeld van de luchtvaart en de computerbeveiliging (in het Engels)"
+  - en: "OECD.AI (17 May 2024), [*Defining AI incidents and related terms*](https://oecd.ai/en/wonk/defining-ai-incidents-and-hazards): the definitions of an AI incident and an AI hazard"
+    nl: "OECD.AI (17 mei 2024), [*Defining AI incidents and related terms*](https://oecd.ai/en/wonk/defining-ai-incidents-and-hazards): de definities van een AI-incident en een AI-hazard (in het Engels)"
+  - en: "AI Act, [Article 73: Reporting of serious incidents](https://artificialintelligenceact.eu/article/73/): the deadlines for reporting a serious incident"
+    nl: "AI Act, [Artikel 73: Melding van ernstige incidenten](https://artificialintelligenceact.eu/article/73/): de termijnen voor het melden van een ernstig incident (in het Engels)"
