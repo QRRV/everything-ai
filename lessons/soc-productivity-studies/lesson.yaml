@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-productivity-studies
+minutes: 25
+title:
+  en: "Does AI make work faster? Productivity studies"
+  nl: "Maakt AI werk sneller? Studies naar productiviteit"
+goal:
+  en: "explain how experiments with a control group measure the effect of AI on productivity, what skill leveling and the jagged frontier are, and why studies of support agents, consultants and developers give mixed answers, and use Python to compute the effect of AI in percent from the means of two groups, the effect for each level of experience, and a difference in percentage points between two shares."
+  nl: "uitleggen hoe experimenten met een controlegroep het effect van AI op productiviteit meten, wat skill leveling en de jagged frontier zijn, en waarom studies naar klantenservicemedewerkers, consultants en ontwikkelaars wisselende antwoorden geven, en met Python het effect van AI in procent berekenen uit de gemiddelden van twee groepen, het effect voor elk ervaringsniveau, en een verschil in procentpunten tussen twee aandelen."
+summary:
+  - en: "Productivity is how much work gets done per unit of time. To measure what AI does to it, an experiment changes one thing on purpose and keeps the rest the same. In a randomized controlled trial, chance decides who works with AI and who works without; the group without AI is the control group, and the difference between the groups shows the effect of AI."
+    nl: "Productiviteit is hoeveel werk er per tijdseenheid af komt. Een experiment meet wat AI hiermee doet: het experiment verandert bewust één ding en houdt de rest gelijk. In een randomized controlled trial bepaalt het toeval wie met AI werkt en wie zonder; de groep zonder AI is de controlegroep, en het verschil tussen de groepen laat het effect van AI zien."
+  - en: "Brynjolfsson, Li and Raymond studied 5,179 support agents: with an AI assistant, they resolved 14 percent more issues per hour on average, novice and low-skilled agents 34 percent more, and experienced agents hardly more. When AI helps the least experienced most, the gap between workers narrows: skill leveling. In an experiment with 758 consultants of Boston Consulting Group, Dell'Acqua and others found a jagged frontier: inside it, consultants with AI were 25.1 percent faster with more than 40 percent higher quality; on a task outside it, they were 19 percentage points less often correct."
+    nl: "Brynjolfsson, Li en Raymond volgden 5179 klantenservicemedewerkers: met een AI-assistent losten deze medewerkers gemiddeld 14 procent meer vragen per uur op, beginners en minder vaardige medewerkers 34 procent meer, en ervaren medewerkers nauwelijks meer. De kloof tussen werkenden wordt kleiner als AI de minst ervaren werkenden het meest helpt: skill leveling. In een experiment met 758 consultants van Boston Consulting Group vonden Dell'Acqua en anderen een jagged frontier: binnen de frontier waren consultants met AI 25,1 procent sneller, met ruim 40 procent betere kwaliteit; bij een taak erbuiten hadden consultants met AI het 19 procentpunt minder vaak goed."
+  - en: "In an RCT by METR in early 2025, 16 experienced developers worked on 246 tasks in large open-source projects of their own. They expected AI to save 24 percent of their time, and afterwards estimated that it saved 20 percent, but with AI they took 19 percent longer. METR calls this a snapshot of early 2025, and now says that the results are out of date. A number from one study holds for its people, tasks, tools and moment, and feeling faster is not being faster."
+    nl: "In een RCT van METR uit begin 2025 werkten 16 ervaren ontwikkelaars aan 246 taken in grote eigen opensourceprojecten. Vooraf verwachtten de ontwikkelaars met AI 24 procent tijd te besparen, achteraf schatten de deelnemers de besparing op 20 procent, en gemeten deden de ontwikkelaars met AI juist 19 procent langer. METR noemt dit een momentopname van begin 2025, en schrijft nu dat de resultaten verouderd zijn. Een getal uit één studie geldt voor de mensen, taken, hulpmiddelen en het moment van deze studie, en sneller voelen is nog geen sneller zijn."
+  - en: "In Python, `np.mean(with_ai) / np.mean(without) - 1` gives the relative effect of AI, times 100 for percent; `table[table[\"level\"] == level]` keeps the rows of one level of experience, for the effect per level; and `np.mean(with_ai) - np.mean(without)` gives the difference between two shares of correct answers, times 100 for percentage points. In the made-up data, agents with AI in the north resolve 14 percent more issues per hour, novices gain 34 percent and experienced agents 1, and consultants with AI gain 20 points inside the frontier and lose 20 outside it."
+    nl: "In Python geeft `np.mean(with_ai) / np.mean(without) - 1` het relatieve effect van AI, keer 100 voor procenten; houdt `table[table[\"level\"] == level]` de rijen van één ervaringsniveau, voor het effect per niveau; en geeft `np.mean(with_ai) - np.mean(without)` het verschil tussen twee aandelen goede antwoorden, keer 100 voor procentpunten. In de verzonnen data lossen medewerkers met AI in het noorden 14 procent meer vragen per uur op, winnen beginners 34 procent en ervaren medewerkers 1, en winnen consultants met AI binnen de frontier 20 procentpunt en zakken consultants met AI buiten de frontier 20 procentpunt."
+can_now:
+  - en: "compute the effect of AI in percent from the means of a group with AI and a control group"
+    nl: "het effect van AI in procent berekenen uit de gemiddelden van een groep met AI en een controlegroep"
+    by: effect
+  - en: "compute the effect for each level of experience, and recognize skill leveling"
+    nl: "het effect voor elk ervaringsniveau berekenen, en skill leveling herkennen"
+    by: effect_by_level
+  - en: "compute a difference in percentage points between two shares, and tell it apart from a change in percent"
+    nl: "een verschil in procentpunten tussen twee aandelen berekenen, en het onderscheiden van een verandering in procent"
+    by: points
+  - en: "explain why productivity studies give mixed answers, and why a feeling of speed needs a measurement with a control group"
+    nl: "uitleggen waarom studies naar productiviteit wisselende antwoorden geven, en waarom een gevoel van snelheid een meting met een controlegroep nodig heeft"
+    by: recall
+further_reading:
+  - en: "Erik Brynjolfsson, Danielle Li and Lindsey R. Raymond (2023, published 2025), [*Generative AI at Work*](https://www.nber.org/papers/w31161): an AI assistant for 5,179 support agents, and who gains most"
+    nl: "Erik Brynjolfsson, Danielle Li en Lindsey R. Raymond (2023, gepubliceerd in 2025), [*Generative AI at Work*](https://www.nber.org/papers/w31161): een AI-assistent voor 5179 klantenservicemedewerkers, en wie het meest wint (in het Engels)"
+  - en: "Fabrizio Dell'Acqua and others (2023), [*Navigating the Jagged Technological Frontier*](https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf): an experiment with 758 consultants, inside and outside the frontier"
+    nl: "Fabrizio Dell'Acqua en anderen (2023), [*Navigating the Jagged Technological Frontier*](https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf): een experiment met 758 consultants, binnen en buiten de frontier (in het Engels)"
+  - en: "METR (2025), [*Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity*](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/): experienced developers who were slower with AI, while they felt faster"
+    nl: "METR (2025), [*Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity*](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/): ervaren ontwikkelaars met AI trager, terwijl het sneller voelde (in het Engels)"
