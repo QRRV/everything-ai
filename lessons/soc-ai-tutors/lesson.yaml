@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ai-tutors
+minutes: 25
+title:
+  en: "AI as a tutor: helping or replacing learning?"
+  nl: "AI als tutor: helpt het leren, of neemt het leren over?"
+goal:
+  en: "explain what an AI tutor is, why a plain chatbot raised grades in practice and lowered them on an exam without it, and why a tutor built on principles of teaching helped physics students learn more than a lesson in class, and use Python to compute the mean score of each group, its change against the control group, and the median of test scores."
+  nl: "uitleggen wat een AI-tutor is, waarom een gewone chatbot de cijfers bij het oefenen verhoogde en bij een toets zonder chatbot verlaagde, en waarom een tutor volgens principes van goed lesgeven studenten natuurkunde meer liet leren dan een les in de klas, en met Python het gemiddelde van elke groep berekenen, de verandering ten opzichte van de controlegroep, en de mediaan van testscores."
+summary:
+  - en: "An AI tutor is a chatbot built on an LLM that helps a learner the way a personal tutor would, with questions and hints instead of answers. Any chatbot can answer a homework question; a tutor is built so that the learner does the thinking. Help with the work is not the same as learning: measure learning on a test without the AI."
+    nl: "Een AI-tutor is een chatbot op basis van een LLM en helpt een leerling zoals een bijlesdocent dat doet, met vragen en hints in plaats van antwoorden. Elke chatbot kan een huiswerkvraag beantwoorden; een tutor is zo gebouwd dat de leerling zelf nadenkt. Hulp bij het werk is iets anders dan leren: meet het leren met een toets zonder AI."
+  - en: "In a randomized trial with nearly a thousand high school math students in Turkey, Hamsa Bastani and others found that grades in practice rose by 48 percent with a plain chatbot and by 127 percent with a tutor that gave hints. On the exam without AI, the chatbot group scored 17 percent below the control group, and the tutor group about the same. Students used the plain chatbot as a crutch, and thought they had learned more than they had."
+    nl: "In een gelote proef met bijna duizend scholieren in Turkije zagen Hamsa Bastani en anderen de cijfers bij het oefenen stijgen met 48 procent met een gewone chatbot en met 127 procent met een tutor met hints. Bij de toets zonder AI scoorde de chatbotgroep 17 procent lager dan de controlegroep, en de tutorgroep ongeveer even hoog. Leerlingen leunden op de gewone chatbot als een kruk, en dachten meer geleerd te hebben dan echt zo was."
+  - en: "In a physics course at Harvard, Gregory Kestin and others gave each student one lesson in class and one with an AI tutor that the teachers built on principles of teaching, with the worked solution of every problem in it. The median test score out of 5 rose from 2.75 to 3.5 after the class and to 4.5 after the tutor: a gain of 1.75 against 0.75, about 2.3 times as much by the course's own sum, in a median of 49 minutes. The authors warn that an AI tutor should not replace in-person teaching."
+    nl: "In een natuurkundecursus aan Harvard gaven Gregory Kestin en anderen elke student één les in de klas en één les met een AI-tutor, door de docenten gebouwd volgens principes van goed lesgeven, met de uitgewerkte oplossing van elk vraagstuk erin. De mediaan van de testscore van de 5 steeg van 2,75 naar 3,5 na de les in de klas en naar 4,5 na de tutor: een winst van 1,75 tegenover 0,75, ongeveer 2,3 keer zo veel volgens een som van de course, in een mediaan van 49 minuten. Volgens de auteurs hoort een AI-tutor de les van een docent niet te vervangen."
+  - en: "In Python, `total / len(students)` gives the mean of each group; `(mean - base) / base` gives the change of each group against the control group, as a share; and `(ordered[middle - 1] + ordered[middle]) / 2` gives the median of an even list of sorted values. In the made-up class, the means give 48 and 127 percent up in practice and 17 percent down on the exam for the chatbot group."
+    nl: "In Python geeft `total / len(students)` het gemiddelde van elke groep; geeft `(mean - base) / base` de verandering van elke groep ten opzichte van de controlegroep, als aandeel; en geeft `(ordered[middle - 1] + ordered[middle]) / 2` de mediaan van een even lijst gesorteerde waarden. In de verzonnen klas geven de gemiddelden 48 en 127 procent omhoog bij het oefenen en 17 procent omlaag bij de toets voor de chatbotgroep."
+can_now:
+  - en: "compute the mean score of each group of a class, in practice or on the exam"
+    nl: "het gemiddelde van elke groep van een klas berekenen, bij het oefenen of bij de toets"
+    by: stage_means
+  - en: "give the change of each group against the control group, in percent"
+    nl: "de verandering van elke groep ten opzichte van de controlegroep geven, in procenten"
+    by: vs_control
+  - en: "find the median of a list of test scores of any length"
+    nl: "de mediaan van een lijst testscores van elke lengte vinden"
+    by: median
+  - en: "tell an AI tutor from a plain chatbot, and judge AI help by a test without it"
+    nl: "een AI-tutor onderscheiden van een gewone chatbot, en hulp van AI beoordelen met een toets zonder AI"
+    by: recall
+further_reading:
+  - en: "Hamsa Bastani and others (2025), [*Generative AI without guardrails can harm learning: Evidence from high school mathematics*](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html): the trial in Turkey with a plain chatbot and a tutor"
+    nl: "Hamsa Bastani en anderen (2025), [*Generative AI without guardrails can harm learning: Evidence from high school mathematics*](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html): de proef in Turkije met een gewone chatbot en een tutor (in het Engels)"
+  - en: "Gregory Kestin and others (2025), [the trial of an AI tutor in a physics course at Harvard, in Scientific Reports](https://doi.org/10.1038/s41598-025-97652-6): how the tutor was built, and what students learned with it"
+    nl: "Gregory Kestin en anderen (2025), [de proef met een AI-tutor in een natuurkundecursus aan Harvard, in Scientific Reports](https://doi.org/10.1038/s41598-025-97652-6): hoe de tutor gebouwd is, en wat studenten ermee leerden (in het Engels)"
+  - en: "Harvard Gazette (2024), [an article on the AI tutor of the physics course](https://news.harvard.edu/gazette/story/2024/09/professor-tailored-ai-tutor-to-physics-course-engagement-doubled/): why the teachers see it as a way to prepare for class, not to replace it"
+    nl: "Harvard Gazette (2024), [een stuk over de AI-tutor van de natuurkundecursus](https://news.harvard.edu/gazette/story/2024/09/professor-tailored-ai-tutor-to-physics-course-engagement-doubled/): waarom de docenten er een voorbereiding op de les in zien, geen vervanging (in het Engels)"
