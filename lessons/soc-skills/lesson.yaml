@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-skills
+minutes: 25
+title:
+  en: "Skills for working with AI"
+  nl: "Vaardigheden voor werken met AI"
+goal:
+  en: "explain which skills employers expect to grow by 2030, why social skills became worth more next to computers, what upskilling, reskilling and complementary skills are, and which training programs raise earnings, and use Python to keep the skills of the tasks that stay with people, count how many workers need each skill, and measure how much of a training program goes to what a job needs."
+  nl: "uitleggen welke vaardigheden volgens werkgevers groeien tot 2030, waarom sociale vaardigheden naast computers meer waard werden, wat bijscholing, omscholing en aanvullende vaardigheden zijn, en welke opleidingen het inkomen verhogen, en met Python de vaardigheden van de taken voor mensen bewaren, tellen hoeveel werkenden elke vaardigheid nodig hebben, en meten hoeveel van een opleiding naar de behoeften van een beroep gaat."
+summary:
+  - en: "In The Future of Jobs Report 2025 of the World Economic Forum, employers expect 39 percent of the core skills of workers to change by 2030. AI and big data are the fastest-growing skills, followed by networks and cybersecurity and technological literacy, while creative thinking, resilience and curiosity rise too. Of 100 workers, 29 will be upskilled in their role, 19 reskilled for another role, and 11 need training without access to it: 59 of 100, by the course's own sum."
+    nl: "In The Future of Jobs Report 2025 van het World Economic Forum verwachten werkgevers een verandering van 39 procent van de kernvaardigheden van werkenden tot 2030. AI en big data groeien het snelst, gevolgd door netwerken en cyberveiligheid en technologische geletterdheid, en ook creatief denken, veerkracht en nieuwsgierigheid worden belangrijker. Van 100 werkenden krijgen 29 bijscholing in de eigen functie en 19 omscholing voor een andere functie, en 11 hebben scholing nodig zonder toegang: 59 van 100, volgens een som van de course."
+  - en: "David Deming showed that the labor market increasingly rewards social skills: from 1980 to 2012, jobs with a lot of social interaction grew by nearly 12 percentage points as a share of US jobs, while math-intensive but less social jobs shrank by 3.3 points. Computers are poor at human interaction, so such skills are complementary skills: they grow in value next to the technology."
+    nl: "David Deming liet zien dat de arbeidsmarkt sociale vaardigheden steeds meer beloont: van 1980 tot 2012 groeiden banen met veel sociale interactie met bijna 12 procentpunt als aandeel van de banen in de VS, en krompen wiskundige banen met weinig sociaal contact met 3,3 procentpunt. Computers zijn slecht in menselijke interactie, en zo worden zulke vaardigheden meer waard naast de technologie: aanvullende vaardigheden."
+  - en: "Lawrence Katz and colleagues compared randomized trials of sector-focused programs, which screen applicants, train skills that local employers need and support participants. They found earnings gains of 11 to 40 percent after training, mainly because participants moved into better-paid jobs, sectors and occupations. Training works best when it starts from real tasks and real demand."
+    nl: "Lawrence Katz en collega's vergeleken gelote proeven met opleidingen gericht op één sector, met een selectie vooraf, training in vaardigheden voor lokale werkgevers en steun voor deelnemers. Na de opleiding verdienden deelnemers 11 tot 40 procent meer, vooral door werk in beter betaalde banen, sectoren en beroepen. Scholing werkt het best vanuit echte taken en echte vraag."
+  - en: "In Python, `ai_share < limit` inside a loop keeps the skills of the tasks AI does not take over; `demand[skill] + workers[name]` adds up, for each skill, the workers of all jobs that need it; and `useful / total` gives the share of a program's hours that goes to skills a job needs. In the made-up data, AI use tops the list with 190 thousand workers, but the three human skills after it reach 380 thousand together."
+    nl: "In Python bewaart `ai_share < limit` in een `for`-regel de vaardigheden van de taken voor mensen; telt `demand[skill] + workers[name]` voor elke vaardigheid de werkenden van alle beroepen met deze vaardigheid op; en geeft `useful / total` het aandeel van de uren van een opleiding voor vaardigheden uit het beroep. In de verzonnen data staat AI-gebruik bovenaan met 190 duizend werkenden, en komen de drie menselijke vaardigheden daarna samen op 380 duizend."
+can_now:
+  - en: "keep the skills of the tasks of a job that AI does not take over"
+    nl: "de vaardigheden bewaren van de taken van een beroep zonder overname door AI"
+    by: skills_needed
+  - en: "count, for each skill, how many workers of all jobs need it"
+    nl: "voor elke vaardigheid tellen hoeveel werkenden van alle beroepen de vaardigheid nodig hebben"
+    by: skill_demand
+  - en: "measure how much of a training program goes to the skills a job needs"
+    nl: "meten hoeveel van een opleiding naar de vaardigheden uit een beroep gaat"
+    by: task_share
+  - en: "tell upskilling from reskilling, and choose training that starts from the tasks of a job"
+    nl: "bijscholing onderscheiden van omscholing, en een opleiding kiezen vanuit de taken van een beroep"
+    by: recall
+further_reading:
+  - en: "World Economic Forum (2025), [*The Future of Jobs Report 2025*, Skills outlook](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/): which skills employers expect to rise and fall by 2030, and who needs training"
+    nl: "World Economic Forum (2025), [*The Future of Jobs Report 2025*, Skills outlook](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/): welke vaardigheden volgens werkgevers stijgen en dalen tot 2030, en wie scholing nodig heeft (in het Engels)"
+  - en: "David Deming (2017), [*The Growing Importance of Social Skills in the Labor Market*](https://www.nber.org/papers/w21473): why jobs with a lot of social interaction grew"
+    nl: "David Deming (2017), [*The Growing Importance of Social Skills in the Labor Market*](https://www.nber.org/papers/w21473): waarom banen met veel sociale interactie groeiden (in het Engels)"
+  - en: "Lawrence Katz, Jonathan Roth, Richard Hendra and Kelsey Schaberg (2022), [*Why Do Sectoral Employment Programs Work? Lessons from WorkAdvance*](https://www.nber.org/papers/w28248): what makes training for one sector raise earnings"
+    nl: "Lawrence Katz, Jonathan Roth, Richard Hendra en Kelsey Schaberg (2022), [*Why Do Sectoral Employment Programs Work? Lessons from WorkAdvance*](https://www.nber.org/papers/w28248): waarom training voor één sector het inkomen verhoogt (in het Engels)"
