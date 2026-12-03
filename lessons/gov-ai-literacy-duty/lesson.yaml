@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gov-ai-literacy-duty
+minutes: 25
+title:
+  en: "The duty of AI literacy"
+  nl: "De plicht tot AI-geletterdheid"
+goal:
+  en: "explain what AI literacy is, what Article 4 of the AI Act asks of providers and deployers, which four steps the Commission names, and how the Digital Omnibus softened the duty in 2026, and use Python to find the steps a training plan leaves out, find the people who use an AI system for an organization, and give the key word of the duty on a given day."
+  nl: "uitleggen wat AI-geletterdheid is, wat artikel 4 van de AI Act vraagt van aanbieders en gebruiksverantwoordelijken, welke vier stappen de Commissie noemt, en hoe de Digital Omnibus de plicht in 2026 verzachtte, en met Python de stappen vinden waar een trainingsplan geen uren aan geeft, de mensen vinden met een AI-systeem voor een organisatie, en het kernwoord van de plicht op een bepaalde dag geven."
+summary:
+  - en: "AI literacy, by Article 3(56) of the AI Act, means the skills, knowledge and understanding to make an informed deployment of AI systems, and to know their opportunities, risks and possible harm. Since 2 February 2025, Article 4 has asked providers and deployers to look after the AI literacy of their staff and of the others who use AI systems on their behalf, such as a contractor or a service provider. In its first wording, they had to ensure a sufficient level of it."
+    nl: "AI-geletterdheid is volgens artikel 3, punt 56, van de AI Act het geheel van vaardigheden, kennis en begrip om AI-systemen met kennis van zaken in te zetten, en om de kansen, risico's en mogelijke schade ervan te kennen. Sinds 2 februari 2025 vraagt artikel 4 van aanbieders en gebruiksverantwoordelijken om te zorgen voor de AI-geletterdheid van het personeel en van anderen met werk aan AI-systemen namens de organisatie, zoals een contractant of een dienstverlener. In de eerste tekst moesten aanbieders en gebruiksverantwoordelijken zorgen voor een toereikend niveau."
+  - en: "The Commission names four steps to consider at least: a general understanding of AI in the organization, the role of the organization as provider or deployer, the risk of the AI systems it provides or uses, and training built on that analysis, fit to what the staff know and to the context. No certificate is needed, and the article names no hours and no test; an organization can keep an internal record of its trainings. National authorities supervise the duty from 2 August 2026."
+    nl: "De Commissie noemt vier stappen om minstens te overwegen: een algemeen begrip van AI in de organisatie, de rol van de organisatie als aanbieder of gebruiksverantwoordelijke, het risico van de AI-systemen in aanbod of gebruik, en training op basis van deze drie stappen, afgestemd op de kennis van het personeel en op de context. Een certificaat is niet nodig, en het artikel noemt geen uren en geen toets; een organisatie kan intern bijhouden welke trainingen er waren. Nationale autoriteiten houden vanaf 2 augustus 2026 toezicht op de plicht."
+  - en: "The Digital Omnibus on AI, proposed on 19 November 2025 and in force since 27 July 2026 as Regulation (EU) 2026/1744, softened Article 4: providers and deployers must now take measures to support the AI literacy of their staff, without a guarantee of any specific level, and the Commission and the Member States support those efforts. The first wording held for 540 days, from 2 February 2025 to 26 July 2026. Not legal advice."
+    nl: "De Digital Omnibus on AI, voorgesteld op 19 november 2025 en sinds 27 juli 2026 van kracht als Verordening (EU) 2026/1744, verzachtte artikel 4: aanbieders en gebruiksverantwoordelijken nemen nu maatregelen om de AI-geletterdheid van het personeel te ondersteunen, zonder garantie van een bepaald niveau, en de Commissie en de lidstaten steunen deze inspanningen. De eerste tekst gold 540 dagen, van 2 februari 2025 tot en met 26 juli 2026. Geen juridisch advies."
+  - en: "In Python, `plan[step] == 0` finds the steps a made-up training plan gives no hours to; `len(person[\"systems\"]) > 0` finds the people who use at least one AI system, staff or not; and `day < 20260727` tells the first wording from the softer one. Of the four made-up plans, only the clinic covers every step; of the 8 people of the made-up bakery, 5 count, the bookkeeper and IT support among them."
+    nl: "In Python vindt `plan[step] == 0` de stappen waar een verzonnen trainingsplan geen uren aan geeft; `len(person[\"systems\"]) > 0` vindt de mensen met minstens één AI-systeem, personeel of niet; en `day < 20260727` onderscheidt de eerste tekst van de zachtere. Van de vier verzonnen plannen dekt alleen de kliniek elke stap; van de 8 mensen van de verzonnen bakkerij tellen er 5 mee, met de boekhouder en IT support erbij."
+can_now:
+  - en: "find the steps of the Commission's minimum approach that a training plan leaves out"
+    nl: "de stappen van het minimum van de Commissie vinden waar een trainingsplan geen uren aan geeft"
+    by: missing
+  - en: "find the people who use an AI system for an organization, its own staff and the people from outside alike"
+    nl: "de mensen vinden met een AI-systeem in gebruik voor een organisatie, zowel het eigen personeel als de mensen van buiten"
+    by: in_scope
+  - en: "say which wording of Article 4 holds on a given day, before and after the Digital Omnibus"
+    nl: "zeggen welke tekst van artikel 4 op een bepaalde dag geldt, voor en na de Digital Omnibus"
+    by: duty_on
+  - en: "say why a certificate is not needed to meet the duty of AI literacy, and what an organization can keep instead"
+    nl: "zeggen waarom een certificaat niet nodig is voor de plicht tot AI-geletterdheid, en wat een organisatie in plaats daarvan kan bijhouden"
+    by: recall
+further_reading:
+  - en: "European Commission, [*AI Literacy - Questions & Answers*](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers): the four steps, who counts, and what changed with the Omnibus"
+    nl: "Europese Commissie, [*AI Literacy - Questions & Answers*](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers): de vier stappen, wie meetelt, en wat er met de Omnibus veranderde (in het Engels)"
+  - en: "Maria Niestadt (2026), European Parliamentary Research Service, [*Digital Omnibus on AI*](https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/782651/EPRS_BRI%282026%29782651_EN.pdf): the proposal, its savings and the vote of Parliament"
+    nl: "Maria Niestadt (2026), European Parliamentary Research Service, [*Digital Omnibus on AI*](https://www.europarl.europa.eu/RegData/etudes/BRIE/2026/782651/EPRS_BRI%282026%29782651_EN.pdf): het voorstel, de besparing en de stemming in het Parlement (in het Engels)"
+  - en: "European Commission (2025), [*Living repository to foster learning and exchange on AI literacy*](https://digital-strategy.ec.europa.eu/en/library/living-repository-foster-learning-and-exchange-ai-literacy): practices of organizations that pledged to the AI Pact"
+    nl: "Europese Commissie (2025), [*Living repository to foster learning and exchange on AI literacy*](https://digital-strategy.ec.europa.eu/en/library/living-repository-foster-learning-and-exchange-ai-literacy): voorbeelden uit de praktijk van organisaties in het AI Pact (in het Engels)"
