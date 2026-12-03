@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-tasks-not-jobs
+minutes: 25
+title:
+  en: "Tasks, not jobs: automation and augmentation"
+  nl: "Taken, geen banen: automatisering en augmentatie"
+goal:
+  en: "explain the task-based view of work, tell automation from augmentation, say what the displacement and reinstatement effects are and what job polarization is, and use Python to add up the hours of the tasks of a job by label, work out how many hours a job still needs once AI takes over some tasks and speeds up others, and test a change in jobs for job polarization."
+  nl: "de taakbenadering van werk uitleggen, automatisering en augmentatie uit elkaar houden, zeggen wat het verdringingseffect, het hersteleffect en baanpolarisatie zijn, en met Python de uren van de taken van een beroep per label optellen, uitrekenen hoeveel uur een beroep nog vraagt als AI een deel van de taken overneemt en andere taken versnelt, en een verandering in banen toetsen op baanpolarisatie."
+summary:
+  - en: "A job is a bundle of tasks, and AI takes over some, helps with others and leaves the rest. Autor, Levy and Murnane (2003), with data from 1960 to 1998, found that computers substitute for routine cognitive and manual tasks and complement non-routine problem solving and interactive tasks. With automation, a machine takes a task over; with augmentation, people keep the task and a technology helps them do it faster or better."
+    nl: "Een beroep is een bundel taken, en AI neemt een deel over, helpt bij een ander deel en laat de rest aan mensen. Autor, Levy en Murnane (2003) vonden met gegevens van 1960 tot en met 1998 dat computers routinematige taken met hoofd en handen vervangen, en niet-routinematig probleemoplossen en werk met mensen aanvullen. Bij automatisering neemt een machine een taak over; bij augmentatie houden mensen de taak en helpt een technologie om de taak sneller of beter te doen."
+  - en: "Acemoglu and Restrepo (2019) name two effects: automation takes tasks away from people, the displacement effect, and new tasks bring work back, the reinstatement effect. Autor, Chin, Salomons and Seegmiller (2024) found that most of today's employment in the United States, about 60 percent, is in types of work introduced after 1940, and that inventions that augment a job raise the demand for it while inventions that automate lower it."
+    nl: "Acemoglu en Restrepo (2019) noemen twee effecten: automatisering neemt mensen taken af, het verdringingseffect, en nieuwe taken brengen werk terug, het hersteleffect. Autor, Chin, Salomons en Seegmiller (2024) vonden dat het meeste werk in de Verenigde Staten nu, ongeveer 60 procent, bestaat uit soorten werk van na 1940, en dat uitvindingen ter ondersteuning van een beroep de vraag naar het beroep verhogen, terwijl uitvindingen voor automatisering de vraag verlagen."
+  - en: "Job polarization: as computers took over routine tasks in middle-paying jobs, the share of those jobs fell while the shares of low- and high-paying jobs grew. Goos, Manning and Salomons (2014) found it in 16 Western European countries from 1993 to 2010. For generative AI, the ILO found on 21 August 2023 that augmentation is more likely than automation, with clerical work the most exposed."
+    nl: "Baanpolarisatie: toen computers routinetaken in middelmatig betaalde banen overnamen, daalde het aandeel van deze banen en groeide het aandeel van slecht en goed betaalde banen. Goos, Manning en Salomons (2014) vonden dit patroon in 16 West-Europese landen van 1993 tot en met 2010. Voor generatieve AI vond de ILO op 21 augustus 2023 augmentatie waarschijnlijker dan automatisering, met administratief werk als meest blootgestelde groep."
+  - en: "In Python, `task[\"ai\"] == kind` picks the tasks with one label, `task[\"hours\"] / speedup` gives the hours of a task AI makes faster, and `change[group] <= 0` finds a group whose share did not grow. Of the 184 hours of the five made-up jobs, AI could take over 46 and help with 72; with AI twice as fast where it helps, the jobs need 102 hours; and only countries A and C of the six made-up countries show job polarization."
+    nl: "In Python kiest `task[\"ai\"] == kind` de taken met één label, geeft `task[\"hours\"] / speedup` de uren van een taak met hulp van AI, en vindt `change[group] <= 0` een groep zonder groei van het aandeel. Van de 184 uur van de vijf verzonnen beroepen zou AI er 46 kunnen overnemen en bij 72 kunnen helpen; met AI twee keer zo snel bij hulp hebben de beroepen nog 102 uur nodig; en alleen landen A en C van de zes verzonnen landen tonen baanpolarisatie."
+can_now:
+  - en: "describe a job as a list of tasks and add up the hours of the tasks with one label"
+    nl: "een beroep beschrijven als een lijst met taken en de uren van de taken met één label optellen"
+    by: hours_of
+  - en: "work out how many hours a job still needs once AI takes over some tasks and makes others faster"
+    nl: "uitrekenen hoeveel uur een beroep nog vraagt als AI een deel van de taken overneemt en andere taken sneller maakt"
+    by: hours_after
+  - en: "test a change in the shares of low-, middle- and high-paying jobs for job polarization"
+    nl: "een verandering in het aandeel van slecht, middelmatig en goed betaalde banen toetsen op baanpolarisatie"
+    by: polarized
+  - en: "explain why a share of tasks that AI can do is not a share of jobs that will go"
+    nl: "uitleggen waarom een aandeel taken voor AI geen aandeel banen is dat verdwijnt"
+    by: recall
+further_reading:
+  - en: "David Autor (2015), [*Why Are There Still So Many Jobs? The History and Future of Workplace Automation*](https://doi.org/10.1257/jep.29.3.3): automation, what it complements, and polarization"
+    nl: "David Autor (2015), [*Why Are There Still So Many Jobs? The History and Future of Workplace Automation*](https://doi.org/10.1257/jep.29.3.3): automatisering, wat automatisering aanvult, en polarisatie (in het Engels)"
+  - en: "Daron Acemoglu and Pascual Restrepo (2019), [*Automation and New Tasks: How Technology Displaces and Reinstates Labor*](https://www.aeaweb.org/doi/10.1257/jep.33.2.3): the displacement and reinstatement effects"
+    nl: "Daron Acemoglu en Pascual Restrepo (2019), [*Automation and New Tasks: How Technology Displaces and Reinstates Labor*](https://www.aeaweb.org/doi/10.1257/jep.33.2.3): het verdringingseffect en het hersteleffect (in het Engels)"
+  - en: "International Labour Organization (2023), [*Generative AI likely to augment rather than destroy jobs*](https://www.ilo.org/resource/news/generative-ai-likely-augment-rather-destroy-jobs): the ILO study of generative AI and jobs in short"
+    nl: "Internationale Arbeidsorganisatie (2023), [*Generative AI likely to augment rather than destroy jobs*](https://www.ilo.org/resource/news/generative-ai-likely-augment-rather-destroy-jobs): de studie van de ILO naar generatieve AI en banen in het kort (in het Engels)"
