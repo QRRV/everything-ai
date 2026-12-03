@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gov-responsible-release
+minutes: 25
+title:
+  en: "Releasing responsibly: from staged release to open weights"
+  nl: "Verantwoord vrijgeven: van staged release tot open weights"
+goal:
+  en: "explain what a staged release is, how the release gradient runs from fully closed to fully open, and what each step down it trades between control and study by others, and use Python to compare two levels of the gradient, follow a staged release month by month, and check a made-up rule for releasing weights."
+  nl: "uitleggen wat een staged release is, hoe de release gradient loopt van volledig gesloten tot volledig open, en wat elke stap omlaag ruilt tussen controle en onderzoek door anderen, en met Python twee niveaus van de gradient vergelijken, een staged release per maand volgen, en een verzonnen regel voor het vrijgeven van weights controleren."
+summary:
+  - en: "A staged release brings a model out step by step, so that its risks can be studied before the next step. OpenAI released GPT-2 in four sizes in 2019: 124 million parameters in February, 355 million in May, 774 million in August and 1.5 billion in November, nine months after the first stage. Between the stages, four outside groups studied the larger models, and with the last stage OpenAI reported no strong evidence of misuse, and a detector that found the text of the largest model about 95% of the time, not enough to stand alone."
+    nl: "Een staged release brengt een model stap voor stap uit, zodat je de risico's kunt onderzoeken, en pas daarna de volgende stap zet. OpenAI gaf GPT-2 in 2019 in vier groottes vrij: 124 miljoen parameters in februari, 355 miljoen in mei, 774 miljoen in augustus en 1,5 miljard in november, negen maanden na de eerste stap. Tussen de stappen onderzochten vier groepen van buiten de grotere modellen, en bij de laatste stap meldde OpenAI geen sterk bewijs van misbruik, en een detector voor de tekst van het grootste model met een trefkans van ongeveer 95%: te weinig om alleen op te vertrouwen."
+  - en: "The release gradient of Irene Solaiman (2023) has six levels: fully closed, staged, hosted, API, downloadable and fully open. More open systems allow more audits and research by others, but are harder to control for risks; closed systems keep power with the few labs that can build them. Behind an API, a developer can watch the use, block an account and switch a model off; weights that are out, such as those of Stable Diffusion, leaked 12 days after its hosted release, cannot be called back."
+    nl: "De release gradient van Irene Solaiman (2023) heeft zes niveaus: fully closed, staged, hosted, API, downloadable en fully open. Opener systemen maken meer audits en onderzoek door anderen mogelijk, maar zijn lastiger te beheersen; gesloten systemen houden de macht bij een paar grote labs. Achter een API kan een ontwikkelaar het gebruik volgen, een account blokkeren en een model uitzetten; weights eenmaal buiten haal je niet meer terug, zoals bij Stable Diffusion, 12 dagen na de hosted release uitgelekt."
+  - en: "Open weights let anyone study, adapt and run a model. Kapoor, Bommasani and others ask for the marginal risk: what an open model adds to the risk of what already exists. In July 2024, the NTIA advised the United States to monitor the risks, not to restrict open weights for now. Before gpt-oss came out in August 2025, OpenAI fine-tuned it on purpose as an attacker might, in biology and cybersecurity. Under Article 53 of the AI Act, a free and open-source model with public weights skips two duties of documentation, unless it has systemic risk. Not legal advice."
+    nl: "Met open weights kan iedereen een model onderzoeken, aanpassen en draaien. Kapoor, Bommasani en anderen vragen naar het marginale risico: wat een open model toevoegt aan het risico van wat er al is. In juli 2024 adviseerde de NTIA de Verenigde Staten om de risico's te volgen, en open weights voorlopig niet te beperken. Voordat gpt-oss in augustus 2025 uitkwam, deed OpenAI bewust een fine-tuning zoals een aanvaller, voor biologie en cybersecurity. Onder artikel 53 van de AI Act vervallen voor een vrij en open-source model met openbare weights twee plichten tot documentatie, behalve bij een systeemrisico. Geen juridisch advies."
+  - en: "In Python, `gradient.index(a) > gradient.index(b)` says whether level `a` is more open than level `b`; `when <= month` keeps the stages of a staged release that are out by a given month; and `scores[name] >= limits[name]` stops a made-up rule as soon as one score reaches its limit. Of the 36 pairs of levels, 15 have a first level that is more open; and of the five made-up models, only A and C stay under every limit."
+    nl: "In Python zegt `gradient.index(a) > gradient.index(b)` of niveau `a` opener is dan niveau `b`; `when <= month` houdt de stappen van een staged release over tot en met een bepaalde maand; en `scores[name] >= limits[name]` stopt een verzonnen regel zodra één score de grens haalt. Van de 36 paren niveaus hebben er 15 een opener eerste niveau; en van de vijf verzonnen modellen blijven alleen A en C onder elke grens."
+can_now:
+  - en: "compare two levels of the release gradient by their places in a list"
+    nl: "twee niveaus van de release gradient vergelijken op de plaats in een lijst"
+    by: more_open
+  - en: "follow a staged release month by month, such as the four stages of GPT-2"
+    nl: "een staged release per maand volgen, zoals de vier stappen van GPT-2"
+    by: released
+  - en: "check whether every evaluation score of a model stays under its limit"
+    nl: "controleren of elke score van een model op een evaluatie onder de grens blijft"
+    by: may_open
+  - en: "say why a release of open weights cannot be called back, unlike a release through an API"
+    nl: "zeggen waarom je een release van open weights niet kunt terughalen, anders dan een release via een API"
+    by: recall
+further_reading:
+  - en: "Irene Solaiman (2023), [*The Gradient of Generative AI Release: Methods and Considerations*](https://arxiv.org/abs/2302.04844): the six levels of the gradient, with their tradeoffs and safeguards"
+    nl: "Irene Solaiman (2023), [*The Gradient of Generative AI Release: Methods and Considerations*](https://arxiv.org/abs/2302.04844): de zes niveaus van de gradient, met de afwegingen en waarborgen van elk niveau (in het Engels)"
+  - en: "Irene Solaiman and others (2019), [*Release Strategies and the Social Impacts of Language Models*](https://arxiv.org/abs/1908.09203): the staged release of GPT-2, stage by stage"
+    nl: "Irene Solaiman en anderen (2019), [*Release Strategies and the Social Impacts of Language Models*](https://arxiv.org/abs/1908.09203): de staged release van GPT-2, stap voor stap (in het Engels)"
+  - en: "Sayash Kapoor, Rishi Bommasani and others (2024), [*On the Societal Impact of Open Foundation Models*](https://arxiv.org/abs/2403.07918): open weights and how to weigh their marginal risk"
+    nl: "Sayash Kapoor, Rishi Bommasani en anderen (2024), [*On the Societal Impact of Open Foundation Models*](https://arxiv.org/abs/2403.07918): open weights en hoe je het marginale risico weegt (in het Engels)"
