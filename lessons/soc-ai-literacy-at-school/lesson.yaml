@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ai-literacy-at-school
+minutes: 25
+title:
+  en: "AI literacy and policy at school"
+  nl: "AI-geletterdheid en beleid op school"
+goal:
+  en: "explain what AI literacy at school means, with the five big ideas of AI4K12, the competencies of Long and Magerko and the frameworks of UNESCO, and how schools and universities moved from banning AI to rules per task with disclosure"
+  nl: "uitleggen wat AI-geletterdheid op school inhoudt, met de vijf grote ideeën van AI4K12, de competenties van Long en Magerko en de raamwerken van UNESCO, en hoe scholen en universiteiten van een verbod op AI naar regels per taak met een meldplicht gingen"
+summary:
+  - en: "AI literacy is, for Long and Magerko (2020), a set of competencies to critically evaluate AI, to communicate and collaborate with it, and to use it as a tool. Their 17 competencies answer five questions, from what AI is to how people perceive it. AI4K12, a working group of AAAI and CSTA, names five big ideas that pupils should learn: perception, representation and reasoning, learning, natural interaction and societal impact."
+    nl: "AI-geletterdheid is volgens Long en Magerko (2020) een geheel van competenties om AI kritisch te beoordelen, met AI te communiceren en samen te werken, en AI als gereedschap te gebruiken. De 17 competenties beantwoorden vijf vragen, van wat AI is tot hoe mensen AI zien. AI4K12, een werkgroep van AAAI en CSTA, noemt vijf grote ideeën voor leerlingen: waarneming, representatie en redeneren, leren, natuurlijke interactie en maatschappelijke impact."
+  - en: "UNESCO published two frameworks in 2024: one for students, with 12 competencies across four dimensions at the levels understand, apply and create, and one for teachers, with 15 competencies across five dimensions. In the Netherlands, a concept of core goals for digital literacy for special schools, from May 2025, has a goal on AI. A school that uses AI systems is a deployer, so Article 4 of the AI Act concerns its staff."
+    nl: "UNESCO bracht in 2024 twee raamwerken uit: een raamwerk voor leerlingen, met 12 competenties in vier dimensies op de niveaus begrijpen, toepassen en maken, en een raamwerk voor docenten, met 15 competenties in vijf dimensies. In Nederland heeft een concept van kerndoelen digitale geletterdheid voor het speciaal onderwijs, van mei 2025, een doel over AI. Een school met AI-systemen in het werk is een gebruiksverantwoordelijke, dus geldt de plicht tot AI-geletterdheid uit de AI Act voor het personeel."
+  - en: "An AI use policy says when students may use AI, for which tasks, and whether they must say so. New York City blocked ChatGPT in its public schools and lifted the ban in May 2023. In a study of 31,692 US syllabi by Chirikov, the request to attribute AI use rose from 1 percent in early 2023 to 29 percent at the end of 2025, and bans differ by task: 79 percent for drafting or revising, 17 percent for editing."
+    nl: "Een AI-beleid zegt wanneer leerlingen of studenten AI mogen gebruiken, bij welke taken, en of een melding nodig is. New York verbood ChatGPT op de openbare scholen en trok het verbod in mei 2023 weer in. In een onderzoek van Chirikov naar 31.692 Amerikaanse syllabi steeg de vraag om AI-gebruik te vermelden van 1 procent begin 2023 naar 29 procent eind 2025, en verboden verschillen per taak: 79 procent bij schrijven of herschrijven, 17 procent bij redigeren."
+  - en: "In Python, `rule == \"banned\" or (rule == \"disclose\" and not disclosed)` tells whether a use breaks a policy; `rule == kind` picks out the syllabi with one kind of rule; and `covered.count(idea) < least` finds an idea with fewer lessons than a least."
+    nl: "In Python zegt `rule == \"banned\" or (rule == \"disclose\" and not disclosed)` of een gebruik een beleid breekt; kiest `rule == kind` de syllabi met één soort regel; en vindt `covered.count(idea) < least` een idee met minder lessen dan een grens."
+can_now:
+  - en: "count the uses of AI that break a school's policy"
+    nl: "tellen hoe vaak het gebruik van AI het beleid van een school breekt"
+    by: breaks
+  - en: "work out the share of syllabi with one kind of rule on AI, year by year"
+    nl: "per jaar het aandeel syllabi met één soort regel voor AI berekenen"
+    by: share
+  - en: "find the big ideas of AI that a lesson plan covers too little"
+    nl: "de grote ideeën van AI vinden met te weinig lessen in een lesplan"
+    by: thin_ideas
+  - en: "judge the rules on AI of a school, and say why rules per task fit better than a ban"
+    nl: "de regels voor AI van een school beoordelen, en zeggen waarom regels per taak beter passen dan een verbod"
+    by: recall
+further_reading:
+  - en: "Duri Long and Brian Magerko (2020), [*What is AI Literacy? Competencies and Design Considerations*](https://doi.org/10.1145/3313831.3376727): the 17 competencies and 15 design considerations"
+    nl: "Duri Long en Brian Magerko (2020), [*What is AI Literacy? Competencies and Design Considerations*](https://doi.org/10.1145/3313831.3376727): de 17 competenties en 15 ontwerpoverwegingen (in het Engels)"
+  - en: "AI4K12, [the poster of the Five Big Ideas in AI](https://ai4k12.org/wp-content/uploads/AI4K12_Five_Big_Ideas_Poster_v2.pdf): the five ideas in one page"
+    nl: "AI4K12, [de poster met de vijf grote ideeën van AI](https://ai4k12.org/wp-content/uploads/AI4K12_Five_Big_Ideas_Poster_v2.pdf): de vijf ideeën op één pagina (in het Engels)"
+  - en: "UNESCO (2024), [*AI competency framework for students*](https://doi.org/10.54675/JKJB9835): the 12 competencies, their four dimensions and three levels"
+    nl: "UNESCO (2024), [*AI competency framework for students*](https://doi.org/10.54675/JKJB9835): de 12 competenties, de vier dimensies en de drie niveaus (in het Engels)"
