@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gov-literacy-programme
+minutes: 25
+title:
+  en: "Setting up an AI literacy program"
+  nl: "Een programma voor AI-geletterdheid opzetten"
+goal:
+  en: "explain what role-based training is, why Article 4 of the AI Act and the Commission point to it, and what the frameworks of Long and Magerko, DigComp 2.2 and the AILit Framework of the OECD and the European Commission offer, and use Python to give a person the modules of every role the person has, find the modules below a target level, and work out the share of a plan that is done."
+  nl: "uitleggen wat rolgerichte training is, waarom artikel 4 van de AI Act en de Commissie ernaar wijzen, en wat de kaders van Long en Magerko, DigComp 2.2 en het AILit Framework van de OESO en de Europese Commissie bieden, en met Python iemand de modules van elke eigen rol geven, de modules onder een doelniveau vinden, en uitrekenen welk deel van een plan klaar is."
+summary:
+  - en: "Role-based training gives each role the modules and the levels its work needs, instead of one course for everyone. Article 4 of the AI Act points that way: since the Digital Omnibus of 2026, providers and deployers take measures to support the AI literacy of their staff, taking into account their technical knowledge, experience, education and training and the context of use, and the persons on whom the systems are used. The fourth step of the Commission builds the training on the first three."
+    nl: "Rolgerichte training geeft elke rol de modules en niveaus voor het eigen werk, in plaats van één cursus voor iedereen. Artikel 4 van de AI Act wijst dezelfde kant op: sinds de Digital Omnibus van 2026 nemen aanbieders en gebruiksverantwoordelijken maatregelen om de AI-geletterdheid van het personeel te ondersteunen, rekening houdend met de technische kennis, ervaring, opleiding en training, de context van gebruik en de personen op wie de systemen worden gebruikt. De vierde stap van de Commissie bouwt de training op de eerste drie stappen."
+  - en: "The course sorts people into three roles: a developer builds or adapts AI systems, a decider makes decisions with their output, such as a claims handler who reads the score of a model, and a manager decides which AI is used for what, with which risks and under which law. One person can have more than one role. A role matrix lists the modules of each role, each role asks for a target level per module, from 1, basic, to 3, advanced, and a module below that level is a gap."
+    nl: "De course deelt mensen in drie rollen in: een developer bouwt of verandert AI-systemen, een beslisser neemt beslissingen met de output, zoals een claimbehandelaar met de score van een model, en een manager beslist welke AI waarvoor wordt ingezet, met welke risico's en onder welke wet. Eén persoon kan meer dan één rol hebben. Een rolmatrix geeft de modules van elke rol, elke rol vraagt per module een doelniveau, van 1, basis, tot 3, gevorderd, en een module onder dat niveau is een tekort."
+  - en: "Frameworks give the building blocks. Long and Magerko (2020) went through 150 documents and proposed 17 competencies and 15 design considerations; DigComp 2.2 (2022), from the research body of the European Commission, adds more than 250 examples of knowledge, skills and attitudes for digital competence; the AILit Framework of the OECD and the European Commission, presented on 18 June 2026, has 19 competences in four domains, for primary and secondary education. None of them says which role needs which module. Not legal advice."
+    nl: "Kaders geven de bouwstenen. Long en Magerko (2020) gingen 150 documenten door en kwamen met 17 competenties en 15 ontwerpoverwegingen; DigComp 2.2 (2022), van het onderzoeksinstituut van de Europese Commissie, voegt meer dan 250 voorbeelden van kennis, vaardigheden en houdingen toe voor digitale competentie; het AILit Framework van de OESO en de Europese Commissie, gepresenteerd op 18 juni 2026, heeft 19 competenties in vier domeinen, voor het primair en voortgezet onderwijs. Geen van deze kaders zegt welke rol welke module nodig heeft. Geen juridisch advies."
+  - en: "In Python, `plan | set(matrix[role])` gives a person the modules of every role, each once; `levels[name] < target[name]` finds the gaps; and `round(100 * len(done & plan) / len(plan))` gives the share of the plan done. The five made-up people of the insurer need 22 modules in all, with 9 gaps over 7 pairs of person and role; 13 of the 22 planned modules are done, and the claims handler is at 67, since the law module was outside the plan."
+    nl: "In Python geeft `plan | set(matrix[role])` iemand de modules van elke rol, elk één keer; `levels[name] < target[name]` vindt de tekorten; en `round(100 * len(done & plan) / len(plan))` geeft het deel van het plan dat klaar is. De vijf verzonnen mensen van de verzekeraar hebben samen 22 modules nodig, met 9 tekorten verdeeld over 7 paren van persoon en rol; 13 van de 22 geplande modules zijn klaar, en de claimbehandelaar zit op 67, want de module law viel buiten het plan."
+can_now:
+  - en: "give a person the modules of every role the person has, each module once"
+    nl: "iemand de modules geven van elke eigen rol, elke module één keer"
+    by: modules_for
+  - en: "find the modules where a person is below the level a role asks for"
+    nl: "de modules vinden waar iemand onder het niveau van een rol zit"
+    by: gaps
+  - en: "work out how much of a training plan a person has done, leaving out the modules outside the plan"
+    nl: "uitrekenen hoeveel van een trainingsplan iemand gedaan heeft, zonder de modules buiten het plan"
+    by: progress
+  - en: "say what role-based training does differently from one course for everyone"
+    nl: "zeggen wat rolgerichte training anders doet dan één cursus voor iedereen"
+    by: recall
+further_reading:
+  - en: "Duri Long and Brian Magerko (2020), [*What is AI Literacy? Competencies and Design Considerations*](https://doi.org/10.1145/3313831.3376727): the 17 competencies and the 15 design considerations"
+    nl: "Duri Long en Brian Magerko (2020), [*What is AI Literacy? Competencies and Design Considerations*](https://doi.org/10.1145/3313831.3376727): de 17 competenties en de 15 ontwerpoverwegingen (in het Engels)"
+  - en: "Riina Vuorikari, Stefano Kluzer and Yves Punie (2022), [*DigComp 2.2: The Digital Competence Framework for Citizens*](https://publications.jrc.ec.europa.eu/repository/handle/JRC128415): digital competence with examples of knowledge, skills and attitudes"
+    nl: "Riina Vuorikari, Stefano Kluzer en Yves Punie (2022), [*DigComp 2.2: The Digital Competence Framework for Citizens*](https://publications.jrc.ec.europa.eu/repository/handle/JRC128415): digitale competentie met voorbeelden van kennis, vaardigheden en houdingen (in het Engels)"
+  - en: "OECD and European Commission (2026), [*Empowering Learners for the Age of AI*](https://ailiteracyframework.org/blog/empowering-learners-for-the-age-of-ai-literacy-framework/): the AI Literacy Framework, its four domains and its levels"
+    nl: "OESO en Europese Commissie (2026), [*Empowering Learners for the Age of AI*](https://ailiteracyframework.org/blog/empowering-learners-for-the-age-of-ai-literacy-framework/): het AI Literacy Framework, de vier domeinen en de niveaus (in het Engels)"
