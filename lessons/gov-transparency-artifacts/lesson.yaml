@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gov-transparency-artifacts
+minutes: 25
+title:
+  en: "Cards, registers and indexes: transparency as governance"
+  nl: "Cards, registers en indexen: transparantie als governance"
+goal:
+  en: "explain how model cards, datasheets, system cards, public registers, the training data summary of the AI Act and a transparency index each open an AI system to people outside, and use Python to score a developer per domain, work out when the summary of a model is due, and find the gaps in an entry of a register."
+  nl: "uitleggen hoe model cards, datasheets, system cards, openbare registers, de training data summary uit de AI Act en een transparantie-index elk een AI-systeem openen voor mensen buiten het team, en met Python een ontwikkelaar per domein scoren, uitrekenen wanneer de samenvatting van een model uiterlijk openbaar moet zijn, en de gaten vinden in een beschrijving uit een register."
+summary:
+  - en: "A transparency artifact opens part of an AI system to inspection by people outside the team that built it: regulators, researchers, journalists, rightsholders and the people a system decides about. A model card describes one model, a datasheet one dataset, and a system card a whole system with its safeguards; all three are voluntary. A public register lists the systems an organization uses, with fields such as the purpose, the data and the human oversight: the Dutch Algorithm Register since December 2022, and under the AI Act an EU database for the high-risk AI systems of Annex III, public apart from one section."
+    nl: "Een transparency artifact opent een deel van een AI-systeem voor controle door mensen buiten het team: toezichthouders, onderzoekers, journalisten, rechthebbenden en de mensen over wie een systeem beslist. Een model card beschrijft één model, een datasheet één dataset, en een system card een heel systeem met de maatregelen eromheen; alle drie zijn vrijwillig. Een openbaar register zet de systemen van een organisatie op een rij, met velden zoals het doel, de data en het menselijk toezicht: het Nederlandse Algoritmeregister sinds december 2022, en onder de AI Act een EU-databank voor de AI-systemen met een hoog risico uit bijlage III, openbaar op één deel na."
+  - en: "Article 53 of the AI Act asks every provider of a general-purpose AI model for a public summary of the training content, on a template that the AI Office published on 24 July 2025: general information, a list of data sources, and the data processing, with the top 10% of the domains scraped from the web. The summary must be public no later than when a model is placed on the market, and is updated every six months or sooner; for models placed on the market before 2 August 2025, it is due by 2 August 2027, and the AI Office can enforce it from 2 August 2026. Not legal advice."
+    nl: "Artikel 53 van de AI Act vraagt elke aanbieder van een AI-model voor algemene doeleinden om een openbare samenvatting van de trainingsdata, op een formulier van het AI-bureau van 24 juli 2025: algemene informatie, een lijst met databronnen, en de verwerking van de data, met de bovenste 10% van de van het web geschraapte domeinen. De samenvatting moet uiterlijk openbaar zijn op de dag dat een model op de markt komt, en wordt elke zes maanden bijgewerkt of eerder; voor modellen van voor 2 augustus 2025 geldt 2 augustus 2027, en het AI-bureau kan de plicht vanaf 2 augustus 2026 handhaven. Geen juridisch advies."
+  - en: "The Foundation Model Transparency Index scores developers on 100 indicators, upstream, model and downstream, a point for each one disclosed. In 2023, 10 developers scored between 12 and 54; in December 2025, 13 companies scored 40 on average, down from 58 in 2024, with IBM at 95 and xAI and Midjourney at 14. Companies were most opaque about their training data and training compute. A score counts what is disclosed, not whether a model is good."
+    nl: "De Foundation Model Transparency Index scoort ontwikkelaars op 100 indicatoren, upstream, model en downstream, met een punt voor elke openbare indicator. In 2023 scoorden 10 ontwikkelaars tussen 12 en 54; in december 2025 scoorden 13 bedrijven gemiddeld 40, na 58 in 2024, met IBM op 95 en xAI en Midjourney op 14. Over de trainingsdata en de rekenkracht voor de training waren bedrijven het minst open. Een score telt wat openbaar is, en zegt niet of een model goed is."
+  - en: "In Python, `its_domain == domain and indicator in disclosed` gives a point for an indicator of the domain that a lab discloses; `placed < \"2025-08-02\"` holds for a model placed on the market before 2 August 2025, since dates written year-month-day compare like the days; and `field not in entry or entry[field] == \"\"` keeps a field that is missing or empty, with the test on `in` first. Every made-up lab scores worst upstream, three of the six models have until 2 August 2027, and 9 of the 25 fields of the register are gaps."
+    nl: "In Python geeft `its_domain == domain and indicator in disclosed` een punt voor een openbare indicator van het domein; `placed < \"2025-08-02\"` klopt voor een model van voor 2 augustus 2025, want datums als jaar-maand-dag vergelijk je net als de dagen zelf; en `field not in entry or entry[field] == \"\"` houdt een ontbrekend of leeg veld over, met de test op `in` als eerste. Elk verzonnen lab scoort upstream het slechtst, drie van de zes modellen hebben tot 2 augustus 2027, en 9 van de 25 velden van het register zijn gaten."
+can_now:
+  - en: "score a developer on the indicators of one domain of a transparency index"
+    nl: "een ontwikkelaar scoren op de indicatoren van één domein van een transparantie-index"
+    by: score
+  - en: "work out by which day the training data summary of a model must be public"
+    nl: "uitrekenen op welke dag de training data summary van een model uiterlijk openbaar moet zijn"
+    by: due
+  - en: "find the fields of an entry in a public register that are missing or empty"
+    nl: "de ontbrekende en lege velden vinden in een beschrijving uit een openbaar register"
+    by: missing
+  - en: "say how the transparency of developers changed between 2024 and 2025"
+    nl: "zeggen hoe de transparantie van ontwikkelaars veranderde tussen 2024 en 2025"
+    by: decline
+further_reading:
+  - en: "European Commission (last updated 26 March 2026), [*Template for General-Purpose AI model providers to summarise their training content*](https://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content): the three sections of the summary, the deadlines and the fines"
+    nl: "Europese Commissie (bijgewerkt op 26 maart 2026), [*Template for General-Purpose AI model providers to summarise their training content*](https://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content): de drie delen van de samenvatting, de termijnen en de boetes (in het Engels)"
+  - en: "Stanford HAI (9 December 2025), [*Transparency in AI is on the Decline*](https://hai.stanford.edu/news/transparency-in-ai-is-on-the-decline): the results of the Foundation Model Transparency Index of 2025"
+    nl: "Stanford HAI (9 december 2025), [*Transparency in AI is on the Decline*](https://hai.stanford.edu/news/transparency-in-ai-is-on-the-decline): de uitkomsten van de Foundation Model Transparency Index van 2025 (in het Engels)"
+  - en: "Alexander Wan, Kevin Klyman, Sayash Kapoor and others (2025), [*The 2025 Foundation Model Transparency Index*](https://arxiv.org/abs/2512.10169): the 100 indicators in three domains, and the scores of 13 companies"
+    nl: "Alexander Wan, Kevin Klyman, Sayash Kapoor en anderen (2025), [*The 2025 Foundation Model Transparency Index*](https://arxiv.org/abs/2512.10169): de 100 indicatoren in drie domeinen, en de scores van 13 bedrijven (in het Engels)"
