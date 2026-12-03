@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-general-purpose-technology
+minutes: 25
+title:
+  en: "Like steam and electricity? AI as a general-purpose technology"
+  nl: "Net als stoom en elektriciteit? AI als general-purpose technology"
+goal:
+  en: "explain what a general-purpose technology is, what the Solow paradox and the productivity J-curve are, and why the gains of a new technology can take decades to show, and use Python to find the first year in which a share of use reaches a level, work out the growth per year of a productivity index in an era, and model the measured productivity of a firm that reorganizes."
+  nl: "uitleggen wat een general-purpose technology is, wat de Solow-paradox en de productiviteits-J-curve zijn, en waarom de winst van een nieuwe technologie pas na tientallen jaren zichtbaar kan worden, en met Python het eerste jaar vinden waarin een aandeel in gebruik een niveau haalt, de groei per jaar van een productiviteitsindex in een tijdvak uitrekenen, en de gemeten productiviteit van een bedrijf in reorganisatie nabootsen."
+summary:
+  - en: "Bresnahan and Trajtenberg (1992) named a few key technologies general-purpose technologies: used in almost every industry, getting better over time, and making inventions in the industries that use them pay off more. Their examples were the steam engine and the electric motor; the computer is often added, and Brynjolfsson, Rock and Syverson (2017) counted AI among them as well."
+    nl: "Bresnahan en Trajtenberg (1992) noemden een paar belangrijke technologieën general-purpose technologies: in gebruik in bijna elke bedrijfstak, steeds beter, en met meer opbrengst voor uitvindingen in de bedrijfstakken met zo'n technologie. De voorbeelden in de publicatie waren de stoommachine en de elektromotor; vaak komt de computer erbij, en Brynjolfsson, Rock en Syverson (2017) rekenden ook AI tot deze groep."
+  - en: "Robert Solow wrote on 12 July 1987 that you could see the computer age everywhere but in the productivity statistics: the Solow paradox, or productivity paradox. Paul David (1990) found the same with electricity: electric motors drove under 5 percent of factory machinery in the United States in 1899, and only just over half in the early 1920s, four decades after the first central power station. The gain came once factories were rebuilt around electricity."
+    nl: "Robert Solow schreef op 12 juli 1987 dat je het computertijdperk overal zag, behalve in de productiviteitscijfers: de Solow-paradox, of productiviteitsparadox. Paul David (1990) zag hetzelfde bij elektriciteit: elektromotoren dreven in 1899 minder dan 5 procent van de machines in Amerikaanse fabrieken aan, en pas begin jaren 1920 net iets meer dan de helft, veertig jaar na de eerste openbare elektriciteitscentrale. De winst kwam pas toen fabrieken rond elektriciteit opnieuw werden ingericht."
+  - en: "Brynjolfsson, Rock and Syverson argued in 2017 that lags explain most of the paradox: a technology like AI needs complementary innovations, such as new processes, skills and ways of working. These act as intangible capital that the national accounts measure poorly, so measured productivity falls behind while firms build it, and rises faster when it pays off: the productivity J-curve. For computers in the United States, they found in 2021 that correcting for it puts total factor productivity 15.9 percent above the official level by the end of 2017."
+    nl: "Brynjolfsson, Rock en Syverson betoogden in 2017 dat vertraging het grootste deel van de paradox verklaart: een technologie als AI vraagt aanvullende vernieuwingen, zoals nieuwe processen, vaardigheden en manieren van werken. Deze vormen immaterieel kapitaal, en de nationale rekeningen meten dit slecht: de gemeten productiviteit blijft achter zolang bedrijven het opbouwen, en stijgt sneller zodra het iets oplevert, de productiviteits-J-curve. Voor computers in de Verenigde Staten vonden de drie in 2021 dat de totale factorproductiviteit na deze correctie eind 2017 15,9 procent boven het officiële niveau lag."
+  - en: "In Python, `shares[i] >= level` finds the first year in which a share reaches a level, `index[end] / index[start]` gives the ratio behind the growth of an era, and `payoff * stock` adds the payoff of the reorganizing of earlier years. The made-up share of electric motors passes half in 1923, 24 years after 1899; the made-up index grows 2.61 percent a year from 1950 to 1973 and only 1.14 from 1973 to 1995; and the made-up firm with the plan `big` dips to 70 before it ends at 130."
+    nl: "In Python vindt `shares[i] >= level` het eerste jaar waarin een aandeel een niveau haalt, geeft `index[end] / index[start]` de verhouding achter de groei van een tijdvak, en telt `payoff * stock` de opbrengst van het reorganiseren in eerdere jaren op. Het verzonnen aandeel van elektromotoren gaat in 1923 over de helft, 24 jaar na 1899; de verzonnen index groeit van 1950 tot 1973 met 2,61 procent per jaar en van 1973 tot 1995 met slechts 1,14; en het verzonnen bedrijf met het plan `big` zakt tot 70 en eindigt op 130."
+can_now:
+  - en: "find the first year in which the share of use of a technology reaches a level"
+    nl: "het eerste jaar vinden waarin het aandeel in gebruik van een technologie een niveau haalt"
+    by: first_year
+  - en: "work out the average growth per year of a productivity index in an era, and compare eras"
+    nl: "de gemiddelde groei per jaar van een productiviteitsindex in een tijdvak uitrekenen, en tijdvakken vergelijken"
+    by: era_growth
+  - en: "model why measured productivity can first dip and then rise while a firm reorganizes"
+    nl: "nabootsen waarom de gemeten productiviteit eerst kan zakken en daarna stijgen als een bedrijf reorganiseert"
+    by: j_curve
+  - en: "explain why a new technology can take decades to show in productivity, and what a dip after its arrival does and does not mean"
+    nl: "uitleggen waarom een nieuwe technologie pas na tientallen jaren zichtbaar kan worden in de productiviteit, en wat een dip na de komst ervan wel en niet betekent"
+    by: recall
+further_reading:
+  - en: "Timothy F. Bresnahan and Manuel Trajtenberg (1992), [*General Purpose Technologies 'Engines of Growth?'*](https://www.nber.org/papers/w4148): the paper that named general-purpose technologies"
+    nl: "Timothy F. Bresnahan en Manuel Trajtenberg (1992), [*General Purpose Technologies 'Engines of Growth?'*](https://www.nber.org/papers/w4148): de publicatie met de naam general-purpose technology (in het Engels)"
+  - en: "Jack E. Triplett (1999), [*The Solow Productivity Paradox: What Do Computers Do to Productivity?*](https://www.brookings.edu/articles/the-solow-productivity-paradox/): the Solow paradox and the explanations given for it"
+    nl: "Jack E. Triplett (1999), [*The Solow Productivity Paradox: What Do Computers Do to Productivity?*](https://www.brookings.edu/articles/the-solow-productivity-paradox/): de Solow-paradox en de verklaringen van de paradox (in het Engels)"
+  - en: "Erik Brynjolfsson, Daniel Rock and Chad Syverson (2021), [*The Productivity J-Curve: How Intangibles Complement General Purpose Technologies*](https://www.aeaweb.org/doi/10.1257/mac.20180386): the J-curve, with the numbers for computers"
+    nl: "Erik Brynjolfsson, Daniel Rock en Chad Syverson (2021), [*The Productivity J-Curve: How Intangibles Complement General Purpose Technologies*](https://www.aeaweb.org/doi/10.1257/mac.20180386): de J-curve, met de cijfers voor computers (in het Engels)"
