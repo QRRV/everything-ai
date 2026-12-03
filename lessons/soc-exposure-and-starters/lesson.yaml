@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-exposure-and-starters
+minutes: 25
+title:
+  en: "Which jobs are exposed, and where it shows first"
+  nl: "Welke banen zijn blootgesteld, en waar het eerst zichtbaar wordt"
+goal:
+  en: "explain what AI exposure and an exposure index are, how studies moved from the automation risk of whole jobs to scores per task, and why the first effects of AI on jobs showed among young workers, and use Python to build an exposure index from scores per task, find the place of a job in an index, and compare the change in jobs with high and low exposure within one age group."
+  nl: "uitleggen wat blootstelling aan AI en een blootstellingsindex zijn, hoe studies van het automatiseringsrisico van hele banen naar scores per taak gingen, en waarom de eerste gevolgen van AI voor banen zichtbaar werden bij jonge werkenden, en met Python een blootstellingsindex maken uit scores per taak, de plaats van een baan in een index vinden, en de verandering in banen met een hoge en een lage blootstelling vergelijken binnen één leeftijdsgroep."
+summary:
+  - en: "AI exposure says how much of the work in a job AI could do or speed up. Economists measure it per task: they split each job into tasks, score each task, and combine the scores into one number per job, an exposure index. A high exposure says that much of the work could change, not that the job disappears."
+    nl: "Blootstelling aan AI zegt hoeveel van het werk in een baan AI zou kunnen doen of versnellen. Economen meten dit per taak: een baan valt uiteen in taken, elke taak krijgt een score, en de scores samen geven één getal per baan, een blootstellingsindex. Een hoge blootstelling zegt dat veel van het werk kan veranderen, niet dat de baan verdwijnt."
+  - en: "In 2013, Frey and Osborne estimated for 702 occupations the chance that computers take them over, and found about 47 percent of US employment at risk. In 2023, Eloundou, Manning, Mishkin and Rock scored the activities of O*NET with a rubric, by people and by GPT-4: around 80 percent of US workers could have at least 10 percent of their tasks affected by large language models, and about 19 percent at least half. The Anthropic Economic Index of 10 February 2025 measured actual use instead, and found it concentrated in software development and writing."
+    nl: "In 2013 schatten Frey en Osborne voor 702 beroepen de kans op automatisering door computers, en kwamen uit op ongeveer 47 procent van de Amerikaanse werkgelegenheid met risico. In 2023 gaven Eloundou, Manning, Mishkin en Rock de activiteiten van O*NET een score met een beoordelingsschema, door mensen en door GPT-4: bij ongeveer 80 procent van de Amerikaanse werkenden kan minstens 10 procent van de taken veranderen door large language models, en bij ongeveer 19 procent minstens de helft. De Anthropic Economic Index van 10 februari 2025 mat juist het echte gebruik, met softwareontwikkeling en schrijven als zwaartepunt."
+  - en: "Brynjolfsson, Chandar and Chen of the Stanford Digital Economy Lab looked at payroll data of ADP. In the version of 12 August 2026, employment of workers aged 22 to 25 in AI-exposed occupations, such as software development and customer service, stands 19 percent below where it would be, while every older age group in those jobs grew, by up to 11 percent at ages 35 to 40. The drops are concentrated where AI automates work, not where it complements workers. The estimate rose from 13 percent with data up to July 2025: a study of a change still going on is a snapshot."
+    nl: "Brynjolfsson, Chandar en Chen van het Stanford Digital Economy Lab keken naar loongegevens van ADP. In de versie van 12 augustus 2026 ligt de werkgelegenheid van werkenden van 22 tot en met 25 jaar in banen met een hoge blootstelling, zoals softwareontwikkeling en klantenservice, 19 procent onder het verwachte niveau, terwijl elke oudere leeftijdsgroep in deze banen groeide, met tot 11 procent bij 35 tot en met 40 jaar. De dalingen zitten waar AI werk automatiseert, niet waar AI werkenden aanvult. De schatting steeg van 13 procent met data tot en met juli 2025: een studie naar een verandering in volle gang is een momentopname."
+  - en: "In Python, `tasks.groupby(\"job\")[\"score\"].mean()` turns scores per task into an exposure index, `index[other] > index[job]` counts the jobs above a job for its place in an index, and `means[\"high\"] - means[\"low\"]` gives the gap between jobs with high and low exposure within one age group. In the made-up data, the writer has the highest exposure, 0.8; the cashier is first in automation risk but fifth in exposure; and jobs with high exposure did 14 percentage points worse at ages 22-25, and 2 points better at ages 35-40."
+    nl: "In Python maakt `tasks.groupby(\"job\")[\"score\"].mean()` van scores per taak een blootstellingsindex, telt `index[other] > index[job]` de banen boven een baan voor de plaats in een index, en geeft `means[\"high\"] - means[\"low\"]` de kloof tussen banen met een hoge en een lage blootstelling binnen één leeftijdsgroep. In de verzonnen data heeft de schrijver de hoogste blootstelling, 0,8; staat de kassamedewerker eerste in automatiseringsrisico en pas vijfde in blootstelling; en deden banen met een hoge blootstelling het bij 22 tot en met 25 jaar 14 procentpunt slechter, en bij 35 tot en met 40 jaar 2 procentpunt beter."
+can_now:
+  - en: "turn scores per task into an exposure index with one number per job"
+    nl: "van scores per taak een blootstellingsindex maken met één getal per baan"
+    by: exposure
+  - en: "find the place of a job in an index, and compare two indices"
+    nl: "de plaats van een baan in een index vinden, en twee indexen vergelijken"
+    by: rank_of
+  - en: "compare the change in jobs with high and low exposure within one age group"
+    nl: "de verandering in banen met een hoge en een lage blootstelling vergelijken binnen één leeftijdsgroep"
+    by: gap
+  - en: "explain what AI exposure does and does not say about jobs, and why the first effects can show among starters"
+    nl: "uitleggen wat blootstelling aan AI wel en niet zegt over banen, en waarom de eerste gevolgen zichtbaar kunnen worden bij starters"
+    by: recall
+further_reading:
+  - en: "Carl Benedikt Frey and Michael A. Osborne (2013), [*The Future of Employment: How Susceptible Are Jobs to Computerisation?*](https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment): the automation risk of 702 occupations"
+    nl: "Carl Benedikt Frey en Michael A. Osborne (2013), [*The Future of Employment: How Susceptible Are Jobs to Computerisation?*](https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment): het automatiseringsrisico van 702 beroepen (in het Engels)"
+  - en: "Tyna Eloundou, Sam Manning, Pamela Mishkin and Daniel Rock (2023), [*GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models*](https://arxiv.org/abs/2303.10130): exposure per task, with the activities of O*NET"
+    nl: "Tyna Eloundou, Sam Manning, Pamela Mishkin en Daniel Rock (2023), [*GPTs are GPTs: An Early Look at the Labor Market Impact Potential of Large Language Models*](https://arxiv.org/abs/2303.10130): blootstelling per taak, met de activiteiten van O*NET (in het Engels)"
+  - en: "Anthropic (2025), [*Introducing the Anthropic Economic Index*](https://www.anthropic.com/news/the-anthropic-economic-index): how people actually use AI, by task and by occupation"
+    nl: "Anthropic (2025), [*Introducing the Anthropic Economic Index*](https://www.anthropic.com/news/the-anthropic-economic-index): het echte gebruik van AI, per taak en per beroep (in het Engels)"
+  - en: "Erik Brynjolfsson, Bharat Chandar and Ruyu Chen (2025, revised 2026), [*Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence*](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/): where the first effects of AI on jobs show, by age"
+    nl: "Erik Brynjolfsson, Bharat Chandar en Ruyu Chen (2025, herzien in 2026), [*Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence*](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/): waar de eerste gevolgen van AI voor banen zichtbaar worden, per leeftijd (in het Engels)"
