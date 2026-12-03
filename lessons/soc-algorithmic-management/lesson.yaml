@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-algorithmic-management
+minutes: 25
+title:
+  en: "A boss made of code: algorithmic management"
+  nl: "Een baas van code: algoritmisch management"
+goal:
+  en: "explain what algorithmic management is, why a rule on a short window of ratings hits good workers by chance, and which rights the EU Platform Work Directive and Dutch works councils give, and use Python to apply a rating rule to couriers, take the mean of the last n ratings, and simulate how many equally good couriers fall below a threshold by chance."
+  nl: "uitleggen wat algoritmisch management is, waarom een regel over een kort venster van beoordelingen goede werkenden bij toeval treft, en welke rechten de Europese richtlijn platformwerk en Nederlandse ondernemingsraden geven, en met Python een regel voor beoordelingen op bezorgers toepassen, het gemiddelde van de laatste n beoordelingen nemen, en simuleren hoeveel even goede bezorgers bij toeval onder een grens zakken."
+summary:
+  - en: "On platforms for delivery and taxi rides, software does the work of a manager: it hands out the work, sets the pay, rates the workers and can close their accounts. Min Kyung Lee and colleagues called this algorithmic management in 2015, after interviews with 21 drivers of Uber and Lyft. Customers rate each trip with 1 to 5 stars, and in a study of Uber drivers in 2014 and 2015, drivers had to keep an average of around 4.6 to stay active, a threshold that varied by city."
+    nl: "Op platforms voor bezorging en taxiritten doet software het werk van een manager: de software verdeelt het werk, bepaalt het loon, beoordeelt de werkenden en kan een account sluiten. Min Kyung Lee en collega's noemden dit in 2015 algoritmisch management, na gesprekken met 21 chauffeurs van Uber en Lyft. Klanten geven elke rit 1 tot 5 sterren, en in een studie naar chauffeurs van Uber in 2014 en 2015 moest een chauffeur gemiddeld rond 4,6 blijven om actief te blijven, een grens met verschillen per stad."
+  - en: "An average over few ratings jumps by chance. A courier for whom each customer gives 1 star with a chance of 5 percent gets 4.8 on average, but three ratings of 1 star among the last 25 bring the average to 4.52, below 4.6. In the course's simulation, 13 percent of equally good couriers fall below 4.6 with 25 ratings, and none with 500. A rule in software that treats everyone the same is not fair for that reason alone."
+    nl: "Een gemiddelde over weinig beoordelingen springt bij toeval op en neer. Een bezorger met voor elke klant een kans van 5 procent op 1 ster haalt gemiddeld 4,8, toch brengen drie keer 1 ster in de laatste 25 beoordelingen het gemiddelde naar 4,52, onder 4,6. In de simulatie van de course zakt met 25 beoordelingen 13 procent van de even goede bezorgers onder 4,6, en met 500 niemand. Een regel in software met dezelfde regel voor iedereen is daarmee nog niet rechtvaardig."
+  - en: "In 2023, the Amsterdam Court of Appeal found that Uber and Ola took decisions about drivers fully automatically, and had to explain on which factors these decisions rest. The EU Platform Work Directive of 23 October 2024 requires transparency about automated systems, people who oversee them, a person for decisions to restrict, suspend or close an account, and a review on request within two weeks; member states had until 2 December 2026 to put it into their own law. In the Netherlands, a works council has to consent to systems that can monitor staff."
+    nl: "In 2023 oordeelde het gerechtshof Amsterdam dat Uber en Ola besluiten over chauffeurs volledig automatisch namen, en moesten Uber en Ola uitleggen op welke factoren deze besluiten rusten. De Europese richtlijn platformwerk van 23 oktober 2024 eist transparantie over automatische systemen, mensen met toezicht op deze systemen, een mens voor besluiten om een account te beperken, op te schorten of te sluiten, en een herziening op verzoek binnen twee weken; de lidstaten hadden tot 2 december 2026 om de richtlijn in de eigen wet op te nemen. In Nederland moet een ondernemingsraad instemmen met systemen voor het volgen van personeel."
+  - en: "In Python, `average < threshold` inside a loop over a dict gives the couriers below the threshold; `ratings[-n:]` gives the last `n` ratings of a list, the window of the rule; and `rng.random(size=(1000, n)) < P_ONE` makes a matrix of 1000 couriers with `n` ratings each, with `True` for each rating of 1 star. In the made-up data, 2 of 12 equally good couriers fall below 4.6 and 4 below 4.7, and one courier has 4.8 over 500 ratings but 4.52 over the last 25."
+    nl: "In Python geeft `average < threshold` in een `for`-regel over een dict de bezorgers onder de grens; geeft `ratings[-n:]` de laatste `n` beoordelingen van een lijst, het venster van de regel; en maakt `rng.random(size=(1000, n)) < P_ONE` een matrix van 1000 bezorgers met elk `n` beoordelingen, met `True` bij elke beoordeling van 1 ster. In de verzonnen data zakken 2 van de 12 even goede bezorgers onder 4,6 en 4 onder 4,7, en heeft één bezorger 4,8 over 500 beoordelingen en toch 4,52 over de laatste 25."
+can_now:
+  - en: "apply a rule with a threshold to the average ratings of workers"
+    nl: "een regel met een grens toepassen op de gemiddelde beoordelingen van werkenden"
+    by: flagged
+  - en: "take the mean of the last n ratings, and see how the window changes it"
+    nl: "het gemiddelde van de laatste n beoordelingen nemen, en zien hoe het venster dit gemiddelde verandert"
+    by: window_mean
+  - en: "simulate equally good workers with a seed, and count how many a rule hits by chance"
+    nl: "even goede werkenden simuleren met een seed, en tellen hoeveel werkenden een regel bij toeval treft"
+    by: unlucky
+  - en: "say which rights the Platform Work Directive gives workers on a platform, and why a person should take decisions to close an account"
+    nl: "zeggen welke rechten de richtlijn platformwerk geeft aan werkenden op een platform, en waarom een mens besluiten over het sluiten van een account hoort te nemen"
+    by: recall
+further_reading:
+  - en: "Min Kyung Lee, Daniel Kusbit, Evan Metsky and Laura Dabbish (2015), [*Working with Machines*](https://minlee.ischool.utexas.edu/materials/Publication/2015-CHI_algorithmic_management.pdf): interviews with drivers of Uber and Lyft, and where the term algorithmic management comes from"
+    nl: "Min Kyung Lee, Daniel Kusbit, Evan Metsky en Laura Dabbish (2015), [*Working with Machines*](https://minlee.ischool.utexas.edu/materials/Publication/2015-CHI_algorithmic_management.pdf): gesprekken met chauffeurs van Uber en Lyft, en de herkomst van de term algoritmisch management (in het Engels)"
+  - en: "Alex Rosenblat and Luke Stark (2016), [*Algorithmic Labor and Information Asymmetries*](https://ijoc.org/index.php/ijoc/article/download/4892/1739): how ratings of passengers act as a manager of Uber drivers"
+    nl: "Alex Rosenblat en Luke Stark (2016), [*Algorithmic Labor and Information Asymmetries*](https://ijoc.org/index.php/ijoc/article/download/4892/1739): hoe beoordelingen van passagiers als manager van chauffeurs van Uber werken (in het Engels)"
+  - en: "EU-OSHA (2024), [*Directive (EU) 2024/2831 on platform work*](https://osha.europa.eu/en/legislation/directive/directive-20242831eu-platform-work): a summary of the Platform Work Directive, with its rules on algorithmic management"
+    nl: "EU-OSHA (2024), [*Directive (EU) 2024/2831 on platform work*](https://osha.europa.eu/en/legislation/directive/directive-20242831eu-platform-work): een samenvatting van de richtlijn platformwerk, met de regels over algoritmisch management (in het Engels)"
