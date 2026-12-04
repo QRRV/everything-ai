@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-competition
+minutes: 25
+title:
+  en: "Competition law and AI: partnerships, acqui-hires and colluding algorithms"
+  nl: "Mededingingsrecht en AI: partnerschappen, acqui-hires en samenspannende algoritmen"
+goal:
+  en: "say what competition law looks at in AI, from partnerships and acqui-hires to pricing algorithms and self-preferencing, write a pricing rule that undercuts and one that punishes, and let two rules play round after round to see how a price can stay high without any agreement"
+  nl: "zeggen waar het mededingingsrecht naar kijkt bij AI, van partnerschappen en acqui-hires tot prijsalgoritmen en self-preferencing, een prijsregel schrijven om onder de concurrent te gaan en een regel om te straffen, en twee regels ronde na ronde laten spelen om te zien hoe een prijs hoog kan blijven zonder enige afspraak"
+summary:
+  - en: "Competition law forbids firms to agree on prices, forbids a dominant firm to abuse its position, and lets authorities stop mergers that harm competition. In January 2025, the staff of the FTC studied the partnerships of Microsoft with OpenAI and of Amazon and Alphabet with Anthropic, and saw risks for access to compute and talent, for the cost of switching clouds, and for sensitive information."
+    nl: "Het mededingingsrecht verbiedt bedrijven om prijzen af te spreken, verbiedt een bedrijf met een machtspositie om deze positie te misbruiken, en laat toezichthouders fusies tegenhouden als de concurrentie eronder lijdt. In januari 2025 bestudeerde de staf van de FTC de partnerschappen van Microsoft met OpenAI en van Amazon en Alphabet met Anthropic, en zag risico's voor de toegang tot compute en talent, voor de kosten van overstappen naar een andere cloud, en voor gevoelige informatie."
+  - en: "In an acqui-hire, a large firm hires the founders and most of the team of a startup, often with a license, instead of buying the firm, so the usual review of a merger may never start: Microsoft and Inflection in 2024, Meta and Scale AI and Google and Windsurf in 2025, Nvidia and Groq for 20 billion dollars in December 2025. The CMA treated the Inflection deal as a merger and cleared it, and in February 2026 three US senators asked for strict review of such deals."
+    nl: "Bij een acqui-hire neemt een groot bedrijf de oprichters en het grootste deel van het team van een startup in dienst, vaak met een licentie, in plaats van het bedrijf te kopen; zo begint de gewone toetsing van een fusie misschien nooit. Voorbeelden zijn Microsoft en Inflection in 2024, Meta en Scale AI en Google en Windsurf in 2025, en Nvidia en Groq voor 20 miljard dollar in december 2025. De CMA zag de deal met Inflection als fusie en keurde de fusie goed, en in februari 2026 vroegen drie Amerikaanse senatoren om een strenge toetsing van zulke deals."
+  - en: "In algorithmic collusion, the pricing algorithms of competitors lead to higher prices as if the firms had agreed on them: through shared software, as in the Eturas case of 2016 and the settlement with RealPage in November 2025, or because algorithms learn not to compete, as in a study by Calvano and colleagues of 2020 and in German gas stations, where margins rose only where every station in a small market used the software. In self-preferencing, a platform favors its own products: the Court of Justice upheld the fine of 2.42 billion euros for Google Shopping in 2024, and under the Digital Markets Act, the Commission fined Google 890 million euros in July 2026."
+    nl: "Bij algoritmische collusie leiden de prijsalgoritmen van concurrenten tot hogere prijzen, alsof de bedrijven de prijzen hadden afgesproken: via gedeelde software, zoals in de zaak Eturas van 2016 en bij de schikking met RealPage in november 2025, of doordat algoritmen leren niet te concurreren, zoals in een studie van Calvano en collega's uit 2020 en bij Duitse tankstations, met hogere marges alleen waar elk station in een kleine markt de software gebruikte. Bij self-preferencing trekt een platform de eigen producten voor: het Hof van Justitie bevestigde in 2024 de boete van 2,42 miljard euro voor Google Shopping, en onder de Digital Markets Act gaf de Commissie Google in juli 2026 een boete van 890 miljoen euro."
+  - en: "In Python, `max(theirs - 1, COST)` undercuts the rival by one euro but never goes below the cost; `if mine == theirs:` lets a rule ask the high price after a round with equal prices and punish a cut with a round at the cost; and `a, b = rule_a(a, b), rule_b(b, a)` in a `while` loop lets two rules play round after round. Two shops that undercut fall to the cost and earn nothing, while two shops that punish return to the high price, so a cut does not pay."
+    nl: "In Python gaat `max(theirs - 1, COST)` één euro onder de concurrent, maar nooit onder de kostprijs; laat `if mine == theirs:` een regel de hoge prijs vragen na een ronde met gelijke prijzen, en een verlaging straffen met een ronde op de kostprijs; en laat `a, b = rule_a(a, b), rule_b(b, a)` in een `while`-loop twee regels ronde na ronde spelen. Twee winkels met verlagingen zakken naar de kostprijs en verdienen niets, terwijl twee straffende winkels terugkeren naar de hoge prijs: een verlaging loont niet."
+can_now:
+  - en: "write a pricing rule that undercuts the rival by one euro without going below the cost"
+    nl: "een prijsregel schrijven om één euro onder de concurrent te gaan, zonder onder de kostprijs te komen"
+    by: undercut
+  - en: "write a pricing rule that keeps the high price after equal prices and punishes a cut with a round at the cost"
+    nl: "een prijsregel schrijven met de hoge prijs na gelijke prijzen en een ronde op de kostprijs als straf voor een verlaging"
+    by: punish
+  - en: "let two pricing rules play against each other round after round with a while loop"
+    nl: "twee prijsregels ronde na ronde tegen elkaar laten spelen met een while-loop"
+    by: play
+  - en: "recognize shared pricing software that passes on the secret data of competitors as a question for competition law"
+    nl: "gedeelde prijssoftware met de geheime gegevens van concurrenten herkennen als een vraag voor het mededingingsrecht"
+    by: recall
+further_reading:
+  - en: "Federal Trade Commission, [*FTC Issues Staff Report on AI Partnerships & Investments Study*](https://ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study): what the partnerships of Microsoft, Amazon and Alphabet with OpenAI and Anthropic may change"
+    nl: "Federal Trade Commission, [*FTC Issues Staff Report on AI Partnerships & Investments Study*](https://ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study): wat de partnerschappen van Microsoft, Amazon en Alphabet met OpenAI en Anthropic kunnen veranderen (in het Engels)"
+  - en: "US Department of Justice, [*Justice Department Requires RealPage to End the Sharing of Competitively Sensitive Information*](https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and): the settlement on shared software for rents"
+    nl: "US Department of Justice, [*Justice Department Requires RealPage to End the Sharing of Competitively Sensitive Information*](https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and): de schikking over gedeelde software voor huren (in het Engels)"
+  - en: "Court of Justice of the European Union, [*press release 135/24*](https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240135en.pdf): the ruling on Google Shopping and self-preferencing"
+    nl: "Hof van Justitie van de EU, [*persbericht 135/24*](https://curia.europa.eu/jcms/upload/docs/application/pdf/2024-09/cp240135en.pdf): de uitspraak over Google Shopping en self-preferencing (in het Engels)"
