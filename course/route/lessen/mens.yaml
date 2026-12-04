@@ -2216,10 +2216,11 @@ lessons:
   level: basis
   domein: mens
   module: maatschappij
-  idea: "Predictive policing forecasts where crime will happen or who is at risk; a forecast can only be checked against recorded crime, which depends on where police already look, and many cities stopped such systems after audits found little effect or unequal effects."
+  idea: "Predictive policing forecasts where crime will happen or who will commit it; a forecast learns from and is checked against recorded crime, which depends on where police already look, and the prediction accuracy index weighs the crimes found against the area marked; Los Angeles, Santa Cruz and the Dutch police stopped such systems, and the AI Act forbids predicting crime from a profile alone."
   covers: [militaire-ai-en-surveillance#2]
   requires: [soc-surveillance]
   introduces: [c:predictive-policing, c:predictive-accuracy-index]
+  mentions: [c:feedback-loop]
   data: []
   ladder: [python]
   needs: any
