@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-digital-sovereignty
+minutes: 25
+title:
+  en: "Digital sovereignty and industrial policy"
+  nl: "Digitale soevereiniteit en industriebeleid"
+goal:
+  en: "say how much Europe depends on others for clouds, chips and models, explain what digital sovereignty and industrial policy mean, with the Draghi report, the chips acts of the US and the EU and the AI factories as examples, and work out in code what such plans come to per person and how much of a market comes from outside a region"
+  nl: "zeggen hoeveel Europa van anderen afhangt voor clouds, chips en modellen, uitleggen wat digitale soevereiniteit en industriebeleid betekenen, met het rapport-Draghi, de chipswetten van de VS en de EU en de AI-fabrieken als voorbeelden, en in code uitrekenen wat zulke plannen per persoon betekenen en hoeveel van een markt van buiten een regio komt"
+summary:
+  - en: "Europe depends on others for its digital technology. In 2024, Amazon, Microsoft and Google held 70% of the cloud market in Europe and European providers 15%, down from 29% in 2017; three of the notable AI models of 2024 came from Europe, against 40 from the US and 15 from China; and the EU makes less than 10% of the world's chips. Digital sovereignty is the ability of a country or region to make its own choices about digital technology and data without depending too much on foreign companies or governments. It does not mean making everything at home: the question is which dependence is a risk."
+    nl: "Europa hangt voor digitale technologie af van anderen. In 2024 hadden Amazon, Microsoft en Google 70% van de cloudmarkt in Europa en Europese aanbieders 15%, tegen 29% in 2017; van de opvallende AI-modellen van 2024 kwamen er drie uit Europa, tegen 40 uit de VS en 15 uit China; en de EU maakt minder dan 10% van de chips ter wereld. Digitale soevereiniteit is het vermogen van een land of regio om eigen keuzes te maken over digitale technologie en data, zonder te afhankelijk te zijn van buitenlandse bedrijven of overheden. Het betekent niet alles zelf maken: de vraag is welke afhankelijkheid een risico is."
+  - en: "The Draghi report of September 2024 found that Europe invests too little and asked for 750 to 800 billion euros of extra investment each year, more than twice the Marshall Plan. Industrial policy is what a government does to steer the economy toward industries it chooses, with subsidies, tax credits, public projects and conditions. The US CHIPS and Science Act of 9 August 2022 gives 52.7 billion dollars for chips, with a tax credit of 25 percent and a condition on new factories in China."
+    nl: "Het rapport-Draghi van september 2024 vond dat Europa te weinig investeert, en vroeg om elk jaar 750 tot 800 miljard euro aan extra investeringen, meer dan twee keer het Marshallplan. Industriebeleid is wat een overheid doet om de economie te sturen naar industrieën naar eigen keuze, met subsidies, belastingvoordelen, publieke projecten en voorwaarden. De Amerikaanse CHIPS and Science Act van 9 augustus 2022 geeft 52,7 miljard dollar voor chips, met een belastingvoordeel van 25 procent en een voorwaarde voor nieuwe fabrieken in China."
+  - en: "The EU Chips Act came into force on 21 September 2023, with more than 43 billion euros of public investment and the goal of 20% of the world market by 2030; in 2025, the European Court of Auditors called that goal very unlikely, with a forecast of 11.7%. For AI, the EU builds AI factories around its public supercomputers, 19 of them by October 2026, one in Groningen, and InvestAI should bring in 200 billion euros, with 20 billion for AI gigafactories."
+    nl: "De EU Chips Act ging op 21 september 2023 in, met meer dan 43 miljard euro aan publieke investeringen en het doel van 20% van de wereldmarkt in 2030; in 2025 noemde de Europese Rekenkamer dat doel zeer onwaarschijnlijk, met een verwachting van 11,7%. Voor AI bouwt de EU AI-fabrieken rond de eigen publieke supercomputers, 19 in oktober 2026, waarvan een in Groningen, en InvestAI moet 200 miljard euro opleveren, met 20 miljard voor AI-gigafabrieken."
+  - en: "In Python, `per_person` turns an amount in billions into euros per person for a population in millions, so that the EU Chips Act comes to about 95 euros per European and the yearly sum of the Draghi report to about 1,776; `euros = dollars / rate` turns dollars into euros, so that the US CHIPS Act comes to about 155 euros per American; and `outside` adds up, with `if region != home:`, the parts of a market held by providers from elsewhere: 85% of the cloud market in Europe."
+    nl: "In Python rekent `per_person` een bedrag in miljarden om naar euro's per persoon, voor een bevolking in miljoenen: de EU Chips Act komt neer op ongeveer 95 euro per Europeaan en het jaarbedrag van het rapport-Draghi op ongeveer 1.776; rekent `euros = dollars / rate` dollars om naar euro's: de US CHIPS Act komt neer op ongeveer 155 euro per Amerikaan; en telt `outside` met `if region != home:` de delen van een markt op van aanbieders van elders: 85% van de cloudmarkt in Europa."
+can_now:
+  - en: "work out what an amount in billions comes to per person, for a population in millions"
+    nl: "uitrekenen wat een bedrag in miljarden per persoon betekent, voor een bevolking in miljoenen"
+    by: per_person
+  - en: "turn an amount in dollars into euros at an exchange rate, and compare plans of the US and the EU per person"
+    nl: "een bedrag in dollars omrekenen naar euro's tegen een wisselkoers, en plannen van de VS en de EU per persoon vergelijken"
+    by: per_person_eur
+  - en: "add up how much of a market is held by providers from outside a home region"
+    nl: "optellen hoeveel van een markt in handen is van aanbieders van buiten een thuisregio"
+    by: outside
+  - en: "recognize a subsidy for chip factories with conditions as industrial policy"
+    nl: "een subsidie voor chipfabrieken met voorwaarden herkennen als industriebeleid"
+    by: recall
+further_reading:
+  - en: "Mario Draghi, [*The future of European competitiveness*](https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en): the report of September 2024, with its parts on investment, chips and AI"
+    nl: "Mario Draghi, [*The future of European competitiveness*](https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en): het rapport van september 2024, met de delen over investeringen, chips en AI (in het Engels)"
+  - en: "European Court of Auditors, [*Microchips: EU off the pace in a global race*](https://www.eca.europa.eu/ECAHTMLNews/NEWS-SR-2025-12/en/body.html): why the goal of the EU Chips Act is out of reach"
+    nl: "Europese Rekenkamer, [*Microchips: EU off the pace in a global race*](https://www.eca.europa.eu/ECAHTMLNews/NEWS-SR-2025-12/en/body.html): waarom het doel van de EU Chips Act buiten bereik is (in het Engels)"
+  - en: "European Commission, [*AI Factories*](https://digital-strategy.ec.europa.eu/en/policies/ai-factories): where the AI factories and gigafactories of the EU stand, and who can use them"
+    nl: "Europese Commissie, [*AI Factories*](https://digital-strategy.ec.europa.eu/en/policies/ai-factories): waar de AI-fabrieken en gigafabrieken van de EU staan, en wie de fabrieken kan gebruiken (in het Engels)"
