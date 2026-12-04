@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-cultural-homogenization
+minutes: 30
+title:
+  en: "Does AI make culture the same?"
+  nl: "Maakt AI cultuur eenvormig?"
+goal:
+  en: "explain homogenization, say what studies found about stories, ideas and essays made with a model, measure how varied a group of texts is with distinct-n, and compare the answers of a model with those of people from different cultures in Python"
+  nl: "uitleggen wat homogenisering is, zeggen wat studies vonden over verhalen, ideeën en essays met een model, met distinct-n meten hoe gevarieerd een groep teksten is, en de antwoorden van een model in Python vergelijken met de antwoorden van mensen uit verschillende culturen"
+summary:
+  - en: "Homogenization is when the work of many people grows more alike because they all use the same few models: each work can be good on its own, while the whole loses variety. In 2024, Anil Doshi and Oliver Hauser had 293 people write short stories, some with ideas from a large language model: with up to five ideas, the stories were judged 8.1% more novel and 9.0% more useful, most of all for the less creative writers, and the stories with ideas from the model were more similar to each other. In a study of 33 people, ideas made with ChatGPT were more alike across people, while the ideas of each person were not."
+    nl: "Homogenisering is als het werk van veel mensen meer op elkaar gaat lijken, omdat iedereen dezelfde paar modellen gebruikt: elk werk kan op zichzelf goed zijn, terwijl het geheel aan verscheidenheid inboet. In 2024 lieten Anil Doshi en Oliver Hauser 293 mensen korte verhalen schrijven, een deel met ideeën van een large language model: met tot vijf ideeën kregen de verhalen een 8,1% hoger oordeel voor nieuwheid en 9,0% voor bruikbaarheid, vooral bij de minder creatieve schrijvers, en de verhalen met ideeën van het model leken meer op elkaar. In een studie onder 33 mensen leken ideeën met ChatGPT meer op elkaar tussen mensen, terwijl de ideeën van één persoon even gevarieerd bleven."
+  - en: "distinct-n measures variety: the number of different groups of n words in a row in a group of texts, divided by the number of all such groups, 1 when no group comes back. Jiwei Li and others introduced it in 2016, when models of conversation often gave safe answers such as I don't know. At ICLR 2024, Vishakh Padmakumar and a co-author found that essays written with InstructGPT were the least diverse across n-gram sizes. The measure counts words, not meaning, and depends on length, and homogenization belongs to a group: in this lesson, each story written with the model scores 1.00 on its own, and the six together 0.58."
+    nl: "distinct-n meet verscheidenheid: het aantal verschillende groepen van n woorden op een rij in een groep teksten, gedeeld door het aantal van alle zulke groepen, 1 als geen groep terugkomt. Jiwei Li en anderen kwamen er in 2016 mee, toen modellen voor gesprekken vaak veilige antwoorden gaven als ik weet het niet. Op ICLR 2024 vonden Vishakh Padmakumar en een coauteur dat essays met InstructGPT de minste verscheidenheid hadden, voor elke grootte van n-gram. De maat telt woorden, geen betekenis, en hangt af van de lengte; homogenisering hoort bij een groep: in deze les haalt elk verhaal met het model op zichzelf 1,00, en de zes samen 0,58."
+  - en: "Sameness has a direction. In 2023, Mohammad Atari and others found that a large language model answers the World Values Survey most like people from Western, educated, industrialized, rich and democratic societies, and over 49 nations, the farther a nation lies from the United States in culture, the less the model answers like its people (r = -0.70). In a study for CHI 2025, suggestions that complete the sentence helped Americans more than Indians, and led Indian participants to Western writing styles. In Python, `pairs` returns `(words[i].lower(), words[i + 1].lower())` for each position, `distinct` collects `tuple(words[i:i + n])` and divides the different groups by all groups, and `agree` returns `sum(same) / len(same)`."
+    nl: "Eenvormigheid heeft een richting. In 2023 vonden Mohammad Atari en anderen dat een large language model de World Values Survey het meest beantwoordt als mensen uit westerse, hoogopgeleide, geïndustrialiseerde, rijke en democratische samenlevingen; over 49 landen antwoordt het model minder als de mensen van een land, naarmate het land in cultuur verder van de Verenigde Staten af ligt (r = -0,70). In een studie voor CHI 2025 hielpen suggesties om de zin af te maken Amerikanen meer dan Indiërs, en brachten deelnemers uit India naar een westerse schrijfstijl. In Python geeft `pairs` voor elke positie `(words[i].lower(), words[i + 1].lower())`; `distinct` verzamelt `tuple(words[i:i + n])` en deelt de verschillende groepen door alle groepen; en `agree` geeft `sum(same) / len(same)`."
+can_now:
+  - en: "cut a text into word pairs in lower case with a list comprehension"
+    nl: "een tekst in woordparen in kleine letters knippen met een list comprehension"
+    by: pairs
+  - en: "measure how varied a group of texts is with distinct-n, and compare groups with and without a model"
+    nl: "met distinct-n meten hoe gevarieerd een groep teksten is, en groepen met en zonder model vergelijken"
+    by: distinct
+  - en: "compute how often the answers of a model are the same as those of people"
+    nl: "berekenen hoe vaak de antwoorden van een model gelijk zijn aan de antwoorden van mensen"
+    by: agree
+  - en: "say whether sameness lies within each text or between texts, and what distinct-n shows for each"
+    nl: "zeggen of eenvormigheid in elke tekst zit of tussen teksten, en wat distinct-n voor elk van beide laat zien"
+    by: recall
+further_reading:
+  - en: "Anil R. Doshi and Oliver P. Hauser, [*Generative AI enhances individual creativity but reduces the collective diversity of novel content*](https://arxiv.org/abs/2312.00506v2): the study of stories written with and without ideas from a model"
+    nl: "Anil R. Doshi en Oliver P. Hauser, [*Generative AI enhances individual creativity but reduces the collective diversity of novel content*](https://arxiv.org/abs/2312.00506v2): de studie naar verhalen met en zonder ideeën van een model (in het Engels)"
+  - en: "Dhruv Agarwal, Mor Naaman and Aditya Vashistha, [*AI Suggestions Homogenize Writing Toward Western Styles and Diminish Cultural Nuances*](https://arxiv.org/abs/2409.11360): writers in India and the United States with and without suggestions"
+    nl: "Dhruv Agarwal, Mor Naaman en Aditya Vashistha, [*AI Suggestions Homogenize Writing Toward Western Styles and Diminish Cultural Nuances*](https://arxiv.org/abs/2409.11360): schrijvers in India en de Verenigde Staten met en zonder suggesties (in het Engels)"
+  - en: "Vishakh Padmakumar and a co-author, [*Does Writing with Language Models Reduce Content Diversity?*](https://arxiv.org/html/2309.05196v3): essays written alone and with models, measured with unique n-grams"
+    nl: "Vishakh Padmakumar en een coauteur, [*Does Writing with Language Models Reduce Content Diversity?*](https://arxiv.org/html/2309.05196v3): essays zonder hulp en met modellen, gemeten met unieke n-grams (in het Engels)"
