@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-filter-bubbles
+minutes: 25
+title:
+  en: "Filter bubbles and polarization"
+  nl: "Filterbubbels en polarisatie"
+goal:
+  en: "explain what a filter bubble and polarization are, how a feedback loop can narrow a feed and what the experiments of 2020 on Facebook and Instagram found, and write the loop, a random feed with a seed and the effect of a changed feed against a control group"
+  nl: "uitleggen wat een filterbubbel en polarisatie zijn, hoe een feedback loop een feed kan vernauwen en wat de experimenten van 2020 op Facebook en Instagram vonden, en de kringloop, een willekeurige feed met een seed en het effect van een veranderde feed tegenover een controlegroep programmeren"
+summary:
+  - en: "A filter bubble is what you get when a feed mostly shows what fits what you already liked, so that you see fewer other views; Eli Pariser wrote the book The Filter Bubble (2011). A recommender system that shows more of what was clicked forms a feedback loop: Chaney, Stewart and Engelhardt showed with simulations that such a loop makes users behave more alike, without giving them more of what they want. Polarization means that groups drift apart in their views, or come to dislike each other more."
+    nl: "Een filterbubbel ontstaat als een feed vooral laat zien wat past bij wat je al leuk vond, zodat je minder andere standpunten ziet; Eli Pariser schreef het boek The Filter Bubble (2011). Een recommender system met meer van wat aangeklikt werd vormt een feedback loop: Chaney, Stewart en Engelhardt lieten met simulaties zien dat gebruikers door zo'n kringloop meer op elkaar gaan lijken, zonder er iets mee op te schieten. Polarisatie betekent dat groepen uit elkaar drijven in standpunten, of een grotere hekel aan elkaar krijgen."
+  - en: "In a study of 10 million Facebook users by Bakshy and others (2015), the ranking of the feed changed the share of news that challenged users by one percentage point, and the users' own choices by four. In 2020, researchers worked with Meta on three experiments of three months: a chronological feed, a feed without reshares, and a feed with a third fewer posts from like-minded sources. The feeds changed, but the experiments found no measurable effect on polarization; removing reshares did cut the content from untrustworthy sources by 30.6%."
+    nl: "In een onderzoek van Bakshy en anderen (2015) naar 10 miljoen Facebook-gebruikers veranderde de rangschikking van de feed het aandeel uitdagend nieuws met één procentpunt, en de eigen keuzes van de gebruikers met vier. In 2020 deden onderzoekers met Meta drie experimenten van drie maanden: een chronologische feed, een feed zonder reshares, en een feed met een derde minder posts van gelijkgestemde bronnen. De feeds veranderden, alleen vonden de experimenten geen meetbaar effect op polarisatie; zonder reshares daalde wel de inhoud van onbetrouwbare bronnen met 30,6%."
+  - en: "A simulation shows what follows from its rules, not what real people do, and the experiments lasted three months during one election in one country. Little effect on polarization is not the same as no effect at all: a feed can change what people see, even when their views stay the same."
+    nl: "Een simulatie laat zien wat er uit de regels volgt, niet wat echte mensen doen, en de experimenten duurden drie maanden tijdens één verkiezing in één land. Weinig effect op polarisatie is niet hetzelfde als helemaal geen effect: een feed kan veranderen wat mensen zien, ook als de standpunten gelijk blijven."
+  - en: "In Python, `a / (a + b)` gives the share of all clicks that went to the own side, which the next feed shows; `(draws < share).sum()` counts the posts whose random draw is below the share, in a feed made with `np.random.default_rng(seed)`; and `np.mean(treated) - np.mean(control)` gives the effect of a changed feed. With the made-up user, who clicks 60% of the own side and 40% of the other side, the share grows from 50% to more than 90% from day 6 on, and the three made-up experiments move the mean score by less than one point, while people in the control group differ by about 14 points."
+    nl: "In Python geeft `a / (a + b)` het aandeel van alle kliks op de eigen kant, en de volgende feed toont dat aandeel; telt `(draws < share).sum()` de posts met een willekeurige trekking onder het aandeel, in een feed gemaakt met `np.random.default_rng(seed)`; en geeft `np.mean(treated) - np.mean(control)` het effect van een veranderde feed. De verzonnen gebruiker klikt 60% van de eigen kant aan en 40% van de andere kant; het aandeel groeit dan van 50% naar meer dan 90% vanaf dag 6, en de drie verzonnen experimenten verschuiven de gemiddelde score met minder dan één punt, terwijl mensen in de controlegroep ongeveer 14 punten verschillen."
+can_now:
+  - en: "work out tomorrow's share of the own side in a feed that shows more of what was clicked, and say why a small preference fills the feed"
+    nl: "het aandeel van de eigen kant van morgen uitrekenen in een feed met meer van wat aangeklikt werd, en zeggen waarom een kleine voorkeur de feed vult"
+    by: next_share
+  - en: "make a random feed of one day with a seed and count the posts from the own side"
+    nl: "een willekeurige feed van één dag maken met een seed en de posts van de eigen kant tellen"
+    by: shown
+  - en: "work out the effect of a changed feed against a control group, and compare it with how much people differ anyway"
+    nl: "het effect van een veranderde feed tegenover een controlegroep uitrekenen, en het effect vergelijken met hoeveel mensen sowieso verschillen"
+    by: effect
+  - en: "recognize a feed that narrows to what someone clicked as a filter bubble"
+    nl: "een feed die vernauwt tot wat iemand aanklikte herkennen als filterbubbel"
+    by: recall
+further_reading:
+  - en: "Wikipedia, [*Filter bubble*](https://en.wikipedia.org/wiki/Filter_bubble): where the idea comes from, and the research for and against it"
+    nl: "Wikipedia, [*Filter bubble*](https://en.wikipedia.org/wiki/Filter_bubble): waar het idee vandaan komt, en het onderzoek voor en tegen (in het Engels)"
+  - en: "UT News (2023), [*First Findings Shed Light on Role of Social Media Algorithms in 2020 Election*](https://news.utexas.edu/2023/07/27/first-findings-shed-light-on-role-of-social-media-algorithms-in-2020-election/): the experiments on Facebook and Instagram, and what they changed"
+    nl: "UT News (2023), [*First Findings Shed Light on Role of Social Media Algorithms in 2020 Election*](https://news.utexas.edu/2023/07/27/first-findings-shed-light-on-role-of-social-media-algorithms-in-2020-election/): de experimenten op Facebook en Instagram, en wat de experimenten veranderden (in het Engels)"
+  - en: "Allison J.B. Chaney, Brandon M. Stewart and Barbara E. Engelhardt (2018), [*How algorithmic confounding in recommendation systems increases homogeneity and decreases utility*](https://arxiv.org/abs/1710.11214): a simulation of the feedback loop of a recommender system"
+    nl: "Allison J.B. Chaney, Brandon M. Stewart en Barbara E. Engelhardt (2018), [*How algorithmic confounding in recommendation systems increases homogeneity and decreases utility*](https://arxiv.org/abs/1710.11214): een simulatie van de feedback loop van een recommender system (in het Engels)"
