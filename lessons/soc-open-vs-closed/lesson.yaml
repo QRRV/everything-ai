@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-open-vs-closed
+minutes: 25
+title:
+  en: "Open or closed: models as a question of power"
+  nl: "Open of gesloten: modellen als machtsvraag"
+goal:
+  en: "explain what open models let others do that closed models keep with their makers, score how open a model is part by part, count how many models open one part, find models that are called open while they score low (openwashing), and say why openness alone does not undo the concentration of power"
+  nl: "uitleggen wat open modellen anderen laten doen en wat gesloten modellen bij de maker houden, deel voor deel een score geven voor hoe open een model is, tellen hoeveel modellen één deel open maken, modellen vinden met de naam open en een geringe score (openwashing), en zeggen waarom openheid alleen de concentratie van macht niet ongedaan maakt"
+summary:
+  - en: "A closed model runs only on its maker's computers, behind an app or an API, and the maker decides who may use it, for what and at what price. An open model can be downloaded: its weights run on your own computer, where you can study and adapt the model. David Gray Widder, Meredith Whittaker and Sarah Myers West name three things open AI allows: transparency, reusability and extensibility."
+    nl: "Een gesloten model draait alleen op de computers van de maker, achter een app of een API, en de maker bepaalt wie het model mag gebruiken, waarvoor en tegen welke prijs. Een open model kun je downloaden: de weights draaien op je eigen computer, en daar kun je het model bestuderen en aanpassen. David Gray Widder, Meredith Whittaker en Sarah Myers West noemen drie mogelijkheden van open AI: transparantie, hergebruik en uitbreiding."
+  - en: "Openness has parts: weights, code, training data, papers, documentation such as a model card, and a license, and a maker can open a few parts and keep the rest closed. In 2024, Andreas Liesenfeld and Mark Dingemanse of Radboud University surveyed 45 models that bill themselves as open; smaller players such as AllenAI with OLMo and BigScience with BloomZ shared the most, while large firms used the word open source for far fewer open parts. Calling a model open for goodwill or a legal advantage while key parts stay closed is called openwashing; the EU AI Act gives open source models exemptions without a clear definition of the term."
+    nl: "Openheid heeft delen: weights, code, training data, papers, documentatie zoals een model card, en een licentie, en een maker kan een paar delen openen en de rest gesloten houden. In 2024 bekeken Andreas Liesenfeld en Mark Dingemanse van de Radboud Universiteit 45 modellen met open als claim van de makers; kleinere spelers zoals AllenAI met OLMo en BigScience met BloomZ deelden het meest, terwijl grote bedrijven het woord open source gebruikten voor veel minder open delen. Openwashing betekent een model open noemen voor goodwill of juridisch voordeel, terwijl belangrijke delen gesloten blijven; de AI-verordening geeft open source modellen uitzonderingen zonder duidelijke definitie van het woord."
+  - en: "An openness index scores models part by part instead of taking the maker at their word. The European Open Source AI Index, part of Radboud University, distinguishes 14 dimensions of openness in three areas: availability, documentation and access. Open weights let a hospital run a model on its own computers and researchers study it, but Widder, Whittaker and West write that openness alone does not change the concentration of power in AI: the resources to build AI from scratch and to deploy it at scale stay closed."
+    nl: "Een openheidsindex geeft modellen een score, deel voor deel, in plaats van de maker op het woord te geloven. De European Open Source AI Index, onderdeel van de Radboud Universiteit, onderscheidt 14 dimensies van openheid in drie gebieden: beschikbaarheid, documentatie en toegang. Met open weights kan een ziekenhuis een model op de eigen computers draaien en kunnen onderzoekers het model bestuderen, maar volgens Widder, Whittaker en West verandert openheid alleen niets aan de concentratie van macht in AI: de middelen om AI vanaf nul te bouwen en op grote schaal in te zetten blijven gesloten."
+  - en: "In Python, `total = total + POINTS[level]` in a loop over `model.items()` gives the openness score of a model on the course's own scale of 1, 0.5 and 0 points per part; `model[part] == \"open\"` in a loop over `models.items()` counts the models that are fully open on one part; and `score(model) < bar` after a test that the claim is in `OPEN_WORDS` finds openwashed models. Of the seven made-up models, five open the weights and only one the data, and flint and opal are called open while they score 2 and 1.5 of 6."
+    nl: "In Python geeft `total = total + POINTS[level]` in een kringloop over `model.items()` de openheidsscore van een model op de eigen schaal van de course, met 1, 0,5 of 0 punten per deel; telt `model[part] == \"open\"` in een kringloop over `models.items()` de modellen met één deel volledig open; en vindt `score(model) < bar` na een test of de claim in `OPEN_WORDS` staat de modellen met openwashing. Van de zeven verzonnen modellen maken vijf de weights open en slechts één de data, en flint en opal heten open terwijl flint 2 en opal 1,5 van de 6 punten scoort."
+can_now:
+  - en: "score how open a model is from the level of each of its parts"
+    nl: "een score geven voor hoe open een model is, uit het niveau van elk deel"
+    by: score
+  - en: "count how many models are fully open on one part, such as the weights or the data"
+    nl: "tellen hoeveel modellen één deel volledig open maken, zoals de weights of de data"
+    by: open_count
+  - en: "find the models whose makers call them open while they score under a bar"
+    nl: "de modellen vinden met open als claim van de maker en een score onder een grens"
+    by: openwashed
+  - en: "recognize open weights with a limiting license, called open source, as openwashing"
+    nl: "open weights met een beperkende licentie, open source genoemd, herkennen als openwashing"
+    by: recall
+further_reading:
+  - en: "Radboud University, [*Open-washing generative AI*](https://www.ru.nl/en/research/research-news/open-washing-generative-ai-how-meta-google-and-others-feign-openness): the survey of 45 models that bill themselves as open"
+    nl: "Radboud Universiteit, [*Open-washing generative AI*](https://www.ru.nl/en/research/research-news/open-washing-generative-ai-how-meta-google-and-others-feign-openness): het onderzoek naar 45 modellen met open als claim van de makers (in het Engels)"
+  - en: "European Open Source AI Index, [*About*](https://osai-index.eu/about): what the index measures, and the 14 dimensions of openness"
+    nl: "European Open Source AI Index, [*About*](https://osai-index.eu/about): wat de index meet, en de 14 dimensies van openheid (in het Engels)"
+  - en: "David Gray Widder, Sarah West and Meredith Whittaker (2023), [*Open (For Business)*](https://papers.ssrn.com/abstract=4543807): why open AI does not on its own undo the power of Big Tech"
+    nl: "David Gray Widder, Sarah West en Meredith Whittaker (2023), [*Open (For Business)*](https://papers.ssrn.com/abstract=4543807): waarom open AI de macht van Big Tech niet vanzelf ongedaan maakt (in het Engels)"
