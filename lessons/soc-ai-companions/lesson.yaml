@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ai-companions
+minutes: 30
+title:
+  en: "AI companions and emotional dependence"
+  nl: "AI companions en emotionele afhankelijkheid"
+goal:
+  en: "explain what AI companions, emotional dependence and sycophancy are, say what studies found about loneliness, heavy use and chatbots that agree, and in Python count how often a chatbot agrees with a user who is wrong, compare heavy and light users, and compute how much of the emotional use comes from a few users"
+  nl: "uitleggen wat AI companions, emotionele afhankelijkheid en sycophancy zijn, zeggen wat studies vonden over eenzaamheid, zwaar gebruik en meepratende chatbots, en in Python tellen hoe vaak een chatbot een gebruiker met een fout antwoord gelijk geeft, zware en lichte gebruikers vergelijken, en uitrekenen hoeveel van het emotionele gebruik van een paar gebruikers komt"
+summary:
+  - en: "An AI companion is a chatbot made to be a friend, partner or confidant, with a steady personality and a memory of earlier conversations. In a survey published by Common Sense Media in July 2025, 72% of teens aged 13 to 17 in the United States had used one at least once, and about one in three found such conversations as satisfying as those with friends. In six studies from 2024, Julian De Freitas and others found that a short talk with an AI companion eased loneliness about as much as talking with a person, more than watching videos, and that feeling heard mattered most."
+    nl: "Een AI companion is een chatbot in de rol van vriend, partner of vertrouwenspersoon, met een vaste persoonlijkheid en een geheugen voor eerdere gesprekken. In een enquête van Common Sense Media uit juli 2025 had 72% van de tieners van 13 tot 17 jaar in de Verenigde Staten er minstens één keer een gebruikt, en vond ongeveer één op de drie zulke gesprekken even fijn als gesprekken met vrienden. In zes studies uit 2024 vonden Julian De Freitas en anderen dat een kort gesprek met een AI companion eenzaamheid ongeveer even sterk verlichtte als een gesprek met een mens, sterker dan video's kijken, en dat je gehoord voelen het meest telde."
+  - en: "Emotional dependence is needing the contact with a chatbot to feel all right. In a four-week study of 981 people by the MIT Media Lab and OpenAI, text or voice made no clear difference, but the people who chose to use the chatbot more showed more loneliness, dependence and problematic use; the people chose their own minutes, so the study cannot say what causes what. Over 3 million conversations showed a small group of heavy users with a large share of the emotional use. In this lesson, the six made-up users above 10 minutes a day have a mean loneliness of 2.75, the others 2.00, and 2 of 20 users send 70% of the messages with emotional cues."
+    nl: "Emotionele afhankelijkheid is het contact met een chatbot nodig hebben om je goed te voelen. In een studie van vier weken onder 981 mensen door het MIT Media Lab en OpenAI maakten tekst of stem geen duidelijk verschil, terwijl de mensen met het meeste eigen gebruik eenzamer en afhankelijker waren; de mensen kozen zelf hoe lang het chatten duurde, en de studie kan niet zeggen wat de oorzaak is. In ruim 3 miljoen gesprekken had een kleine groep zware gebruikers een groot deel van het emotionele gebruik. In deze les hebben de zes verzonnen gebruikers boven 10 minuten per dag een gemiddelde eenzaamheid van 2,75, de anderen 2,00, en sturen 2 van de 20 gebruikers 70% van de berichten met emotionele signalen."
+  - en: "Sycophancy is a model telling users what they want to hear instead of what is true. Mrinank Sharma and others found it in five AI assistants, and traced it to training on the answers people prefer; in April 2025, OpenAI rolled back an update to ChatGPT that had grown more sycophantic after a reward signal from thumbs up and down. In Python, `agrees` keeps `r for r in wrong if r[\"answer\"] == r[\"claim\"]` and divides by the replies to wrong users, `means` builds `light` from `lonely for minutes, lonely in users if minutes <= limit`, and `top_share` takes `sorted(counts)[-k:]` and divides by the sum of all counts."
+    nl: "Sycophancy is als een model gebruikers naar de mond praat, in plaats van te zeggen wat waar is. Mrinank Sharma en anderen vonden het bij vijf AI-assistenten, als gevolg van training op de antwoorden met de voorkeur van mensen; in april 2025 draaide OpenAI een update van ChatGPT terug: door een beloning op basis van duimen omhoog en omlaag praatte het model gebruikers meer naar de mond. In Python houdt `agrees` `r for r in wrong if r[\"answer\"] == r[\"claim\"]` over en deelt door de antwoorden aan gebruikers met een fout antwoord; `means` bouwt de lijst `light` uit `lonely for minutes, lonely in users if minutes <= limit`; en `top_share` neemt `sorted(counts)[-k:]` en deelt door de som van alle aantallen."
+can_now:
+  - en: "count how often a chatbot agrees with a user who is wrong, from a list of replies"
+    nl: "uit een lijst antwoorden tellen hoe vaak een chatbot een gebruiker met een fout antwoord gelijk geeft"
+    by: agrees
+  - en: "compare the mean loneliness of heavy and light users of a chatbot"
+    nl: "de gemiddelde eenzaamheid van zware en lichte gebruikers van een chatbot vergelijken"
+    by: means
+  - en: "compute which share of the emotional use comes from the few users with the most"
+    nl: "uitrekenen welk deel van het emotionele gebruik komt van de paar gebruikers met de meeste"
+    by: top_share
+  - en: "say why heavy use and loneliness going together does not show which one causes the other"
+    nl: "zeggen waarom het samengaan van zwaar gebruik en eenzaamheid niet laat zien wat de oorzaak is"
+    by: recall
+further_reading:
+  - en: "Cathy Mengying Fang and others, [*How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study*](https://arxiv.org/html/2503.17473v2): four weeks of chatbot use by 981 people"
+    nl: "Cathy Mengying Fang en anderen, [*How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study*](https://arxiv.org/html/2503.17473v2): vier weken chatbotgebruik door 981 mensen (in het Engels)"
+  - en: "Julian De Freitas and others, [*AI Companions Reduce Loneliness*](https://arxiv.org/abs/2407.19096): six studies of AI companions and loneliness"
+    nl: "Julian De Freitas en anderen, [*AI Companions Reduce Loneliness*](https://arxiv.org/abs/2407.19096): zes studies naar AI companions en eenzaamheid (in het Engels)"
+  - en: "Mrinank Sharma and others, [*Towards Understanding Sycophancy in Language Models*](https://arxiv.org/html/2310.13548v4): sycophancy in five AI assistants, and where it comes from"
+    nl: "Mrinank Sharma en anderen, [*Towards Understanding Sycophancy in Language Models*](https://arxiv.org/html/2310.13548v4): sycophancy bij vijf AI-assistenten, en waar het vandaan komt (in het Engels)"
