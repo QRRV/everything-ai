@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-digital-divide
+minutes: 30
+title:
+  en: "Who is left out? Accessibility and the digital divide"
+  nl: "Wie valt erbuiten? Toegankelijkheid en de digitale kloof"
+goal:
+  en: "explain what the digital divide and the language gap are, say who is online and which languages AI serves well, and in Python find the languages in which a model falls behind, the share of the speakers whose language has many digital resources, and how far down the classes of languages technology has to reach to serve a given share"
+  nl: "uitleggen wat de digitale kloof en de taalkloof zijn, zeggen wie er online is en welke talen AI goed bedient, en in Python de talen vinden waarin een model achterblijft, het deel van de sprekers met een taal met veel digitale middelen, en hoe ver technologie in de klassen van talen moet reiken om een gegeven deel te bedienen"
+summary:
+  - en: "The digital divide is the gap between people who have good access to digital technology and the skills to use it, and people who do not. In 2025, according to ITU, about 6 billion people used the internet, 74% of the world, and 2.2 billion did not: 94% in high-income countries against 23% in low-income countries, 85% in towns and cities against 58% in the countryside, and 77% of men against 71% of women. In around 60% of low- and middle-income countries, mobile internet is too expensive for many people."
+    nl: "De digitale kloof is het verschil tussen mensen met goede toegang tot digitale technologie en de vaardigheden om de technologie te gebruiken, en mensen zonder. In 2025 gebruikten volgens ITU ongeveer 6 miljard mensen het internet, 74% van de wereld, en 2,2 miljard mensen niet: 94% in hoge-inkomenslanden tegen 23% in lage-inkomenslanden, 85% in steden tegen 58% op het platteland, en 77% van de mannen tegen 71% van de vrouwen. In ongeveer 60% van de lage- en middeninkomenslanden is mobiel internet voor veel mensen te duur."
+  - en: "The language gap is the gap between the few languages that AI models serve well and the thousands they serve poorly or not at all. Joshi and others sorted 2,485 languages into six classes by their digital resources: the 7 languages of class 5, such as English and Spanish, have 2.5 billion speakers, and the 2,191 languages of class 0, 88.17% of all, have 1.0 billion speakers and almost no digital text. On Global-MMLU, the models of Anthropic reach 98.1% to 99.8% of their English score in Spanish and 87.0% to 98.5% in Yoruba. AI can narrow the gaps too, with aids for people with a disability and with NLLB-200 of Meta, which translates between 200 languages, 55 of them African."
+    nl: "De taalkloof is het verschil tussen de paar talen waarin AI-modellen goed werken en de duizenden talen waarin modellen slecht of helemaal niet werken. Joshi en anderen deelden 2485 talen in zes klassen in naar de hoeveelheid digitale middelen: de 7 talen van klasse 5, zoals Engels en Spaans, hebben 2,5 miljard sprekers, en de 2191 talen van klasse 0, 88,17% van alle talen, hebben samen 1 miljard sprekers en bijna geen digitale tekst. Op Global-MMLU halen de modellen van Anthropic in het Spaans 98,1% tot 99,8% van de Engelse score en in het Yoruba 87,0% tot 98,5%. AI kan de kloven ook kleiner maken, met hulpmiddelen voor mensen met een beperking en met NLLB-200 van Meta, een model voor vertalingen tussen 200 talen, waaronder 55 Afrikaanse."
+  - en: "In Python, `behind` keeps `name for name, score in scores if score < limit`: in the smallest model of Anthropic, Swahili and Yoruba fall behind below 95% of the English score. `speaker_share` adds up `sum(speakers for group, languages, speakers in classes if group >= lowest)` and divides by all speakers: classes 4 and 5 have 0.55 of the speakers. And `reach` returns the first class, from high to low, at which `speaker_share(classes, group) >= share`: three quarters of the speakers take technology down to class 1, and nine in ten down to class 0."
+    nl: "In Python houdt `behind` de lijst `name for name, score in scores if score < limit` over: bij het kleinste model van Anthropic blijven Swahili en Yoruba onder 95% van de Engelse score. `speaker_share` telt `sum(speakers for group, languages, speakers in classes if group >= lowest)` op en deelt door alle sprekers: de klassen 4 en 5 hebben 0,55 van de sprekers. En `reach` geeft de eerste klasse, van de hoogste naar de laagste, met `speaker_share(classes, group) >= share`: voor driekwart van de sprekers moet technologie tot klasse 1 reiken, en voor negen op de tien tot klasse 0."
+can_now:
+  - en: "find the languages in which a model scores below a limit, as a percentage of its score in English"
+    nl: "de talen vinden waarin een model onder een grens scoort, als percentage van de score in het Engels"
+    by: behind
+  - en: "work out the share of the speakers whose language is in a class of digital resources from a given class up"
+    nl: "het deel van de sprekers uitrekenen met een taal in een klasse van digitale middelen vanaf een gegeven klasse"
+    by: speaker_share
+  - en: "find how far down the classes of languages technology has to reach to serve a given share of the speakers"
+    nl: "vinden hoe ver technologie in de klassen van talen moet reiken om een gegeven deel van de sprekers te bedienen"
+    by: reach
+  - en: "say why a high score on a test in a language is not enough, and what to check with speakers of that language"
+    nl: "zeggen waarom een hoge score op een test in een taal niet genoeg is, en wat je met sprekers van de taal moet controleren"
+    by: test
+further_reading:
+  - en: "Pratik Joshi and others, [*The State and Fate of Linguistic Diversity and Inclusion in the NLP World*](https://arxiv.org/abs/2004.09095): the six classes of languages by their digital resources"
+    nl: "Pratik Joshi en anderen, [*The State and Fate of Linguistic Diversity and Inclusion in the NLP World*](https://arxiv.org/abs/2004.09095): de zes klassen van talen naar de hoeveelheid digitale middelen (in het Engels)"
+  - en: "ITU, [*Facts and Figures 2025*](https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/): who uses the internet, by income, place, age and gender, and what it costs"
+    nl: "ITU, [*Facts and Figures 2025*](https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/): wie het internet gebruikt, naar inkomen, woonplaats, leeftijd en geslacht, en wat het kost (in het Engels)"
+  - en: "Meta AI, [*No Language Left Behind*](https://ai.meta.com/research/no-language-left-behind/): one model that translates between 200 languages, and its open test set FLORES-200"
+    nl: "Meta AI, [*No Language Left Behind*](https://ai.meta.com/research/no-language-left-behind/): één model dat tussen 200 talen vertaalt, en FLORES-200, een open verzameling zinnen om vertalingen te testen (in het Engels)"
