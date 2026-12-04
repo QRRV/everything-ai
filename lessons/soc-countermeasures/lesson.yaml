@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-countermeasures
+minutes: 25
+title:
+  en: "Prebunking, community notes and debunking with AI"
+  nl: "Prebunking, community notes en debunking met AI"
+goal:
+  en: "explain what prebunking, community notes and a bridging algorithm are, what studies found on their effect and on conversations with a large language model, and write the rule that shows a note only when raters of both sides find it helpful"
+  nl: "uitleggen wat prebunking, community notes en een bridging-algoritme zijn, wat onderzoek vond over het effect en over gesprekken met een large language model, en de regel programmeren: een note verschijnt alleen als beoordelaars van beide kanten de note nuttig vinden"
+summary:
+  - en: "Prebunking warns people about a manipulation technique before they meet it, the way a vaccine works with a weak form of a virus. Jon Roozenbeek, Sander van der Linden and others made 90-second videos about techniques such as scapegoating; after six experiments with 6,464 participants, a field test on YouTube reached about 5.4 million people, and viewers recognized the techniques 5% better on average. In an experiment by Costello, Pennycook and Rand (2024), conversations of about 8 minutes with a large language model lowered belief in a conspiracy theory by about 20%, for at least two months."
+    nl: "Prebunking waarschuwt mensen voor een manipulatietechniek voordat mensen de techniek tegenkomen, zoals een vaccin werkt met een zwakke vorm van een virus. Jon Roozenbeek, Sander van der Linden en anderen maakten video's van 90 seconden over technieken zoals het aanwijzen van een zondebok; na zes experimenten met 6.464 deelnemers bereikte een veldtest op YouTube ongeveer 5,4 miljoen mensen, en kijkers herkenden de technieken gemiddeld 5% beter. In een experiment van Costello, Pennycook en Rand (2024) verlaagden gesprekken van ongeveer 8 minuten met een large language model het geloof in een complottheorie met ongeveer 20%, voor minstens twee maanden."
+  - en: "Community notes are notes that readers add under a post for context. A bridging algorithm shows a note only when raters who usually disagree find it helpful, not when most raters do; on X, a model learns the viewpoint of each rater from earlier ratings, and a note needs a score of at least 0.40. In January 2025, Meta announced the end of its fact-checking program in the United States, in favor of community notes."
+    nl: "Community notes zijn notes van lezers onder een post, voor context. Een bridging-algoritme toont een note alleen als beoordelaars met meestal tegengestelde meningen de note nuttig vinden, en niet als de meeste beoordelaars dat vinden; op X leert een model het standpunt van elke beoordelaar uit eerdere beoordelingen, en een note heeft een score van minstens 0,40 nodig. In januari 2025 kondigde Meta het einde aan van het factcheckprogramma in de Verenigde Staten, ten gunste van community notes."
+  - en: "Notes work once they are shown, but they come late. Slaughter and others found that reposts dropped 46% after a note, and 12% over the whole life of a post; Renault and others measured a delay of about 15.5 hours and a reduction of 16.34% in all retweets. A rule that asks both sides to agree can leave the most divisive claims without a note."
+    nl: "Een note werkt zodra de note zichtbaar is, alleen komen notes laat. Slaughter en anderen vonden dat reposts na een note met 46% daalden, en met 12% over het hele leven van een post; Renault en anderen maten een vertraging van ongeveer 15,5 uur en 16,34% minder retweets in totaal. Bij een regel met instemming van beide kanten blijven de meest verdeelde beweringen soms zonder note."
+  - en: "In Python, `ratings[ratings[\"side\"] == side]` keeps the rows of one side, and the `.mean()` of a column of 1 and 0 per note gives the share of raters who found the note helpful; `if min(blue[note], red[note]) >= level:` keeps the notes that both sides support; and `times[times >= hour]` keeps the reposts a note can still stop. In the made-up ratings, a level of 60% shows two of six notes, where a majority of all raters would show five, and a note after 15 hours saves 1.38 of 40 reposts, against 18.4 right away."
+    nl: "In Python houdt `ratings[ratings[\"side\"] == side]` de rijen van één kant over, en geeft de `.mean()` van een kolom met 1 en 0 per note het aandeel nuttige beoordelingen; houdt `if min(blue[note], red[note]) >= level:` de notes met steun van beide kanten over; en houdt `times[times >= hour]` de reposts over waar een note nog iets aan kan doen. In de verzonnen beoordelingen toont een grens van 60% twee van de zes notes, waar een meerderheid van alle beoordelaars er vijf zou tonen, en voorkomt een note na 15 uur 1,38 van de 40 reposts, tegen 18,4 bij een note meteen."
+can_now:
+  - en: "work out, for each note in a table of ratings, the share of the raters of one side who found it helpful"
+    nl: "voor elke note in een tabel met beoordelingen het aandeel nuttige beoordelingen van één kant uitrekenen"
+    by: side_share
+  - en: "show only the notes that raters of both sides find helpful, and say why a majority of all raters is not enough"
+    nl: "alleen de notes tonen met steun van beoordelaars van beide kanten, en zeggen waarom een meerderheid van alle beoordelaars niet genoeg is"
+    by: bridged
+  - en: "work out how many reposts a note saves, given the hour it appears, and say why speed matters"
+    nl: "uitrekenen hoeveel reposts een note voorkomt bij het uur waarop de note verschijnt, en zeggen waarom snelheid telt"
+    by: saved
+  - en: "recognize a short video that warns people about a manipulation technique in advance as prebunking"
+    nl: "een korte video met een waarschuwing vooraf voor een manipulatietechniek herkennen als prebunking"
+    by: recall
+further_reading:
+  - en: "University of Cambridge (2022), [*Social media experiment reveals potential to 'inoculate' millions of users against misinformation*](https://www.cam.ac.uk/stories/inoculateexperiment): the prebunking videos on YouTube and what they changed"
+    nl: "University of Cambridge (2022), [*Social media experiment reveals potential to 'inoculate' millions of users against misinformation*](https://www.cam.ac.uk/stories/inoculateexperiment): de prebunking-video's op YouTube en wat ermee veranderde (in het Engels)"
+  - en: "Cornell Chronicle (2024), [*AI succeeds in combatting conspiracy theories*](https://news.cornell.edu/stories/2024/09/ai-succeeds-combatting-conspiracy-theories): the experiment of Costello, Pennycook and Rand with conversations with a large language model"
+    nl: "Cornell Chronicle (2024), [*AI succeeds in combatting conspiracy theories*](https://news.cornell.edu/stories/2024/09/ai-succeeds-combatting-conspiracy-theories): het experiment van Costello, Pennycook en Rand met gesprekken met een large language model (in het Engels)"
+  - en: "Thomas Renault, David Restrepo-Amariles and Aurore Troussel-Clément (2024), [*Collaboratively adding context to social media posts reduces the sharing of false news*](https://arxiv.org/abs/2404.02803): how much community notes cut retweets, and why their delay matters"
+    nl: "Thomas Renault, David Restrepo-Amariles en Aurore Troussel-Clément (2024), [*Collaboratively adding context to social media posts reduces the sharing of false news*](https://arxiv.org/abs/2404.02803): hoeveel community notes retweets schelen, en waarom de vertraging telt (in het Engels)"
