@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-energy-water-minerals
+minutes: 25
+title:
+  en: "Energy, water and minerals"
+  nl: "Energie, water en mineralen"
+goal:
+  en: "say how much electricity, water and minerals the world's data centers use and how fast that grows, explain grid carbon intensity and why the place of a data center decides how much CO2 its electricity brings, and work out in code the growth per year, the share of data centers in the world's electricity, and the grams of CO2 per kWh of a grid"
+  nl: "zeggen hoeveel stroom, water en mineralen de datacenters van de wereld gebruiken en hoe snel dat groeit, uitleggen wat de CO2-intensiteit van het stroomnet is en waarom de plek van een datacenter bepaalt hoeveel CO2 de stroom meebrengt, en in code de groei per jaar, het aandeel van datacenters in de stroom van de wereld en de grammen CO2 per kWh van een stroomnet uitrekenen"
+summary:
+  - en: "By the International Energy Agency, the world's data centers used 415 TWh of electricity in 2024, about 1.5% of the world's electricity, and 485 TWh in 2025, 17% more. For 2030, the IEA expects about 950 TWh, around 3% of the world's electricity and about what Japan uses now, driven by AI. The US, Europe and China use 85% of it. From 415 to 945 TWh in six years is 14.7% more each year, as every year grows on top of the year before."
+    nl: "Volgens het Internationaal Energieagentschap gebruikten de datacenters van de wereld 415 TWh stroom in 2024, ongeveer 1,5% van de stroom van de wereld, en 485 TWh in 2025, 17% meer. Voor 2030 verwacht het IEA ongeveer 950 TWh, rond 3% van de stroom van de wereld en ongeveer wat Japan nu gebruikt, aangedreven door AI. De VS, Europa en China gebruiken 85% ervan. Van 415 naar 945 TWh in zes jaar is elk jaar 14,7% meer, want elk jaar groeit bovenop het voorgaande jaar."
+  - en: "Grid carbon intensity is the amount of CO2 a grid emits for each kWh it delivers, and it depends on the mix of sources. By the medians of the IPCC, coal emits about 820 grams per kWh over the life of a plant and wind about 11. The world's mix of 2024 gives about 399 grams per kWh and the EU's about 172; Ember, which counts what plants emit while they run, finds 473 for the world. France had 19.6 grams per kWh in 2025 and the Netherlands 200 in 2024, so the place of a data center decides much of its CO2."
+    nl: "De CO2-intensiteit van het stroomnet is het aantal gram CO2 dat een stroomnet uitstoot voor elke geleverde kWh, en hangt af van de mix van bronnen. Volgens de medianen van het IPCC stoot kolen over het leven van een centrale ongeveer 820 gram per kWh uit en wind ongeveer 11. De mix van de wereld in 2024 geeft ongeveer 399 gram per kWh en de mix van de EU ongeveer 172; Ember, dat telt wat centrales uitstoten tijdens bedrijf, komt voor de wereld op 473. Frankrijk had 19,6 gram per kWh in 2025 en Nederland 200 in 2024: de plek van een datacenter bepaalt een groot deel van de CO2."
+  - en: "Data centers used 222 billion liters of water directly for cooling in 2025 by Rystad Energy, and could use nearly 644 billion liters in 2030; with the water of the power plants, the United Nations University puts it at up to 9.3 trillion liters. Data centers need minerals such as copper, aluminum, silicon and gallium, and China refines 95% of the gallium, a market with a Herfindahl index of at least 9,025."
+    nl: "Volgens Rystad Energy gebruikten datacenters in 2025 direct 222 miljard liter water voor koeling, en in 2030 mogelijk bijna 644 miljard liter; met het water van de centrales erbij komt de Universiteit van de Verenigde Naties op maximaal 9,3 biljoen liter. Datacenters hebben mineralen nodig zoals koper, aluminium, silicium en gallium, en China raffineert 95% van het gallium: een markt met een Herfindahl-index van minstens 9.025."
+  - en: "In Python, `per_year` gives the growth per year that takes an amount from start to end, with `(end / start) ** (1 / years) - 1`; `share_in` follows a share year by year, multiplying it by `1 + dc_rate` and dividing it by `1 + world_rate`, so the share of data centers rises from 1.5% to about 2.7% in 2030; and `intensity` adds up `share / 100 * per_kwh` over the rows of a mix, about 399 grams of CO2 per kWh for the world and 172 for the EU."
+    nl: "In Python geeft `per_year` met `(end / start) ** (1 / years) - 1` de groei per jaar die een bedrag van begin naar eind brengt; volgt `share_in` een aandeel jaar na jaar, door het te vermenigvuldigen met `1 + dc_rate` en te delen door `1 + world_rate`: het aandeel van datacenters stijgt van 1,5% naar ongeveer 2,7% in 2030; en telt `intensity` `share / 100 * per_kwh` op over de rijen van een mix: ongeveer 399 gram CO2 per kWh voor de wereld en 172 voor de EU."
+can_now:
+  - en: "work out the growth per year that takes an amount from a start to an end in a number of years"
+    nl: "uitrekenen welke groei per jaar een bedrag in een aantal jaren van een begin naar een eind brengt"
+    by: per_year
+  - en: "follow the share of data centers in the world's electricity year by year, when both grow at their own rate"
+    nl: "het aandeel van datacenters in de stroom van de wereld jaar na jaar volgen, als beide in een eigen tempo groeien"
+    by: share_in
+  - en: "work out the grams of CO2 per kWh of a grid from its mix of sources"
+    nl: "de grammen CO2 per kWh van een stroomnet uitrekenen uit de mix van bronnen"
+    by: intensity
+  - en: "show how the grid where a data center stands decides the CO2 of its electricity"
+    nl: "laten zien hoe het stroomnet op de plek van een datacenter de CO2 van de stroom bepaalt"
+    by: recall
+further_reading:
+  - en: "International Energy Agency, [*Energy and AI: AI and energy security*](https://www.iea.org/reports/energy-and-ai/ai-and-energy-security): what data centers ask from the grid, and which minerals they need"
+    nl: "Internationaal Energieagentschap, [*Energy and AI: AI and energy security*](https://www.iea.org/reports/energy-and-ai/ai-and-energy-security): wat datacenters vragen van het stroomnet, en welke mineralen nodig zijn (in het Engels)"
+  - en: "International Energy Agency, [*Key questions on energy and AI*](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary): the newest numbers on the electricity and the CO2 of data centers"
+    nl: "Internationaal Energieagentschap, [*Key questions on energy and AI*](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary): de nieuwste cijfers over de stroom en de CO2 van datacenters (in het Engels)"
+  - en: "Ember, [*Global Electricity Review 2025*](https://ember-energy.org/latest-insights/global-electricity-review-2025/global-electricity-trends/): the mix and the CO2 of the world's electricity in 2024"
+    nl: "Ember, [*Global Electricity Review 2025*](https://ember-energy.org/latest-insights/global-electricity-review-2025/global-electricity-trends/): de mix en de CO2 van de stroom van de wereld in 2024 (in het Engels)"
