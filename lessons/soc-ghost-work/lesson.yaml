@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ghost-work
+minutes: 30
+title:
+  en: "Ghost work: the people behind the data"
+  nl: "Ghost work: de mensen achter de data"
+goal:
+  en: "explain what ghost work and microwork are, say what the people who label data, rate answers and check content for AI earn and what they go through, and in Python work out the pay per hour of a list of tasks, the pay per hour with the unpaid time counted, and the share of the workers below a minimum wage"
+  nl: "uitleggen wat ghost work en microwerk zijn, zeggen wat mensen met het labelen van data, het beoordelen van antwoorden en het controleren van inhoud voor AI verdienen en meemaken, en in Python het loon per uur van een lijst taken uitrekenen, het loon per uur met de onbetaalde tijd erbij, en het deel van de werkers onder een minimumloon"
+summary:
+  - en: "Ghost work is the human work behind AI and other automated services that their users do not see: people who label images and text, rate the answers of models, transcribe speech and check posts, as Mary L. Gray and Siddharth Suri describe in their book Ghost Work (2019). Much of it is microwork: a big job cut into tiny tasks, offered on a platform to anyone online and paid per task, often a few cents. The requester decides whether the work is good enough, and a rejected task pays nothing."
+    nl: "Ghost work is het menselijke werk achter AI en andere geautomatiseerde diensten dat de gebruikers niet zien: mensen labelen afbeeldingen en tekst, beoordelen de antwoorden van modellen, schrijven spraak uit en controleren berichten, zoals Mary L. Gray en Siddharth Suri beschrijven in het boek Ghost Work (2019). Veel van dit werk is microwerk: een grote klus in heel kleine taken geknipt, op een platform aangeboden aan iedereen online en per taak betaald, vaak met een paar cent. De opdrachtgever beslist of het werk goed genoeg is, en een afgewezen taak levert niets op."
+  - en: "Hara and others studied 3,808,020 tasks of 2,676 workers on Amazon Mechanical Turk from 2014 to 2017: with the unpaid time counted, the median hourly wage was 1.77 dollars and the mean 3.13, and only 4% earned more than 7.25 dollars, the federal minimum wage of the United States. In a survey of the ILO, workers spent an average of 20 unpaid minutes for every paid hour, nearly nine in ten had work rejected without pay, and for one in three it was the main income. In Nairobi, workers of Sama labeled descriptions of violence and abuse for OpenAI for 1.32 to 2 dollars an hour, while OpenAI paid Sama 12.50 dollars an hour."
+    nl: "Hara en anderen bestudeerden 3.808.020 taken van 2676 werkers op Amazon Mechanical Turk van 2014 tot 2017: met de onbetaalde tijd erbij was het mediaan uurloon 1,77 dollar en het gemiddelde 3,13, en slechts 4% verdiende meer dan 7,25 dollar, het federale minimumloon van de Verenigde Staten. In een onderzoek van de ILO besteedden werkers gemiddeld 20 onbetaalde minuten per betaald uur. Bijna negen op de tien kregen werk afgewezen zonder loon, en voor één op de drie was dit werk het belangrijkste inkomen. In Nairobi labelden werkers van Sama beschrijvingen van geweld en misbruik voor OpenAI, voor 1,32 tot 2 dollar per uur, terwijl OpenAI 12,50 dollar per uur aan Sama betaalde."
+  - en: "In Python, `hourly` divides `sum(pay for pay, seconds in tasks)` by `sum(seconds for pay, seconds in tasks) / 3600`: a made-up hour of 11 tasks pays 1.80 dollars, with the time of a rejected task counted. `with_unpaid` divides by `hours * (60 + unpaid) / 60`: with 20 unpaid minutes for every paid hour, 1.80 dollars an hour drops to 1.35. And `share_below` keeps `wage for wage in wages if wage < minimum` and divides by the number of wages: 24 of 25 made-up workers earn less than 7.25 dollars an hour."
+    nl: "In Python deelt `hourly` de som `sum(pay for pay, seconds in tasks)` door `sum(seconds for pay, seconds in tasks) / 3600`: een verzonnen uur van 11 taken levert 1,80 dollar op, met de tijd van een afgewezen taak erbij. `with_unpaid` deelt door `hours * (60 + unpaid) / 60`: met 20 onbetaalde minuten per betaald uur zakt 1,80 dollar per uur naar 1,35. En `share_below` houdt `wage for wage in wages if wage < minimum` over en deelt door het aantal lonen: 24 van de 25 verzonnen werkers verdienen minder dan 7,25 dollar per uur."
+can_now:
+  - en: "work out the pay per hour of a list of tasks over all the time they took, rejected tasks included"
+    nl: "het loon per uur van een lijst taken uitrekenen over alle tijd van de taken, met de afgewezen taken erbij"
+    by: hourly
+  - en: "work out the pay per hour once the unpaid minutes for every paid hour count as working time"
+    nl: "het loon per uur uitrekenen als de onbetaalde minuten per betaald uur meetellen als werktijd"
+    by: with_unpaid
+  - en: "work out the share of the workers whose pay per hour is below a minimum wage"
+    nl: "het deel van de werkers uitrekenen met een loon per uur onder een minimumloon"
+    by: share_below
+  - en: "say what a company should check before it sets a price per task for microwork"
+    nl: "zeggen wat een bedrijf moet nagaan voordat het een prijs per taak voor microwerk vaststelt"
+    by: fair
+further_reading:
+  - en: "Kotaro Hara and others, [*A Data-Driven Analysis of Workers' Earnings on Amazon Mechanical Turk*](https://arxiv.org/abs/1712.05796): what 2,676 workers earned per hour, with the unpaid time counted"
+    nl: "Kotaro Hara en anderen, [*A Data-Driven Analysis of Workers' Earnings on Amazon Mechanical Turk*](https://arxiv.org/abs/1712.05796): wat 2676 werkers per uur verdienden, met de onbetaalde tijd erbij (in het Engels)"
+  - en: "Billy Perrigo, [the report in TIME of 18 January 2023](https://time.com/6247678/openai-chatgpt-kenya-workers/): the workers of Sama in Nairobi who labeled text for OpenAI, what they earned and what they read"
+    nl: "Billy Perrigo, [het verslag in TIME van 18 januari 2023](https://time.com/6247678/openai-chatgpt-kenya-workers/): de werkers van Sama in Nairobi met labelwerk voor OpenAI, wat deze werkers verdienden en wat deze werkers lazen (in het Engels)"
+  - en: "Carolyn E. Schmitt, [a piece in Harvard Law School Today](https://hls.harvard.edu/today/the-hidden-labor-supporting-algorithms): Mary L. Gray on ghost work, and why it stays out of sight"
+    nl: "Carolyn E. Schmitt, [een stuk in Harvard Law School Today](https://hls.harvard.edu/today/the-hidden-labor-supporting-algorithms): Mary L. Gray over ghost work, en waarom dit werk onzichtbaar blijft (in het Engels)"
