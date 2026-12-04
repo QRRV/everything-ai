@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-sharing-the-gains
+minutes: 25
+title:
+  en: "Sharing the gains: taxes, windfall clauses and basic income"
+  nl: "De winst delen: belastingen, windfall clauses en basisinkomen"
+goal:
+  en: "name four proposals to share the gains of AI, from taxes and a windfall clause to a basic income and public ownership, say what the first trials of a basic income found, and work out in code what the windfall clause of 2020 asks of a very rich firm and how long that money would pay everyone"
+  nl: "vier voorstellen noemen om de winst van AI te delen, van belastingen en een windfall clause tot een basisinkomen en publiek eigendom, zeggen wat de eerste proeven met een basisinkomen opleverden, en in code uitrekenen wat de windfall clause van 2020 vraagt van een heel rijk bedrijf en hoe lang dat geld iedereen kan betalen"
+summary:
+  - en: "If AI takes over much of the work that people are paid for, the gains could go to a few firms and their shareholders. Proposals to share them fall into four groups: taxes, a windfall clause, a basic income and public ownership. In February 2017, the European Parliament rejected a tax on the owners of robots, and Bill Gates proposed taxing robots at a similar level as the people whose work they do."
+    nl: "De winst kan naar een paar bedrijven en aandeelhouders gaan als AI veel werk overneemt waar mensen nu voor betaald krijgen. Voorstellen om deze winst te delen vallen in vier groepen: belastingen, een windfall clause, een basisinkomen en publiek eigendom. In februari 2017 stemde het Europees Parlement tegen een belasting voor eigenaren van robots, en stelde Bill Gates voor om robots te belasten op een vergelijkbaar niveau als de mensen met hetzelfde werk."
+  - en: "A windfall clause, proposed by O'Keefe and five colleagues in 2020, is a promise made in advance by an AI firm to give away a large part of any extremely large profits. Its example schedule works like an income tax with brackets of gross world product: nothing up to 0.1%, 1% from 0.1% to 1%, 20% from 1% to 10%, and 50% above. A profit of 5 trillion dollars in 2060, 1.87% of gross world product, gives 488.12 billion, 9.8% of the profit. The expected cost is low, and only firms have to agree, but monitoring and enforcement are hard."
+    nl: "In 2020 stelden O'Keefe en vijf collega's een windfall clause voor: een belofte vooraf van een AI-bedrijf om een groot deel van extreem hoge winsten weg te geven. Het voorbeeldschema werkt als een inkomstenbelasting met schijven van het bruto wereldproduct: niets tot 0,1%, 1% van 0,1% tot 1%, 20% van 1% tot 10%, en 50% daarboven. Een winst van 5 biljoen dollar in 2060 (1,87% van het bruto wereldproduct) geeft een afdracht van 488,12 miljard, 9,8% van de winst. De verwachte kosten zijn klein, en alleen bedrijven hoeven in te stemmen, maar toezicht en handhaving zijn moeilijk."
+  - en: "A universal basic income gives every person money regularly, with no conditions. In Finland, 2,000 unemployed people got 560 euros a month in 2017 and 2018: they worked 6 days more in a year and felt better, so the effects on work were small. In the study of OpenResearch, 1,000 people got 1,000 dollars a month for three years: they spent more on food, rent and transport, and worked about 1.3 hours a week less. Public ownership lets everyone share in AI: Sam Altman's American Equity Fund of 2021, the OpenAI Foundation with equity worth about 130 billion dollars since October 2025, and the idea of a public stake of 5% in OpenAI in 2026, about 320 dollars per US household."
+    nl: "Een universeel basisinkomen geeft iedereen regelmatig geld, zonder voorwaarden. In Finland kregen 2.000 werklozen in 2017 en 2018 elke maand 560 euro: de deelnemers werkten 6 dagen per jaar meer en voelden zich beter, met kleine effecten op werk. In de studie van OpenResearch kregen 1.000 mensen drie jaar lang 1.000 dollar per maand: deze groep gaf meer uit aan eten, huur en vervoer, en werkte ongeveer 1,3 uur per week minder. Met publiek eigendom deelt iedereen in AI: het American Equity Fund van Sam Altman uit 2021, de OpenAI Foundation met aandelen ter waarde van ongeveer 130 miljard dollar sinds oktober 2025, en het idee van een publiek belang van 5% in OpenAI in 2026, ongeveer 320 dollar per Amerikaans huishouden."
+  - en: "In Python, `max(min(profit, high) - low, 0)` gives the slice of a profit inside one bracket; `total = total + amount * rate` in a loop over the brackets adds up what a firm gives, the way an income tax does; and `while fund >= people * amount:` counts the whole months a fund can pay everyone. The 488.12 billion of the paper's example pays 8 billion people 5 dollars a month for 12 months, far from the 560 euros a month of the trial in Finland."
+    nl: "In Python geeft `max(min(profit, high) - low, 0)` het stuk van een winst binnen één schijf; telt `total = total + amount * rate` in een loop over de schijven de afdracht van een bedrijf op, zoals bij een inkomstenbelasting; en telt `while fund >= people * amount:` de hele maanden waarin een fonds iedereen kan betalen. De 488,12 miljard uit het voorbeeld van het paper betaalt 8 miljard mensen 12 maanden lang 5 dollar per maand, ver onder de 560 euro per maand van de proef in Finland."
+can_now:
+  - en: "write a function that gives the slice of a profit inside one bracket"
+    nl: "een functie schrijven voor het stuk van een winst binnen één schijf"
+    by: part
+  - en: "add up what a firm gives under a schedule with brackets, the way an income tax works"
+    nl: "de afdracht van een bedrijf optellen onder een schema met schijven, zoals bij een inkomstenbelasting"
+    by: owed
+  - en: "count with a while loop how many whole months a fund can pay everyone a fixed amount"
+    nl: "met een while-loop tellen hoeveel hele maanden een fonds iedereen een vast bedrag kan betalen"
+    by: months
+  - en: "recognize a promise made in advance to share extremely large profits as a windfall clause"
+    nl: "een belofte vooraf om extreem hoge winsten te delen herkennen als een windfall clause"
+    by: recall
+further_reading:
+  - en: "Cullen O'Keefe and others, [*The Windfall Clause: Distributing the Benefits of AI for the Common Good*](https://arxiv.org/abs/1912.11595): the proposal, its schedule and its weak points"
+    nl: "Cullen O'Keefe en anderen, [*The Windfall Clause: Distributing the Benefits of AI for the Common Good*](https://arxiv.org/abs/1912.11595): het voorstel, het schema en de zwakke punten (in het Engels)"
+  - en: "Ministry of Social Affairs and Health of Finland, [*Results of Finland's basic income experiment*](https://stm.fi/en/-/perustulokokeilun-tulokset-tyollisyysvaikutukset-vahaisia-toimeentulo-ja-psyykkinen-terveys-koettiin-paremmaksi): what two years of basic income did to work and well-being"
+    nl: "Ministerie van Sociale Zaken en Gezondheid van Finland, [*Results of Finland's basic income experiment*](https://stm.fi/en/-/perustulokokeilun-tulokset-tyollisyysvaikutukset-vahaisia-toimeentulo-ja-psyykkinen-terveys-koettiin-paremmaksi): wat twee jaar basisinkomen deed met werk en welzijn (in het Engels)"
+  - en: "Chabeli Carrazana, [*Results from the biggest study of guaranteed income programs are finally in*](https://www.route-fifty.com/management/2024/07/results-biggest-study-guaranteed-income-programs-are-finally/398260/): the study of OpenResearch in Illinois and Texas"
+    nl: "Chabeli Carrazana, [*Results from the biggest study of guaranteed income programs are finally in*](https://www.route-fifty.com/management/2024/07/results-biggest-study-guaranteed-income-programs-are-finally/398260/): de studie van OpenResearch in Illinois en Texas (in het Engels)"
