@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ai-bubble
+minutes: 25
+title:
+  en: "An investment wave or a bubble?"
+  nl: "Een investeringsgolf of een bubbel?"
+goal:
+  en: "say what capex is and how much the largest tech companies spend on AI data centers, work out how much revenue that spending asks for, follow the money through a map of deals to find circular deals, and say why only future demand can tell a wave from a bubble"
+  nl: "zeggen wat capex is en hoeveel de grootste techbedrijven uitgeven aan datacenters voor AI, uitrekenen hoeveel omzet zo'n uitgave vraagt, het geld volgen door een kaart van deals om circulaire deals te vinden, en zeggen waarom alleen de vraag in de toekomst een golf van een bubbel kan onderscheiden"
+summary:
+  - en: "Capex, capital expenditure, is money a company spends on things that last for years, such as buildings, servers and chips; for AI, it goes mostly to data centers full of GPUs. Alphabet, Amazon, Meta and Microsoft spent 31 billion dollars on capex together in 2016 and 359 billion in 2025, and in February 2026 they planned about 650 billion for the year, by sums of Bloomberg. Meta alone spent 72.22 billion in 2025, more than a third of its revenue."
+    nl: "Capex, kapitaaluitgaven, is geld van een bedrijf voor zaken met een levensduur van jaren, zoals gebouwen, servers en chips; bij AI gaat het vooral naar datacenters vol GPU's. Alphabet, Amazon, Meta en Microsoft gaven samen 31 miljard dollar uit aan capex in 2016 en 359 miljard in 2025, en in februari 2026 planden de vier volgens sommen van Bloomberg ongeveer 650 miljard voor het jaar. Meta alleen gaf in 2025 72,22 miljard uit, meer dan een derde van de eigen omzet."
+  - en: "By the rule of thumb of David Cahn of Sequoia, GPUs are half of the cost of a data center, and the end users want a gross margin of 50%, so one dollar for GPUs asks for four dollars of revenue: in 2024, about 150 billion became AI's 600 billion question, and in 2026 Cahn counted 1.5 trillion of spending against 3 trillion of revenue needed. OpenAI reportedly earned 13 billion in 2025."
+    nl: "Volgens de vuistregel van David Cahn van Sequoia zijn GPU's de helft van de kosten van een datacenter, en willen de eindgebruikers een brutomarge van 50%; één dollar voor GPU's vraagt zo om vier dollar omzet. In 2024 werd ongeveer 150 miljard zo een vraag van 600 miljard, en in 2026 telde Cahn 1,5 biljoen aan uitgaven tegenover 3 biljoen aan benodigde omzet. OpenAI verdiende in 2025 naar verluidt 13 miljard."
+  - en: "In a circular deal, money from one company comes back to it as revenue, as when a chip maker invests in a lab that buys its chips. In September 2025, Nvidia announced it would invest up to 100 billion dollars in OpenAI as OpenAI deploys Nvidia systems; AMD gave OpenAI a warrant for up to 160 million shares that vests as OpenAI deploys AMD chips; and NBC News traced a loop of three: Nvidia invests in OpenAI, which buys cloud from Oracle, which buys chips from Nvidia. Such revenue says little about demand from customers outside."
+    nl: "Bij een circulaire deal komt geld van een bedrijf als omzet terug bij datzelfde bedrijf, zoals bij een chipmaker met een investering in een lab als klant voor de eigen chips. In september 2025 kondigde Nvidia aan tot 100 miljard dollar in OpenAI te investeren naarmate OpenAI systemen van Nvidia neerzet; AMD gaf OpenAI een warrant voor tot 160 miljoen aandelen, in delen bij het neerzetten van AMD-chips; en NBC News beschreef een kring van drie: Nvidia investeert in OpenAI, OpenAI koopt cloud bij Oracle, en Oracle koopt chips bij Nvidia. Zulke omzet zegt weinig over de vraag van klanten van buiten."
+  - en: "In Python, `cost / (1 - margin)` after `cost = spend / gpu_share` gives the revenue a spending on GPUs asks for; `a in deals[b]` in a loop over `deals[a]` finds the companies that pay each other; and breadth-first search with `frontier.pop(0)` and `frontier + deals[company]` says whether the money of a company comes back. As a wave, the spending builds data centers for years of use; as a bubble, the revenue lags far behind and part of it goes round. Which one it is depends on future demand, and shows only afterward."
+    nl: "In Python geeft `cost / (1 - margin)` na `cost = spend / gpu_share` de omzet voor een uitgave aan GPU's; vindt `a in deals[b]` in een kringloop over `deals[a]` de bedrijven met betalingen over en weer; en zegt breadth-first search met `frontier.pop(0)` en `frontier + deals[company]` of het geld van een bedrijf terugkomt. Als golf bouwen de uitgaven datacenters voor jaren gebruik; als bubbel blijft de omzet ver achter en gaat een deel rond. Het juiste antwoord hangt af van de vraag in de toekomst, en blijkt pas achteraf."
+can_now:
+  - en: "work out the revenue that a spending on GPUs asks for, from the share of the GPUs in the cost and the margin of the end users"
+    nl: "de omzet uitrekenen voor een uitgave aan GPU's, uit het aandeel van de GPU's in de kosten en de marge van de eindgebruikers"
+    by: needed
+  - en: "find the companies in a map of deals that pay each other directly"
+    nl: "de bedrijven op een kaart van deals vinden met directe betalingen over en weer"
+    by: back
+  - en: "follow the money of a company through a chain of deals and say whether it comes back"
+    nl: "het geld van een bedrijf volgen door een keten van deals en zeggen of het geld terugkomt"
+    by: comes_back
+  - en: "recognize revenue from an investor's own money coming back as a circular deal"
+    nl: "omzet uit het eigen geld van een investeerder, terug als omzet, herkennen als een circulaire deal"
+    by: recall
+further_reading:
+  - en: "David Cahn, Sequoia, [*AI's 600B Question*](https://www.sequoiacap.com/article/ais-600b-question/): the rule of thumb that turns spending on GPUs into the revenue it asks for"
+    nl: "David Cahn, Sequoia, [*AI's 600B Question*](https://www.sequoiacap.com/article/ais-600b-question/): de vuistregel om van uitgaven aan GPU's de benodigde omzet te maken (in het Engels)"
+  - en: "Abhishek Jadhav, The Register, [*AI's trillion dollar deal wheel*](https://www.theregister.com/2025/11/04/the_circular_economy_of_ai/): the circular deals around Nvidia, OpenAI, Oracle, CoreWeave and Microsoft"
+    nl: "Abhishek Jadhav, The Register, [*AI's trillion dollar deal wheel*](https://www.theregister.com/2025/11/04/the_circular_economy_of_ai/): de circulaire deals rond Nvidia, OpenAI, Oracle, CoreWeave en Microsoft (in het Engels)"
+  - en: "Tim Fernholz, TechCrunch, [*Can AI answer the 3 trillion question?*](https://techcrunch.com/2026/07/09/can-ai-answer-the-3-trillion-question/): Cahn's sums of 2023, 2024 and 2026, and what AI earns"
+    nl: "Tim Fernholz, TechCrunch, [*Can AI answer the 3 trillion question?*](https://techcrunch.com/2026/07/09/can-ai-answer-the-3-trillion-question/): de sommen van Cahn uit 2023, 2024 en 2026, en wat AI verdient (in het Engels)"
