@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-protecting-minors
+minutes: 30
+title:
+  en: "Protecting minors: lawsuits, age checks and companion laws"
+  nl: "Minderjarigen beschermen: rechtszaken, leeftijdscontroles en wetten voor AI companions"
+goal:
+  en: "explain what age assurance is, say what the lawsuits on behalf of teenagers, the responses of companies and the law of California on companion chatbots changed, and in Python compute how many minors an age check lets in at a limit, how many adults it refuses, and the lowest limit that keeps enough minors out"
+  nl: "uitleggen wat een leeftijdscontrole is, zeggen wat de rechtszaken namens tieners, de reacties van bedrijven en de wet van Californië over AI companions veranderden, en in Python uitrekenen hoeveel minderjarigen een leeftijdscontrole bij een grens doorlaat, hoeveel volwassenen de controle weigert, en de laagste grens met genoeg minderjarigen buiten de deur"
+summary:
+  - en: "Age assurance is any way for a service to check or estimate how old a user is: a date of birth, an ID, a bank account or a credit card, or a model that estimates the age from a face or from how someone uses the service. In the United Kingdom, services have had to protect children under the Online Safety Act since 25 July 2025. In tests by NIST of May 2024, the best algorithm was off by 2.3 to 3.4 years on average for people of 18 to 24, and with a limit of 25, the share of 14- to 17-year-olds let through ran from 0.006 to 0.248, depending on the algorithm."
+    nl: "Een leeftijdscontrole is elke manier voor een dienst om na te gaan of te schatten hoe oud een gebruiker is: een geboortedatum, een identiteitsbewijs, een bankrekening of een creditcard, of een model met een schatting van de leeftijd op basis van een gezicht of van het gebruik van de dienst. In het Verenigd Koninkrijk moeten diensten kinderen sinds 25 juli 2025 beschermen onder de Online Safety Act. In tests van NIST uit mei 2024 zat het beste algoritme voor mensen van 18 tot 24 gemiddeld 2,3 tot 3,4 jaar ernaast, en bij een grens van 25 liep het deel doorgelaten 14- tot 17-jarigen uiteen van 0,006 tot 0,248, afhankelijk van het algoritme."
+  - en: "Lawsuits on behalf of teenagers who died by suicide claim that chatbots played a part: against Character.AI and Google, which agreed in principle in January 2026 to settle several of them without admitting liability, and against OpenAI, sued in August 2025. OpenAI announced age prediction and parental controls in September 2025, and Character.AI ended open-ended chats for users under 18 in November 2025. The law SB 243 of California, signed on 13 October 2025 and in force since 1 January 2026, makes companion chatbots say that they are not human, remind known minors to take a break at least every three hours, and refer users to crisis services."
+    nl: "Rechtszaken na de zelfdoding van tieners stellen dat chatbots een rol speelden: tegen Character.AI en Google, met in januari 2026 een principeakkoord over een schikking in meerdere zaken, zonder erkenning van aansprakelijkheid, en tegen OpenAI, aangeklaagd in augustus 2025. OpenAI kondigde in september 2025 een leeftijdsschatting en ouderlijk toezicht aan, en Character.AI stopte in november 2025 met vrije chats voor gebruikers onder 18. De wet SB 243 van Californië, ondertekend op 13 oktober 2025 en van kracht sinds 1 januari 2026, verplicht AI companions te melden dat de gebruiker niet met een mens praat, bekende minderjarigen minstens elke drie uur aan een pauze te herinneren, en gebruikers door te verwijzen naar crisisdiensten."
+  - en: "An age check that estimates makes two kinds of mistakes: with adults as the positive class, a minor who gets in is a false positive, an adult who is refused is a false negative, and the age limit is the decision threshold. A higher limit lets fewer minors in and refuses more adults. In Python, `through` keeps `guess for age, guess in people if age < 18` and gives the share of those guesses at or above the limit, `refused` keeps `guess for guess in adults if guess < limit` and divides by the number of adults, and `lowest_limit` returns the first limit, from low to high, at which `through(people, limit) <= most`."
+    nl: "Een leeftijdscontrole met een schatting maakt twee soorten fouten: met volwassenen als positieve klasse is een minderjarige erdoor een false positive, een geweigerde volwassene een false negative, en de leeftijdsgrens de decision threshold. Een hogere grens laat minder minderjarigen door en weigert meer volwassenen. In Python houdt `through` de lijst `guess for age, guess in people if age < 18` over en geeft het deel van deze schattingen op of boven de grens; `refused` houdt `guess for guess in adults if guess < limit` over en deelt door het aantal volwassenen; en `lowest_limit` geeft de eerste grens, van klein naar groot, met `through(people, limit) <= most`."
+can_now:
+  - en: "work out the share of the minors that an age check with a limit lets in"
+    nl: "het deel van de minderjarigen uitrekenen dat een leeftijdscontrole met een grens doorlaat"
+    by: through
+  - en: "work out the share of the adults that the same check refuses"
+    nl: "het deel van de volwassenen uitrekenen dat dezelfde controle weigert"
+    by: refused
+  - en: "find the lowest limit at which at most a given share of the minors gets in"
+    nl: "de laagste grens vinden waarbij hoogstens een gegeven deel van de minderjarigen erdoor komt"
+    by: lowest_limit
+  - en: "say why raising an age limit keeps more minors out and turns more adults away"
+    nl: "zeggen waarom een hogere leeftijdsgrens meer minderjarigen buiten houdt en meer volwassenen weigert"
+    by: recall
+further_reading:
+  - en: "Kayee Hanaoka and others, NIST, [*Face Analysis Technology Evaluation: Age Estimation and Verification*](https://www.nist.gov/publications/face-analysis-technology-evaluation-age-estimation-and-verification): six algorithms tested on about 11 million photos"
+    nl: "Kayee Hanaoka en anderen, NIST, [*Face Analysis Technology Evaluation: Age Estimation and Verification*](https://www.nist.gov/publications/face-analysis-technology-evaluation-age-estimation-and-verification): zes algoritmes getest op ongeveer 11 miljoen foto's (in het Engels)"
+  - en: "Ofcom, [*Age assurance*](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/age-assurance): which methods of age assurance the regulator of the United Kingdom accepts"
+    nl: "Ofcom, [*Age assurance*](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/age-assurance): welke manieren van leeftijdscontrole de toezichthouder van het Verenigd Koninkrijk accepteert (in het Engels)"
+  - en: "California Legislature, [*Senate Bill 243, Companion chatbots*](https://legiscan.com/CA/text/SB243/2025): the text of the law on companion chatbots"
+    nl: "California Legislature, [*Senate Bill 243, Companion chatbots*](https://legiscan.com/CA/text/SB243/2025): de tekst van de wet over AI companions (in het Engels)"
