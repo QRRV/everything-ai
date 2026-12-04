@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-autonomous-weapons
+minutes: 30
+title:
+  en: "Autonomous weapons and meaningful human control"
+  nl: "Autonome wapens en betekenisvolle menselijke controle"
+goal:
+  en: "explain what an autonomous weapon system is and what meaningful human control asks, say what the ICRC proposes and where the talks between states stand, and in Python work out where a person stands for a system, what the proposal of the ICRC does with a system, and whether a vote passes under a majority, two thirds or consensus"
+  nl: "uitleggen wat een autonoom wapensysteem is en wat betekenisvolle menselijke controle vraagt, zeggen wat het ICRC voorstelt en hoe ver de gesprekken tussen staten zijn, en in Python uitrekenen waar een mens staat bij een systeem, wat het voorstel van het ICRC met een systeem doet, en of een stemming het haalt bij een meerderheid, twee derde of consensus"
+summary:
+  - en: "An autonomous weapon system is a weapon system that, once switched on, chooses and attacks targets without a person deciding each time; at the United Nations such systems are called lethal autonomous weapons systems. Human Rights Watch sorted them in 2012 by the place of a person: in the loop, a person gives the command for each use of force; on the loop, the system acts and a person watches and can override it; out of the loop, no person takes part. Meaningful human control asks more than a person in the loop: people need enough understanding of and influence over the system to carry the responsibility for what it does."
+    nl: "Een autonoom wapensysteem is een wapensysteem dat, eenmaal aangezet, zelf doelwitten kiest en aanvalt, zonder beslissing van een mens per keer; bij de Verenigde Naties heten zulke systemen dodelijke autonome wapensystemen. Human Rights Watch deelde deze systemen in 2012 in naar de plaats van een mens: in de loop geeft een mens het bevel voor elk gebruik van geweld; on the loop handelt het systeem en kijkt een mens mee, met de macht om in te grijpen; buiten de loop doet geen mens mee. Betekenisvolle menselijke controle vraagt meer dan een mens in de loop: mensen hebben genoeg begrip van en invloed op het systeem nodig om de verantwoordelijkheid te dragen voor wat het systeem doet."
+  - en: "In May 2021, the ICRC asked states for binding rules: prohibit unpredictable autonomous weapon systems and those aimed at people, and regulate the rest, with limits on targets, time, place and scale, and people who can supervise and step in. US policy, Directive 3000.09 of 2023, asks for appropriate levels of human judgment over the use of force. States have talked in the CCW in Geneva since 2014, where decisions need consensus. The General Assembly adopted resolutions by 152 votes to 4 in December 2023 and by 166 votes to 3 on 2 December 2024, but a resolution binds no state. In November 2026, the CCW gave its group of experts a mandate for 2027 and 2028 to work out an instrument, and left open whether it will bind states."
+    nl: "In mei 2021 vroeg het ICRC de staten om bindende regels: onvoorspelbare autonome wapensystemen en systemen gericht op mensen verbieden, en de rest regelen, met grenzen aan doelwitten, tijd, plaats en schaal, en mensen met toezicht en de macht om in te grijpen. In het Amerikaanse beleid vraagt een richtlijn van het ministerie van Defensie uit 2023 om een passende mate van menselijk oordeel over het gebruik van geweld. Staten praten sinds 2014 in de CCW in Genève, waar besluiten consensus vragen. De Algemene Vergadering nam resoluties aan met 152 stemmen tegen 4 in december 2023 en met 166 stemmen tegen 3 op 2 december 2024, alleen bindt een resolutie geen enkele staat. In november 2026 gaf de CCW de groep van deskundigen een opdracht voor 2027 en 2028 om een instrument uit te werken, en liet open of het instrument staten zal binden."
+  - en: "In Python, `loop` tests `approved == decisions` first: a system of which a person approved each decision is in the loop, one that a person only watches is on the loop, and the rest is out of the loop; of six made-up systems, two land in each place. `tier` prohibits a system when `not predictable or people` holds, and regulates the rest: three of the four kinds are prohibited. And `passes` gives `no == 0` under consensus, `yes >= 2 * no` under two thirds and `yes > no` under a majority: a vote of 166 to 3 passes with a majority and with two thirds, and is blocked under consensus."
+    nl: "In Python test `loop` eerst `approved == decisions`: een systeem met elke beslissing goedgekeurd door een mens zit in de loop, een systeem waar een mens alleen naar kijkt zit on the loop, en de rest zit buiten de loop; van zes verzonnen systemen komen er twee op elke plaats. `tier` verbiedt een systeem als `not predictable or people` klopt, en regelt de rest: drie van de vier soorten zijn verboden. En `passes` geeft `no == 0` bij consensus, `yes >= 2 * no` bij twee derde en `yes > no` bij een meerderheid: een stemming van 166 tegen 3 haalt een meerderheid en twee derde, en strandt bij consensus."
+can_now:
+  - en: "work out where a person stands for a system from the decisions a person approved and whether a person watches it"
+    nl: "uitrekenen waar een mens staat bij een systeem, uit de beslissingen met goedkeuring van een mens en of een mens meekijkt"
+    by: loop
+  - en: "work out what the proposal of the ICRC does with an autonomous weapon system: prohibit it or regulate it"
+    nl: "uitrekenen wat het voorstel van het ICRC met een autonoom wapensysteem doet: verbieden of regelen"
+    by: tier
+  - en: "work out whether a proposal passes with a majority, with two thirds or under consensus"
+    nl: "uitrekenen of een voorstel het haalt met een meerderheid, met twee derde of bij consensus"
+    by: passes
+  - en: "say what to ask before you believe that a weapon system keeps meaningful human control"
+    nl: "zeggen wat je moet vragen voordat je gelooft dat een wapensysteem betekenisvolle menselijke controle houdt"
+    by: control
+further_reading:
+  - en: "ICRC, [*ICRC position on autonomous weapon systems*](https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems): the definition and the recommendations of May 2021, with a background paper"
+    nl: "ICRC, [*ICRC position on autonomous weapon systems*](https://www.icrc.org/en/document/icrc-position-autonomous-weapon-systems): de definitie en de aanbevelingen van mei 2021, met een achtergrondstuk (in het Engels)"
+  - en: "Human Rights Watch, [*Killer Robots: UN Vote Should Spur Treaty Negotiations*](https://www.hrw.org/news/2024/12/05/killer-robots-un-vote-should-spur-treaty-negotiations): the votes of 2023 and 2024 in the United Nations, and the talks in the CCW"
+    nl: "Human Rights Watch, [*Killer Robots: UN Vote Should Spur Treaty Negotiations*](https://www.hrw.org/news/2024/12/05/killer-robots-un-vote-should-spur-treaty-negotiations): de stemmingen van 2023 en 2024 in de Verenigde Naties, en de gesprekken in de CCW (in het Engels)"
+  - en: "UN News, [*UN chief, Red Cross renew call for rules on lethal autonomous weapons*](https://news.un.org/en/story/2026/08/1168196): the joint appeal of the Secretary-General and the President of the ICRC in August 2026"
+    nl: "UN News, [*UN chief, Red Cross renew call for rules on lethal autonomous weapons*](https://news.un.org/en/story/2026/08/1168196): de gezamenlijke oproep van de secretaris-generaal en de president van het ICRC in augustus 2026 (in het Engels)"
