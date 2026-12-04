@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-deepfakes
+minutes: 25
+title:
+  en: "Deepfakes, elections and the liar's dividend"
+  nl: "Deepfakes, verkiezingen en het liar's dividend"
+goal:
+  en: "describe what deepfakes did, and did not do, in elections in Slovakia, the US and Romania, explain the liar's dividend of Chesney and Citron, and work out with Bayes' rule how much a recording that sounds real still proves as the share of fakes rises"
+  nl: "beschrijven wat deepfakes wel en niet deden bij verkiezingen in Slowakije, de VS en Roemenië, het liar's dividend van Chesney en Citron uitleggen, en met de regel van Bayes uitrekenen hoeveel een echt klinkende opname nog bewijst als het aandeel nep stijgt"
+summary:
+  - en: "Two days before the Slovak election of September 2023, a fake audio clip of Michal Šimečka discussing electoral fraud spread on Telegram and Facebook, during a silence period for the media; de Nadal and Jančárik doubt that it decided the vote. In January 2024, robocalls with a cloned voice of President Biden told voters in New Hampshire to stay home. In December 2024, the Constitutional Court of Romania annulled the first round of the presidential election after reports of a campaign of thousands of accounts on TikTok and Telegram; those reports name no deepfake."
+    nl: "Twee dagen voor de Slowaakse verkiezing van september 2023 ging een nepfragment rond waarin Michal Šimečka over verkiezingsfraude leek te praten, via Telegram en Facebook, tijdens een stilteperiode voor de media; de Nadal en Jančárik betwijfelen of het fragment de uitslag bepaalde. In januari 2024 vroegen automatische telefoontjes met een gekloonde stem van president Biden kiezers in New Hampshire om thuis te blijven. In december 2024 vernietigde het Constitutionele Hof van Roemenië de eerste ronde van de presidentsverkiezing na rapporten over een campagne met duizenden accounts op TikTok en Telegram; de rapporten noemen geen deepfake."
+  - en: "Meta found AI content in less than 1 percent of the fact-checked misinformation about the elections of 2024. The bigger risk may be the liar's dividend of Chesney and Citron (2019): once people know that fakes exist, liars can call real recordings fake. In five experiments with over 15,000 adults, Schiff, Schiff and Bueno found that such false claims win back support after a written report of a scandal, and hardly after a video."
+    nl: "Meta vond AI-content in minder dan 1 procent van de gefactcheckte misinformatie rond de verkiezingen van 2024. Het grotere risico is misschien het liar's dividend van Chesney en Citron (2019): zodra mensen weten dat nep bestaat, kunnen leugenaars echte opnamen nep noemen. In vijf experimenten met meer dan 15.000 volwassenen vonden Schiff, Schiff en Bueno dat zulke valse claims steun terugwinnen na een geschreven verslag van een schandaal, en nauwelijks na een video."
+  - en: "In the listening test of Mai and others (2023), 73 percent of the fake clips were spotted and only 67.78 percent of the real clips were called real. By Bayes' rule, a recording that sounds real is real with probability (1 - share of fakes) · real pass rate, divided by that plus share of fakes · fake pass rate: 0.996 when 1 recording in 100 is fake, 0.716 when half are, and 0.219 when 9 in 10 are. A label under Article 50(4) of the AI Act takes labeled fakes out, but only honest makers add one."
+    nl: "In de luistertest van Mai en anderen (2023) werd 73 procent van de nepfragmenten herkend, en werd slechts 67,78 procent van de echte fragmenten echt genoemd. Met de regel van Bayes is een echt klinkende opname echt met kans (1 - aandeel nep) · slaagkans echt, gedeeld door dat plus aandeel nep · slaagkans nep: 0,996 bij 1 nepopname op de 100, 0,716 bij de helft, en 0,219 bij 9 van de 10. Een label volgens artikel 50, lid 4 van de AI Act haalt nep met een label weg; alleen oprechte makers zetten een label."
+  - en: "In Python, `real / (real + fake)` divides the first way a recording can sound real by both ways; `fake_share * (1 - labeled) * fake_pass` keeps only the fakes without a label; and `if 1 - t >= level: return share` in a loop gives the first share of fakes at which the doubt reaches the level, with `None` when no share reaches it."
+    nl: "In Python deelt `real / (real + fake)` de eerste manier waarop een opname echt kan klinken door beide manieren; houdt `fake_share * (1 - labeled) * fake_pass` alleen de nepopnamen zonder label over; en geeft `if 1 - t >= level: return share` in een loop het eerste aandeel nep met een twijfel van minstens het niveau, met `None` als geen enkel aandeel het niveau haalt."
+can_now:
+  - en: "work out with Bayes' rule how likely a recording that sounds real is to be real, from the share of fakes"
+    nl: "met de regel van Bayes uitrekenen hoe waarschijnlijk een echt klinkende opname echt is, uit het aandeel nep"
+    by: trust
+  - en: "say how much labels on fakes add to that, and why they help only as far as makers add them"
+    nl: "zeggen hoeveel labels op nepopnamen daaraan toevoegen, en waarom labels alleen helpen voor zover makers een label toevoegen"
+    by: labels
+  - en: "find the share of fakes from which the doubt about a real recording reaches a level"
+    nl: "het aandeel nep vinden vanaf waar de twijfel over een echte opname een niveau haalt"
+    by: tipping
+  - en: "recognize a politician's denial of a real recording as an attempt to cash in the liar's dividend"
+    nl: "de ontkenning van een echte opname door een politicus herkennen als een poging om het liar's dividend te innen"
+    by: recall
+further_reading:
+  - en: "Lluis de Nadal and Peter Jančárik (2024), [*Beyond the deepfake hype: AI, democracy, and \"the Slovak case\"*](https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/): what the fake audio clip in Slovakia did, and what it did not"
+    nl: "Lluis de Nadal en Peter Jančárik (2024), [*Beyond the deepfake hype: AI, democracy, and \"the Slovak case\"*](https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/): wat het nepfragment in Slowakije wel en niet deed (in het Engels)"
+  - en: "Kaylyn Jackson Schiff, Daniel S. Schiff and Natália S. Bueno (2025), [*The Liar's Dividend: Can Politicians Claim Misinformation to Evade Accountability?*](https://doi.org/10.1017/S0003055423001454): five experiments on false claims of fake news"
+    nl: "Kaylyn Jackson Schiff, Daniel S. Schiff en Natália S. Bueno (2025), [*The Liar's Dividend: Can Politicians Claim Misinformation to Evade Accountability?*](https://doi.org/10.1017/S0003055423001454): vijf experimenten over valse claims van nepnieuws (in het Engels)"
+  - en: "Kimberly T. Mai, Sergi Bray, Toby Davies and Lewis D. Griffin (2023), [*Warning: Humans cannot reliably detect speech deepfakes*](https://doi.org/10.1371/journal.pone.0285333): the listening test with 529 people"
+    nl: "Kimberly T. Mai, Sergi Bray, Toby Davies en Lewis D. Griffin (2023), [*Warning: Humans cannot reliably detect speech deepfakes*](https://doi.org/10.1371/journal.pone.0285333): de luistertest met 529 mensen (in het Engels)"
