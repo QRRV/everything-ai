@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-concentration
+minutes: 25
+title:
+  en: "Who holds the power? Compute, data, talent and data power"
+  nl: "Wie heeft de macht? Compute, data, talent en datamacht"
+goal:
+  en: "explain why few firms have the compute, data and talent for the largest models, work out the Herfindahl index of a market and say how concentrated the market is, work out what a merger does to the index, and say what surveillance capitalism and data colonialism criticize"
+  nl: "uitleggen waarom maar weinig bedrijven de compute, data en het talent voor de grootste modellen hebben, de Herfindahl-index van een markt uitrekenen en zeggen hoe geconcentreerd de markt is, uitrekenen wat een fusie met de index doet, en zeggen wat surveillancekapitalisme en datakolonialisme bekritiseren"
+summary:
+  - en: "The largest models take three things that few firms have: compute, thousands of GPUs for months; data, from many users; and talent, the few people who can build such models. The AI Now Institute writes that small companies must rent compute from Big Tech firms, and that talent is a barrier to entry linked to high compute costs. Market concentration says how much of a market is in the hands of a few firms: in the third quarter of 2025, Amazon, Microsoft and Google had 29%, 20% and 13% of the worldwide cloud market, 63% together."
+    nl: "De grootste modellen vragen drie dingen, en maar weinig bedrijven hebben alle drie: compute, duizenden GPU's maandenlang; data, van veel gebruikers; en talent, de weinige mensen met de kennis om zulke modellen te bouwen. Het AI Now Institute schrijft dat kleine bedrijven compute moeten huren van Big Tech, en dat talent een drempel is om de markt te betreden, door de hoge kosten van compute. Marktconcentratie zegt hoeveel van een markt in handen is van een paar bedrijven: in het derde kwartaal van 2025 hadden Amazon, Microsoft en Google 29%, 20% en 13% van de wereldwijde cloudmarkt, samen 63%."
+  - en: "The Herfindahl index (HHI) squares the market share of each firm, in percent, and adds the squares up: from near 0 for very many small firms to 10,000 for one firm. The US Department of Justice calls a market moderately concentrated from 1,000 up to 1,800 points and highly concentrated above 1,800, and presumes that a merger that raises the index by more than 100 points in a highly concentrated market enhances market power. When two firms merge, the index rises by twice the product of their shares."
+    nl: "De Herfindahl-index (HHI) kwadrateert het marktaandeel van elk bedrijf, in procenten, en telt de kwadraten op: van bijna 0 bij heel veel kleine bedrijven tot 10.000 bij één bedrijf. Het Amerikaanse ministerie van Justitie noemt een markt matig geconcentreerd van 1.000 tot en met 1.800 punten en sterk geconcentreerd boven 1.800, en gaat ervan uit dat een fusie met een stijging van meer dan 100 punten in een sterk geconcentreerde markt de marktmacht vergroot. Bij een fusie stijgt de index met twee keer het product van de twee aandelen."
+  - en: "Shoshana Zuboff calls claiming what people do as free raw material for behavioral data, and selling predictions made from it, surveillance capitalism (2019). Nick Couldry and Ulises Mejias speak of data colonialism: taking human life, turned into data, for profit, as colonialism once took natural resources and labor. Both are critiques, not measurements: they ask what firms do with what they collect."
+    nl: "Shoshana Zuboff noemt het opeisen van wat mensen doen als gratis grondstof voor gedragsdata, en het verkopen van voorspellingen op basis daarvan, surveillancekapitalisme (2019). Nick Couldry en Ulises Mejias spreken van datakolonialisme: het menselijk leven, omgezet in data, toe-eigenen voor winst, zoals het kolonialisme vroeger natuurlijke grondstoffen en arbeid nam. Allebei zijn het vormen van kritiek, geen metingen: de vraag is wat bedrijven doen met wat bedrijven verzamelen."
+  - en: "In Python, `total = total + share ** 2` in a loop over `shares.items()` gives the Herfindahl index; `index >= 1000` after a test for `index > 1800` finds a moderately concentrated market; and `shares[a] + shares[b]` gives the share of a merged firm. The three largest cloud providers alone give 1,410 points, moderately concentrated, and the rest of the market adds at most 148; a made-up merger of Microsoft and Google would raise the index by 520 points, to 1,930."
+    nl: "In Python geeft `total = total + share ** 2` in een kringloop over `shares.items()` de Herfindahl-index; vindt `index >= 1000` na een test op `index > 1800` een matig geconcentreerde markt; en geeft `shares[a] + shares[b]` het aandeel van een samengevoegd bedrijf. De drie grootste cloudaanbieders alleen geven 1.410 punten, matig geconcentreerd, en de rest van de markt voegt hoogstens 148 punten toe; een verzonnen fusie van Microsoft en Google zou de index 520 punten laten stijgen, tot 1.930."
+can_now:
+  - en: "work out the Herfindahl index of a market from the shares of its firms"
+    nl: "de Herfindahl-index van een markt uitrekenen uit de aandelen van de bedrijven"
+    by: hhi
+  - en: "say whether a market is low, moderately or highly concentrated by the thresholds of the US Department of Justice"
+    nl: "zeggen of een markt gering, matig of sterk geconcentreerd is volgens de grenzen van het Amerikaanse ministerie van Justitie"
+    by: level
+  - en: "work out the shares of a market after a merger, and how much the index rises"
+    nl: "de aandelen van een markt na een fusie uitrekenen, en hoeveel de index stijgt"
+    by: merged
+  - en: "recognize collecting behavior as raw material and selling predictions made from it as surveillance capitalism"
+    nl: "het verzamelen van gedrag als grondstof en het verkopen van voorspellingen op basis daarvan herkennen als surveillancekapitalisme"
+    by: recall
+further_reading:
+  - en: "US Department of Justice, [*Herfindahl-Hirschman Index*](https://www.justice.gov/atr/Herfindahl-hirschman-index): how the index is worked out, and the thresholds"
+    nl: "Ministerie van Justitie van de VS, [*Herfindahl-Hirschman Index*](https://www.justice.gov/atr/Herfindahl-hirschman-index): hoe de index werkt, en de grenzen (in het Engels)"
+  - en: "AI Now Institute, [*Computational Power and AI*](https://ainowinstitute.org/publication/policy/computational-power-and-ai): who holds the compute for AI, and what that means for smaller firms"
+    nl: "AI Now Institute, [*Computational Power and AI*](https://ainowinstitute.org/publication/policy/computational-power-and-ai): wie de compute voor AI in handen heeft, en wat dat betekent voor kleinere bedrijven (in het Engels)"
+  - en: "Nick Couldry and Ulises A. Mejias (2019), [*The Costs of Connection*](https://sup.org/books/sociology/costs-connection/excerpt/preface), preface: what data colonialism means"
+    nl: "Nick Couldry en Ulises A. Mejias (2019), [*The Costs of Connection*](https://sup.org/books/sociology/costs-connection/excerpt/preface), voorwoord: wat datakolonialisme betekent (in het Engels)"
