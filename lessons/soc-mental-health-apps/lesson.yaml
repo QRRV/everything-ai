@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-mental-health-apps
+minutes: 30
+title:
+  en: "Chatbots in mental health care"
+  nl: "Chatbots in de geestelijke gezondheidszorg"
+goal:
+  en: "explain what digital mental health and a control group are, say what trials found about chatbots for mental health and where they fall short, and in Python compute the mean change of a group, the difference of the differences between a chatbot group and a group that waited, and how often a chatbot refers a crisis message to people"
+  nl: "uitleggen wat digitale geestelijke gezondheidszorg en een controlegroep zijn, zeggen wat studies vonden over chatbots voor geestelijke gezondheid en waar zulke chatbots tekortschieten, en in Python de gemiddelde verandering van een groep uitrekenen, het verschil van de verschillen tussen een chatbotgroep en een groep op de wachtlijst, en hoe vaak een chatbot bij een crisisbericht doorverwijst naar mensen"
+summary:
+  - en: "Digital mental health is the use of apps, websites and chatbots to support mental health. The chatbots range from replies written in advance, such as Woebot, tested in 2017 with 70 young adults for two weeks and closed in June 2025 after about 1.5 million users, to chatbots that guide people to care, such as Limbic Access in England, where referrals rose 15% at the services with the chatbot against 6% at those without, and to generative chatbots that write their own replies."
+    nl: "Digitale geestelijke gezondheidszorg is het gebruik van apps, websites en chatbots als steun voor de geestelijke gezondheid. De chatbots lopen uiteen van vooraf geschreven reacties, zoals Woebot, in 2017 twee weken getest met 70 jongvolwassenen en in juni 2025 gesloten na ongeveer 1,5 miljoen gebruikers, via chatbots als hulp bij het aanmelden voor zorg, zoals Limbic Access in Engeland, met 15% meer aanmeldingen bij de diensten met de chatbot tegen 6% bij de diensten zonder, tot generatieve chatbots met zelf geschreven reacties."
+  - en: "A control group is the group in a study that does not get the treatment, such as a group that waits. In the randomized trial of Therabot, published in March 2025, symptoms of depression dropped by about half, and the group that waited improved too: on the PHQ-9, 6.13 points against 2.63 after four weeks, a difference of the differences of 3.5 points. Staff checked every reply, and the authors write that no generative chatbot is ready to work alone in mental health care."
+    nl: "Een controlegroep is de groep in een studie zonder de behandeling, zoals een groep op de wachtlijst. In de gerandomiseerde studie van Therabot uit maart 2025 daalden de klachten van depressie met ongeveer de helft, en de groep op de wachtlijst ging er ook op vooruit: op de PHQ-9 6,13 punten tegen 2,63 na vier weken, een verschil van de verschillen van 3,5 punten. Medewerkers lazen elke reactie mee, en volgens de auteurs is geen enkele generatieve chatbot klaar om zelfstandig te werken in de geestelijke gezondheidszorg."
+  - en: "A chatbot for everyone, used as a therapist, can miss a crisis: in a study from Stanford of April 2025, models replied inappropriately twenty or more percent of the time, against 93% appropriate replies from therapists. Illinois forbade AI therapy in August 2025, and the American Psychological Association advised against chatbots as a substitute for care. In Python, `change` builds `after - before for before, after in group` and takes the mean, `did` gives `change(bot) - change(wait)`, and `referred` keeps `r for r in crisis if r[\"refers\"]` and divides by the number of crisis messages."
+    nl: "Een chatbot voor iedereen als therapeut kan een crisis missen: in een studie van Stanford uit april 2025 reageerden modellen in twintig procent of meer van de gevallen niet gepast, tegen 93% gepaste reacties van therapeuten. Illinois verbood therapie door AI in augustus 2025, en de American Psychological Association raadde chatbots als vervanging van zorg af. In Python bouwt `change` de lijst `after - before for before, after in group` en neemt het gemiddelde; `did` geeft `change(bot) - change(wait)`; en `referred` houdt `r for r in crisis if r[\"refers\"]` over en deelt door het aantal crisisberichten."
+can_now:
+  - en: "work out the mean change of the scores in a group, from the start to the end"
+    nl: "de gemiddelde verandering van de scores in een groep uitrekenen, van de start tot het eind"
+    by: change
+  - en: "compute the difference of the differences between a chatbot group and a control group"
+    nl: "het verschil van de verschillen tussen een chatbotgroep en een controlegroep uitrekenen"
+    by: did
+  - en: "measure how often a chatbot refers a message with signs of a crisis to people"
+    nl: "meten hoe vaak een chatbot bij een bericht met tekenen van een crisis doorverwijst naar mensen"
+    by: referred
+  - en: "say why a drop in scores without a control group does not show what an app adds"
+    nl: "zeggen waarom een daling van scores zonder controlegroep niet laat zien wat een app toevoegt"
+    by: recall
+further_reading:
+  - en: "Dartmouth, [*First Therapy Chatbot Trial Yields Mental Health Benefits*](https://tto.dartmouth.edu/news/2025/03/first-therapy-chatbot-trial-yields-mental-health-benefits): the randomized trial of Therabot with 210 adults"
+    nl: "Dartmouth, [*First Therapy Chatbot Trial Yields Mental Health Benefits*](https://tto.dartmouth.edu/news/2025/03/first-therapy-chatbot-trial-yields-mental-health-benefits): de gerandomiseerde studie van Therabot met 210 volwassenen (in het Engels)"
+  - en: "Jared Moore and others, [*Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers*](https://arxiv.org/abs/2504.18412): chatbots tested against guidelines for therapists"
+    nl: "Jared Moore en anderen, [*Expressing stigma and inappropriate responses prevents LLMs from safely replacing mental health providers*](https://arxiv.org/abs/2504.18412): chatbots getest aan de hand van richtlijnen voor therapeuten (in het Engels)"
+  - en: "Kathleen Kara Fitzpatrick and others, [*Delivering Cognitive Behavior Therapy to Young Adults With Symptoms of Depression and Anxiety Using a Fully Automated Conversational Agent (Woebot)*](https://mental.jmir.org/2017/2/e19): a trial of Woebot with 70 young adults"
+    nl: "Kathleen Kara Fitzpatrick en anderen, [*Delivering Cognitive Behavior Therapy to Young Adults With Symptoms of Depression and Anxiety Using a Fully Automated Conversational Agent (Woebot)*](https://mental.jmir.org/2017/2/e19): een studie van Woebot met 70 jongvolwassenen (in het Engels)"
