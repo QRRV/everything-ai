@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-ai-race
+minutes: 25
+title:
+  en: "The AI race and the race metaphor"
+  nl: "De AI-race en de racemetafoor"
+goal:
+  en: "say how the US and China race to lead in AI and what the DeepSeek moment of January 2025 showed, explain what the race metaphor does and what a Manhattan project for AGI and Mutual Assured AI Malfunction propose, and write a race as a game in code: best answers, stable pairs and the worth of a tree of deterrence"
+  nl: "zeggen hoe de VS en China racen om de leiding in AI en wat het DeepSeek-moment van januari 2025 liet zien, uitleggen wat de racemetafoor doet en wat een Manhattanproject voor AGI en Mutual Assured AI Malfunction voorstellen, en een race als spel in code schrijven: beste antwoorden, stabiele paren en de waarde van een boom van afschrikking"
+summary:
+  - en: "Governments speak of an AI race, above all between the US and China. By the AI Index of April 2025, US-based institutions produced 40 notable AI models in 2024, China 15 and Europe three, and the gaps between the best US and Chinese models on tests such as MMLU and HumanEval shrank from 17.5 and 31.6 percentage points at the end of 2023 to 0.3 and 3.7 at the end of 2024. China set itself the goal in 2017 to be the world's main center of AI innovation by 2030; the US answered in July 2025 with *Winning the AI Race: America's AI Action Plan*."
+    nl: "Overheden spreken van een AI-race, vooral tussen de VS en China. Volgens de AI Index van april 2025 maakten instellingen in de VS in 2024 40 opvallende AI-modellen, China 15 en Europa drie, en het verschil tussen de beste Amerikaanse en Chinese modellen op tests als MMLU en HumanEval kromp van 17,5 en 31,6 procentpunt eind 2023 tot 0,3 en 3,7 eind 2024. China stelde zich in 2017 het doel om in 2030 het belangrijkste centrum voor AI-innovatie ter wereld te zijn; de VS antwoordden in juli 2025 met *Winning the AI Race: America's AI Action Plan*."
+  - en: "In December 2024, DeepSeek reported that its model DeepSeek-V3 took 2.788 million H800 GPU hours to train, 5.576 million dollars at a rented price, without the costs of earlier research. After DeepSeek released R1 in January 2025, Nvidia lost about 589 billion dollars of market value on 27 January, and Marc Andreessen called it AI's Sputnik moment. Taken far, the race metaphor leads to proposals such as a Manhattan project for AGI, and to a race to the bottom on safety."
+    nl: "In december 2024 meldde DeepSeek dat de training van het model DeepSeek-V3 2.788.000 H800-GPU-uren kostte, 5.576.000 dollar tegen een huurprijs, zonder de kosten van eerder onderzoek. Nadat DeepSeek in januari 2025 R1 uitbracht, verloor Nvidia op 27 januari ongeveer 589 miljard dollar aan beurswaarde, en Marc Andreessen sprak van het Sputnik-moment van AI. Doorgetrokken leidt de racemetafoor tot voorstellen als een Manhattanproject voor AGI, en tot een race to the bottom op veiligheid."
+  - en: "Mutual Assured AI Malfunction, proposed by Dan Hendrycks, Eric Schmidt and Alexandr Wang in March 2025, is deterrence by sabotage: a state that makes a bid for dominance through AI must expect its rivals to disable the project, from cyberattacks to strikes on data centers. Critics at RAND doubt that it works: states cannot tell when the moment has come, nuclear deterrence was about use and not development, and training spread over many places offers no single target."
+    nl: "Mutual Assured AI Malfunction, in maart 2025 voorgesteld door Dan Hendrycks, Eric Schmidt en Alexandr Wang, is afschrikking door sabotage: een staat met een gooi naar de macht via AI moet erop rekenen dat rivalen het project uitschakelen, van cyberaanvallen tot aanvallen op datacenters. Critici bij RAND twijfelen of het werkt: staten zien niet wanneer het moment gekomen is, nucleaire afschrikking ging over gebruik en niet over ontwikkeling, en training verspreid over veel plekken biedt geen enkel doelwit."
+  - en: "In Python, `payoff[mine][theirs] > payoff[choice][theirs]` in a loop over the choices gives the best answer to the rival's choice; `best(payoff, b) == a and best(payoff, a) == b` says whether a pair is stable, so that neither side gains by switching alone; and `values.append(value(tree[move], not us))` gives, as in minimax, the worth of a tree of deterrence. In the course's race game, going fast is the best answer to both choices, so both sides get 1 instead of 3, and with sabotage, a sprint is worth −3 and the state waits."
+    nl: "In Python geeft `payoff[mine][theirs] > payoff[choice][theirs]` in een loop over de keuzes het beste antwoord op de keuze van de rivaal; zegt `best(payoff, b) == a and best(payoff, a) == b` of een paar stabiel is, zodat geen van beide kanten iets wint door in je eentje te wisselen; en geeft `values.append(value(tree[move], not us))` net als minimax de waarde van een boom van afschrikking. In het racespel van de course is snel het beste antwoord op beide keuzes, en zo krijgen beide kanten 1 in plaats van 3; met sabotage is een sprint −3 waard en wacht de staat."
+can_now:
+  - en: "find the best answer of one side to each choice of its rival in a game of two sides"
+    nl: "het beste antwoord van een kant op elke keuze van de rivaal vinden in een spel van twee kanten"
+    by: best
+  - en: "check whether two choices are best answers to each other, so that neither side gains by switching alone"
+    nl: "nagaan of twee keuzes beste antwoorden op elkaar zijn, zodat geen van beide kanten iets wint door in je eentje te wisselen"
+    by: stable
+  - en: "work out with minimax what a game tree of deterrence is worth to the state at the top"
+    nl: "met minimax uitrekenen wat een spelboom van afschrikking waard is voor de staat bovenaan"
+    by: value
+  - en: "recognize deterrence by the threat of sabotage as Mutual Assured AI Malfunction"
+    nl: "afschrikking door de dreiging met sabotage herkennen als Mutual Assured AI Malfunction"
+    by: recall
+further_reading:
+  - en: "Dan Hendrycks, Eric Schmidt and Alexandr Wang, [*Superintelligence Strategy*](https://arxiv.org/abs/2503.05628): Mutual Assured AI Malfunction, nonproliferation and competitiveness"
+    nl: "Dan Hendrycks, Eric Schmidt en Alexandr Wang, [*Superintelligence Strategy*](https://arxiv.org/abs/2503.05628): Mutual Assured AI Malfunction, non-proliferatie en concurrentiekracht (in het Engels)"
+  - en: "Iskander Rehman, Karl P. Mueller and Michael J. Mazarr, [*Seeking Stability in the Competition for AI Advantage*](https://www.rand.org/pubs/commentary/2025/03/seeking-stability-in-the-competition-for-ai-advantage.html): why deterrence by sabotage may not work"
+    nl: "Iskander Rehman, Karl P. Mueller en Michael J. Mazarr, [*Seeking Stability in the Competition for AI Advantage*](https://www.rand.org/pubs/commentary/2025/03/seeking-stability-in-the-competition-for-ai-advantage.html): waarom afschrikking door sabotage misschien niet werkt (in het Engels)"
+  - en: "Stanford HAI, [*The 2025 AI Index Report*](https://hai.stanford.edu/ai-index/2025-ai-index-report): models, tests and investment, country by country"
+    nl: "Stanford HAI, [*The 2025 AI Index Report*](https://hai.stanford.edu/ai-index/2025-ai-index-report): modellen, tests en investeringen, land voor land (in het Engels)"
