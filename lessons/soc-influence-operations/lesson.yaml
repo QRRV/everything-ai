@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-influence-operations
+minutes: 25
+title:
+  en: "Bots, astroturfing and microtargeting"
+  nl: "Bots, astroturfing en microtargeting"
+goal:
+  en: "explain what influence operations, astroturfing and coordinated inauthentic behavior are, why a campaign run by people slips past a bot test, what studies found on microtargeting, and find the texts in a table of posts that many accounts posted within a few minutes"
+  nl: "uitleggen wat beïnvloedingsoperaties, astroturfing en coordinated inauthentic behavior zijn, waarom een campagne van mensen langs een bottest glipt, wat onderzoek over microtargeting vond, en in een tabel met posts de teksten vinden met veel accounts binnen een paar minuten"
+summary:
+  - en: "An influence operation tries to sway public opinion with hidden means, such as fake accounts and bots. Astroturfing fakes a grassroots movement: many seeming citizens, one organization behind them. In the South Korean election of 2012, the intelligence service ran such a campaign on Twitter; Keller and others (2020) found its accounts through the traces of coordination, such as the same tweet by two accounts within one minute, and of the 702 accounts, only 94 would have been flagged as highly automated. Networks of people coordinated more than bots."
+    nl: "Een beïnvloedingsoperatie probeert de publieke opinie te sturen met verborgen middelen, zoals nepaccounts en bots. Astroturfing bootst een beweging van onderop na: veel schijnbare burgers, één organisatie erachter. Bij de Zuid-Koreaanse verkiezing van 2012 voerde de inlichtingendienst zo'n campagne op Twitter; Keller en anderen (2020) vonden de accounts via de sporen van coördinatie, zoals dezelfde tweet van twee accounts binnen één minuut, en van de 702 accounts zouden er slechts 94 als sterk geautomatiseerd zijn aangemerkt. Netwerken van mensen coördineerden meer dan bots."
+  - en: "Meta removes networks of fake accounts as coordinated inauthentic behavior, judged by behavior, not content; in the last quarter of 2024, it took down networks in Benin, Ghana and China. Generative AI makes the many voices cheaper: in June 2025, OpenAI described an operation that wrote hundreds of short comments to fake engagement."
+    nl: "Meta verwijdert netwerken van nepaccounts als coordinated inauthentic behavior, beoordeeld op gedrag en niet op inhoud; in het laatste kwartaal van 2024 haalde Meta netwerken in Benin, Ghana en China neer. Generatieve AI maakt de vele stemmen goedkoper: in juni 2025 beschreef OpenAI een operatie die honderden korte reacties schreef om betrokkenheid na te bootsen."
+  - en: "Microtargeting shows small groups messages made for them. The data of up to 87 million Facebook users may have gone to Cambridge Analytica. In a study by Tappin and others (2023), an ad matched to one trait worked better than the best ad for everyone, and more traits added nothing; Hackenburg and Margetts (2024) found messages for small groups, written by a large language model, no more persuasive than messages for everyone. In the EU, Regulation 2024/900 has limited targeting with personal data since 10 October 2025."
+    nl: "Microtargeting toont kleine groepen boodschappen op maat. De gegevens van tot 87 miljoen gebruikers van Facebook zijn mogelijk bij Cambridge Analytica beland. In een studie van Tappin en anderen (2023) werkte een advertentie op maat van één eigenschap beter dan de beste advertentie voor iedereen, en meer eigenschappen voegden niets toe; Hackenburg en Margetts (2024) vonden boodschappen voor kleine groepen, geschreven door een large language model, niet overtuigender dan boodschappen voor iedereen. In de EU beperkt Verordening 2024/900 sinds 10 oktober 2025 targeting met persoonsgegevens."
+  - en: "In Python, `times.max() - times.min()` after `posts.groupby(\"text\")[\"minute\"]` gives the span of each text, from its first post to its last; `by_text.nunique()` counts the different accounts of each text, each account once; and `if spans[text] <= window and counts[text] >= least:` keeps the texts that many accounts posted within a short time. In the made-up posts of an election day, a window of 5 minutes and at least 3 accounts flag two texts, posted by the same 6 accounts."
+    nl: "In Python geeft `times.max() - times.min()` na `posts.groupby(\"text\")[\"minute\"]` de tijdspanne van elke tekst, van de eerste tot de laatste post; telt `by_text.nunique()` de verschillende accounts van elke tekst, elk account één keer; en houdt `if spans[text] <= window and counts[text] >= least:` alleen de teksten over waarvan veel accounts binnen korte tijd een post plaatsten. In de verzonnen posts van een verkiezingsdag vallen bij een venster van 5 minuten en minstens 3 accounts twee teksten op, van dezelfde 6 accounts."
+can_now:
+  - en: "work out, for each text in a table of posts, the minutes from its first post to its last"
+    nl: "voor elke tekst in een tabel met posts de minuten van de eerste tot de laatste post uitrekenen"
+    by: span
+  - en: "count the different accounts that posted each text, and say why that differs from counting posts"
+    nl: "de verschillende accounts per tekst tellen, en zeggen waarom dat iets anders is dan posts tellen"
+    by: accounts
+  - en: "flag the texts that many accounts posted within a short window, and say why a flag does not prove coordination"
+    nl: "de teksten aanwijzen met veel accounts binnen een kort venster, en zeggen waarom zo'n aanwijzing geen bewijs is"
+    by: coordinated
+  - en: "recognize a paid campaign that poses as many ordinary voters as astroturfing"
+    nl: "een betaalde campagne die zich voordoet als veel gewone kiezers herkennen als astroturfing"
+    by: recall
+further_reading:
+  - en: "Franziska B. Keller, David Schoch, Sebastian Stier and JungHwan Yang (2020), [*Political Astroturfing on Twitter: How to Coordinate a Disinformation Campaign*](https://doi.org/10.1080/10584609.2019.1661888): how the campaign in South Korea was found through coordination"
+    nl: "Franziska B. Keller, David Schoch, Sebastian Stier en JungHwan Yang (2020), [*Political Astroturfing on Twitter: How to Coordinate a Disinformation Campaign*](https://doi.org/10.1080/10584609.2019.1661888): hoe de campagne in Zuid-Korea via coördinatie werd gevonden (in het Engels)"
+  - en: "Meta (2025), [*Q4 2024 Adversarial Threat Report*](https://transparency.meta.com/sr/Q4-2024-Adversarial-threat-report): three networks of coordinated inauthentic behavior, and how Meta judges them"
+    nl: "Meta (2025), [*Q4 2024 Adversarial Threat Report*](https://transparency.meta.com/sr/Q4-2024-Adversarial-threat-report): drie netwerken van coordinated inauthentic behavior, en hoe Meta zulke netwerken beoordeelt (in het Engels)"
+  - en: "Kobi Hackenburg and Helen Margetts (2024), [*Evaluating the persuasive influence of political microtargeting with large language models*](https://doi.org/10.1073/pnas.2403116121): an experiment with 8,587 people on messages for small groups"
+    nl: "Kobi Hackenburg en Helen Margetts (2024), [*Evaluating the persuasive influence of political microtargeting with large language models*](https://doi.org/10.1073/pnas.2403116121): een experiment met 8.587 mensen over boodschappen voor kleine groepen (in het Engels)"
