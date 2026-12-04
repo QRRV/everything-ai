@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-who-bears-the-cost
+minutes: 25
+title:
+  en: "Who bears the cost? Local impact, reporting and AI for sustainability"
+  nl: "Wie draagt de kosten? Lokale gevolgen, rapportage en AI voor duurzaamheid"
+goal:
+  en: "explain why the burden of data centers falls locally while their users are everywhere, say what energy reporting the EU asks from data centers and from general-purpose AI models, weigh AI for sustainability against the sustainability of AI, and work out in code when data centers passed a share of a country's electricity, which share a duty to report sees, and the net effect of AI on CO2"
+  nl: "uitleggen waarom de last van datacenters lokaal valt terwijl de gebruikers overal zitten, zeggen welke energierapportage de EU vraagt van datacenters en van AI-modellen voor algemene doeleinden, AI voor duurzaamheid afwegen tegen de duurzaamheid van AI, en in code uitrekenen wanneer datacenters een aandeel van de stroom van een land haalden, welk deel een meldplicht ziet en wat het netto-effect van AI op CO2 is"
+summary:
+  - en: "The burden of a data center falls where it stands, on its grid, water and land, while its users are everywhere. By the CSO, the statistics office of Ireland, data centers used 22% of the country's metered electricity in 2024, up from 5% in 2015 and more than the 18% of all urban households, against about 1.5% for data centers worldwide; in 2025 the share rose to 23%. Of the extra electricity Ireland used from 2015 to 2024, data centers took 78.5%."
+    nl: "De last van een datacenter valt op de plek waar het staat, op het stroomnet, het water en de grond, terwijl de gebruikers overal zitten. Volgens het CSO (het statistiekbureau van Ierland) gebruikten datacenters in 2024 22% van de gemeten stroom van het land, tegen 5% in 2015 en meer dan de 18% van alle huishoudens in steden, terwijl datacenters wereldwijd ongeveer 1,5% gebruiken; in 2025 steeg het aandeel naar 23%. Van de extra stroom van Ierland tussen 2015 en 2024 ging 78,5% naar datacenters."
+  - en: "Energy reporting is the duty to measure and publish how much energy and water a data center or an AI model uses. Under the EU's Energy Efficiency Directive, data centers with an IT power of at least 500 kW report each year by 15 May to a European database, the first time by 15 September 2024 for 2023, with 24 indicators such as energy, water, waste heat, renewable energy, PUE and WUE; the public sees totals per country. In 2026 the Commission proposed a rating scheme, with the first labels expected in 2027. The AI Act asks the provider of a general-purpose AI model for the known or estimated energy consumption of the model."
+    nl: "Energierapportage is de plicht om te meten en te publiceren hoeveel energie en water een datacenter of een AI-model gebruikt. Volgens de Europese richtlijn voor energie-efficiëntie melden datacenters met een IT-vermogen van minstens 500 kW elk jaar uiterlijk 15 mei de gegevens aan een Europese databank, de eerste keer uiterlijk 15 september 2024 over 2023, met 24 indicatoren zoals energie, water, restwarmte, groene stroom, PUE en WUE; het publiek ziet totalen per land. In 2026 stelde de Commissie een beoordelingssysteem voor, met de eerste labels naar verwachting in 2027. De AI Act vraagt de aanbieder van een AI-model voor algemene doeleinden om het bekende of geschatte stroomgebruik van het model."
+  - en: "AI for sustainability is the use of AI to cut energy or emissions elsewhere, weighed against the energy and CO2 of the AI itself. By the IEA, the widespread adoption of existing AI applications could cut 1,400 million tons of CO2 in 2035, about four times what data centers emit then, while data centers emit about 180 million tons now. The IEA warns that nothing yet ensures that adoption, and that a rebound, when a saving makes people use more, can eat a part of it."
+    nl: "AI voor duurzaamheid is het gebruik van AI om elders energie of uitstoot te verminderen, afgewogen tegen de energie en de CO2 van de AI zelf. Volgens het IEA kan breed gebruik van bestaande AI-toepassingen in 2035 1.400 miljoen ton CO2 besparen, ongeveer vier keer wat datacenters dan uitstoten, terwijl datacenters nu ongeveer 180 miljoen ton uitstoten. Het IEA waarschuwt dat dit brede gebruik nog niet zeker is, en dat een terugslag, als een besparing mensen meer laat gebruiken, een deel ervan kan opeten."
+  - en: "In Python, `first_year` goes through the years of a country and gives the first year in which `100 * dc_gwh / total_gwh` is at least a level, 2020 for a tenth of Ireland's electricity and 2023 for a fifth; `covered` adds up the MWh of the data centers with `it_kw >= limit` against all, 99.27% at 500 kW in a made-up region; and `net` gives `saved * (1 - rebound) - own`, 1,050 million tons without a rebound and below zero from a rebound of 75%."
+    nl: "In Python gaat `first_year` door de jaren van een land en geeft het eerste jaar waarin `100 * dc_gwh / total_gwh` minstens een niveau is: 2020 voor een tiende van de stroom van Ierland en 2023 voor een vijfde; telt `covered` de MWh van de datacenters met `it_kw >= limit` op tegenover alle MWh: 99,27% bij 500 kW in een verzonnen regio; en geeft `net` de waarde `saved * (1 - rebound) - own`: 1.050 miljoen ton zonder terugslag en onder nul vanaf een terugslag van 75%."
+can_now:
+  - en: "find the first year in which data centers used at least a given share of a country's electricity"
+    nl: "het eerste jaar vinden waarin datacenters minstens een gegeven deel van de stroom van een land gebruikten"
+    by: first_year
+  - en: "work out which share of the electricity of data centers a duty to report with a limit of power sees"
+    nl: "uitrekenen welk deel van de stroom van datacenters een meldplicht met een grens van vermogen ziet"
+    by: covered
+  - en: "weigh what AI saves elsewhere, minus a rebound, against the CO2 of the AI itself"
+    nl: "afwegen wat AI elders bespaart, min een terugslag, tegen de CO2 van de AI zelf"
+    by: net
+  - en: "say who bears the local costs of a data center whose users are everywhere"
+    nl: "zeggen wie de lokale kosten draagt van een datacenter met gebruikers overal"
+    by: recall
+further_reading:
+  - en: "CSO, [*Data Centres Metered Electricity Consumption 2024*](https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings): the electricity of Ireland's data centers, year by year"
+    nl: "CSO, [*Data Centres Metered Electricity Consumption 2024*](https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings): de stroom van de datacenters van Ierland, jaar na jaar (in het Engels)"
+  - en: "European Commission, [*Energy performance of data centres*](https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en): the EU's duty to report, the database and the rating scheme"
+    nl: "Europese Commissie, [*Energy performance of data centres*](https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en): de meldplicht van de EU, de databank en het beoordelingssysteem (in het Engels)"
+  - en: "International Energy Agency, [*Energy and AI: AI and climate change*](https://www.iea.org/reports/energy-and-ai/ai-and-climate-change): what AI could save in emissions, and why it is not sure to happen"
+    nl: "Internationaal Energieagentschap, [*Energy and AI: AI and climate change*](https://www.iea.org/reports/energy-and-ai/ai-and-climate-change): wat AI aan uitstoot zou kunnen besparen, en waarom dat niet zeker is (in het Engels)"
