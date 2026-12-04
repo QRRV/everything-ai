@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-creative-tool
+minutes: 25
+title:
+  en: "AI as a creative tool, and new art forms"
+  nl: "AI als creatief gereedschap, en nieuwe kunstvormen"
+goal:
+  en: "say in which roles artists use AI, explain what generative art is and why it is older than the AI of today, give examples of new art forms that respond to the world around them, and make in code a generative work with a rule and chance, a walk between two works and music that follows the sky, saying which choices are the maker's and which are chance's"
+  nl: "zeggen in welke rollen kunstenaars AI gebruiken, uitleggen wat generatieve kunst is en waarom generatieve kunst ouder is dan de AI van nu, voorbeelden geven van nieuwe kunstvormen met een reactie op de wereld eromheen, en in code een generatief werk maken met een regel en toeval, een wandeling tussen twee werken en muziek volgens de lucht, en zeggen welke keuzes van de maker zijn en welke van het toeval"
+summary:
+  - en: "Artists use AI in three roles, often mixed in one work: as a brush that sketches, varies and fills in, as a partner that plays along in real time, such as Holly+, the voice model of the composer Holly Herndon that anyone can sing with, and as the subject of a work. Generative art is older than the AI of today: it is art made with a system, such as rules, a program, a machine or a model, to which the maker hands over part of the control, often with chance in it. Georg Nees showed plotter drawings in Stuttgart in 1965, Harold Cohen built the drawing software AARON from the late 1960s on, and Brian Eno published Generative Music 1 in 1996."
+    nl: "Kunstenaars gebruiken AI in drie rollen, vaak gemengd in één werk: als penseel om te schetsen, te variëren en in te vullen, als partner om live mee te spelen, zoals Holly+, het stemmodel van de componist Holly Herndon waarmee iedereen kan zingen, en als onderwerp van een werk. Generatieve kunst is ouder dan de AI van nu: het is kunst gemaakt met een systeem, zoals regels, een programma, een machine of een model, waaraan de maker een deel van de controle overlaat, vaak met toeval erin. Georg Nees toonde in 1965 in Stuttgart tekeningen van een plotter, Harold Cohen bouwde vanaf het eind van de jaren zestig de tekensoftware AARON, en Brian Eno bracht in 1996 Generative Music 1 uit."
+  - en: "New media have become art forms of their own before: MoMA set up its Film Library in 1935 and its Department of Photography in 1940. With AI come works that respond to the world: in 2019, Julianna Barwick made music for a hotel lobby in New York that follows the sky, as image recognition labels clouds, sun and planes, and Refik Anadol's Unsupervised at MoMA made images from the museum's collection, changing with the light, the movement and the weather of the lobby. In 2025, 28 of the 34 lots of Christie's sale Augmented Intelligence sold, together 728,784 US dollars with fees, while an open letter with almost 6,500 signatures asked to cancel it."
+    nl: "Nieuwe media werden al eerder kunstvormen met een eigen plek: het MoMA begon in 1935 een filmarchief en in 1940 een afdeling fotografie. Met AI komen er werken met een reactie op de wereld: in 2019 maakte Julianna Barwick voor de lobby van een hotel in New York muziek volgens de lucht, terwijl beeldherkenning wolken, zon en vliegtuigen herkent, en Unsupervised van Refik Anadol maakte in het MoMA beelden uit de collectie van het museum, steeds anders met het licht, de beweging en het weer in de lobby. In 2025 werden 28 van de 34 kavels van de veiling Augmented Intelligence bij Christie's verkocht, samen 728.784 Amerikaanse dollar met kosten, terwijl een open brief met bijna 6.500 handtekeningen vroeg om de veiling te schrappen."
+  - en: "In Python, `tilt` gives row `r` of a grid the angles `chance[r] * r * step`, so that a rule makes the disorder grow row by row and a seed picks each square's share: in the grid of 8 by 12 with a step of 4, the largest tilt is 24.3 of 28 degrees. `walk` mixes two small works with `(1 - t) * a + t * b`, and passes a checkered middle frame that is neither the plus nor the ring. `respond` plays `choices[n % len(choices)]` for each event of the sky, so that the fourth plane of a day plays plane 1 again."
+    nl: "In Python geeft `tilt` rij `r` van een rooster de hoeken `chance[r] * r * step`, zodat een regel de rommel rij na rij laat groeien en een seed het deel van elk vierkant kiest: in het rooster van 8 bij 12 met een stap van 4 is de grootste kanteling 24,3 van 28 graden. `walk` mengt twee kleine werken met `(1 - t) * a + t * b`, en komt langs een geblokt middelste beeld (geen plus en geen ring). `respond` speelt `choices[n % len(choices)]` voor elke gebeurtenis aan de hemel, zodat het vierde vliegtuig van een dag weer plane 1 speelt."
+can_now:
+  - en: "make a generative work in which a rule and a seed decide the angle of each square"
+    nl: "een generatief werk maken waarin een regel en een seed de hoek van elk vierkant bepalen"
+    by: tilt
+  - en: "make the frames of a walk from one work to another, by mixing the two in shares"
+    nl: "de beelden maken van een wandeling van het ene werk naar het andere, door de twee werken in delen te mengen"
+    by: walk
+  - en: "make music that responds to events, with the next sound for each kind of event"
+    nl: "muziek maken met een reactie op gebeurtenissen, met het volgende geluid voor elke soort gebeurtenis"
+    by: respond
+  - en: "say which choices in a generative work are the maker's and which are chance's"
+    nl: "zeggen welke keuzes in een generatief werk van de maker zijn en welke van het toeval"
+    by: recall
+further_reading:
+  - en: "Philip Galanter, [*What is Generative Art? Complexity Theory as a Context for Art Theory*](https://www.mat.ucsb.edu/~g.legrady/academic/courses/21s255/r/galanter.pdf): what makes art generative, from rules to programs"
+    nl: "Philip Galanter, [*What is Generative Art? Complexity Theory as a Context for Art Theory*](https://www.mat.ucsb.edu/~g.legrady/academic/courses/21s255/r/galanter.pdf): wat kunst generatief maakt, van regels tot programma's (in het Engels)"
+  - en: "Whitney Museum of American Art, [*Harold Cohen: AARON*](https://whitney.org/press/harold-cohen-aaron): the drawing software that Harold Cohen worked on from the late 1960s to 2016"
+    nl: "Whitney Museum of American Art, [*Harold Cohen: AARON*](https://whitney.org/press/harold-cohen-aaron): de tekensoftware van Harold Cohen, van het eind van de jaren zestig tot 2016 (in het Engels)"
+  - en: "MoMA, [*Refik Anadol: Unsupervised*](https://press.moma.org/wp-content/uploads/2022/11/221103_RefikAnadol_IntroText_Final.pdf): a work made with a model trained on the museum's collection, which changes with its lobby"
+    nl: "MoMA, [*Refik Anadol: Unsupervised*](https://press.moma.org/wp-content/uploads/2022/11/221103_RefikAnadol_IntroText_Final.pdf): een werk gemaakt met een model getraind op de collectie van het museum, steeds anders met de lobby (in het Engels)"
