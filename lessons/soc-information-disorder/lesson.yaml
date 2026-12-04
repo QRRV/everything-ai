@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-information-disorder
+minutes: 25
+title:
+  en: "Information disorder: mis-, dis- and malinformation, and slop"
+  nl: "Informatiewanorde: mis-, des- en malinformatie, en slop"
+goal:
+  en: "tell misinformation, disinformation and malinformation apart with the two questions of Wardle and Derakhshan, explain what AI slop is, and say what generative AI changes, with the counts of NewsGuard and Pew and the experiment of Goldstein and others"
+  nl: "misinformatie, desinformatie en malinformatie uit elkaar houden met de twee vragen van Wardle en Derakhshan, uitleggen wat AI slop is, en zeggen wat generatieve AI verandert, met de tellingen van NewsGuard en Pew en het experiment van Goldstein en anderen"
+summary:
+  - en: "Wardle and Derakhshan (2017) sort information disorder by two questions: is the content false, and is harm meant? Misinformation is false content shared without harm meant, disinformation false content shared on purpose to harm, and malinformation genuine content shared to harm, such as the emails of the campaign of Macron, leaked just before the vote in 2017. Genuine content without harm meant is plain information."
+    nl: "Wardle en Derakhshan (2017) delen informatiewanorde in met twee vragen: is de inhoud onwaar, en is er kwade opzet? Misinformatie is onware inhoud zonder kwade opzet, desinformatie onware inhoud bewust gedeeld om schade te doen, en malinformatie echte inhoud gedeeld om schade te doen, zoals de e-mails van de campagne van Macron, gelekt vlak voor de verkiezing van 2017. Echte inhoud zonder kwade opzet is gewone informatie."
+  - en: "The kind belongs to a message and a sharer together: a fake made to deceive is disinformation for its maker and misinformation for whoever shares it in good faith. Often nobody knows yet whether harm is meant, and then the kind stays open. Generative AI makes the creation and the production cheap: in an experiment of Goldstein and others with 8,221 people, 43.5 percent agreed with propaganda written by AI, against 47.4 after real propaganda and 24.4 without any article."
+    nl: "De soort hoort bij een boodschap en een deler samen: een nepbericht gemaakt om te misleiden is desinformatie voor de maker en misinformatie voor wie het bericht te goeder trouw deelt. Vaak weet nog niemand of er kwade opzet is, en dan blijft de soort open. Generatieve AI maakt het maken en het omzetten goedkoop: in een experiment van Goldstein en anderen met 8.221 mensen was 43,5 procent het eens met propaganda van AI, tegen 47,4 na echte propaganda en 24,4 zonder tekst."
+  - en: "AI slop is low-quality content made with AI in large amounts and not asked for; slop was the word of the year 2025 of Merriam-Webster. NewsGuard counted 150 unreliable news sites made by AI in June 2023, and 3,749 AI content farm sites in June 2026. Pew found signs of AI authorship in 10 percent of 10,000 random web pages, and in over one-third of the pages published after ChatGPT came out."
+    nl: "AI slop is content van lage kwaliteit, in grote hoeveelheden gemaakt met AI, zonder vraag naar; slop was het woord van het jaar 2025 van Merriam-Webster. NewsGuard telde in juni 2023 150 onbetrouwbare nieuwssites van AI, en in juni 2026 3.749 AI-contentfarms. Pew vond tekenen van AI als schrijver op 10 procent van 10.000 willekeurige webpagina's, en op meer dan een derde van de pagina's van na de komst van ChatGPT."
+  - en: "In Python, `genuine and harm` holds only for genuine content with harm meant; `None in (genuine, harm)` holds when at least one answer is still unknown; and `round(n / counts[start], 1)` gives how many times as many as on a start date, with one decimal."
+    nl: "In Python klopt `genuine and harm` alleen bij echte inhoud met kwade opzet; klopt `None in (genuine, harm)` als minstens één antwoord nog onbekend is; en geeft `round(n / counts[start], 1)` hoeveel keer zo veel als op een startdatum, met één decimaal."
+can_now:
+  - en: "name the kind of a message from whether it is genuine and whether harm is meant"
+    nl: "de soort van een boodschap noemen uit de vragen of de inhoud echt is en of er kwade opzet is"
+    by: label
+  - en: "find the messages whose kind cannot be told yet, and say what is still open"
+    nl: "de boodschappen vinden met een soort nog open, en zeggen wat er nog open is"
+    by: undecided
+  - en: "work out how many times as many AI content farms were counted as on a start date"
+    nl: "uitrekenen hoeveel keer zo veel AI-contentfarms er geteld zijn als op een startdatum"
+    by: times
+  - en: "judge a case where the same false post is disinformation for its maker and misinformation for a sharer"
+    nl: "een geval beoordelen waarin hetzelfde onware bericht desinformatie is voor de maker en misinformatie voor een deler"
+    by: recall
+further_reading:
+  - en: "Claire Wardle and Hossein Derakhshan (2017), [*Information Disorder: Toward an interdisciplinary framework for research and policymaking*](https://shorensteincenter.org/?p=18807): the three kinds, the three elements and the three phases"
+    nl: "Claire Wardle en Hossein Derakhshan (2017), [*Information Disorder: Toward an interdisciplinary framework for research and policymaking*](https://shorensteincenter.org/?p=18807): de drie soorten, de drie elementen en de drie fasen (in het Engels)"
+  - en: "Pew Research Center (2026), [*How Much of the Internet Is Written With AI?*](https://www.pewresearch.org/data-labs/2026/08/20/how-much-of-the-internet-is-written-with-ai/): a random sample of 10,000 web pages, scored by a detector"
+    nl: "Pew Research Center (2026), [*How Much of the Internet Is Written With AI?*](https://www.pewresearch.org/data-labs/2026/08/20/how-much-of-the-internet-is-written-with-ai/): een willekeurige steekproef van 10.000 webpagina's, gescoord door een detector (in het Engels)"
+  - en: "Stanford HAI (2024), [*How persuasive is AI-generated propaganda?*](https://hai.stanford.edu/policy/how-persuasive-ai-generated-propaganda): the policy brief on the experiment of Goldstein and others"
+    nl: "Stanford HAI (2024), [*How persuasive is AI-generated propaganda?*](https://hai.stanford.edu/policy/how-persuasive-ai-generated-propaganda): het beleidsstuk over het experiment van Goldstein en anderen (in het Engels)"
