@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-makers-rights
+minutes: 30
+title:
+  en: "Whose art is it? Authorship, consent and makers' livelihoods"
+  nl: "Van wie is de kunst? Auteurschap, toestemming en het inkomen van makers"
+goal:
+  en: "say whose work an image made with AI is, explain style imitation and what makers ask for with consent, credit and compensation, say what Glaze and Nightshade do and where they fall short, say which rules on AI writers and actors won in 2023, and write those rules and a fund for makers in Python"
+  nl: "zeggen van wie een beeld is dat met AI gemaakt is, uitleggen wat stijlimitatie is en wat makers vragen met toestemming, vermelding en vergoeding, zeggen wat Glaze en Nightshade doen en waar deze gereedschappen tekortschieten, zeggen welke regels over AI schrijvers en acteurs in 2023 wonnen, en deze regels en een fonds voor makers in Python schrijven"
+summary:
+  - en: "Who is the author of an image made with AI, and is it original? The law protects only what a person determined, and art asks whose work it is: the person who wrote the prompts, the people who built the model, or the makers whose works it learned from. In April 2023, Boris Eldagsen won a category of the Sony World Photography Awards with an image made with DALL-E 2, and refused the prize, as AI is not photography. Style imitation is making new work in the recognizable style of a specific maker with AI: by September 2022, the name of the painter Greg Rutkowski had been used as a prompt around 93,000 times on Lexica, more than 46 times as often as Picasso."
+    nl: "Wie is de auteur van een beeld dat met AI gemaakt is, en is het oorspronkelijk? De wet beschermt alleen wat een mens bepaalde, en de kunst vraagt van wie het werk is: van wie de prompts schreef, van de bouwers van het model, of van de makers van de werken waarvan het model leerde. In april 2023 won Boris Eldagsen een categorie van de Sony World Photography Awards met een beeld van DALL-E 2, en weigerde de prijs, omdat AI geen fotografie is. Stijlimitatie is met AI nieuw werk maken in de herkenbare stijl van één bepaalde maker: tot september 2022 was de naam van de schilder Greg Rutkowski zo'n 93.000 keer gebruikt als prompt op Lexica, meer dan 46 keer zo vaak als Picasso."
+  - en: "Makers ask for consent, credit and compensation: ask before training on a work, name the maker, and pay. The Statement on AI Training of October 2024, signed by around 20,000 people within days, calls training on creative works without a license an unjust threat to the livelihoods of their makers. Glaze (2023) hides a style from models with changes that people hardly see, and 92% of the artists in its studies found them small enough; Nightshade (2023) spoils a prompt of Stable Diffusion SDXL with fewer than 100 images. In 2024, a study showed that simple methods, such as image upscaling, undo such protections."
+    nl: "Makers vragen om toestemming, vermelding en vergoeding: vraag het voordat je op een werk traint, noem de maker, en betaal. Het Statement on AI Training van oktober 2024, binnen enkele dagen ondertekend door zo'n 20.000 mensen, noemt trainen op creatief werk zonder licentie een onrechtvaardige bedreiging voor het inkomen van de makers. Glaze (2023) verbergt een stijl voor modellen met veranderingen die mensen nauwelijks zien, en 92% van de kunstenaars in de studies vond de veranderingen klein genoeg; Nightshade (2023) bederft een prompt van Stable Diffusion SDXL met minder dan 100 beelden. In 2024 liet een studie zien dat eenvoudige methoden, zoals beelden opschalen, zulke bescherming ongedaan maken."
+  - en: "In 2023, writers struck for 148 days and actors for 118 days, partly over AI. The writers' contract says that AI cannot write or rewrite literary material, that a studio may not require a writer to use AI, and that material made by AI must be told; the actors' contract, approved by 78.33%, asks for consent and a pay of not less than in person for a digital replica, and no consent for post-production. New contracts run from 2026 to 2030. In Python, `writer_ok` returns `not required and (told or not ai_made)`, `replica_ok` returns `use[\"consent\"] and use[\"paid\"] >= use[\"owed\"]` after the exception for post-production, and `shares` gives each maker `pool * counts[name] / total`. Not legal advice: the sources as they stood on 4 December 2026."
+    nl: "In 2023 staakten schrijvers 148 dagen en acteurs 118 dagen, voor een deel om AI. Het contract van de schrijvers zegt dat AI geen literair materiaal mag schrijven of herschrijven, dat een studio een schrijver niet mag verplichten om AI te gebruiken, en dat materiaal van een AI gemeld moet worden; het contract van de acteurs, goedgekeurd met 78,33%, vraagt voor een digitale replica om toestemming en een betaling van niet minder dan in persoon, en geen toestemming voor postproductie. Nieuwe contracten lopen van 2026 tot 2030. In Python geeft `writer_ok` de waarde `not required and (told or not ai_made)`; na de uitzondering voor postproductie geeft `replica_ok` de waarde `use[\"consent\"] and use[\"paid\"] >= use[\"owed\"]`; en `shares` geeft elke maker `pool * counts[name] / total`. Geen juridisch advies: de bronnen zoals de bronnen er op 4 december 2026 bij stonden."
+can_now:
+  - en: "write a rule on AI from a contract as conditions joined by `and`, `or` and `not`, and check cases against it"
+    nl: "een regel over AI uit een contract schrijven als voorwaarden met `and`, `or` en `not`, en gevallen eraan toetsen"
+    by: writer_ok
+  - en: "write a rule with an exception and a lowest pay, such as the rule for digital replicas"
+    nl: "een regel schrijven met een uitzondering en een laagste betaling, zoals de regel voor digitale replica's"
+    by: replica_ok
+  - en: "share a fund among makers in proportion to the number of their works"
+    nl: "een fonds onder makers verdelen naar verhouding van het aantal werken"
+    by: shares
+  - en: "say which of consent, credit and compensation a maker got when others used the maker's work"
+    nl: "zeggen welke van toestemming, vermelding en vergoeding een maker kreeg toen anderen het werk van de maker gebruikten"
+    by: recall
+further_reading:
+  - en: "Writers Guild of America, [*Summary of the 2023 WGA MBA*](https://wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba): the contract that writers won after 148 days on strike, with its rules on AI"
+    nl: "Writers Guild of America, [*Summary of the 2023 WGA MBA*](https://wgacontract2023.org/the-campaign/summary-of-the-2023-wga-mba): het contract dat schrijvers na 148 dagen staking wonnen, met de regels over AI (in het Engels)"
+  - en: "Shawn Shan and others, [*Glaze: Protecting Artists from Style Mimicry by Text-to-Image Models*](https://arxiv.org/abs/2302.04222): the tool that hides a style from models, with its user studies of artists"
+    nl: "Shawn Shan en anderen, [*Glaze: Protecting Artists from Style Mimicry by Text-to-Image Models*](https://arxiv.org/abs/2302.04222): het gereedschap dat een stijl verbergt voor modellen, met de studies onder kunstenaars (in het Engels)"
+  - en: "Robert Hönig and others, [*Adversarial Perturbations Cannot Reliably Protect Artists From Generative AI*](https://arxiv.org/abs/2406.12027): how simple methods undo such protections"
+    nl: "Robert Hönig en anderen, [*Adversarial Perturbations Cannot Reliably Protect Artists From Generative AI*](https://arxiv.org/abs/2406.12027): hoe eenvoudige methoden zulke bescherming ongedaan maken (in het Engels)"
