@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: fuzzy-control
+minutes: 30
+title:
+  en: "One number out: defuzzification and a fuzzy controller"
+  nl: "Eén getal eruit: defuzzificatie en een fuzzy controller"
+goal:
+  en: "turn Mamdani's shape into one number with the centroid and the mean of maximum, and keep a simulated room warm with a fuzzy heater, beside an on-off thermostat."
+  nl: "de vorm van Mamdani omzetten in één getal met de centroid en het midden van de top, en met een fuzzy verwarming een gesimuleerde kamer warm houden, naast een aan-uitthermostaat."
+summary:
+  - en: "Mamdani inference ends with a shape, and a machine needs one number; defuzzification makes it. The centroid is the center of mass of the shape: every speed weighted by its degree, divided by the sum of the degrees, Sugeno's weighted average over all 101 speeds. Your `centroid(shape)` gives `(shape * SPEEDS).sum() / shape.sum()`: 63.8 % for the fan at 22 °C, where the shape has a flat top at 0.5 from 38 to 62 % and a lower top at 0.4 from 70 to 100 %. At 24 °C the centroid moves smoothly on to 71.9 %."
+    nl: "Mamdani inference eindigt met een vorm, en een machine heeft één getal nodig; defuzzificatie maakt dit getal. De centroid is het zwaartepunt van de vorm: elke snelheid gewogen met de graad, gedeeld door de som van de graden, het gewogen gemiddelde van Sugeno over alle 101 snelheden. Je `centroid(shape)` geeft `(shape * SPEEDS).sum() / shape.sum()`: 63,8 % voor de ventilator bij 22 °C, waar de vorm een vlakke top op 0,5 heeft van 38 tot 62 % en een lagere top op 0,4 van 70 tot 100 %. Bij 24 °C schuift de centroid geleidelijk door naar 71,9 %."
+  - en: "The mean of maximum takes the middle of the speeds where the shape is highest. Your `mean_of_max(shape)` picks them with the boolean mask `shape == shape.max()` and gives `SPEEDS[top].mean()`: 50 % at 22 °C. It ignores everything below the top, so it jumps to 90 % at 24 °C, as soon as the top of fast is higher than the top of medium."
+    nl: "Het midden van de top (in het Engels *mean of maximum*) neemt het midden van de snelheden waar de vorm het hoogst is. Je `mean_of_max(shape)` kiest deze snelheden met de boolean mask `shape == shape.max()` en geeft `SPEEDS[top].mean()`: 50 % bij 22 °C. Deze methode negeert alles onder de top, en springt bij 24 °C naar 90 %, zodra de top van snel hoger is dan de top van middel."
+  - en: "In fuzzy control, a machine measures, runs fuzzy rules, defuzzifies and sets itself, again and again. The heater has three rules: if too cold, then high; if right, then medium; if too warm, then low. With a centroid, it gives 83.7 % at 16 °C, 50 % at 20 °C and 16.3 % at 24 °C. Your `simulate(controller, start, steps)` lets the room lose a tenth of its difference with the outside every step and gain 0.03 °C per percent of power: with 5 °C outside, the fuzzy room creeps up from 15 °C to 20 °C and stays, while an on-off thermostat keeps swinging between about 19.2 and 20.8 °C. Since 1987 the subway of Sendai has run on fuzzy control."
+    nl: "Bij fuzzy control doet een machine keer op keer hetzelfde: meten, fuzzy regels toepassen, één getal bepalen en zichzelf instellen. De verwarming heeft drie regels: als te koud, dan veel vermogen; als goed, dan middel; als te warm, dan weinig vermogen. Met een centroid geeft de verwarming 83,7 % bij 16 °C, 50 % bij 20 °C en 16,3 % bij 24 °C. Je `simulate(controller, start, steps)` laat elke stap een tiende van het verschil met buiten weglekken en telt er 0,03 °C bij op per procent vermogen: met 5 °C buiten kruipt de fuzzy kamer vanaf 15 °C naar 20 °C en blijft daar, terwijl een aan-uitthermostaat blijft schommelen tussen ongeveer 19,2 en 20,8 °C. Sinds 1987 rijdt de metro van Sendai met fuzzy control."
+can_now:
+  - en: "turn a fuzzy shape into one number with the centroid"
+    nl: "een fuzzy vorm met de centroid omzetten in één getal"
+    by: centroid
+  - en: "work out the mean of maximum of a shape with a boolean mask"
+    nl: "het midden van de top van een vorm uitrekenen met een boolean mask"
+    by: mean_of_max
+  - en: "explain why the mean of maximum jumps where the centroid moves smoothly"
+    nl: "uitleggen waarom het midden van de top springt waar de centroid geleidelijk schuift"
+    by: jump
+  - en: "simulate a room step by step with any controller"
+    nl: "een kamer stap voor stap simuleren met elke controller"
+    by: simulate
+  - en: "explain why an on-off thermostat keeps swinging and a fuzzy controller does not"
+    nl: "uitleggen waarom een aan-uitthermostaat blijft schommelen en een fuzzy controller niet"
+    by: swing
+further_reading:
+  - en: "C. C. Lee, [Fuzzy logic in control systems: fuzzy logic controller, part I](https://doi.org/10.1109/21.52551) (IEEE Transactions on Systems, Man, and Cybernetics, 1990): a survey of how fuzzy controllers are built"
+    nl: "C. C. Lee, [Fuzzy logic in control systems: fuzzy logic controller, part I](https://doi.org/10.1109/21.52551) (IEEE Transactions on Systems, Man, and Cybernetics, 1990): een overzicht van hoe fuzzy controllers in elkaar zitten (in het Engels)"
