@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: fuzzy-inference
+minutes: 30
+title:
+  en: "If it is warm, the fan runs fast: fuzzy rules"
+  nl: "Als het warm is, draait de ventilator snel: fuzzy regels"
+goal:
+  en: "let fuzzy rules fire partly, cut and join their output sets the way Mamdani does, and work out one speed the way Sugeno does."
+  nl: "fuzzy regels gedeeltelijk laten vuren, de outputverzamelingen afkappen en samenvoegen zoals Mamdani, en één snelheid uitrekenen zoals Sugeno."
+summary:
+  - en: "A fuzzy rule has the form if condition, then conclusion, with fuzzy sets on both sides. A fan has three rules: if cold, then slow; if mild, then medium; if warm, then fast. The output sets lie over the speed from 0 to 100 %: slow falls from 1 at 0 % to 0 at 50 %, medium is a triangle from 25 % over 50 % to 75 %, and fast climbs from 0 at 50 % to 1 at 100 %. A rule fires as strongly as its condition holds: at 22 °C the rule for mild fires with 0.5 and the rule for warm with 0.4, and a condition with AND takes the minimum of its parts."
+    nl: "Een fuzzy regel heeft de vorm als voorwaarde, dan conclusie, met fuzzy verzamelingen aan beide kanten. Een ventilator heeft drie regels: als koud, dan langzaam; als mild, dan middel; als warm, dan snel. De outputverzamelingen liggen over de snelheid van 0 tot 100 %: langzaam daalt van 1 bij 0 % naar 0 bij 50 %, middel is een driehoek van 25 % via 50 % naar 75 %, en snel klimt van 0 bij 50 % naar 1 bij 100 %. Een regel vuurt zo sterk als de voorwaarde waar is: bij 22 °C vuurt de regel voor mild met 0,5 en de regel voor warm met 0,4, en een voorwaarde met EN neemt het minimum van de delen."
+  - en: "In Mamdani inference every rule cuts its output set off at the height it fires with. Your `cut(shape, strength)` sets every degree above `strength` to `strength` with a boolean mask, and your `join(cuts)` joins the cut sets with `np.maximum`, speed by speed. At 22 °C the joined shape is 0.5 at 50 %, 0.4 at 70 % and 0.4 at 90 %: not one speed, but how well every speed fits. Ebrahim Mamdani and Sedrak Assilian used rules like these in 1975 to control a small steam engine."
+    nl: "Bij Mamdani inference kapt elke regel de eigen outputverzameling af op de hoogte waarmee de regel vuurt. Je `cut(shape, strength)` zet met een boolean mask elke graad boven `strength` op `strength`, en je `join(cuts)` voegt de afgekapte verzamelingen samen met `np.maximum`, snelheid voor snelheid. Bij 22 °C is de samengevoegde vorm 0,5 bij 50 %, 0,4 bij 70 % en 0,4 bij 90 %: geen snelheid, en wel hoe goed elke snelheid past. Ebrahim Mamdani en Sedrak Assilian gebruikten zulke regels in 1975 om een kleine stoommachine te besturen."
+  - en: "In Sugeno inference every rule gives a number, here 10, 50 and 90 %, and the answer is their average weighted by how strongly each rule fires. Your `sugeno(strengths, speeds)` gives 61 / 0.9, about 67.8 %, at 22 °C: between medium and fast, nearer to medium, whose rule fires harder. As the temperature climbs from 18 °C to 26 °C, the speed climbs smoothly from 50 % to 90 %, through 58.4 % at 20 °C and 78.2 % at 24 °C. Tomohiro Takagi and Michio Sugeno described such rules in 1985; Mamdani's shape still needs to become one number, which the next lesson does."
+    nl: "Bij Sugeno inference geeft elke regel een getal, hier 10, 50 en 90 %, en het antwoord is het gemiddelde, gewogen met hoe sterk elke regel vuurt. Je `sugeno(strengths, speeds)` geeft bij 22 °C 61 / 0,9, ongeveer 67,8 %: tussen middel en snel, dichter bij middel, want de regel voor mild vuurt harder. Klimt de temperatuur van 18 °C naar 26 °C, dan klimt de snelheid geleidelijk van 50 % naar 90 %, via 58,4 % bij 20 °C en 78,2 % bij 24 °C. Tomohiro Takagi en Michio Sugeno beschreven zulke regels in 1985; de vorm van Mamdani moet nog één getal worden, en dat gebeurt in de volgende les."
+can_now:
+  - en: "cut an output set off at how strongly its rule fires"
+    nl: "een outputverzameling afkappen op hoe sterk de regel vuurt"
+    by: cut
+  - en: "join cut sets with the maximum into Mamdani's answer"
+    nl: "afgekapte verzamelingen samenvoegen met het maximum tot het antwoord van Mamdani"
+    by: join
+  - en: "work out Sugeno's answer as an average weighted by how strongly each rule fires"
+    nl: "het antwoord van Sugeno uitrekenen als gemiddelde, gewogen met hoe sterk elke regel vuurt"
+    by: sugeno
+  - en: "say how strongly a rule with AND fires"
+    nl: "zeggen hoe sterk een regel met EN vuurt"
+    by: fire_and
+  - en: "tell Mamdani's shape from Sugeno's number"
+    nl: "de vorm van Mamdani onderscheiden van het getal van Sugeno"
+    by: compare
+further_reading:
+  - en: "E. H. Mamdani and S. Assilian, [An experiment in linguistic synthesis with a fuzzy logic controller](https://doi.org/10.1016/S0020-7373%2875%2980002-2) (International Journal of Man-Machine Studies, 1975): the steam engine with fuzzy rules"
+    nl: "E. H. Mamdani en S. Assilian, [An experiment in linguistic synthesis with a fuzzy logic controller](https://doi.org/10.1016/S0020-7373%2875%2980002-2) (International Journal of Man-Machine Studies, 1975): de stoommachine met fuzzy regels (in het Engels)"
