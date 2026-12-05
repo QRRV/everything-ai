@@ -17,6 +17,7 @@ A picture is made in three parts, as in the model's own code:
 The names of the modules are those of the files (Hugging Face's diffusers), so that the files load without renaming
 and LCM-LoRA's names find their layer. Import this module only where the model is needed: it imports PyTorch."""
 import math
+import time
 
 import numpy as np
 import torch
@@ -463,6 +464,28 @@ class Pipeline:
         return (x.permute(1, 2, 0).numpy() * 255).round().astype(np.uint8)
 
     @torch.no_grad()
+    def step(self, latent, i: int, context, steps: int = STEPS, guidance: float = GUIDANCE, fresh=None, mix=None):
+        """Step i of `steps` from `latent`: the U-Net's guess of the noise in it, made twice with guidance (for the
+        negative prompt and the prompt, the two rows of `context`) and mixed by `mix` (guide unless given), LCM's
+        guess of the clean latent, and for every step but the last that guess noised again with `fresh(shape)`
+        (torch.randn unless given) down to the level of the next step. Gives the next latent and the guess."""
+        timesteps = lcm_timesteps(steps)
+        t = timesteps[i]
+        x = latent.expand(context.shape[0], -1, -1, -1)
+        noise = self.unet(x, torch.tensor([t]), context)
+        if guidance > 1:
+            noise = (mix or guide)(noise[0:1], noise[1:2], guidance)
+        a = float(self.alphas[t])
+        picture = (latent - (1 - a) ** 0.5 * noise) / a ** 0.5      # the clean latent the U-Net sees
+        c_skip, c_out = lcm_scalings(t)
+        denoised = c_out * picture + c_skip * latent
+        if i == len(timesteps) - 1:
+            return denoised, denoised
+        a_next = float(self.alphas[timesteps[i + 1]])   # noise it again, down to the level of the next step
+        drawn = fresh(latent.shape) if fresh is not None else torch.randn(latent.shape)
+        return a_next ** 0.5 * denoised + (1 - a_next) ** 0.5 * drawn, denoised
+
+    @torch.no_grad()
     def make(self, prompt: str, negative: str = "", seed: int = 0, steps: int = STEPS, size: int = SIZE,
              guidance: float = GUIDANCE, on_step=None) -> np.ndarray:
         """A picture of size by size pixels for a prompt. `on_step(i, latent)` hears about the latent after each
@@ -471,22 +494,63 @@ class Pipeline:
         generator = torch.Generator().manual_seed(seed)
         latent = torch.randn((1, 4, size // 8, size // 8), generator=generator)
         context = self.encode([negative, prompt]) if guidance > 1 else self.encode([prompt])
-        timesteps = lcm_timesteps(steps)
-        for i, t in enumerate(timesteps):
-            x = latent.expand(context.shape[0], -1, -1, -1)
-            noise = self.unet(x, torch.tensor([t]), context)
-            if guidance > 1:
-                noise = noise[0:1] + guidance * (noise[1:2] - noise[0:1])
-            a = float(self.alphas[t])
-            picture = (latent - (1 - a) ** 0.5 * noise) / a ** 0.5      # the clean latent the U-Net sees
-            c_skip, c_out = lcm_scalings(t)
-            denoised = c_out * picture + c_skip * latent
-            if i < len(timesteps) - 1:   # noise it again, down to the level of the next step
-                a_next = float(self.alphas[timesteps[i + 1]])
-                fresh = torch.randn(latent.shape, generator=generator)
-                latent = a_next ** 0.5 * denoised + (1 - a_next) ** 0.5 * fresh
-            else:
-                latent = denoised
+        for i in range(steps):
+            latent, denoised = self.step(latent, i, context, steps, guidance,
+                                         fresh=lambda shape: torch.randn(shape, generator=generator))
             if on_step is not None:
                 on_step(i, denoised)
         return self.decode(latent)
+
+
+def guide(noise_negative, noise_prompt, guidance: float = GUIDANCE):
+    """Guidance: from the guess of the noise for the negative prompt, `guidance` times as far as the guess for the
+    prompt lies from it. 1 gives the guess for the prompt, so the negative prompt does nothing."""
+    return noise_negative + guidance * (noise_prompt - noise_negative)
+
+
+class Parts:
+    """The three parts of a Pipeline, one call each, for a lesson where the learner writes the loop that joins them
+    (gen-latent-diffusion): `encode` runs the text encoder on the prompt and the negative prompt, `denoise` takes one
+    of the `steps` steps of the denoiser, and `decode` runs the decoder. The fresh noise of LCM's steps comes from
+    PyTorch's own random numbers, so `torch.manual_seed(seed)` before `torch.randn` of the starting noise gives the
+    picture Pipeline.make gives for that seed. `mix` mixes the two guesses of the noise (guide unless given), and
+    `heard(part, seconds, value)` hears about every call when it is done, with the guess of the clean latent as the
+    value of a step, for a lesson's demo."""
+
+    steps = STEPS
+
+    def __init__(self, pipeline: "Pipeline", guidance: float = GUIDANCE, mix=None, heard=None):
+        self.pipeline, self.guidance, self.mix, self.heard = pipeline, guidance, mix, heard
+
+    def _heard(self, part: str, start: float, value) -> None:
+        if self.heard is not None:
+            self.heard(part, time.perf_counter() - start, value)
+
+    def encode(self, prompt: str, negative: str = ""):
+        """The text encoder: 77 vectors of 768 numbers for the negative prompt and for the prompt (only the prompt's
+        without guidance), as a tensor of 2 by 77 by 768."""
+        start = time.perf_counter()
+        context = self.pipeline.encode([negative, prompt] if self.guidance > 1 else [prompt])
+        self._heard("encode", start, context)
+        return context
+
+    def denoise(self, latent, step: int, context):
+        """Step `step` of the denoiser (0 is the first, at the most noise): the latent it gives for the next step."""
+        if not isinstance(latent, torch.Tensor):
+            raise TypeError(f"the denoiser takes a latent, a tensor, not {type(latent).__name__}")
+        if tuple(latent.shape) != (1, 4, SIZE // 8, SIZE // 8):
+            raise ValueError(f"the denoiser takes a latent of 1 by 4 by {SIZE // 8} by {SIZE // 8} numbers, "
+                             f"not {' by '.join(str(n) for n in latent.shape)}")
+        if isinstance(step, bool) or not isinstance(step, int) or not 0 <= step < self.steps:
+            raise IndexError(f"the denoiser has the steps 0 to {self.steps - 1}, not {step!r}")
+        start = time.perf_counter()
+        latent, guess = self.pipeline.step(latent, step, context, self.steps, self.guidance, mix=self.mix)
+        self._heard("denoise", start, guess)
+        return latent
+
+    def decode(self, latent):
+        """The decoder: the picture of a latent, as 512 by 512 by 3 numbers from 0 to 255."""
+        start = time.perf_counter()
+        pixels = self.pipeline.decode(latent)
+        self._heard("decode", start, pixels)
+        return pixels

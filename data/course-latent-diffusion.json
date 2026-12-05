@@ -1,0 +1,203 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+ "lora": "latent-consistency/lcm-lora-sdv1-5",
+ "revisions": {
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/text_encoder/model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/vae/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "latent-consistency/lcm-lora-sdv1-5/pytorch_lora_weights.safetensors": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+  "madebyollin/taesd/taesd_decoder.safetensors": "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+ },
+ "dtype": "float32",
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+ "threads": 4,
+ "torch": "2.14.1+cu130",
+ "code": "4db711c",
+ "steps": 4,
+ "size": 512,
+ "guidance": 2.0,
+ "side": 320,
+ "moment": 240,
+ "small": 160,
+ "latent_gray": 40,
+ "timesteps": [
+  999,
+  759,
+  499,
+  259
+ ],
+ "a_bar": [
+  0.0047,
+  0.0522,
+  0.2777,
+  0.659
+ ],
+ "parameters": {
+  "text_encoder": 123060480,
+  "unet": 859520964,
+  "decoder": 49490199,
+  "taesd": 1222531
+ },
+ "calls": [
+  {
+   "part": "encode",
+   "seconds": 0.1
+  },
+  {
+   "part": "denoise",
+   "seconds": 6.08
+  },
+  {
+   "part": "denoise",
+   "seconds": 5.94
+  },
+  {
+   "part": "denoise",
+   "seconds": 6.12
+  },
+  {
+   "part": "denoise",
+   "seconds": 6.73
+  },
+  {
+   "part": "decode",
+   "seconds": 10.28
+  },
+  {
+   "part": "taesd",
+   "seconds": 0.79
+  }
+ ],
+ "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7",
+ "context": {
+  "shape": [
+   2,
+   77,
+   768
+  ],
+  "tokens": [
+   "a</w>",
+   "lighthouse</w>",
+   "on</w>",
+   "a</w>",
+   "rocky</w>",
+   "coast</w>",
+   ",</w>",
+   "watercolor</w>",
+   ",</w>",
+   "at</w>",
+   "sunset</w>"
+  ]
+ },
+ "moments": [
+  {
+   "mean": -0.0076,
+   "std": 1.0042,
+   "min": -4.343,
+   "max": 4.101,
+   "corner": [
+    -1.1258,
+    1.9476,
+    0.2652,
+    -1.089
+   ],
+   "level": 999
+  },
+  {
+   "mean": -0.0806,
+   "std": 1.0553,
+   "min": -4.215,
+   "max": 4.032,
+   "corner": [
+    -0.703,
+    -1.8123,
+    -0.4315,
+    -0.2337
+   ],
+   "level": 759
+  },
+  {
+   "mean": -0.1611,
+   "std": 1.1374,
+   "min": -4.376,
+   "max": 3.943,
+   "corner": [
+    -0.6953,
+    -0.028,
+    -2.3086,
+    -1.1379
+   ],
+   "level": 499
+  },
+  {
+   "mean": -0.2262,
+   "std": 1.254,
+   "min": -4.29,
+   "max": 4.158,
+   "corner": [
+    0.2186,
+    -0.3486,
+    -2.0349,
+    -1.6843
+   ],
+   "level": 259
+  },
+  {
+   "mean": -0.2723,
+   "std": 1.3377,
+   "min": -4.295,
+   "max": 4.518,
+   "corner": [
+    -0.0893,
+    -0.3313,
+    -2.8659,
+    -2.0086
+   ],
+   "level": 0
+  }
+ ],
+ "guidance_runs": [
+  {
+   "guidance": 1.0,
+   "prompt": "a harbor at dawn, oil painting",
+   "negative": "boats",
+   "seed": 0,
+   "seconds": 23.1,
+   "steps": [
+    3.78,
+    3.22,
+    3.29,
+    2.93
+   ],
+   "sha256": "994d9327caad7c2f547b8dc6ccb5764c0162a80bedb83421fa8b2b5370ca53aa"
+  },
+  {
+   "guidance": 2.0,
+   "prompt": "a harbor at dawn, oil painting",
+   "negative": "boats",
+   "seed": 0,
+   "seconds": 35.4,
+   "steps": [
+    5.83,
+    6.35,
+    6.26,
+    5.65
+   ],
+   "sha256": "198df0c2e680324d22e94138652a82fd502ab3e2a6a938415928b403e134599e"
+  },
+  {
+   "guidance": 4.0,
+   "prompt": "a harbor at dawn, oil painting",
+   "negative": "boats",
+   "seed": 0,
+   "seconds": 30.8,
+   "steps": [
+    6.14,
+    5.31,
+    5.42,
+    5.62
+   ],
+   "sha256": "2f082857ab4a5fd3601c53075355a2d9767a1d65a630f657601bb9c95885ab28"
+  }
+ ]
+}
