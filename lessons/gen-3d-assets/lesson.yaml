@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-3d-assets
+minutes: 40
+title:
+  en: "From a picture to a 3D object"
+  nl: "Van een beeld naar een 3D-object"
+goal:
+  en: "turn a mesh that an open image-to-3D model made from one picture with a rotation matrix, find the triangles that face the camera, draw them from far to near, and see which part of the object the model had to guess."
+  nl: "een mesh van een open image-to-3D-model, gemaakt uit één beeld, draaien met een rotatiematrix, de driehoeken naar de camera vinden, de mesh tekenen van ver naar dichtbij, en zien welk deel van het object het model moest gokken."
+summary:
+  - en: "Text-to-3D and image-to-3D models make an object you can turn around, usually as a mesh: an array `points` with an x, a y and a z for every point (x to the right, y up, z toward you), and an array `faces` with the row numbers of the three corners of every triangle. The course made a picture of a toy lighthouse with Stable Diffusion 1.5, and TripoSR, an open image-to-3D model by Stability AI and Tripo AI, made a mesh of 752 points and 1,500 triangles from it. To turn a point about the vertical axis by an angle with cosine c and sine s, the new x is c · x + s · z, y stays, and the new z is c · z − s · x. Your `rotation(angle)` makes radians of the degrees with `np.radians` and puts each formula in a column of a 3 by 3 rotation matrix, with the rows `[c, 0, -s]`, `[0, 1, 0]` and `[s, 0, c]`."
+    nl: "Text-to-3D- en image-to-3D-modellen maken een object om rond te draaien, meestal als mesh: een array `points` met een x, een y en een z voor elk punt (x naar rechts, y omhoog, z naar je toe), en een array `faces` met de rijnummers van de drie hoekpunten van elke driehoek. De course maakte een beeld van een speelgoedvuurtoren met Stable Diffusion 1.5, en TripoSR (een open image-to-3D-model van Stability AI en Tripo AI) maakte er een mesh van 752 punten en 1.500 driehoeken van. Bij een draai om de verticale as over een hoek met cosinus c en sinus s is de nieuwe x gelijk aan c · x + s · z en de nieuwe z gelijk aan c · z − s · x; y verandert niet. Je `rotation(angle)` maakt radialen van de graden met `np.radians` en zet elke formule in een kolom van een rotatiematrix van 3 bij 3, met de rijen `[c, 0, -s]`, `[0, 1, 0]` en `[s, 0, c]`."
+  - en: "Your `turn(points, angle)` turns all the points at once with `points @ rotation(angle)`: (752, 3) @ (3, 3) gives (752, 3), and with a positive angle the side that faced the camera moves to the right. Your `facing(points, faces)` takes the corners a, b and c of every triangle, makes the normal with the cross product `np.cross(b - a, c - a)`, and gives back `normal[:, 2] > 0`: a triangle faces the camera when its normal points toward it. With the corners listed counterclockwise as seen from outside, the normal points out of the object. 772 of the 1,500 triangles face the camera of the picture; the other 728, 48.5%, face away from it, so the picture never showed them and TripoSR guessed them, and parts that hide behind other parts add even more."
+    nl: "Je `turn(points, angle)` draait alle punten tegelijk met `points @ rotation(angle)`: (752, 3) @ (3, 3) geeft (752, 3), en met een positieve hoek gaat de kant naar de camera naar rechts. Je `facing(points, faces)` pakt de hoekpunten a, b en c van elke driehoek, maakt de normaal met het kruisproduct `np.cross(b - a, c - a)`, en geeft `normal[:, 2] > 0` terug: een driehoek is naar de camera gekeerd als de normaal naar de camera wijst. De normaal wijst naar buiten als de hoekpunten tegen de klok in staan, van buitenaf gezien. Van de 1.500 driehoeken zijn er 772 naar de camera van het beeld gekeerd. De andere 728 (48,5%) zijn ervan af gekeerd: het beeld liet geen enkele zien, en TripoSR gokte de vorm. Delen achter andere delen komen daar nog bij."
+  - en: "Your `draw_order(points, faces)` sorts the triangles from far to near, as a painter works: `corners = points[faces]` has the shape (number of triangles, 3, 3), the depth of a triangle is `corners[:, :, 2].mean(axis=1)`, and `np.argsort` gives the order. Turned around, the object shows the back that TripoSR guessed from the 3D objects of Objaverse it learned from. On an A100 it makes a mesh in less than half a second; on the computer that made the mesh of this lesson it took 10 seconds. DreamFusion (Poole and others, 2022) makes a 3D object from a prompt without any 3D training data: it draws a random 3D object from random sides, and a 2D text-to-image diffusion model says how each picture should change, so that gradient descent improves the object step by step."
+    nl: "Je `draw_order(points, faces)` sorteert de driehoeken van ver naar dichtbij, zoals een schilder werkt: `corners = points[faces]` heeft de shape (aantal driehoeken, 3, 3), de diepte van een driehoek is `corners[:, :, 2].mean(axis=1)`, en `np.argsort` geeft de volgorde. Omgedraaid toont het object de achterkant zoals TripoSR gokte, uit de 3D-objecten van Objaverse waarvan het model leerde. Op een A100 maakt TripoSR een mesh in minder dan een halve seconde; op de computer van de mesh van deze les kostte het 10 seconden. DreamFusion (Poole en anderen, 2022) maakt een 3D-object uit een prompt zonder 3D-trainingsdata: het tekent een willekeurig 3D-object van willekeurige kanten, en een text-to-image-model in 2D, een diffusion model, zegt hoe elk beeld moet veranderen, en gradient descent verbetert het object stap voor stap."
+can_now:
+  - en: "build a rotation matrix about the vertical axis, with the numbers of each formula in a column"
+    nl: "een rotatiematrix om de verticale as bouwen, met de getallen van elke formule in een kolom"
+    by: rotation
+  - en: "turn all the points of a mesh at once with one matrix multiplication"
+    nl: "alle punten van een mesh tegelijk draaien met één matrixvermenigvuldiging"
+    by: turn
+  - en: "find the triangles that face the camera from the z of their normal"
+    nl: "de driehoeken naar de camera vinden met de z van de normaal"
+    by: facing
+  - en: "sort triangles from far to near by their mean depth, to draw them in that order"
+    nl: "driehoeken van ver naar dichtbij sorteren op de gemiddelde diepte, om in deze volgorde te tekenen"
+    by: draw_order
+  - en: "say where an image-to-3D model gets the back of an object that its picture never showed"
+    nl: "zeggen waar een image-to-3D-model een achterkant vandaan haalt als het beeld deze kant nooit liet zien"
+    by: back
+  - en: "say how text-to-3D can work without 3D training data, with a 2D diffusion model as the judge"
+    nl: "zeggen hoe text-to-3D kan werken zonder 3D-trainingsdata, met een diffusion model in 2D als beoordelaar"
+    by: tools
+further_reading:
+  - en: "Tochilkin and others, [TripoSR: Fast 3D Object Reconstruction from a Single Image](https://arxiv.org/abs/2403.02151) (2024): the model that made the mesh of this lesson"
+    nl: "Tochilkin en anderen, [TripoSR: Fast 3D Object Reconstruction from a Single Image](https://arxiv.org/abs/2403.02151) (2024): het model achter de mesh van deze les (in het Engels)"
+  - en: "Poole and others, [DreamFusion: Text-to-3D using 2D Diffusion](https://arxiv.org/abs/2209.14988) (2022): text-to-3D without 3D training data"
+    nl: "Poole en anderen, [DreamFusion: Text-to-3D using 2D Diffusion](https://arxiv.org/abs/2209.14988) (2022): text-to-3D zonder 3D-trainingsdata (in het Engels)"
+  - en: "[TripoSR on GitHub](https://github.com/VAST-AI-Research/TripoSR): the code of TripoSR, under the MIT license, with which you can make a mesh of a picture of your own"
+    nl: "[TripoSR op GitHub](https://github.com/VAST-AI-Research/TripoSR): de code van TripoSR, onder de MIT-licentie, om een mesh te maken van een eigen beeld (in het Engels)"

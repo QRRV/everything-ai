@@ -1,0 +1,71 @@
+{
+ "picture": {
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "lora": "latent-consistency/lcm-lora-sdv1-5",
+  "revisions": {
+   "stable-diffusion-v1-5/stable-diffusion-v1-5/text_encoder/model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+   "stable-diffusion-v1-5/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+   "stable-diffusion-v1-5/stable-diffusion-v1-5/vae/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+   "latent-consistency/lcm-lora-sdv1-5/pytorch_lora_weights.safetensors": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+   "madebyollin/taesd/taesd_decoder.safetensors": "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+  },
+  "dtype": "float32",
+  "prompt": "a small toy lighthouse with red and white stripes, on a plain bright blue background, product photo, full view",
+  "negative": "table, floor, wall, room, shadow, cropped, sky, sea",
+  "seed": 3,
+  "steps": 4,
+  "size": 512,
+  "guidance": 2.0,
+  "tile": 320,
+  "load_seconds": 13.3,
+  "seconds": 37.1,
+  "sha256": "058adc1af2e9ba9dc928ec3f14b409437a0d55595e1afe843c856d24f2e53ffb",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "threads": 4,
+  "torch": "2.14.1+cu130",
+  "code": "7b252b5"
+ },
+ "mesh": {
+  "triposr_code": {
+   "repo": "https://github.com/VAST-AI-Research/TripoSR",
+   "commit": "107cefdc244c39106fa830359024f6a2f1c78871"
+  },
+  "triposr_files": {
+   "repo": "stabilityai/TripoSR",
+   "revision": "5b521936b01fbe1890f6f9baed0254ab6351c04a",
+   "model.ckpt": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+   "dino": {
+    "repo": "facebook/dino-vitb16",
+    "revision": "f205d5d8e640a89a2b8ef0369670dfc37cc07fc2"
+   }
+  },
+  "transformers": "5.23.0",
+  "torch": "2.15.0+cpu",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+  "blue_gap": 30.0,
+  "object_share": 0.231,
+  "ratio": 0.85,
+  "resolution": 160,
+  "threshold": 25.0,
+  "parameters": 419275628,
+  "load_seconds": 8.9,
+  "run_seconds": 10.2,
+  "extract_seconds": 4.3,
+  "raw_points": 17648,
+  "raw_faces": 35292,
+  "parts": 1,
+  "kept_faces": 35292,
+  "faces_wanted": 1500,
+  "points": 752,
+  "faces": 1500,
+  "closed": true,
+  "turned_around": false,
+  "scale": 0.5005,
+  "outline_overlap": {
+   "front": 0.87,
+   "back": 0.365,
+   "mirrored": 0.365,
+   "side": 0.532
+  }
+ }
+}
