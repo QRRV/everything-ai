@@ -1,0 +1,219 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Lessons of the domain onzekerheid (uncertainty, probabilistic models and causality: expressing uncertainty, fuzzy
+# logic, Bayesian networks, Bayesian learning, decisions and cause and effect), level basis. The plan:
+# docs/onderzoek/reports/Voorstel domein Onzekerheid en causaliteit.md (besluit 1.18, advice 6). The domain's tasters
+# are in the kern already (prob-bayes, data-two-columns). The route onzekerheid in routes.yaml starts where the core
+# ends and gives the order. Every lesson runs on a CPU with NumPy and data the course makes in its own code.
+# Planning data; "introduces" is the plan and "uses" is filled in fully when a lesson is built. Format: ../FORMAT.md.
+map: v2.3
+lessons:
+
+# --- onzekerheid: expressing uncertainty, and fuzzy logic ------------------------------------------------------------
+- id: prob-degrees-of-belief
+  title: "How sure are you? Probability as a degree of belief"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "A probability can say how strongly you believe something, not only how often it happens: a weather service's 70% chance of rain is a degree of belief; you score forecasts with the Brier score and make a calibration table that shows whether what was called 70% sure happened 70% of the time."
+  covers: [onzekerheid-kwantificeren#0]
+  requires: [prob-bayes, np-axis]
+  introduces: [c:degree-of-belief, c:calibration, c:brier-score]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: prob-dutch-book
+  title: "Why beliefs must add up: the Dutch book"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "A probability can be read as a frequency in the long run or as a degree of belief; a bookmaker who buys and sells bets at your own prices wins from you whatever happens when your beliefs break the rules of probability, for instance when P(rain) and P(no rain) add up to more than 1, which is why degrees of belief must follow the same rules as frequencies."
+  covers: [onzekerheid-kwantificeren#5]
+  requires: [prob-degrees-of-belief, prob-expectation]
+  introduces: [c:dutch-book]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: prob-kinds-of-uncertainty
+  title: "Two kinds of not knowing: chance and ignorance"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "The roll of a fair die stays uncertain however much you know (aleatoric uncertainty), while not knowing whether a coin is fair shrinks with every throw you see (epistemic uncertainty); you simulate both, watch the spread of an estimate shrink with more data while the spread of the outcomes stays, and see a classifier that answers with a set of possible labels when it is unsure."
+  covers: [onzekerheid-en-conformal-prediction#0]
+  requires: [prob-degrees-of-belief, np-random, ml-logistic-regression]
+  introduces: [c:aleatoric-uncertainty, c:epistemic-uncertainty, c:uncertainty-quantification, c:prediction-set]
+  data: [qmnist]
+  ladder: [python, numpy]
+  needs: any
+
+- id: fuzzy-sets
+  title: "Warm is vague: fuzzy sets"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "Some words have no sharp edge: a fuzzy set gives every value a degree of membership between 0 and 1, so 22 °C is warm to degree 0.4; vagueness is not chance, because nothing about a temperature of 22 °C is unknown, and you put a membership degree and a probability side by side on the same example."
+  covers: [fuzzy-logica#0, fuzzy-logica#5]
+  requires: [prob-kinds-of-uncertainty, np-vectorization]
+  introduces: [c:fuzzy-set, c:fuzzy-logic, c:vagueness]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: fuzzy-membership
+  title: "Very warm and not cold: membership functions and hedges"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "A membership function draws a fuzzy set as a curve, often a triangle or a trapezoid; AND takes the minimum or the product (a t-norm), OR the maximum, NOT one minus the degree; a linguistic variable such as temperature has terms such as cold, mild and warm, and a hedge such as very squares a degree."
+  covers: [fuzzy-logica#1]
+  requires: [fuzzy-sets]
+  introduces: [c:membership-function, c:t-norm, c:linguistic-variable, c:linguistic-hedge]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: fuzzy-inference
+  title: "If it is warm, the fan runs fast: fuzzy rules"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "Fuzzy rules work with degrees: in Mamdani inference every rule fires to the degree its condition holds, cuts its output set off at that height, and the cut sets are joined with the maximum; in Sugeno inference every rule gives a number or a formula, and the answer is their average weighted by how strongly each rule fires."
+  covers: [fuzzy-logica#2]
+  requires: [fuzzy-membership]
+  introduces: [c:fuzzy-rule, c:mamdani-inference, c:sugeno-inference]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: fuzzy-control
+  title: "One number out: defuzzification and a fuzzy controller"
+  level: basis
+  domein: onzekerheid
+  module: onzekerheid
+  idea: "Mamdani inference ends with a shape, and a machine needs one number: the centroid takes the center of mass of the shape, the mean of maximum the middle of its top; with rules, membership functions and a centroid you build a controller that keeps a simulated room at its temperature, and compare it with an on-off thermostat."
+  covers: [fuzzy-logica#3, fuzzy-logica#4]
+  requires: [fuzzy-inference]
+  introduces: [c:defuzzification, c:fuzzy-control]
+  mentions: [c:centroid]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- netwerken: Bayesian networks --------------------------------------------------------------------------------------
+- id: prob-bayes-network
+  title: "Causes and clues in one picture: a Bayesian network"
+  level: basis
+  domein: onzekerheid
+  module: netwerken
+  idea: "A Bayesian network draws variables as nodes and direct influences as arrows, with a small table per node; the probability of a whole situation is the product of one number from each table, so five yes-no variables need ten numbers instead of 31; you answer a question by summing over what you do not know, and see that news about one node changes what you believe about another."
+  covers: [bayesiaanse-netwerken#0, onzekerheid-kwantificeren#4]
+  requires: [prob-dutch-book, math-graphs]
+  introduces: [c:bayesian-network, c:conditional-probability-table, c:joint-distribution]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: prob-project-network
+  title: "Project: your own Bayesian network"
+  level: basis
+  domein: onzekerheid
+  module: netwerken
+  kind: project
+  project: prob
+  idea: "In your own project folder, a small Bayesian network for a question of your choice (by default: why is the morning train late?), stored as tables, with a check that every table adds up and a function that answers any question about the network by summing over the rest."
+  covers: []
+  requires: [prob-bayes-network, py-own-modules]
+  introduces: []
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- bayesiaanse-ml: learning a number with Bayes ----------------------------------------------------------------------
+- id: prob-grid-posterior
+  title: "Learning a number with Bayes: prior, likelihood and posterior"
+  level: basis
+  domein: onzekerheid
+  module: bayesiaanse-ml
+  idea: "Bayes' rule can learn a whole number, not only yes or no: put a prior over every possible chance of heads on a grid, multiply by the likelihood of the throws you saw, divide by the sum, and the posterior shows what you now believe and how sure you are; a frequentist estimate is one number, the posterior a whole spread that narrows with more data."
+  covers: [d2-bayesiaanse-en-geavanceerde-statistiek#0, onzekerheid-kwantificeren#3]
+  requires: [prob-kinds-of-uncertainty, lm-nll]
+  introduces: [c:grid-approximation, c:credible-interval]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- beslissen: decisions ---------------------------------------------------------------------------------------------
+- id: decide-expected-utility
+  title: "Take the umbrella? Expected utility"
+  level: basis
+  domein: onzekerheid
+  module: beslissen
+  idea: "A decision combines what you believe with what you want: give every outcome a utility, weigh it by its probability, and take the action with the highest expected utility; the best choice flips at a chance of rain you can compute, and a classifier's probability becomes a decision the same way, with the costs of its two kinds of mistakes."
+  covers: [beslistheorie#0]
+  requires: [prob-degrees-of-belief, ml-confusion-matrix]
+  introduces: [c:utility, c:expected-utility, c:decision-theory]
+  mentions: [c:action]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: decide-price-of-health
+  title: "What a year of health may cost: utilities in public decisions"
+  level: basis
+  domein: onzekerheid
+  module: beslissen
+  idea: "Public bodies put numbers on health and life to share out a fixed budget: a QALY counts a year in full health as 1, a health technology agency compares the extra cost per QALY of a treatment with a reference value that grows with the burden of the disease, and road safety weighs measures with a value of a statistical life; you compute the cost per QALY of made-up treatments and see what such numbers decide and what they leave out."
+  covers: [d6-beslisanalyse#0]
+  requires: [decide-expected-utility]
+  introduces: [c:qaly, c:micromort]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- causaliteit: cause and effect -------------------------------------------------------------------------------------
+- id: causal-ladder
+  title: "Seeing, doing, imagining: the ladder of causation"
+  level: basis
+  domein: onzekerheid
+  module: causaliteit
+  idea: "Pearl's ladder has three rungs: seeing (what goes together), doing (what happens if you change something) and imagining (what would have happened otherwise); data you only watch answers the first rung, and an experiment that sets the cause at random climbs to the second, because the coin, not a confounder, decides who gets what."
+  covers: [causaliteit-basis#2, causaliteit-basis#3]
+  requires: [data-two-columns, prob-grid-posterior]
+  introduces: [c:ladder-of-causation, c:intervention, c:counterfactual]
+  mentions: [c:randomized-controlled-trial, c:experiment]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: causal-diagrams
+  title: "Confounder, mediator or collider: reading a causal diagram"
+  level: basis
+  domein: onzekerheid
+  module: causaliteit
+  idea: "A causal diagram draws what causes what: a confounder causes both and must be taken into account, a mediator lies on the path and must be left alone to see the whole effect, and a collider is caused by both and must not be selected on, or two unrelated things seem related (Berkson's paradox); you simulate all three and see the estimate go right or wrong."
+  covers: [causaliteit-basis#4]
+  requires: [causal-ladder, prob-bayes-network]
+  introduces: [c:causal-diagram, c:mediator, c:collider]
+  mentions: [c:selection-bias]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: causal-project-effect
+  title: "Project: association or cause?"
+  level: basis
+  domein: onzekerheid
+  module: causaliteit
+  kind: project
+  project: prob
+  idea: "In your project folder: a simulated world from your own causal diagram, and the effect of one variable on another estimated three ways (the raw comparison, the comparison within groups of the confounder, and an experiment in which you set the variable at random), with a saved report of which estimate finds the effect you built in."
+  covers: []
+  requires: [causal-diagrams, prob-project-network]
+  introduces: [c:causal-effect]
+  mentions: [c:randomized-controlled-trial, c:experiment]
+  data: []
+  ladder: [python, numpy]
+  needs: any

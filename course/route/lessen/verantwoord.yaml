@@ -472,7 +472,7 @@ lessons:
   requires: [rai-demographic-parity, ml-confusion-matrix, rai-case-compas-amazon]
   introduces: [c:equalized-odds, c:calibration-within-groups, c:base-rate]
   uses: [c:risk-score, c:recall, c:precision, c:true-positive, c:false-positive, c:false-negative, c:true-negative, c:decision-threshold, c:demographic-parity, c:group-fairness, c:proxy, c:selection-rate, c:logistic-regression, c:probability, c:quantile, c:accuracy, c:one-hot, c:train-set, c:test-set, c:feature, c:label, c:model, c:prediction, c:fairness, py:dataframe, py:pandas-select-filter, py:boolean-mask, py:groupby, py:np-quantile, py:sklearn-fit-predict, py:def, py:for, py:dict, py:dict-items, py:list, py:tuple, py:indexing, py:comparison, py:arithmetic, py:round, py:print, py:comment, py:variable, py:underscore-name, py:string-literal, py:float, py:keyword-argument, py:import, py:import-as, q:predict, q:choice, q:exercise-with-check, q:run-cell]
-  mentions: [c:false-positive-rate, py:pd-get-dummies]
+  mentions: [c:false-positive-rate, py:pd-get-dummies, c:calibration]
   data: [uci-adult]
   ladder: [python, numpy]
   needs: any
@@ -549,7 +549,7 @@ lessons:
   requires: [rai-fairness-benchmarks]
   introduces: [c:algorithmic-audit]
   uses: [c:fairness, c:group-fairness, c:four-fifths-rule, c:disparate-impact, c:selection-rate, c:recall, c:calibration-within-groups, c:threshold-optimization, c:decision-threshold, c:bias-mitigation, c:base-rate, c:proxy, c:fairness-through-unawareness, c:harm, c:allocative-harm, c:fairness-benchmark, c:datasheet, c:test-set, c:train-set, c:logistic-regression, c:probability, c:one-hot, c:feature, c:label, c:model, c:prediction, c:accuracy, c:package, p:import-own-code, py:dataframe, py:pandas-select-filter, py:boolean-mask, py:groupby, py:np-mean, py:sklearn-fit-predict, py:def, py:return, py:for, py:range, py:if, py:list, py:comparison, py:arithmetic, py:round, py:print, py:comment, py:variable, py:underscore-name, py:string-literal, py:float, py:int, py:bool, py:keyword-argument, py:import, py:import-as, q:predict, q:choice, q:exercise-with-check, q:run-cell]
-  mentions: [c:model-card, c:false-positive-rate, py:pd-get-dummies, c:audit-report]
+  mentions: [c:model-card, c:false-positive-rate, py:pd-get-dummies, c:audit-report, c:calibration]
   data: [uci-adult]
   ladder: [python, numpy]
   needs: any
@@ -836,7 +836,7 @@ lessons:
   covers: []
   requires: [rai-project-audit-bias, rai-counterfactuals, rai-xai-tools]
   introduces: [c:audit-report]
-  mentions: [c:model-card]
+  mentions: [c:model-card, c:counterfactual]
   data: [uci-adult]
   ladder: [python, numpy]
   needs: any
@@ -864,6 +864,7 @@ lessons:
   covers: [uitlegbaarheid-voor-llms#1]
   requires: [rai-llm-self-explanations, start-prompt-chains]
   introduces: [c:source-attribution, c:citation-precision]
+  mentions: [c:causal-effect]
   data: [model-qwen3-0.6b, course-explain-qwen]
   ladder: [python]
   needs: any
@@ -1566,7 +1567,7 @@ lessons:
   covers: [d25-systemische-en-structurele-risicos#5]
   requires: [rai-race-and-selection]
   introduces: [c:systemic-safety, c:offense-defense-balance]
-  mentions: [c:ml-system, c:disinformation]
+  mentions: [c:ml-system, c:disinformation, c:causal-effect]
   data: []
   ladder: [python]
   needs: any
@@ -1608,6 +1609,7 @@ lessons:
   covers: [het-debat-over-catastrofale-en-existentiele-risico-s#3, het-debat-over-catastrofale-en-existentiele-risico-s#4]
   requires: [rai-accumulative-risk]
   introduces: [c:differential-technology-development]
+  mentions: [c:epistemic-uncertainty]
   data: []
   ladder: [python]
   needs: any

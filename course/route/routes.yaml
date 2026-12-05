@@ -1473,6 +1473,40 @@ routes:
   # ---------- basis: generatief/video-en-3d ----------
   - gen-world-models
   - gen-3d-assets
+- id: onzekerheid
+  domein: onzekerheid
+  title: "Uncertainty and causality: the basics"
+  title_nl: "Onzekerheid en causaliteit: de basis"
+  short: "Uncertainty and causality"
+  short_nl: "Onzekerheid en causaliteit"
+  # The basics: docs/onderzoek/reports/Voorstel domein Onzekerheid en causaliteit.md (besluit 1.18, advice 6). Its
+  # tasters are in the kern (prob-bayes, data-two-columns). Every lesson builds on the kern alone, so the route borrows
+  # nothing.
+  milestones:
+    - after: causal-project-effect
+      en: "Basics done: you scored forecasts and saw why beliefs must follow the rules of probability, told chance from ignorance, built a fuzzy controller, built and queried your own Bayesian network, learned a number with Bayes, chose with expected utility and the cost of a year of health, and found a cause behind an association."
+      nl: "Basis af: je hebt voorspellingen beoordeeld en gezien waarom geloof de kansregels moet volgen, toeval en onwetendheid uit elkaar gehouden, een fuzzy regelaar gebouwd, je eigen Bayesiaans netwerk gebouwd en bevraagd, een getal geleerd met Bayes, gekozen met verwachte utiliteit en de kosten van een levensjaar, en een oorzaak achter een samenhang gevonden."
+  steps:
+  # ---------- basis: onzekerheid/onzekerheid ----------
+  - prob-degrees-of-belief
+  - prob-dutch-book
+  - prob-kinds-of-uncertainty
+  - fuzzy-sets
+  - fuzzy-membership
+  - fuzzy-inference
+  - fuzzy-control
+  # ---------- basis: onzekerheid/netwerken ----------
+  - prob-bayes-network
+  - prob-project-network
+  # ---------- basis: onzekerheid/bayesiaanse-ml ----------
+  - prob-grid-posterior
+  # ---------- basis: onzekerheid/beslissen ----------
+  - decide-expected-utility
+  - decide-price-of-health
+  # ---------- basis: onzekerheid/causaliteit ----------
+  - causal-ladder
+  - causal-diagrams
+  - causal-project-effect
 
 goals:
 - {id: doel-attention, goal: attn-multi-head, title_nl: "Ik wil attention snappen"}
