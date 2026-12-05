@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-image-harms
+minutes: 25
+title:
+  en: "Bias, copies and fakes: what image generators get wrong"
+  nl: "Bias, kopieën en vervalsingen: wat beeldgeneratoren fout doen"
+goal:
+  en: "name three ways in which image generators go wrong, measure with NumPy whether pictures of jobs are more one-sided than the statistics, search a generator's output for near copies of its training data with the cosine similarity, and say what labels, watermarks and the AI Act do against fakes."
+  nl: "drie manieren noemen waarop beeldgeneratoren de fout in gaan, met NumPy meten of beelden van beroepen eenzijdiger zijn dan de statistieken, met de cosine similarity in de uitvoer van een generator zoeken naar bijna-kopieën van de training data, en zeggen wat labels, watermerken en de AI Act tegen vervalsingen doen."
+summary:
+  - en: "An image generator repeats what it saw, and can be more one-sided than the world. In 2023 Bloomberg asked Stable Diffusion for 300 pictures of each of 14 jobs: about 3% of the judges were women, while 34% of US judges are, and 68% of the social workers had darker skin, against 35% people who are not White in the statistics. A model whose output is more one-sided than its training data shows bias amplification. A share further from an even split, 50%, than in the statistics is a sign of it: `np.abs(images - 50) > np.abs(real - 50)` gives `True` for those jobs."
+    nl: "Een beeldgenerator herhaalt wat het model zag, en kan eenzijdiger zijn dan de wereld. In 2023 vroeg Bloomberg Stable Diffusion om 300 beelden van elk van 14 beroepen: ongeveer 3% van de rechters was een vrouw, terwijl 34% van de rechters in de VS een vrouw is, en 68% van de maatschappelijk werkers had een donkere huid, tegen 35% niet-witte mensen in de statistieken. Zijn de beelden van een model eenzijdiger dan de training data, dan heet dat bias amplification. Een aandeel verder van een gelijke verdeling (50%) dan in de statistieken wijst daarop: `np.abs(images - 50) > np.abs(real - 50)` geeft `True` bij deze beroepen."
+  - en: "A generator can give back a training picture almost exactly, mostly one it saw many times. Carlini and colleagues found 109 near copies in 175 million pictures from Stable Diffusion, most of them pictures that were in the training data 100 times or more. With digits as rows of pixels, the cosine similarity finds them: `train @ digit / (np.linalg.norm(train, axis=1) * np.linalg.norm(digit))` gives one number per training digit, 1 for the same ink, and `argmax` points at the one most like it. In the lesson, a generator with 300 copies of one 8 gives that 8 back in 9 of 200 draws; removing duplicates from the training data helps."
+    nl: "Een generator kan een trainingsbeeld bijna precies teruggeven, vooral een beeld dat het model vaak zag. Carlini en collega's vonden 109 bijna-kopieën in 175 miljoen beelden van Stable Diffusion, meestal van beelden met 100 of meer exemplaren in de training data. Met cijfers als rijen pixels vindt de cosine similarity bijna-kopieën: `train @ digit / (np.linalg.norm(train, axis=1) * np.linalg.norm(digit))` geeft één getal per trainingscijfer, 1 bij dezelfde inkt, en `argmax` wijst het meest gelijkende cijfer aan. In de les geeft een generator met 300 kopieën van één 8 de 8 terug bij 9 van 200 trekkingen; dubbele beelden uit de training data halen helpt."
+  - en: "The same skill makes convincing fakes of real people, which some use on purpose to deceive or harm. A label such as the Content Credentials of C2PA records who made a picture, but sharing often strips it; a watermark in the pixels can survive that, but most can be removed. From 2 August 2026, Article 50 of the AI Act asks providers to mark their output in a way machines can read, and whoever publishes a deepfake to say so. A model with open weights on your own computer adds no mark unless its code does, and the course's Stable Diffusion has no safety filter. What it learned from matters too: in 2023 LAION-5B turned out to hold links to abuse images, and LAION took the list down."
+    nl: "Hetzelfde vermogen maakt overtuigende vervalsingen van echte mensen, en sommige mensen gebruiken vervalsingen bewust om te misleiden of te schaden. Een label zoals de Content Credentials van C2PA legt vast wie een beeld maakte, toch gaat een label bij het delen vaak verloren; een watermerk in de pixels kan dat overleven, al zijn de meeste watermerken te verwijderen. Vanaf 2 augustus 2026 vraagt artikel 50 van de AI Act aanbieders om de uitvoer machineleesbaar te markeren, en wie een deepfake publiceert moet dat melden. Een model met open weights op je eigen computer voegt geen markering toe tenzij de code dat doet, en de Stable Diffusion van de course heeft geen veiligheidsfilter. Ook de training data telt: in 2023 bleek LAION-5B links naar beelden van misbruik te bevatten, en LAION haalde de lijst van het web."
+can_now:
+  - en: "tell for each job whether an image generator's pictures are more one-sided than the statistics"
+    nl: "per beroep zeggen of de beelden van een beeldgenerator eenzijdiger zijn dan de statistieken"
+    by: skew
+  - en: "work out the cosine similarity of a picture with every training picture"
+    nl: "de cosine similarity van een beeld met elk trainingsbeeld uitrekenen"
+    by: similar
+  - en: "search a generator's output for near copies of its training data"
+    nl: "in de uitvoer van een generator zoeken naar bijna-kopieën van de training data"
+    by: copies
+  - en: "say what labels, watermarks and the AI Act do against fakes, and where they fall short"
+    nl: "zeggen wat labels, watermerken en de AI Act tegen vervalsingen doen, en waar labels, watermerken en de wet tekortschieten"
+    by: marks
+further_reading:
+  - en: "Leonardo Nicoletti and Dina Bass (2023), [Humans Are Biased. Generative AI Is Even Worse](https://www.bloomberg.com/graphics/2023-generative-ai-bias), Bloomberg: the 5,100 pictures of jobs and crime, and how the reporters counted"
+    nl: "Leonardo Nicoletti en Dina Bass (2023), [Humans Are Biased. Generative AI Is Even Worse](https://www.bloomberg.com/graphics/2023-generative-ai-bias), Bloomberg: de 5.100 beelden van beroepen en misdaad, en hoe de verslaggevers telden (in het Engels)"
+  - en: "The Batch (2023), [Stable Biases](https://www.deeplearning.ai/the-batch/stable-diffusion-may-amplify-biases-in-its-training-data): a short summary with the numbers for doctors and engineers"
+    nl: "The Batch (2023), [Stable Biases](https://www.deeplearning.ai/the-batch/stable-diffusion-may-amplify-biases-in-its-training-data): een korte samenvatting met de getallen voor artsen en ingenieurs (in het Engels)"
+  - en: "Nicholas Carlini and others (2023), [Extracting Training Data from Diffusion Models](https://arxiv.org/abs/2301.13188), USENIX Security: the 109 near copies, and why duplicates matter"
+    nl: "Nicholas Carlini en anderen (2023), [Extracting Training Data from Diffusion Models](https://arxiv.org/abs/2301.13188), USENIX Security: de 109 bijna-kopieën, en waarom dubbele beelden ertoe doen (in het Engels)"
+  - en: "LAION (2024), [Releasing Re-LAION-5B: transparent iteration on LAION-5B with additional safety fixes](https://laion.ai/blog/relaion-5b/): what was removed from LAION-5B, and how"
+    nl: "LAION (2024), [Releasing Re-LAION-5B: transparent iteration on LAION-5B with additional safety fixes](https://laion.ai/blog/relaion-5b/): wat er uit LAION-5B is gehaald, en hoe (in het Engels)"
