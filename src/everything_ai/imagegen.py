@@ -21,36 +21,41 @@ FILES = {   # what each part reads, as (repository, file) in everything_ai.hub.P
     "lora": (LCM, "pytorch_lora_weights.safetensors"),
     "taesd": (TAESD, "taesd_decoder.safetensors"),
 }
+ADAPTER = "TencentARC/t2iadapter_sketch_sd15v2"
+ADAPTER_FILES = {   # the T2I-Adapter for sketches, for the lessons that steer with a sketch (gen-control-sketch)
+    "adapter": (ADAPTER, "diffusion_pytorch_model.bin"),
+}
 
 _LOADED = {}
 
 
-def files() -> list:
-    return list(FILES.values())
+def files(adapter: bool = False) -> list:
+    """The files of the image generator, and with `adapter` also the T2I-Adapter's."""
+    return list(FILES.values()) + (list(ADAPTER_FILES.values()) if adapter else [])
 
 
-def downloaded() -> bool:
-    return all(hub.pinned(*pair) is not None for pair in files())
+def downloaded(adapter: bool = False) -> bool:
+    return all(hub.pinned(*pair) is not None for pair in files(adapter))
 
 
-def size_mb() -> int:
+def size_mb(adapter: bool = False) -> int:
     """The size of all files of the image generator together, in MB, as the lessons' button says it."""
-    return round(sum(hub.PINNED[pair]["size"] for pair in files()) / 1e6)
+    return round(sum(hub.PINNED[pair]["size"] for pair in files(adapter)) / 1e6)
 
 
-def download(progress=None) -> None:
+def download(progress=None, adapter: bool = False) -> None:
     """Download the files one after the other; `progress(done, total)` hears about the bytes of all of them."""
-    total = sum(hub.PINNED[pair]["size"] for pair in files())
+    total = sum(hub.PINNED[pair]["size"] for pair in files(adapter))
     before = 0
-    for pair in files():
+    for pair in files(adapter):
         hub.download(*pair, progress=None if progress is None else lambda done, size, b=before: progress(b + done, total))
         before += hub.PINNED[pair]["size"]
 
 
-def download_or_stop(button, texts: dict) -> None:
-    """Stop the cell with `texts["ask"]` and the button until the image generator is downloaded; a click downloads
-    it, with the progress in the cell. `texts` has "ask", "busy" ({done} and {total} in MB), "no_net", "not_pinned",
-    "no_room" and "failed" ({why}), in the lesson's language."""
+def download_or_stop(button, texts: dict, adapter: bool = False) -> None:
+    """Stop the cell with `texts["ask"]` and the button until the image generator is downloaded, with `adapter` also
+    the T2I-Adapter; a click downloads it, with the progress in the cell. `texts` has "ask", "busy" ({done} and
+    {total} in MB), "no_net", "not_pinned", "no_room" and "failed" ({why}), in the lesson's language."""
     import errno
     import urllib.error
 
@@ -58,8 +63,8 @@ def download_or_stop(button, texts: dict) -> None:
 
     from everything_ai.lesson import download_card
     failed = None
-    if not downloaded() and button.value:
-        total, shown = size_mb(), [-1]
+    if not downloaded(adapter) and button.value:
+        total, shown = size_mb(adapter), [-1]
 
         def progress(done, size):
             mb = int(done / 1e6)
@@ -67,14 +72,14 @@ def download_or_stop(button, texts: dict) -> None:
                 shown[0] = mb
                 mo.output.replace(mo.md(texts["busy"].format(done=mb, total=total)))
         try:
-            download(progress)
+            download(progress, adapter)
         except hub.NotPinned:
             failed = texts["not_pinned"]
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             failed = texts["no_net"]
         except OSError as e:
             failed = texts["no_room"] if e.errno == errno.ENOSPC else texts["failed"].format(why=html.escape(str(e)))
-    if not downloaded():
+    if not downloaded(adapter):
         mo.stop(True, download_card(texts["ask"], button, failed))
 
 

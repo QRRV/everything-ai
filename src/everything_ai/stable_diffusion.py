@@ -26,7 +26,7 @@ from torch import nn
 
 from everything_ai import hub
 from everything_ai.clip_tokenizer import tokenizer
-from everything_ai.imagegen import FILES, LCM, SD, TAESD  # noqa: F401  (the files of each part, kept without PyTorch)
+from everything_ai.imagegen import ADAPTER_FILES, FILES, LCM, SD, TAESD  # noqa: F401  (the files, kept without PyTorch)
 from everything_ai.models import read_safetensors
 
 SCALE = 0.18215    # the latents of the autoencoder, times this, are what the U-Net was trained on
@@ -263,15 +263,20 @@ class UNet(nn.Module):
         self.conv_norm_out, self.conv_out = group_norm(320), nn.Conv2d(320, 4, 3, padding=1)
         assert ch == [b.resnets[-1].conv1.out_channels for b in self.down_blocks]
 
-    def forward(self, x, t, context):
+    def forward(self, x, t, context, features=None):
+        """`features`, four maps of a T2I-Adapter (or None), are added to the way down, one at the end of each level
+        before it is kept beside the way up and made smaller, as in diffusers. `features` may also be a function
+        `features(level, x)` that gives the steered x of a level, for a lesson that lets the learner's code add them."""
         temb = self.time_embedding(timestep_features(t.expand(x.shape[0])))
         x = self.conv_in(x)
         skips = [x]
-        for block in self.down_blocks:
+        for level, block in enumerate(self.down_blocks):
             for i, resnet in enumerate(block.resnets):
                 x = resnet(x, temb)
                 if hasattr(block, "attentions"):
                     x = block.attentions[i](x, context)
+                if features is not None and i == len(block.resnets) - 1:
+                    x = features(level, x) if callable(features) else x + features[level]
                 skips.append(x)
             if hasattr(block, "downsamplers"):
                 x = block.downsamplers[0](x)
@@ -286,6 +291,74 @@ class UNet(nn.Module):
             if hasattr(block, "upsamplers"):
                 x = block.upsamplers[0](x)
         return self.conv_out(F.silu(self.conv_norm_out(x)))
+
+
+# --- the T2I-Adapter: a sketch steers the layout ----------------------------------------------------------------------
+# A small network of its own (77 million parameters, TencentARC's T2I-Adapter for sketches) turns a sketch, white lines
+# on a dark picture, into four maps with the shapes of the four levels of the U-Net's way down. It runs once per picture;
+# the U-Net adds the maps to its way down at every step (UNet.forward's features).
+
+class AdapterResnetBlock(nn.Module):
+    def __init__(self, channels: int):
+        super().__init__()
+        self.block1 = nn.Conv2d(channels, channels, 3, padding=1)
+        self.block2 = nn.Conv2d(channels, channels, 1)
+
+    def forward(self, x):
+        return x + self.block2(F.relu(self.block1(x)))
+
+
+class AdapterBlock(nn.Module):
+    """A level of the adapter: half the size (but not the first), more channels where needed, and two resnets."""
+
+    def __init__(self, n_in: int, n_out: int, down: bool):
+        super().__init__()
+        self.down = down
+        if n_in != n_out:
+            self.in_conv = nn.Conv2d(n_in, n_out, 1)
+        self.resnets = nn.Sequential(AdapterResnetBlock(n_out), AdapterResnetBlock(n_out))
+
+    def forward(self, x):
+        if self.down:
+            x = F.avg_pool2d(x, 2, ceil_mode=True)
+        if hasattr(self, "in_conv"):
+            x = self.in_conv(x)
+        return self.resnets(x)
+
+
+class FullAdapter(nn.Module):
+    """A sketch of 1 by height by width numbers in; four maps out, of 320, 640, 1280 and 1280 channels at an eighth,
+    a sixteenth, a 32nd and a 64th of its size. First every square of 8 by 8 pixels becomes 64 channels of one place
+    (pixel unshuffle), as many places as the latent has."""
+
+    def __init__(self, channels=(320, 640, 1280, 1280)):
+        super().__init__()
+        self.conv_in = nn.Conv2d(64, channels[0], 3, padding=1)
+        self.body = nn.ModuleList([AdapterBlock(channels[0], channels[0], False)] + [
+            AdapterBlock(channels[i - 1], channels[i], True) for i in range(1, len(channels))])
+
+    def forward(self, sketch):
+        x = self.conv_in(F.pixel_unshuffle(sketch, 8))
+        maps = []
+        for block in self.body:
+            x = block(x)
+            maps.append(x)
+        return maps
+
+
+class T2IAdapter(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.adapter = FullAdapter()
+
+    def forward(self, sketch):
+        return self.adapter(sketch)
+
+
+def read_bin(path) -> dict:
+    """The tensors of a PyTorch .bin file. weights_only=True reads tensors and nothing else: a pickle file can hold
+    code, and this way none of it runs."""
+    return torch.load(path, map_location="cpu", weights_only=True)
 
 
 # --- the decoder of the autoencoder, and TAESD -----------------------------------------------------------------------
@@ -409,9 +482,10 @@ def lcm_scalings(t: int, sigma_data: float = 0.5, scaling: float = 10.0) -> tupl
 
 def path(part: str):
     """The downloaded file of a part, or FileNotFoundError: everything_ai.hub.download(*FILES[part]) gets it."""
-    p = hub.pinned(*FILES[part])
+    pair = {**FILES, **ADAPTER_FILES}[part]
+    p = hub.pinned(*pair)
     if p is None:
-        raise FileNotFoundError(f"{part} is not downloaded yet: everything_ai.hub.download(*FILES[{part!r}])")
+        raise FileNotFoundError(f"{part} is not downloaded yet: everything_ai.hub.download(*{pair!r})")
     return p
 
 
@@ -445,6 +519,16 @@ class Pipeline:
             path("vae"), skip=lambda n: n.startswith(("encoder.", "quant_conv."))))
         self.taesd = _build(tiny_decoder, read_safetensors(path("taesd")))
         self.alphas = alphas_cumprod()
+        self.adapter = None   # the T2I-Adapter, loaded the first time a sketch asks for it
+
+    @torch.no_grad()
+    def sketch_features(self, sketch, strength: float = 1.0) -> list:
+        """The T2I-Adapter's four maps for a sketch (height x width numbers from 0 to 1, white lines on a dark
+        picture, as large as the picture), times `strength`: 0 leaves the picture to the prompt alone."""
+        if self.adapter is None:
+            self.adapter = _build(T2IAdapter, read_bin(path("adapter")))
+        x = torch.as_tensor(np.asarray(sketch, dtype=np.float32))[None, None]
+        return [m * strength for m in self.adapter(x)]
 
     @torch.no_grad()
     def encode(self, prompts: list[str]) -> torch.Tensor:
@@ -464,15 +548,17 @@ class Pipeline:
         return (x.permute(1, 2, 0).numpy() * 255).round().astype(np.uint8)
 
     @torch.no_grad()
-    def step(self, latent, i: int, context, steps: int = STEPS, guidance: float = GUIDANCE, fresh=None, mix=None):
+    def step(self, latent, i: int, context, steps: int = STEPS, guidance: float = GUIDANCE, fresh=None, mix=None,
+             features=None):
         """Step i of `steps` from `latent`: the U-Net's guess of the noise in it, made twice with guidance (for the
         negative prompt and the prompt, the two rows of `context`) and mixed by `mix` (guide unless given), LCM's
         guess of the clean latent, and for every step but the last that guess noised again with `fresh(shape)`
-        (torch.randn unless given) down to the level of the next step. Gives the next latent and the guess."""
+        (torch.randn unless given) down to the level of the next step. `features`, a sketch's maps of the
+        T2I-Adapter, steer the U-Net. Gives the next latent and the guess."""
         timesteps = lcm_timesteps(steps)
         t = timesteps[i]
         x = latent.expand(context.shape[0], -1, -1, -1)
-        noise = self.unet(x, torch.tensor([t]), context)
+        noise = self.unet(x, torch.tensor([t]), context, features)
         if guidance > 1:
             noise = (mix or guide)(noise[0:1], noise[1:2], guidance)
         a = float(self.alphas[t])
@@ -487,15 +573,19 @@ class Pipeline:
 
     @torch.no_grad()
     def make(self, prompt: str, negative: str = "", seed: int = 0, steps: int = STEPS, size: int = SIZE,
-             guidance: float = GUIDANCE, on_step=None) -> np.ndarray:
+             guidance: float = GUIDANCE, on_step=None, sketch=None, strength: float = 1.0, features=None) -> np.ndarray:
         """A picture of size by size pixels for a prompt. `on_step(i, latent)` hears about the latent after each
         step, for a preview. The same prompt, negative prompt, seed, steps and size give the same picture on the
-        same computer."""
+        same computer. A `sketch` (size by size numbers from 0 to 1, white lines on dark) steers the layout through
+        the T2I-Adapter, `strength` times its maps; or `features`, maps made before (or a function, see UNet.forward),
+        steer it instead."""
         generator = torch.Generator().manual_seed(seed)
         latent = torch.randn((1, 4, size // 8, size // 8), generator=generator)
         context = self.encode([negative, prompt]) if guidance > 1 else self.encode([prompt])
+        if features is None and sketch is not None:
+            features = self.sketch_features(sketch, strength)
         for i in range(steps):
-            latent, denoised = self.step(latent, i, context, steps, guidance,
+            latent, denoised = self.step(latent, i, context, steps, guidance, features=features,
                                          fresh=lambda shape: torch.randn(shape, generator=generator))
             if on_step is not None:
                 on_step(i, denoised)

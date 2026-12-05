@@ -134,6 +134,14 @@ PINNED = {
         "sha256": "f0fb51dd10d41c26612c070fa0b52ea0215a5ff90792134b4971109dd713c019",
         "size": 4_895_612,
     },
+    # T2I-Adapter for sketches, of TencentARC (Apache-2.0): white lines on a dark sketch steer Stable Diffusion 1.5's
+    # layout (gen-control-sketch). Only a pickle file exists; everything_ai.stable_diffusion reads it with
+    # torch.load(weights_only=True), which runs no code
+    ("TencentARC/t2iadapter_sketch_sd15v2", "diffusion_pytorch_model.bin"): {
+        "revision": "a73a564e35b0956deffd164e1ee463f967c3f952",
+        "sha256": "fae8f2eb4e4646993c1c2c8c73765eb46d7a8cf6579e1ca974374cd10f303434",
+        "size": 308_017_523,
+    },
     # Granite Embedding 107M multilingual, a text embedding model of IBM (Apache-2.0), and its tokenizer: everything_ai.embed
     ("ibm-granite/granite-embedding-107m-multilingual", "model.safetensors"): {
         "revision": "d6cffd338414d6a1c1f5decfad5fec62eebc90d5",

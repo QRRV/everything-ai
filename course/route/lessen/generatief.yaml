@@ -131,10 +131,10 @@ lessons:
   module: sturen
   idea: "A prompt says what should be in a picture, but not where: ControlNet and the smaller T2I-Adapter add a second input, such as a sketch or the edges of a photo, that steers the layout while the prompt sets the rest, and IP-Adapter takes an example image as part of the prompt; you draw a sketch with NumPy and see how strongly the picture follows it."
   covers: [controleerbare-generatie-en-beeldbewerking#0]
-  requires: [gen-latent-diffusion]
-  introduces: [c:controlnet, c:t2i-adapter, c:ip-adapter]
-  mentions: [c:adapter]
-  data: []
+  requires: [gen-latent-diffusion, gen-image-prompts, attn-idea, np-indexing, np-broadcasting, torch-pretrained]
+  introduces: [c:controlnet, c:t2i-adapter, c:ip-adapter, c:zero-convolution]
+  mentions: [c:adapter, c:u-net, c:image-encoder]
+  data: [model-stable-diffusion-1.5, model-lcm-lora-sdv1-5, model-taesd, model-t2iadapter-sketch-sd15v2, course-control-sketch]
   ladder: [python, numpy, torch]
   needs: any
 

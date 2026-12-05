@@ -1,0 +1,263 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+ "lora": "latent-consistency/lcm-lora-sdv1-5",
+ "adapter": "TencentARC/t2iadapter_sketch_sd15v2",
+ "revisions": {
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/text_encoder/model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/vae/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "latent-consistency/lcm-lora-sdv1-5/pytorch_lora_weights.safetensors": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+  "madebyollin/taesd/taesd_decoder.safetensors": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+  "TencentARC/t2iadapter_sketch_sd15v2/diffusion_pytorch_model.bin": "a73a564e35b0956deffd164e1ee463f967c3f952"
+ },
+ "dtype": "float32",
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+ "threads": 4,
+ "torch": "2.14.1+cu130",
+ "code": "5e7c004",
+ "steps": 4,
+ "size": 512,
+ "guidance": 2.0,
+ "side": 240,
+ "sketch_side": 128,
+ "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+ "seed": 0,
+ "sketch": {
+  "horizon": 318,
+  "line": 4,
+  "tower": [
+   120,
+   100,
+   322,
+   160
+  ],
+  "tower_right": [
+   120,
+   352,
+   322,
+   412
+  ],
+  "ones": 3840
+ },
+ "load_seconds": 11.1,
+ "adapter_load_seconds": 0.9,
+ "adapter_seconds": 0.27,
+ "maps": [
+  [
+   1,
+   320,
+   64,
+   64
+  ],
+  [
+   1,
+   640,
+   32,
+   32
+  ],
+  [
+   1,
+   1280,
+   16,
+   16
+  ],
+  [
+   1,
+   1280,
+   8,
+   8
+  ]
+ ],
+ "parameters": {
+  "adapter": 77000640,
+  "unet": 859520964,
+  "unet_down": 348712960
+ },
+ "runs": [
+  {
+   "name": "none",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": null,
+   "strength": 1.0,
+   "seconds": 39.6,
+   "steps": [
+    7.86,
+    6.14,
+    7.17,
+    6.05
+   ],
+   "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7"
+  },
+  {
+   "name": "strength-0",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "left",
+   "strength": 0.0,
+   "seconds": 37.5,
+   "steps": [
+    7.47,
+    6.76,
+    6.39,
+    6.5
+   ],
+   "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7"
+  },
+  {
+   "name": "strength-0.25",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "left",
+   "strength": 0.25,
+   "seconds": 38.0,
+   "steps": [
+    6.91,
+    6.29,
+    6.4,
+    6.08
+   ],
+   "sha256": "7c3d554ef57d4cf1bda3a1c37de17c7e1a2ab091ef750cfb218dab107ea970c1"
+  },
+  {
+   "name": "strength-0.5",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "left",
+   "strength": 0.5,
+   "seconds": 37.4,
+   "steps": [
+    6.83,
+    6.35,
+    6.36,
+    6.25
+   ],
+   "sha256": "19b2ad3dfc3bbc6fb139824dd62878c03aa79268a81fbce1fad37c45ed09dfae"
+  },
+  {
+   "name": "strength-0.75",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "left",
+   "strength": 0.75,
+   "seconds": 38.5,
+   "steps": [
+    7.25,
+    6.04,
+    6.89,
+    6.28
+   ],
+   "sha256": "9e5886badae8b96fc2f7f5d0fb81ee00b9e5fef2cfa5437a78a3df36f94b1a21"
+  },
+  {
+   "name": "strength-1",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "left",
+   "strength": 1.0,
+   "seconds": 38.0,
+   "steps": [
+    6.88,
+    6.41,
+    6.6,
+    6.31
+   ],
+   "sha256": "41ad1b79af13d1479e124f4ca5df0b21205e984d0a5472c6852966e6bb168ef0"
+  },
+  {
+   "name": "prompt-1-0.75",
+   "prompt": "a stone tower on a snowy hill, oil painting",
+   "sketch": "left",
+   "strength": 0.75,
+   "seconds": 40.4,
+   "steps": [
+    7.76,
+    6.91,
+    6.99,
+    7.12
+   ],
+   "sha256": "f834dd9f0247e7b3578d9fea5bd10722082f2af205e1a1edd1e359ace79d0f0c"
+  },
+  {
+   "name": "prompt-2-0.75",
+   "prompt": "a rocket on its launch pad at night, digital art",
+   "sketch": "left",
+   "strength": 0.75,
+   "seconds": 35.4,
+   "steps": [
+    6.51,
+    5.42,
+    6.25,
+    6.28
+   ],
+   "sha256": "f22c8a572801d49edc92cb4493330c9a474aaee367005f7a30f07a6d3f7c8bee"
+  },
+  {
+   "name": "right-0.75",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "right",
+   "strength": 0.75,
+   "seconds": 37.9,
+   "steps": [
+    6.64,
+    6.63,
+    6.89,
+    6.76
+   ],
+   "sha256": "9e13ffdca816b09141935bc0f1299b7b8aeeb70c55aaab522259530aec4215ae"
+  },
+  {
+   "name": "prompt-1-1",
+   "prompt": "a stone tower on a snowy hill, oil painting",
+   "sketch": "left",
+   "strength": 1.0,
+   "seconds": 41.0,
+   "steps": [
+    7.47,
+    6.96,
+    6.53,
+    7.0
+   ],
+   "sha256": "70a5acf59cc4dd0f1814957d6602ba26306192edfde5d6a6c82a516ac554d3ae"
+  },
+  {
+   "name": "prompt-2-1",
+   "prompt": "a rocket on its launch pad at night, digital art",
+   "sketch": "left",
+   "strength": 1.0,
+   "seconds": 36.6,
+   "steps": [
+    6.87,
+    6.35,
+    6.07,
+    6.16
+   ],
+   "sha256": "891869629d5aa9e507d369f519ea88b74559fdd6c9021750a2c18d682cb9bd87"
+  },
+  {
+   "name": "right-1",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": "right",
+   "strength": 1.0,
+   "seconds": 36.3,
+   "steps": [
+    6.26,
+    6.41,
+    6.04,
+    7.04
+   ],
+   "sha256": "1e822a1d2f95ff7f2f73b34f09f22484d3a23d0e730de715541ba03e39bd370c"
+  },
+  {
+   "name": "function",
+   "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+   "sketch": null,
+   "strength": 0.5,
+   "seconds": 35.7,
+   "steps": [
+    6.49,
+    5.9,
+    6.56,
+    6.4
+   ],
+   "sha256": "19b2ad3dfc3bbc6fb139824dd62878c03aa79268a81fbce1fad37c45ed09dfae"
+  }
+ ],
+ "strength_0_is_none": true,
+ "function_is_strength": true,
+ "none_is_latent_diffusion": true
+}
