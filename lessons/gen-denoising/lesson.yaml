@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-denoising
+minutes: 40
+title:
+  en: "From noise to a picture, step by step"
+  nl: "Van ruis naar een beeld, stap voor stap"
+goal:
+  en: "build a diffusion model in PyTorch: mix noise into points at 50 levels, train a network to guess the noise with the mean squared error, go back from pure noise to a spiral a level at a time, and see why one step is not enough."
+  nl: "een diffusion model bouwen in PyTorch: ruis door punten mengen op 50 niveaus, een netwerk de ruis laten gokken met de mean squared error, vanuit pure ruis niveau voor niveau teruggaan naar een spiraal, en zien waarom één stap niet genoeg is."
+summary:
+  - en: "A diffusion model makes new examples by undoing noise. Training mixes noise into clean examples at 50 levels: at level t a share `A_BAR[t]` of the clean example is left, from 0.999 at level 0 to 0.0045 at level 49, and the noisy example is `torch.sqrt(a) * x0 + torch.sqrt(1 - a) * noise`, with noise from `torch.randn`. The square roots keep the spread the same at every level, so at level 49 every example has become noise that looks like `torch.randn`, and the noise has forgotten where each example came from."
+    nl: "Een diffusion model maakt nieuwe voorbeelden door ruis ongedaan te maken. Het trainen mengt ruis door schone voorbeelden op 50 niveaus: bij niveau t is een deel `A_BAR[t]` van het schone voorbeeld over, van 0,999 bij niveau 0 tot 0,0045 bij niveau 49, en het voorbeeld met ruis is `torch.sqrt(a) * x0 + torch.sqrt(1 - a) * noise`, met ruis uit `torch.randn`. De wortels houden de spreiding bij elk niveau gelijk: bij niveau 49 is elk voorbeeld ruis geworden zoals `torch.randn` geeft, en de ruis is vergeten waar elk voorbeeld vandaan kwam."
+  - en: "A network learns to guess the noise: it gets a noisy point and its level, and its loss is the mean squared error between its guess and the real noise, `((guess - noise) ** 2).mean()`. Taking the noise out of an example and keeping what it shows is denoising. To make something new, start from pure noise and go from level 49 down to 0: at each level the network guesses the noise, `(x - torch.sqrt(1 - a) * guess) / torch.sqrt(a)` undoes the formula with that guess, and `noisy(clean, guess, A_BAR[t - 1])` mixes the guessed noise back in at one level lower. This is the sampler of DDIM, which draws no new noise on the way."
+    nl: "Een netwerk leert de ruis te gokken: het netwerk krijgt een punt met ruis en het niveau, en de loss is de mean squared error tussen de gok en de echte ruis, `((guess - noise) ** 2).mean()`. Ruis uit een voorbeeld halen en houden wat het voorbeeld laat zien heet denoising. Voor iets nieuws begin je bij pure ruis en ga je van niveau 49 terug naar 0: bij elk niveau gokt het netwerk de ruis, maakt `(x - torch.sqrt(1 - a) * guess) / torch.sqrt(a)` de formule ongedaan met de gok, en mengt `noisy(clean, guess, A_BAR[t - 1])` de gegokte ruis er weer door, één niveau lager. Dit is de sampler van DDIM, zonder nieuwe ruis onderweg."
+  - en: "On points in a spiral, the course's network, three hidden layers of 128 neurons, trains for 4,000 steps; afterward, 88% of 200 points made from pure noise lie within 0.1 of the spiral, against 15% of the pure noise itself. The spiral shows only in the last few of the 50 steps. The loss falls from 1.02 to 0.39 in the first 50 steps and then hardly moves, to 0.31 after 4,000, while the points keep getting better. In 1 step from pure noise only 10% land on the spiral: from pure noise the network can only guess the mean of all the points a point could have come from, and that lies inside the spiral; with 10 steps 74% land on it."
+    nl: "Op punten in een spiraal traint het netwerk van de course, drie hidden layers van 128 neuronen, 4.000 stappen; daarna ligt 88% van 200 punten uit pure ruis binnen 0,1 van de spiraal, tegen 15% van de pure ruis zelf. De spiraal verschijnt pas in de laatste paar van de 50 stappen. De loss daalt van 1,02 naar 0,39 in de eerste 50 stappen en verandert daarna nauwelijks, tot 0,31 na 4.000 stappen, terwijl de punten steeds beter worden. In 1 stap vanuit pure ruis komt slechts 10% op de spiraal: vanuit pure ruis kan het netwerk slechts het gemiddelde gokken van alle punten waar een punt vandaan kan komen, en dat gemiddelde ligt binnen de spiraal; met 10 stappen komt 74% op de spiraal."
+can_now:
+  - en: "mix noise into examples at a level, with the square roots of a and 1 − a, so that the spread stays the same"
+    nl: "ruis door voorbeelden mengen op een niveau, met de wortels van a en 1 − a, zodat de spreiding gelijk blijft"
+    by: noisy
+  - en: "write the loss of a network that guesses the noise: the mean squared error between its guess and the real noise"
+    nl: "de loss schrijven van een netwerk dat de ruis gokt: de mean squared error tussen de gok en de echte ruis"
+    by: loss
+  - en: "go back from pure noise to new examples, a level at a time, by undoing the noise with the network's guess"
+    nl: "vanuit pure ruis niveau voor niveau teruggaan naar nieuwe voorbeelden, door de ruis ongedaan te maken met de gok van het netwerk"
+    by: sample
+  - en: "say why one step from pure noise lands in the middle, and why a diffusion model takes many steps"
+    nl: "zeggen waarom één stap vanuit pure ruis in het midden uitkomt, en waarom een diffusion model veel stappen neemt"
+    by: one-step
+further_reading:
+  - en: "Jascha Sohl-Dickstein and others (2015), [Deep Unsupervised Learning using Nonequilibrium Thermodynamics](https://arxiv.org/abs/1503.03585): the idea of a diffusion model, borrowed from physics"
+    nl: "Jascha Sohl-Dickstein en anderen (2015), [Deep Unsupervised Learning using Nonequilibrium Thermodynamics](https://arxiv.org/abs/1503.03585): het idee van een diffusion model, geleend uit de natuurkunde (in het Engels)"
+  - en: "Jonathan Ho, Ajay Jain and Pieter Abbeel (2020), [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239): a network that guesses the noise, trained with the mean squared error, and the sharp pictures it makes"
+    nl: "Jonathan Ho, Ajay Jain en Pieter Abbeel (2020), [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239): een netwerk dat de ruis gokt, getraind met de mean squared error, en de scherpe beelden van zo'n netwerk (in het Engels)"
+  - en: "Jiaming Song, Chenlin Meng and Stefano Ermon (2020), [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502): the way back of this lesson, without new noise, and in fewer steps"
+    nl: "Jiaming Song, Chenlin Meng en Stefano Ermon (2020), [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502): de weg terug van deze les, zonder nieuwe ruis, en in minder stappen (in het Engels)"
+  - en: "Lilian Weng (2021), [What are Diffusion Models?](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/): the formulas of diffusion models, step by step, with pictures"
+    nl: "Lilian Weng (2021), [What are Diffusion Models?](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/): de formules van diffusion models, stap voor stap, met afbeeldingen (in het Engels)"
