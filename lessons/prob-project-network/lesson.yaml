@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: prob-project-network
+minutes: 35
+title:
+  en: "Project: your own Bayesian network"
+  nl: "Project: je eigen Bayesian network"
+goal:
+  en: "write a Bayesian network of your own as data in your project folder, check that every row of its tables adds up, and answer any question about any network by summing over what you do not know."
+  nl: "een eigen Bayesian network als data in je projectmap schrijven, controleren of elke rij van de tabellen optelt, en elke vraag over elk netwerk beantwoorden door alle mogelijkheden op te tellen van wat je niet weet."
+summary:
+  - en: "In your project, a Bayesian network is one dictionary with two keys: `\"parents\"` maps every node to the list of its parents, and `\"tables\"` maps every node to its table. A table maps each row, a tuple of the values of the parents such as `(True,)` or the empty tuple `()`, to the probability of `True` and of `False`. The course's example asks why the morning train is late: a storm can blow a tree onto the track, a tree or works make the train late, and a late train makes the platform crowded, 10 rows in all."
+    nl: "In je project is een Bayesian network één dictionary met twee keys: `\"parents\"` koppelt elke node aan de lijst van de ouders, en `\"tables\"` koppelt elke node aan de tabel. Een tabel koppelt elke rij, een tuple met de waarden van de ouders zoals `(True,)` of de lege tuple `()`, aan de kans op `True` en de kans op `False`. Het voorbeeld van de course vraagt waarom de ochtendtrein te laat is: een storm kan een boom op het spoor blazen, een boom of werk vertraagt de trein, en een late trein maakt het perron druk, 10 rijen in totaal."
+  - en: "Every row must lie between 0 and 1 and add up to 1, and your `adds_up(table)` checks it. Python stores numbers in binary, so `sum` of 0.7, 0.29 and 0.01 gives 0.9999999999999999: a row counts as adding up when `abs(total - 1)` is at most `1e-9`. Your own network, the train or one for a question of your choice with at most 12 nodes, passes when every parent is a node, no arrows go round in a circle, and every table has all its rows."
+    nl: "Elke rij moet tussen 0 en 1 liggen en optellen tot 1, en je `adds_up(table)` controleert dat. Python bewaart getallen in binaire vorm: `sum` van 0,7, 0,29 en 0,01 geeft 0,9999999999999999, en een rij telt op als `abs(total - 1)` hoogstens `1e-9` is. Je eigen netwerk, de trein of een netwerk voor een vraag naar keuze met hoogstens 12 nodes, is goed als elke ouder een node is, geen pijlen in een kring rondgaan en elke tabel alle rijen heeft."
+  - en: "Your `ask(parents, tables, name, evidence)` works for any network: for every situation that fits what you see, it multiplies `tables[node][row(situation, parents[node])][situation[node]]` over all nodes, and divides the sum where `name` is yes by the sum of all. A late train raises the storm from 10 % to 25.4 % and the works from 10 % to 45.1 %. Each extra node doubles the situations: 20 nodes have 1,048,576."
+    nl: "Je `ask(parents, tables, name, evidence)` werkt voor elk netwerk: voor elke situatie passend bij wat je ziet vermenigvuldigt je functie `tables[node][row(situation, parents[node])][situation[node]]` over alle nodes, en deelt de som waarin `name` ja is door de som van alles. Een late trein brengt de storm van 10 % naar 25,4 % en het werk van 10 % naar 45,1 %. Elke extra node verdubbelt het aantal situaties: 20 nodes hebben er 1.048.576."
+can_now:
+  - en: "check that every row of a table lies between 0 and 1 and adds up to 1, within a tiny distance"
+    nl: "controleren of elke rij van een tabel tussen 0 en 1 ligt en optelt tot 1, op een heel kleine afstand na"
+    by: adds_up
+  - en: "write a Bayesian network of your own as a dictionary of parents and tables"
+    nl: "een eigen Bayesian network schrijven als een dictionary met ouders en tabellen"
+    by: network
+  - en: "answer any question about any network by summing over what you do not know"
+    nl: "elke vraag over elk netwerk beantwoorden door alle mogelijkheden op te tellen van wat je niet weet"
+    by: ask
+  - en: "explain why every extra node doubles the work of asking a question"
+    nl: "uitleggen waarom elke extra node het werk voor een vraag verdubbelt"
+    by: grow
+further_reading:
+  - en: "David Goldberg, [What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://doi.org/10.1145/103162.103163) (ACM Computing Surveys, 1991): why 0.1 has no exact binary form, and what that means for sums"
+    nl: "David Goldberg, [What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://doi.org/10.1145/103162.103163) (ACM Computing Surveys, 1991): waarom 0,1 geen exacte binaire vorm heeft, en wat dat betekent voor sommen (in het Engels)"
+  - en: "The Python Tutorial, [Floating-Point Arithmetic: Issues and Limitations](https://docs.python.org/3/tutorial/floatingpoint.html): the same question, with examples in Python"
+    nl: "The Python Tutorial, [Floating-Point Arithmetic: Issues and Limitations](https://docs.python.org/3/tutorial/floatingpoint.html): dezelfde vraag, met voorbeelden in Python (in het Engels)"
