@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-gan
+minutes: 35
+title:
+  en: "Forger against detective: a GAN"
+  nl: "Vervalser tegen detective: een GAN"
+goal:
+  en: "build a GAN in PyTorch: write the losses of the discriminator and the generator, train the two networks in turns with .detach(), watch the fakes find eight spots in a ring, and recognize mode collapse."
+  nl: "een GAN bouwen in PyTorch: de losses van de discriminator en de generator schrijven, de twee netwerken om de beurt trainen met .detach(), zien hoe de vervalsingen acht plekken in een ring vinden, en mode collapse herkennen."
+summary:
+  - en: "A generative adversarial network, or GAN, trains two networks against each other. The generator turns random numbers into a fake example, here a point (x, y) from 2 numbers of `torch.randn`; the discriminator gives the probability that a point is real, `torch.sigmoid` of its output. The discriminator's loss is the log loss with label 1 for the real points and label 0 for the fakes, `-torch.log(p_real).mean() - torch.log(1 - p_fake).mean()`; the generator's loss is the log loss of its fakes with label 1, `-torch.log(p_fake).mean()`. The generator learns where the real points are only through the discriminator."
+    nl: "Een generative adversarial network, of GAN, traint twee netwerken tegen elkaar in. De generator maakt van willekeurige getallen een nepvoorbeeld, hier een punt (x, y) uit 2 getallen van `torch.randn`; de discriminator geeft de kans dat een punt echt is, `torch.sigmoid` van de uitvoer. De loss van de discriminator is de log loss met label 1 voor de echte punten en label 0 voor de vervalsingen, `-torch.log(p_real).mean() - torch.log(1 - p_fake).mean()`; de loss van de generator is de log loss van de vervalsingen met label 1, `-torch.log(p_fake).mean()`. De generator leert alleen via de discriminator waar de echte punten liggen."
+  - en: "The two networks take turns. Each step, the discriminator takes a step on a batch of real points and on `fake.detach()`, the fakes without the way back to the generator, and then the generator takes a step on `D(fake)`, through the discriminator as it is now. Without `.detach()`, the discriminator's `backward` runs on into the generator, and the generator's turn stops with an error. When the fakes are spread like the real points, the discriminator can do no better than 0.5 everywhere, and its loss is 2 log 2, about 1.39: the losses of a GAN go up and down near that number and say little about how good the fakes are."
+    nl: "De twee netwerken zijn om de beurt aan zet. Elke stap zet de discriminator een stap op een batch echte punten en op `fake.detach()`, de vervalsingen zonder de weg terug naar de generator, en daarna zet de generator een stap op `D(fake)`, door de discriminator zoals het netwerk nu is. Zonder `.detach()` loopt de `backward` van de discriminator door tot in de generator, en de beurt van de generator stopt met een fout. Zijn de vervalsingen verspreid zoals de echte punten, dan kan de discriminator niet beter dan overal 0,5, en is de loss 2 log 2, ongeveer 1,39: de losses van een GAN gaan op en neer rond dat getal en zeggen weinig over hoe goed de vervalsingen zijn."
+  - en: "On eight spots in a ring, the course's GAN with Adam (learning rate 0.005, betas 0.5 and 0.999) starts with all its fakes in a cloud in the middle, and after 1,000 steps all 8 spots have fakes on them, 74% of the fakes within 0.4 of a spot. The same GAN with plain SGD crowds its fakes onto a few spots that keep changing: mode collapse. Nothing in the generator's loss counts the spots it leaves empty, and a small change in the optimizer or the learning rate can decide whether a GAN works."
+    nl: "Op acht plekken in een ring begint de GAN van de course met Adam (learning rate 0,005, betas 0,5 en 0,999) met alle vervalsingen in een wolk in het midden, en na 1.000 stappen hebben alle 8 plekken vervalsingen, 74% van de vervalsingen binnen 0,4 van een plek. Dezelfde GAN met gewone SGD laat de vervalsingen samenkruipen op een paar plekken, steeds andere: mode collapse. Niets in de loss van de generator telt de lege plekken, en een kleine verandering in de optimizer of de learning rate kan beslissen of een GAN werkt."
+can_now:
+  - en: "write the loss of a GAN's discriminator: log loss with label 1 for real examples and 0 for fakes"
+    nl: "de loss van de discriminator van een GAN schrijven: log loss met label 1 voor echte voorbeelden en 0 voor vervalsingen"
+    by: dloss
+  - en: "write the loss of a GAN's generator: the log loss of its fakes with label 1"
+    nl: "de loss van de generator van een GAN schrijven: de log loss van de vervalsingen met label 1"
+    by: gloss
+  - en: "train a generator and a discriminator in turns, with .detach() in the discriminator's turn"
+    nl: "een generator en een discriminator om de beurt trainen, met .detach() in de beurt van de discriminator"
+    by: train
+  - en: "recognize mode collapse, and say why a GAN's loss does not stop it"
+    nl: "mode collapse herkennen, en zeggen waarom de loss van een GAN mode collapse niet tegenhoudt"
+    by: collapse
+further_reading:
+  - en: "Ian Goodfellow and others (2014), [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661): the paper with the forgers and the police, and why the generator's loss uses label 1"
+    nl: "Ian Goodfellow en anderen (2014), [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661): de paper met de vervalsers en de politie, en waarom de loss van de generator label 1 gebruikt (in het Engels)"
+  - en: "Ian Goodfellow (2016), [NIPS 2016 Tutorial: Generative Adversarial Networks](https://arxiv.org/abs/1701.00160): why GANs are hard to train, with a section on mode collapse"
+    nl: "Ian Goodfellow (2016), [NIPS 2016 Tutorial: Generative Adversarial Networks](https://arxiv.org/abs/1701.00160): waarom GAN's lastig te trainen zijn, met een deel over mode collapse (in het Engels)"
+  - en: "Luke Metz and others (2016), [Unrolled Generative Adversarial Networks](https://arxiv.org/abs/1611.02163): a ring of eight spots, and a GAN that hops between them"
+    nl: "Luke Metz en anderen (2016), [Unrolled Generative Adversarial Networks](https://arxiv.org/abs/1611.02163): een ring van acht plekken, en een GAN met sprongen van plek naar plek (in het Engels)"
+  - en: "Tero Karras, Samuli Laine and Timo Aila (2018), [A Style-Based Generator Architecture for Generative Adversarial Networks](https://arxiv.org/abs/1812.04948): StyleGAN, the GAN behind the photos of faces of people who do not exist"
+    nl: "Tero Karras, Samuli Laine en Timo Aila (2018), [A Style-Based Generator Architecture for Generative Adversarial Networks](https://arxiv.org/abs/1812.04948): StyleGAN, de GAN achter de foto's van gezichten van niet-bestaande mensen (in het Engels)"
