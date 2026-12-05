@@ -15,9 +15,9 @@ lessons:
   level: basis
   domein: onzekerheid
   module: onzekerheid
-  idea: "A probability can say how strongly you believe something, not only how often it happens: a weather service's 70% chance of rain is a degree of belief; you score forecasts with the Brier score and make a calibration table that shows whether what was called 70% sure happened 70% of the time."
+  idea: "A probability can say how strongly you believe something, not only how often it happens: a weather service's 70% chance of rain is a degree of belief; you score forecasts with the Brier score and draw a calibration diagram that shows whether what was called 70% sure happened 70% of the time."
   covers: [onzekerheid-kwantificeren#0]
-  requires: [prob-bayes, np-axis]
+  requires: [prob-bayes, np-broadcasting, np-indexing]
   introduces: [c:degree-of-belief, c:calibration, c:brier-score]
   data: []
   ladder: [python, numpy]
