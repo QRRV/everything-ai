@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-world-models
+minutes: 40
+title:
+  en: "A game inside a model: world models and Genie 3"
+  nl: "Een spel in een model: world models en Genie 3"
+goal:
+  en: "build a world model of a small grid game by counting: learn from recorded play which frame comes after a frame and an action, predict the most frequent one, play inside your model, and count where its dream goes wrong."
+  nl: "een world model van een klein roosterspel bouwen door te tellen: uit een opgenomen spel leren welk beeld na een beeld en een action komt, het vaakste beeld voorspellen, in je model spelen, en tellen waar de droom misgaat."
+summary:
+  - en: "A world model predicts what a world looks like after an action, from what it looked like before. Google DeepMind's Genie 3 of August 2025 makes every next frame of a world from the frames so far and the way you move, at 24 frames per second and 720p, and keeps the world consistent for a few minutes. The game of the lesson is a room of 5 by 8 places with two crates in it; the player sees a frame of 3 by 3 tiles, a tuple of three rows of 0 (floor), 1 (wall) and 2 (crate). In its 38 places the player sees only 23 different frames, because 10 places show floor all around. Your `learn(play)` counts, in 3,000 recorded steps of a player that moves at random, how often each frame came after each pair `(frame, action)`: a dict of dicts with 92 keys, as a bigram table counts characters. A tuple can be a key of a dict, because it never changes; a list cannot."
+    nl: "Een world model voorspelt hoe een wereld eruitziet na een action, uit hoe de wereld er eerder uitzag. Genie 3 van Google DeepMind (augustus 2025) maakt elk volgend beeld van een wereld uit de beelden tot nu toe en de manier waarop je beweegt, met 24 beelden per seconde en 720p, en houdt de wereld een paar minuten samenhangend. Het spel van de les is een kamer van 5 bij 8 plaatsen met twee kratten erin; de speler ziet een beeld van 3 bij 3 tegels, een tuple van drie rijen met 0 (vloer), 1 (muur) en 2 (krat). Op de 38 plaatsen ziet de speler slechts 23 verschillende beelden, want 10 plaatsen tonen overal vloer. Je `learn(play)` telt in 3.000 opgenomen stappen van een speler met willekeurige actions hoe vaak elk beeld na elk paar `(frame, action)` kwam: een dict van dicts met 92 keys, zoals een bigram-tabel tekens telt. Een tuple kan een key van een dict zijn, want een tuple verandert nooit; een lijst kan dat niet."
+  - en: "Your `predict(model, frame, action)` gives the frame with the highest count, with `>` so that the frame seen first wins a tie, and the frame itself for a pair the play never showed: from floor all around, a step to the right gave floor all around again 141 times of 195. Your `dream(model, frame, actions)` plays inside the model: it starts with a real frame and predicts every next frame from the frame it made before, with `frame = predict(model, frame, action)`. That is autoregressive generation, with frames and actions in place of characters. On a walk of three steps to the left from beside the wall and three back, the dream gets the way out right, and on the way back it stays on floor all around: the crate and the wall never come back."
+    nl: "Je `predict(model, frame, action)` geeft het beeld met de hoogste telling, met `>` zodat bij een gelijkspel het eerst geziene beeld wint, en het beeld zelf voor een paar dat het spel nooit liet zien: vanaf overal vloer gaf een stap naar rechts 141 van de 195 keer weer overal vloer. Je `dream(model, frame, actions)` speelt in het model: de functie begint bij een echt beeld en voorspelt elk volgend beeld vanuit het vorige beeld van het model, met `frame = predict(model, frame, action)`. Dat is autoregressive generation, met beelden en actions in plaats van tekens. Op een wandeling van drie stappen naar links vanaf de muur en drie terug klopt de heenweg van de droom, en op de terugweg blijft de droom op overal vloer: de krat en de muur komen nooit terug."
+  - en: "Your `mistakes(dreamed, real)` counts the tiles of every frame where the dream differs from the game, with `(np.array(dreamed[i]) != np.array(real[i])).sum()`: 0, 0, 0, 0, 1, 1 and 4 for the walk. The model gets lost because the frame of floor all around belongs to 10 places and the model remembers only one frame. GameNGen (Valevski and others, 2024) plays DOOM inside a diffusion model, with the past frames and actions as input, at 20 frames per second on one TPU, after learning from the recorded play of an RL agent. Genie 3 has a visual memory that reaches back about a minute. In 2018 David Ha and Jürgen Schmidhuber trained an agent entirely inside the dream of a world model, and then let it act in the real environment."
+    nl: "Je `mistakes(dreamed, real)` telt de tegels van elk beeld waar de droom verschilt van het spel, met `(np.array(dreamed[i]) != np.array(real[i])).sum()`: 0, 0, 0, 0, 1, 1 en 4 voor de wandeling. Het model verdwaalt, want het beeld met overal vloer hoort bij 10 plaatsen en het model onthoudt slechts één beeld. GameNGen (Valevski en anderen, 2024) speelt DOOM in een diffusion model, met de vorige beelden en actions als invoer, met 20 beelden per seconde op één TPU, na het leren van het opgenomen spel van een RL-agent. Genie 3 heeft een visueel geheugen van ongeveer een minuut terug. In 2018 trainden David Ha en Jürgen Schmidhuber een agent helemaal in de droom van een world model, en lieten de agent daarna handelen in de echte environment."
+can_now:
+  - en: "learn from recorded play, by counting, which frame comes after a frame and an action"
+    nl: "uit een opgenomen spel door te tellen leren welk beeld na een beeld en een action komt"
+    by: learn
+  - en: "predict the most frequent next frame, with a rule for a tie and for a pair never seen"
+    nl: "het vaakste volgende beeld voorspellen, met een regel voor een gelijkspel en voor een paar dat nooit voorkwam"
+    by: predict
+  - en: "play inside a world model, with every frame made from the frame before it"
+    nl: "in een world model spelen, met elk beeld gemaakt uit het vorige beeld"
+    by: dream
+  - en: "say why a model that remembers one frame gets lost where many places look the same"
+    nl: "zeggen waarom een model met een geheugen van één beeld verdwaalt waar veel plaatsen er hetzelfde uitzien"
+    by: lost
+  - en: "count, frame by frame, where a dream differs from the real game"
+    nl: "beeld voor beeld tellen waar een droom verschilt van het echte spel"
+    by: mistakes
+  - en: "say what a longer memory, as in Genie 3, changes in a dream"
+    nl: "zeggen wat een langer geheugen (zoals in Genie 3) verandert in een droom"
+    by: memory
+further_reading:
+  - en: "Google DeepMind, [Genie 3: A new frontier for world models](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) (2025): the announcement, with videos of worlds Genie 3 made"
+    nl: "Google DeepMind, [Genie 3: A new frontier for world models](https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/) (2025): de aankondiging, met video's van werelden gemaakt door Genie 3 (in het Engels)"
+  - en: "Valevski and others, [Diffusion Models Are Real-Time Game Engines](https://arxiv.org/abs/2408.14837) (2024): GameNGen, DOOM played inside a diffusion model"
+    nl: "Valevski en anderen, [Diffusion Models Are Real-Time Game Engines](https://arxiv.org/abs/2408.14837) (2024): GameNGen, DOOM gespeeld in een diffusion model (in het Engels)"
+  - en: "David Ha and Jürgen Schmidhuber, [World Models](https://arxiv.org/abs/1803.10122) (2018): an agent that learns inside the dream of its world model"
+    nl: "David Ha en Jürgen Schmidhuber, [World Models](https://arxiv.org/abs/1803.10122) (2018): een agent met een training in de droom van een world model (in het Engels)"
