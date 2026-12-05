@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: prob-dutch-book
+minutes: 30
+title:
+  en: "Why beliefs must add up: the Dutch book"
+  nl: "Waarom geloof moet optellen: het Dutch book"
+goal:
+  en: "read a degree of belief as the fair price of a ticket, see how a bookmaker wins from beliefs that do not add up to 1 whatever happens, and fix such beliefs by dividing by their total."
+  nl: "een mate van geloof lezen als de redelijke prijs van een lot, zien hoe een bookmaker wint van geloof met een totaal anders dan 1, wat er ook gebeurt, en zulk geloof repareren door te delen door het totaal."
+summary:
+  - en: "A ticket pays 1 euro if something happens and nothing otherwise. With a belief of 0.6 that it rains tomorrow, the rain ticket is worth 0.60 euro to you on average: the fair price, where the expected gain is 0. Your `expected_gain(belief, price)` weighs the gain `win = 1 - price` with `belief` and the gain `lose = 0 - price` with `1 - belief`: 0.1 at a belief of 0.6 and a price of 0.50, and 0 at the price 0.60. Worked out, it is `belief - price`. Frank Ramsey wrote down this reading of a degree of belief in 1926, and Bruno de Finetti built a theory of probability on it in the 1930s. Bookmakers use the same sums from the other side: the prices of a bookmaker for one match, read as probabilities, add up to more than 100%."
+    nl: "Een lot levert 1 euro op als iets gebeurt, en anders niets. Met een geloof van 0,6 dat het morgen regent is het regenlot gemiddeld 0,60 euro waard: de redelijke prijs, waarbij de verwachte winst 0 is. Je `expected_gain(belief, price)` weegt de winst `win = 1 - price` met `belief` en de winst `lose = 0 - price` met `1 - belief`: 0,1 bij een geloof van 0,6 en een prijs van 0,50, en 0 bij de prijs 0,60. Uitgewerkt is het `belief - price`. Frank Ramsey schreef deze lezing van een mate van geloof in 1926 op, en Bruno de Finetti bouwde er in de jaren dertig een theorie van de kansrekening op. Bookmakers rekenen hetzelfde, van de andere kant: de prijzen van een bookmaker voor één wedstrijd tellen als kansen op tot meer dan 100%."
+  - en: "With beliefs of 0.6 for rain and 0.5 for dry, the two tickets cost 1.10 euro together, and tomorrow exactly one of them pays 1 euro: you lose 0.10 euro whatever the weather. Such a set of bets at your own prices is a Dutch book. Your `buy_all(prices, outcome)` pays `prices[event]` for every ticket and adds 1 when `event == outcome`: −0.10 when it rains and −0.10 when it stays dry, −0.15 for the three outcomes sun 0.5, clouds 0.3 and rain 0.35, +0.20 for prices that add up to 0.80, and 0 for prices that add up to 1. The weather never matters; only the total does. Above 1 the bookmaker sells you every ticket, below 1 the bookmaker buys every ticket from you, and only a total of exactly 1 is safe."
+    nl: "Met een geloof van 0,6 voor regen en 0,5 voor droog kosten de twee loten samen 1,10 euro, en morgen betaalt precies één lot 1 euro uit: je raakt 0,10 euro kwijt, wat het weer ook doet. Zo'n rij weddenschappen tegen je eigen prijzen is een Dutch book. Je `buy_all(prices, outcome)` betaalt `prices[event]` voor elk lot en telt 1 op als `event == outcome`: −0,10 bij regen en −0,10 bij droog weer, −0,15 voor de drie uitkomsten zon 0,5, wolken 0,3 en regen 0,35, +0,20 voor prijzen met een totaal van 0,80, en 0 voor prijzen met een totaal van 1. Het weer doet er nooit toe, alleen het totaal. Boven 1 verkoopt de bookmaker je elk lot, onder 1 koopt de bookmaker elk lot van je, en alleen een totaal van precies 1 is veilig."
+  - en: "Your `fix(prices)` divides every price by the total: 0.60 and 0.50 become about 0.545 and 0.455, which add up to 1, and rain stays more likely than dry. Taking the same amount off every price also gives a total of 1, but a small price can drop below 0. The same protection holds for the other rules of probability: a belief of 0.6 in rain with wind and 0.5 in rain can be beaten for sure, because rain with wind can never be likelier than rain. Frequencies follow the rules by themselves, since the shares of rainy and dry days always add up to 1; degrees of belief that follow them cannot be beaten for sure. On a prediction market, traders buy or sell the yes and the no ticket together whenever their prices do not add up to 1, which pushes the prices back to a total of 1."
+    nl: "Je `fix(prices)` deelt elke prijs door het totaal: 0,60 en 0,50 worden ongeveer 0,545 en 0,455, samen 1, en regen blijft waarschijnlijker dan droog. Van elke prijs hetzelfde bedrag afhalen geeft ook een totaal van 1, alleen kan een kleine prijs dan onder 0 zakken. Dezelfde bescherming geldt voor de andere regels van de kansrekening: een geloof van 0,6 in regen met wind en 0,5 in regen is zeker te verslaan, want regen met wind kan nooit waarschijnlijker zijn dan regen. Frequenties volgen de regels vanzelf, want de delen regendagen en droge dagen tellen altijd op tot 1; een mate van geloof volgens deze regels is niet zeker te verslaan. Op een voorspellingsmarkt kopen of verkopen handelaren het ja-lot en het nee-lot samen zodra de prijzen niet optellen tot 1, en zo gaan de prijzen terug naar een totaal van 1."
+can_now:
+  - en: "work out the expected gain of a ticket, and find the fair price that matches a belief"
+    nl: "de verwachte winst van een lot uitrekenen, en de redelijke prijs bij een geloof vinden"
+    by: expected_gain
+  - en: "show that buying every ticket at your prices gives the same for every outcome"
+    nl: "laten zien dat elk lot kopen tegen je prijzen voor elke uitkomst hetzelfde geeft"
+    by: buy_all
+  - en: "fix beliefs that do not add up to 1 by dividing by their total"
+    nl: "geloof met een totaal anders dan 1 repareren door te delen door het totaal"
+    by: fix
+  - en: "say what a bookmaker does against prices that add up to less than 1"
+    nl: "zeggen wat een bookmaker doet tegen prijzen met een totaal onder 1"
+    by: low
+  - en: "explain why a belief in rain with wind may never be higher than a belief in rain"
+    nl: "uitleggen waarom geloof in regen met wind nooit hoger mag zijn dan geloof in regen"
+    by: wind
+further_reading:
+  - en: "Stanford Encyclopedia of Philosophy, [Dutch Book Arguments](https://plato.stanford.edu/entries/dutch-book/): the argument, its versions and the objections to it"
+    nl: "Stanford Encyclopedia of Philosophy, [Dutch Book Arguments](https://plato.stanford.edu/entries/dutch-book/): het argument, de varianten en de bezwaren (in het Engels)"
