@@ -1,0 +1,181 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+ "lora": "latent-consistency/lcm-lora-sdv1-5",
+ "revisions": {
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/text_encoder/model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/vae/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "latent-consistency/lcm-lora-sdv1-5/pytorch_lora_weights.safetensors": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+  "madebyollin/taesd/taesd_decoder.safetensors": "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+ },
+ "dtype": "float32",
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+ "threads": 4,
+ "torch": "2.14.1+cu130",
+ "code": "407d029",
+ "size": 512,
+ "guidance": 2.0,
+ "tile": 96,
+ "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+ "negative": "",
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "steps": [
+  1,
+  2,
+  4,
+  8
+ ],
+ "load_seconds": 11.9,
+ "timesteps": {
+  "1": [
+   999
+  ],
+  "2": [
+   999,
+   499
+  ],
+  "4": [
+   999,
+   759,
+   499,
+   259
+  ],
+  "8": [
+   999,
+   879,
+   759,
+   639,
+   499,
+   379,
+   259,
+   139
+  ]
+ },
+ "pictures": [
+  {
+   "seed": 0,
+   "steps": 1,
+   "file": "seed0-steps1.png",
+   "seconds": 15.5,
+   "sha256": "45e8579d75318727e466c1efb7249480fea844dcd64374bf1cd5f632c28372a0"
+  },
+  {
+   "seed": 1,
+   "steps": 1,
+   "file": "seed1-steps1.png",
+   "seconds": 16.5,
+   "sha256": "b4b226ae6bc7b153a32759de5f7f3c4b6a8d96af63ac671b98b4f4fefe1fd4ff"
+  },
+  {
+   "seed": 2,
+   "steps": 1,
+   "file": "seed2-steps1.png",
+   "seconds": 14.5,
+   "sha256": "dd682a01061973d571abb9a052a011f3b6a4bd06783d70151cedc629192e801b"
+  },
+  {
+   "seed": 3,
+   "steps": 1,
+   "file": "seed3-steps1.png",
+   "seconds": 15.4,
+   "sha256": "52c0eda429b92708acd79f229850319b0480a37b383374d5978e5c9e926862a3"
+  },
+  {
+   "seed": 0,
+   "steps": 2,
+   "file": "seed0-steps2.png",
+   "seconds": 23.8,
+   "sha256": "eaa08f1915ec98b5f12f308e37a2af15a3ab65e0dbaff524c13c63f0e199ca2e"
+  },
+  {
+   "seed": 1,
+   "steps": 2,
+   "file": "seed1-steps2.png",
+   "seconds": 22.7,
+   "sha256": "006faaaf31a8bbe2846a559edae357b8d88a2e6a9c5f16be704940f59497f58f"
+  },
+  {
+   "seed": 2,
+   "steps": 2,
+   "file": "seed2-steps2.png",
+   "seconds": 21.0,
+   "sha256": "06b949f20ad3eb3ca550f1af3cf86d4c92f4a9a2df22a22e4305a032b40b0158"
+  },
+  {
+   "seed": 3,
+   "steps": 2,
+   "file": "seed3-steps2.png",
+   "seconds": 19.7,
+   "sha256": "21d1d9cda3cdf4db8d600b30d58f3cd1fac701338d6969a27361b0d6584d3cb5"
+  },
+  {
+   "seed": 0,
+   "steps": 4,
+   "file": "seed0-steps4.png",
+   "seconds": 34.4,
+   "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7"
+  },
+  {
+   "seed": 1,
+   "steps": 4,
+   "file": "seed1-steps4.png",
+   "seconds": 30.7,
+   "sha256": "f4c435ac778aad2473cd3eeac41610247d7c82c3cf8d1d4ba589d551af3f807e"
+  },
+  {
+   "seed": 2,
+   "steps": 4,
+   "file": "seed2-steps4.png",
+   "seconds": 30.0,
+   "sha256": "26baa0b6decd4d7ffd1cf127a1124765993b459ecccae467936ab455bf54d876"
+  },
+  {
+   "seed": 3,
+   "steps": 4,
+   "file": "seed3-steps4.png",
+   "seconds": 29.5,
+   "sha256": "ec723fd6abc18a0237dd9eaf9824fa87e868df5acc63de57be621db8402cb09e"
+  },
+  {
+   "seed": 0,
+   "steps": 8,
+   "file": "seed0-steps8.png",
+   "seconds": 50.1,
+   "sha256": "06b47360ee8090c096edcd06e31edc0908430a7ef1fecd3d57457a3f21e086c4"
+  },
+  {
+   "seed": 1,
+   "steps": 8,
+   "file": "seed1-steps8.png",
+   "seconds": 52.2,
+   "sha256": "8279e3a76467f8fa75d4e97cd06c1dcff97dd370e65e9c3819f375f06bca8880"
+  },
+  {
+   "seed": 2,
+   "steps": 8,
+   "file": "seed2-steps8.png",
+   "seconds": 53.7,
+   "sha256": "cdd804cf1ee4fb819c17f0c151653f891e5f6f572b5f9a89f706ca4808efb341"
+  },
+  {
+   "seed": 3,
+   "steps": 8,
+   "file": "seed3-steps8.png",
+   "seconds": 52.6,
+   "sha256": "686a6125322d6aaafaf559aa0b8ded6e457be53f605e09f1e220ed64729ec3de"
+  }
+ ],
+ "again": {
+  "seed": 0,
+  "steps": 4,
+  "seconds": 30.8,
+  "numbers": 786432,
+  "differ": 0,
+  "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7"
+ }
+}

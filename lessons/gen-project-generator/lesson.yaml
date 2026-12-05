@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-project-generator
+minutes: 45
+title:
+  en: "Project: your own image generator"
+  nl: "Project: je eigen beeldgenerator"
+goal:
+  en: "build your own image generator in your project folder: a make that saves every picture with its settings, an again that makes it anew from those settings and counts what differs, and a sheet that lays out seeds and step counts to choose from."
+  nl: "je eigen beeldgenerator bouwen in je projectmap: een make om elk beeld met de instellingen te bewaren, een again om het beeld opnieuw te maken uit de instellingen en te tellen wat er verschilt, en een sheet voor een vel van seeds en aantallen stappen om uit te kiezen."
+summary:
+  - en: "The pipeline has no randomness of its own: every random number comes from the seed. So the settings of a picture, the prompt, the negative prompt, the seed and the number of steps, fix it completely, on one computer with one version of the software. Your `make(pipeline, path, prompt, negative, seed, steps)` makes the picture with `pipeline.make(prompt, negative, seed=seed, steps=steps)`, saves it as a PNG with `save_png(pixels, f\"{path}.png\")`, and writes the settings to a text file next to it, with `open(f\"{path}.txt\", \"w\")` and one `f.write` for each line `name: value`, each with `\\n` at the end. The AUTOMATIC1111 web UI does the same inside the PNG file itself, in a text field named `parameters`."
+    nl: "De pipeline heeft geen eigen toeval: elk willekeurig getal komt uit de seed. De instellingen van een beeld, de prompt, de negative prompt, de seed en het aantal stappen, leggen het beeld helemaal vast, op één computer met één versie van de software. Je `make(pipeline, path, prompt, negative, seed, steps)` maakt het beeld met `pipeline.make(prompt, negative, seed=seed, steps=steps)`, bewaart het als PNG met `save_png(pixels, f\"{path}.png\")`, en schrijft de instellingen naar een tekstbestand ernaast, met `open(f\"{path}.txt\", \"w\")` en één `f.write` voor elke regel `naam: waarde`, elk met `\\n` aan het eind. De AUTOMATIC1111 web UI doet hetzelfde in het PNG-bestand zelf, in een tekstveld met de naam `parameters`."
+  - en: "Your `again(pipeline, path)` reads the settings back: `line.split(\":\", 1)` splits each line at the first colon only, so a prompt keeps a colon of its own, `strip()` removes the spaces and the new line, and `int` turns the seed and the steps back into whole numbers, since everything in a text file is text. It makes the picture anew and counts with `(pixels != read_png(f\"{path}.png\")).sum()` how many numbers differ. In the course's run the lighthouse at seed 0 and 4 steps, made twice, differed in 0 of its 786,432 numbers. On another computer that is not certain: PyTorch does not promise the same results across versions or platforms, because sums done in another order round their last digits differently. Keep the model and the version of the software with the settings too."
+    nl: "Je `again(pipeline, path)` leest de instellingen terug: `line.split(\":\", 1)` splitst elke regel alleen bij de eerste dubbele punt, en een prompt houdt zo de eigen dubbele punt, `strip()` haalt de spaties en de nieuwe regel weg, en `int` maakt van de seed en de stappen weer gehele getallen, want alles in een tekstbestand is tekst. De functie maakt het beeld opnieuw en telt met `(pixels != read_png(f\"{path}.png\")).sum()` hoeveel getallen verschillen. In de run van de course verschilde de vuurtoren bij seed 0 en 4 stappen, twee keer gemaakt, in 0 van de 786.432 getallen. Op een andere computer is dat niet zeker: PyTorch belooft geen gelijke uitkomsten tussen versies of platforms, want sommen in een andere volgorde ronden de laatste cijfers anders af. Bewaar ook het model en de versie van de software bij de instellingen."
+  - en: "Your `sheet(rows)` lays pictures out in rows and columns: an array of `np.zeros` as tall as all rows and as wide as all columns, and `out[r * height:(r + 1) * height, c * width:(c + 1) * width] = rows[r][c]` copies each picture to its place. The course's sheet of the lighthouse at 4 seeds and 1, 2, 4 and 8 steps took 8.0 minutes to make, at 15.5, 21.8, 31.1 and 52.2 seconds a picture. It shows that the seed sets the layout and the steps finish that same layout: at 1 step a haze, at 4 a sharp lighthouse, and at 8 not a better picture, only a slightly different one."
+    nl: "Je `sheet(rows)` legt beelden in rijen en kolommen: een array van `np.zeros` zo hoog als alle rijen en zo breed als alle kolommen, en `out[r * height:(r + 1) * height, c * width:(c + 1) * width] = rows[r][c]` kopieert elk beeld naar de eigen plaats. Het vel van de course met de vuurtoren bij 4 seeds en 1, 2, 4 en 8 stappen kostte 8,0 minuten, met 15,5, 21,8, 31,1 en 52,2 seconden per beeld. Het vel laat zien dat de seed de indeling bepaalt en dat de stappen dezelfde indeling afmaken: bij 1 stap een waas, bij 4 een scherpe vuurtoren, en bij 8 geen beter beeld, alleen een beetje een ander."
+can_now:
+  - en: "make a picture and save it with its settings, as a PNG file and a text file"
+    nl: "een beeld maken en met de instellingen bewaren, als PNG-bestand en als tekstbestand"
+    by: make
+  - en: "make a picture anew from its saved settings, and count how many numbers differ"
+    nl: "een beeld opnieuw maken uit de bewaarde instellingen, en tellen hoeveel getallen verschillen"
+    by: again
+  - en: "say why the same settings can give a slightly different picture on another computer"
+    nl: "zeggen waarom dezelfde instellingen op een andere computer een net iets ander beeld kunnen geven"
+    by: computer
+  - en: "lay pictures out in a sheet of rows and columns to choose from"
+    nl: "beelden in een vel van rijen en kolommen leggen om uit te kiezen"
+    by: sheet
+  - en: "read a sheet of seeds and step counts: the seed sets the layout, the steps finish it"
+    nl: "een vel van seeds en aantallen stappen lezen: de seed bepaalt de indeling, de stappen maken de indeling af"
+    by: layout
+further_reading:
+  - en: "PyTorch, [Reproducibility](https://pytorch.org/docs/stable/notes/randomness.html): what a seed fixes, and why results can differ across versions, platforms and devices"
+    nl: "PyTorch, [Reproducibility](https://pytorch.org/docs/stable/notes/randomness.html): wat een seed vastlegt, en waarom uitkomsten kunnen verschillen tussen versies, platforms en apparaten (in het Engels)"
+  - en: "AUTOMATIC1111, [Features: X/Y/Z plot](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#xyz-plot): a sheet of pictures with a column and a row for each setting"
+    nl: "AUTOMATIC1111, [Features: X/Y/Z plot](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features#xyz-plot): een vel beelden met een kolom en een rij voor elke instelling (in het Engels)"
+  - en: "Python, [Reading and Writing Files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files): `open`, `with`, `write`, and going through a file line by line"
+    nl: "Python, [Reading and Writing Files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files): `open`, `with`, `write`, en een bestand regel voor regel doorlopen (in het Engels)"
