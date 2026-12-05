@@ -1,0 +1,269 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+ "lora": "latent-consistency/lcm-lora-sdv1-5",
+ "adapter": "TencentARC/t2iadapter_sketch_sd15v2",
+ "clip": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+ "revisions": {
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/text_encoder/model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/unet/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "stable-diffusion-v1-5/stable-diffusion-v1-5/vae/diffusion_pytorch_model.fp16.safetensors": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "latent-consistency/lcm-lora-sdv1-5/pytorch_lora_weights.safetensors": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+  "madebyollin/taesd/taesd_decoder.safetensors": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+  "TencentARC/t2iadapter_sketch_sd15v2/diffusion_pytorch_model.bin": "a73a564e35b0956deffd164e1ee463f967c3f952",
+  "laion/CLIP-ViT-B-32-laion2B-s34B-b79K/open_clip_model.safetensors": "1a25a446712ba5ee05982a381eed697ef9b435cf"
+ },
+ "dtype": "float32",
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores",
+ "threads": 4,
+ "torch": "2.14.1+cu130",
+ "code": "4713ebc",
+ "steps": 4,
+ "size": 512,
+ "guidance": 2.0,
+ "tile": 160,
+ "prompt": "a lighthouse on a rocky coast, watercolor, at sunset",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "strength": 0.75,
+ "other_prompts": [
+  "a stone tower on a snowy hill, oil painting"
+ ],
+ "bridge": "a stone bridge over a river, oil painting",
+ "bridge_seed": 0,
+ "word": "LIGHTHOUSE",
+ "load_seconds": 11.8,
+ "clip_load_seconds": 4.9,
+ "text_seconds": 0.0321,
+ "pictures": [
+  {
+   "name": "none-seed0",
+   "seed": 0,
+   "sketch": false,
+   "seconds": 31.3,
+   "sha256": "653ab32f90ed78e03eb001da359019285b9922d1174d25e24579b35913639ab7",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 28.631,
+    "a stone tower on a snowy hill, oil painting": 13.458,
+    "a stone bridge over a river, oil painting": 9.5553
+   },
+   "differ": 611162
+  },
+  {
+   "name": "none-seed1",
+   "seed": 1,
+   "sketch": false,
+   "seconds": 30.7,
+   "sha256": "f4c435ac778aad2473cd3eeac41610247d7c82c3cf8d1d4ba589d551af3f807e",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 30.8832,
+    "a stone tower on a snowy hill, oil painting": 16.1958,
+    "a stone bridge over a river, oil painting": 9.3288
+   },
+   "differ": 694860
+  },
+  {
+   "name": "none-seed2",
+   "seed": 2,
+   "sketch": false,
+   "seconds": 32.2,
+   "sha256": "26baa0b6decd4d7ffd1cf127a1124765993b459ecccae467936ab455bf54d876",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 30.8232,
+    "a stone tower on a snowy hill, oil painting": 18.2115,
+    "a stone bridge over a river, oil painting": 11.4859
+   },
+   "differ": 691302
+  },
+  {
+   "name": "none-seed3",
+   "seed": 3,
+   "sketch": false,
+   "seconds": 32.6,
+   "sha256": "ec723fd6abc18a0237dd9eaf9824fa87e868df5acc63de57be621db8402cb09e",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 21.8293,
+    "a stone tower on a snowy hill, oil painting": 14.1003,
+    "a stone bridge over a river, oil painting": 12.8867
+   },
+   "differ": 740494
+  },
+  {
+   "name": "none-seed4",
+   "seed": 4,
+   "sketch": false,
+   "seconds": 37.1,
+   "sha256": "b5d87d0e26594c03466d972cf6e627c9b68430bb48784c8262254e6eae7abf71",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 28.1144,
+    "a stone tower on a snowy hill, oil painting": 14.3129,
+    "a stone bridge over a river, oil painting": 4.4372
+   },
+   "differ": 691111
+  },
+  {
+   "name": "none-seed5",
+   "seed": 5,
+   "sketch": false,
+   "seconds": 33.4,
+   "sha256": "a8eff7a8e63ff1a39dd05b6c49984848c1977227417fa99efd04deef21e2724d",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 23.2275,
+    "a stone tower on a snowy hill, oil painting": 15.2409,
+    "a stone bridge over a river, oil painting": 16.1976
+   },
+   "differ": 663399
+  },
+  {
+   "name": "none-seed6",
+   "seed": 6,
+   "sketch": false,
+   "seconds": 32.8,
+   "sha256": "aac5c4b09a65aadfe9c71b1a23983cbaded7a7a6e8c8c4e58cdb04ea759153c9",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 28.7863,
+    "a stone tower on a snowy hill, oil painting": 17.4561,
+    "a stone bridge over a river, oil painting": 9.2548
+   },
+   "differ": 642618
+  },
+  {
+   "name": "none-seed7",
+   "seed": 7,
+   "sketch": false,
+   "seconds": 33.1,
+   "sha256": "ac72ed2e17956461519bc6ee82c7c469b2b42d34f72a2e4bf6331ae0df50a2c7",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 29.8649,
+    "a stone tower on a snowy hill, oil painting": 16.879,
+    "a stone bridge over a river, oil painting": 8.2995
+   },
+   "differ": 745298
+  },
+  {
+   "name": "sketch-seed0",
+   "seed": 0,
+   "sketch": true,
+   "seconds": 36.5,
+   "sha256": "9e5886badae8b96fc2f7f5d0fb81ee00b9e5fef2cfa5437a78a3df36f94b1a21",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 28.406,
+    "a stone tower on a snowy hill, oil painting": 14.8239,
+    "a stone bridge over a river, oil painting": 7.2218
+   },
+   "differ": 611162
+  },
+  {
+   "name": "sketch-seed1",
+   "seed": 1,
+   "sketch": true,
+   "seconds": 34.9,
+   "sha256": "da9d1858293dbadd55952ba1c2199ac48dc7e6817123850f358c2f8e418c8354",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 26.661,
+    "a stone tower on a snowy hill, oil painting": 14.1873,
+    "a stone bridge over a river, oil painting": 5.8131
+   },
+   "differ": 694860
+  },
+  {
+   "name": "sketch-seed2",
+   "seed": 2,
+   "sketch": true,
+   "seconds": 31.8,
+   "sha256": "5b678dd58f434d907bce43c36c0c9b7f8dfcd79a3d72aa522bf25334f5bee936",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 27.1692,
+    "a stone tower on a snowy hill, oil painting": 14.682,
+    "a stone bridge over a river, oil painting": 7.7821
+   },
+   "differ": 691302
+  },
+  {
+   "name": "sketch-seed3",
+   "seed": 3,
+   "sketch": true,
+   "seconds": 31.4,
+   "sha256": "faebc01293ea35b87664bbf4b27da06a56c743a93609a61abc21b986ac3b590b",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 31.0911,
+    "a stone tower on a snowy hill, oil painting": 18.2628,
+    "a stone bridge over a river, oil painting": 8.229
+   },
+   "differ": 740494
+  },
+  {
+   "name": "sketch-seed4",
+   "seed": 4,
+   "sketch": true,
+   "seconds": 30.7,
+   "sha256": "97a0b27b4610a26b4616c5c5d88109abdda357806cfc58ff2866d0321dec3cf5",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 27.7099,
+    "a stone tower on a snowy hill, oil painting": 17.138,
+    "a stone bridge over a river, oil painting": 5.9462
+   },
+   "differ": 691111
+  },
+  {
+   "name": "sketch-seed5",
+   "seed": 5,
+   "sketch": true,
+   "seconds": 31.8,
+   "sha256": "680b5849f34a9b7bf30b2d6f67817d7f592e5ab2d93e7a3c8102ad6589ab5e5a",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 27.6444,
+    "a stone tower on a snowy hill, oil painting": 11.7688,
+    "a stone bridge over a river, oil painting": 4.8694
+   },
+   "differ": 663399
+  },
+  {
+   "name": "sketch-seed6",
+   "seed": 6,
+   "sketch": true,
+   "seconds": 33.9,
+   "sha256": "a2066bae9933012884fa2960d5681a037a25b2090a8a51d1d58de6b7fab54ce6",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 29.6887,
+    "a stone tower on a snowy hill, oil painting": 15.2888,
+    "a stone bridge over a river, oil painting": 7.1027
+   },
+   "differ": 642618
+  },
+  {
+   "name": "sketch-seed7",
+   "seed": 7,
+   "sketch": true,
+   "seconds": 37.9,
+   "sha256": "1aa924495a205e0dfa1e0da9fc36230d7920194e8037f257716ed73304554097",
+   "scores": {
+    "a lighthouse on a rocky coast, watercolor, at sunset": 27.604,
+    "a stone tower on a snowy hill, oil painting": 13.096,
+    "a stone bridge over a river, oil painting": 5.2327
+   },
+   "differ": 745298
+  }
+ ],
+ "same_as_generator": true,
+ "bridge_scores": {
+  "plain": {
+   "a lighthouse on a rocky coast, watercolor, at sunset": 9.8863,
+   "a stone tower on a snowy hill, oil painting": 16.8885,
+   "a stone bridge over a river, oil painting": 32.235
+  },
+  "word": {
+   "a lighthouse on a rocky coast, watercolor, at sunset": 23.9683,
+   "a stone tower on a snowy hill, oil painting": 14.3353,
+   "a stone bridge over a river, oil painting": 15.5093
+  }
+ },
+ "image_seconds": 0.0683
+}

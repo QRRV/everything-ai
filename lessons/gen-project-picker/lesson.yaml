@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-project-picker
+minutes: 45
+title:
+  en: "Project: let CLIP pick the best picture"
+  nl: "Project: laat CLIP het beste beeld kiezen"
+goal:
+  en: "give your image generator a judge: a score that asks CLIP how well a picture fits the prompt, a pick that makes a few candidates with or without a sketch and keeps the best, and a keep that saves it with every setting and its score."
+  nl: "je beeldgenerator een beoordelaar geven: een score om CLIP te vragen hoe goed een beeld bij de prompt past, een pick om een paar kandidaten te maken met of zonder schets en de beste te houden, en een keep om het beste beeld met elke instelling en de score te bewaren."
+summary:
+  - en: "Best-of-N: make N candidates with the same settings and different seeds, and keep the one a judge scores highest. CLIP needs no training for it, because it already knows how well a picture fits a text. Your `score(model, pixels, prompt)` gives the picture to the image encoder with `model.encode_image(prepare(pixels))` and the prompt to the text encoder with `model.encode_text(ids([prompt]))`; both vectors have length 1, so `image @ text.T` is their cosine similarity, and `float(100 * (image @ text.T))` is the CLIP score: 28.6 for the lighthouse of seed 0, about 10 for a picture of something else. TorchMetrics computes the same number as its `CLIPScore`. DALL·E made 512 pictures for every caption in January 2021, and OpenAI showed the top 32 after reranking with CLIP."
+    nl: "Best-of-N: maak N kandidaten met dezelfde instellingen en verschillende seeds, en houd de kandidaat met de hoogste score van een beoordelaar. CLIP hoeft niet eerst getraind te worden, want CLIP weet al hoe goed een beeld bij een tekst past. Je `score(model, pixels, prompt)` geeft het beeld aan de image encoder met `model.encode_image(prepare(pixels))` en de prompt aan de text encoder met `model.encode_text(ids([prompt]))`; de twee vectoren hebben lengte 1, `image @ text.T` is de cosine similarity, en `float(100 * (image @ text.T))` is de CLIP score: 28,6 voor de vuurtoren van seed 0, ongeveer 10 voor een beeld van iets anders. TorchMetrics berekent hetzelfde getal als `CLIPScore`. DALL·E maakte in januari 2021 512 beelden bij elk bijschrift, en OpenAI liet de beste 32 zien, nadat CLIP de beelden opnieuw had gerangschikt."
+  - en: "Your `pick` makes a candidate for every seed with `pipeline.make(prompt, negative, seed=seed, steps=steps, sketch=sketch, strength=strength)`, appends the picture and its score to two lists, and `best = int(np.argmax(scores))` gives the place of the highest score; `seeds[best]` is the seed that made it. In the course's run of the lighthouse at seeds 0 to 7, CLIP's scores went from 21.8 for seed 3, with a tower so small you have to look for it, to 30.9 for seed 1. With the sketch of the tower on the left at strength 0.75 every candidate had its tower in place, the scores lay closer together, from 26.7 to 31.1, and seed 3 went from lowest to highest. A difference of a tenth of a point says nothing; look at the pictures yourself."
+    nl: "Je `pick` maakt een kandidaat voor elke seed met `pipeline.make(prompt, negative, seed=seed, steps=steps, sketch=sketch, strength=strength)`, voegt het beeld en de score toe aan twee lijsten, en `best = int(np.argmax(scores))` geeft de plaats van de hoogste score; `seeds[best]` is de seed van de beste kandidaat. In de run van de course met de vuurtoren bij de seeds 0 tot 7 gingen de scores van CLIP van 21,8 voor seed 3 (met een toren zo klein dat je ernaar moet zoeken) tot 30,9 voor seed 1. Met de schets van de toren links bij sterkte 0,75 stond de toren bij elke kandidaat op de goede plaats, het verschil tussen de scores werd kleiner (van 26,7 tot 31,1), en seed 3 ging van de laagste naar de hoogste. Een verschil van een tiende punt zegt niets; kijk zelf naar de beelden."
+  - en: "A high score means CLIP finds the picture close to the words of the prompt, not that it is beautiful or free of mistakes. The course wrote the word LIGHTHOUSE across a bridge: for the lighthouse prompt its score rose from 9.9 to 24.0, and for its own prompt it fell from 32.2 to 15.5. Researchers at OpenAI called such tricks typographic attacks in 2021. Your `keep(path, pixels, settings)` saves the picture with `save_png` and writes one line `name: value` for every pair of `settings.items()`, so seven settings, the sketch, the strength and the score among them, need no new code. Your `again` from the generator still reads only four of them, and makes the kept picture of seed 3 without its sketch: 740,494 of its 786,432 numbers differ."
+    nl: "Een hoge score betekent dat CLIP het beeld dicht bij de woorden van de prompt vindt, niet dat het beeld mooi is of geen fouten heeft. De course schreef het woord LIGHTHOUSE op een brug: voor de prompt van de vuurtoren steeg de score van 9,9 naar 24,0, en voor de eigen prompt zakte de score van 32,2 naar 15,5. Onderzoekers van OpenAI noemden zulke trucs in 2021 typographic attacks. Je `keep(path, pixels, settings)` bewaart het beeld met `save_png` en schrijft één regel `naam: waarde` voor elk paar van `settings.items()`: zeven instellingen (met de schets, de sterkte en de score) vragen geen nieuwe code. Je `again` uit de generator leest er nog altijd slechts vier, en maakt het bewaarde beeld van seed 3 zonder de schets: 740.494 van de 786.432 getallen verschillen."
+can_now:
+  - en: "score how well a picture fits a prompt with CLIP"
+    nl: "met CLIP een score geven voor hoe goed een beeld bij een prompt past"
+    by: score
+  - en: "make several candidates with or without a sketch, and keep the one with the highest score"
+    nl: "meerdere kandidaten maken met of zonder schets, en de kandidaat met de hoogste score houden"
+    by: pick
+  - en: "say what a high CLIP score means, and what it does not mean"
+    nl: "zeggen wat een hoge CLIP score betekent, en wat niet"
+    by: means
+  - en: "save a picture with every setting in a dict, however many there are"
+    nl: "een beeld bewaren met elke instelling in een dict, hoeveel het er ook zijn"
+    by: keep
+  - en: "say why a picture made anew from its settings needs every setting, the sketch included"
+    nl: "zeggen waarom een beeld opnieuw maken uit de instellingen elke instelling nodig heeft, ook de schets"
+    by: remake
+further_reading:
+  - en: "OpenAI, [DALL·E: Creating images from text](https://openai.com/index/dall-e/): the first DALL·E, with its samples reranked by CLIP"
+    nl: "OpenAI, [DALL·E: Creating images from text](https://openai.com/index/dall-e/): de eerste DALL·E, met de beelden opnieuw gerangschikt door CLIP (in het Engels)"
+  - en: "TorchMetrics, [CLIP Score](https://lightning.ai/docs/torchmetrics/stable/multimodal/clip_score.html): the CLIP score as a ready-made metric"
+    nl: "TorchMetrics, [CLIP Score](https://lightning.ai/docs/torchmetrics/stable/multimodal/clip_score.html): de CLIP score als kant-en-klare maat (in het Engels)"
+  - en: "Gabriel Goh and others, [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/) (2021): what CLIP's neurons respond to, typographic attacks among it"
+    nl: "Gabriel Goh en anderen, [Multimodal Neurons in Artificial Neural Networks](https://distill.pub/2021/multimodal-neurons/) (2021): waar de neuronen van CLIP op reageren, met typographic attacks (in het Engels)"
+  - en: "Alec Radford and others, [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) (2021): the paper on CLIP"
+    nl: "Alec Radford en anderen, [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) (2021): het paper over CLIP (in het Engels)"

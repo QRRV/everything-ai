@@ -163,8 +163,8 @@ lessons:
   idea: "Your generator gets two new inputs and a judge: an optional sketch that steers the layout, and CLIP, which scores how well each of several candidate pictures fits the prompt; your generator makes a few seeds, keeps the best with its score and settings, and you check by eye whether CLIP's choice is yours."
   covers: []
   requires: [gen-clip, gen-control-sketch, gen-project-generator]
-  introduces: []
-  data: []
+  introduces: [c:best-of-n, c:clip-score]
+  data: [model-stable-diffusion-1.5, model-lcm-lora-sdv1-5, model-taesd, model-t2iadapter-sketch-sd15v2, model-openclip-vit-b-32, course-project-picker]
   ladder: [python, torch]
   needs: any
 
