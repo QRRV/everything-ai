@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-image-milestones
+minutes: 20
+title:
+  en: "From DALL-E to FLUX: milestones of image generation"
+  nl: "Van DALL-E tot FLUX: mijlpalen van beeldgeneratie"
+goal:
+  en: "name the milestones of image generation from DALL-E in 2021 to the image generators inside chat models, tell an open-weights image model from a closed model, and answer questions about a table of milestones with pandas: which have open weights, which was the newest open one on a given day, and how long it took until the next open one came."
+  nl: "de mijlpalen van beeldgeneratie noemen, van DALL-E in 2021 tot de beeldgeneratoren in chat models, een open-weights image model onderscheiden van een closed model, en met pandas vragen beantwoorden over een tabel met mijlpalen: welke open weights hebben, welke op een bepaalde dag de nieuwste open was, en hoe lang het duurde tot de volgende open kwam."
+summary:
+  - en: "In five years image generators changed four times in how they make a picture. DALL-E (2021) predicted the tokens of a picture one by one, as a language model predicts words. GLIDE, DALL-E 2 and Imagen (2021 and 2022) used diffusion: from noise to a picture in steps, on the pixels. Stable Diffusion (2022) did the same on a small latent of 64 by 64, latent diffusion, which made it small enough for a home graphics card. Stable Diffusion 3 and FLUX.1 (2024) replaced its denoiser with a transformer, and since 2025 chat models make and change pictures in a conversation."
+    nl: "In vijf jaar veranderde vier keer hoe een beeldgenerator een beeld maakt. DALL-E (2021) voorspelde de tokens van een beeld één voor één, zoals een language model woorden voorspelt. GLIDE, DALL-E 2 en Imagen (2021 en 2022) gebruikten diffusion: van ruis naar een beeld in stappen, op de pixels. Stable Diffusion (2022) deed hetzelfde op een kleine latent van 64 bij 64, latent diffusion, en paste daardoor op een videokaart thuis. Stable Diffusion 3 en FLUX.1 (2024) vervingen de denoiser door een transformer, en sinds 2025 maken en veranderen chat models beelden in een gesprek."
+  - en: "An open-weights image model has weights that anyone can download and run on their own computer, such as Stable Diffusion, SDXL, FLUX.1 [dev], Qwen-Image and Ideogram 4.0. A closed model keeps its weights with its maker: you use it through the maker's website, app or API, as with DALL-E 2, Midjourney and Nano Banana Pro. Open weights may still come with conditions in the license, such as no commercial use, and say nothing about the training data."
+    nl: "Een open-weights image model heeft weights die iedereen kan downloaden en op de eigen computer kan draaien, zoals Stable Diffusion, SDXL, FLUX.1 [dev], Qwen-Image en Ideogram 4.0. Een closed model houdt de weights bij de maker: je gebruikt het model via de website, app of API van de maker, zoals bij DALL-E 2, Midjourney en Nano Banana Pro. Bij open weights kan de licentie nog voorwaarden stellen, zoals geen commercieel gebruik, en open weights zeggen niets over de training data."
+  - en: "The course's table holds 19 milestones, a selection, with a column `day` that counts the days from DALL-E. A mask keeps the rows you need, `table[table[\"weights\"] == \"open\"]`, a second mask narrows them down, and `.iloc[-1]` and `.min()` take the last and the smallest value of a column. So the table shows that Stable Diffusion came 131 days after DALL-E 2, and that on 2 October 2023 SDXL was the newest image generator in it that you could download."
+    nl: "De tabel van de course bevat 19 mijlpalen, een selectie, met een kolom `day` die de dagen vanaf DALL-E telt. Een mask houdt alleen de nodige rijen over, `table[table[\"weights\"] == \"open\"]`, een tweede mask maakt de selectie kleiner, en `.iloc[-1]` en `.min()` pakken de laatste en de kleinste waarde van een kolom. Zo laat de tabel zien dat Stable Diffusion 131 dagen na DALL-E 2 kwam, en dat SDXL op 2 oktober 2023 de nieuwste downloadbare beeldgenerator in de tabel was."
+can_now:
+  - en: "pick the image generators with open weights out of a table"
+    nl: "de beeldgeneratoren met open weights uit een tabel halen"
+    by: open
+  - en: "find the newest open-weights image model on a given day"
+    nl: "het nieuwste open-weights image model op een bepaalde dag vinden"
+    by: newest
+  - en: "work out how long it took until the next model with open weights came"
+    nl: "uitrekenen hoe lang het duurde tot het volgende model met open weights kwam"
+    by: wait
+  - en: "say what let Stable Diffusion run on a graphics card at home"
+    nl: "zeggen waardoor Stable Diffusion op een videokaart thuis kon draaien"
+    by: latent
+further_reading:
+  - en: "Aditya Ramesh and others (2021), [Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092), ICML: DALL-E, a transformer that predicts the tokens of a picture"
+    nl: "Aditya Ramesh en anderen (2021), [Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092), ICML: DALL-E, een transformer die de tokens van een beeld voorspelt (in het Engels)"
+  - en: "Aditya Ramesh and others (2022), [Hierarchical Text-Conditional Image Generation with CLIP Latents](https://arxiv.org/abs/2204.06125): DALL-E 2"
+    nl: "Aditya Ramesh en anderen (2022), [Hierarchical Text-Conditional Image Generation with CLIP Latents](https://arxiv.org/abs/2204.06125): DALL-E 2 (in het Engels)"
+  - en: "Robin Rombach and others (2022), [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752), CVPR: latent diffusion, the idea behind Stable Diffusion"
+    nl: "Robin Rombach en anderen (2022), [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752), CVPR: latent diffusion, het idee achter Stable Diffusion (in het Engels)"
+  - en: "James Betker and others (2023), [Improving Image Generation with Better Captions](https://cdn.openai.com/papers/dall-e-3.pdf): DALL-E 3 and its captions written by a model"
+    nl: "James Betker en anderen (2023), [Improving Image Generation with Better Captions](https://cdn.openai.com/papers/dall-e-3.pdf): DALL-E 3 en de bijschriften die een model schreef (in het Engels)"
+  - en: "Patrick Esser and others (2024), [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206), ICML: Stable Diffusion 3, a transformer as denoiser"
+    nl: "Patrick Esser en anderen (2024), [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206), ICML: Stable Diffusion 3, een transformer als denoiser (in het Engels)"
