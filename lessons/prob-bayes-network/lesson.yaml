@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: prob-bayes-network
+minutes: 30
+title:
+  en: "Causes and clues in one picture: a Bayesian network"
+  nl: "Oorzaken en aanwijzingen in één afbeelding: een Bayesian network"
+goal:
+  en: "draw causes and clues as a Bayesian network, count the numbers it needs, multiply them into the probability of a whole situation, and answer questions by summing over what you do not know."
+  nl: "oorzaken en aanwijzingen tekenen als een Bayesian network, tellen hoeveel getallen het netwerk nodig heeft, er de kans op een hele situatie mee uitrekenen, en vragen beantwoorden door alle mogelijkheden op te tellen van wat je niet weet."
+summary:
+  - en: "A Bayesian network draws every variable as a node and every direct influence as an arrow, from cause to effect, with a table per node: the probability of yes for every combination of the values of its parents. In the rain network, rain and the sprinkler can make the grass wet, and rain also makes the street wet and puts drops on the window. Your `count(parents)` adds up `2 ** len(parents[node])` over all nodes: 10 numbers, where a table of all 32 situations needs 31."
+    nl: "Een Bayesian network tekent elke variabele als een node en elke directe invloed als een pijl, van oorzaak naar gevolg, met een tabel per node: de kans op ja voor elke combinatie van de waarden van de ouders. In het regennetwerk kunnen regen en de sproeier het gras nat maken, en regen maakt ook de straat nat en zet druppels op het raam. Je `count(parents)` telt `2 ** len(parents[node])` op over alle nodes: 10 getallen, en een tabel van alle 32 situaties heeft er 31 nodig."
+  - en: "The joint distribution gives the probability of a whole situation, and in a Bayesian network it is the product of one number from each table. Your `joint(rain, sprinkler, grass, street, drops)` multiplies `chance(GRASS[(rain, sprinkler)], grass)` and the other tables: 0.2 × 0.7 × 0.9 × 0.9 × 0.8 = 0.09072 for a morning with rain, no sprinkler, wet grass, a wet street and drops."
+    nl: "De gezamenlijke verdeling geeft de kans op een hele situatie, en in een Bayesian network is deze verdeling het product van één getal uit elke tabel. Je `joint(rain, sprinkler, grass, street, drops)` vermenigvuldigt `chance(GRASS[(rain, sprinkler)], grass)` en de andere tabellen: 0,2 × 0,7 × 0,9 × 0,9 × 0,8 = 0,09072 voor een ochtend met regen, geen sproeier, nat gras, een natte straat en druppels."
+  - en: "To answer a question, you sum over everything you do not know. Your `ask(name, evidence)` adds up the probabilities of the situations that fit what you see, and of those where `name` is yes as well, and divides: with wet grass, rain goes from 20 % to 45.7 % and the sprinkler from 30 % to 62.0 %. Hearing that the sprinkler was on brings rain down to 23.6 %: one cause explains the other away. Once you know whether it rained, drops on the window say nothing more about the street, which stays at 90 %."
+    nl: "Om een vraag te beantwoorden tel je alle mogelijkheden op van wat je niet weet. Je `ask(name, evidence)` telt de kansen op van de passende situaties, en van de situaties waarin `name` ook ja is, en deelt: bij nat gras gaat regen van 20 % naar 45,7 % en de sproeier van 30 % naar 62,0 %. Hoor je dat de sproeier aan stond, dan daalt regen naar 23,6 %: de ene oorzaak verklaart de andere weg. Weet je of het regende, dan zeggen druppels op het raam niets meer over de straat, en de kans op een natte straat blijft 90 %."
+can_now:
+  - en: "count the numbers a Bayesian network needs, one table per node"
+    nl: "tellen hoeveel getallen een Bayesian network nodig heeft, één tabel per node"
+    by: count
+  - en: "work out the probability of a whole situation as a product of one number per table"
+    nl: "de kans op een hele situatie uitrekenen als product van één getal per tabel"
+    by: joint
+  - en: "answer a question about any node by summing over what you do not know"
+    nl: "een vraag over elke node beantwoorden door alle mogelijkheden op te tellen van wat je niet weet"
+    by: ask
+  - en: "explain how one cause can explain another away"
+    nl: "uitleggen hoe de ene oorzaak de andere kan wegverklaren"
+    by: explain
+  - en: "explain why drops add nothing about the street once you know whether it rained"
+    nl: "uitleggen waarom druppels niets toevoegen over de straat als je weet of het regende"
+    by: screen
+further_reading:
+  - en: "Judea Pearl, [Probabilistic Reasoning in Intelligent Systems](https://doi.org/10.1016/C2009-0-27609-4) (Morgan Kaufmann, 1988): the book that made Bayesian networks a standard tool of AI"
+    nl: "Judea Pearl, [Probabilistic Reasoning in Intelligent Systems](https://doi.org/10.1016/C2009-0-27609-4) (Morgan Kaufmann, 1988): het boek dat Bayesian networks een standaardgereedschap van AI maakte (in het Engels)"
