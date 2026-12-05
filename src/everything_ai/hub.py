@@ -105,6 +105,35 @@ PINNED = {
         "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
         "size": 155_908_064,
     },
+    # Stable Diffusion 1.5 (CreativeML OpenRAIL-M), from the community copy of runwayml's repository, which was taken
+    # down: its text encoder, U-Net and autoencoder in float16; LCM-LoRA for SD 1.5 (openrail++), which makes a picture
+    # in 4 steps; and TAESD's decoder (MIT), which shows the picture after every step: gen-image-prompts and the
+    # domain generatief (course/route/bronnen.yaml; everything_ai.stable_diffusion writes the models out)
+    ("stable-diffusion-v1-5/stable-diffusion-v1-5", "text_encoder/model.fp16.safetensors"): {
+        "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+        "size": 246_144_864,
+    },
+    ("stable-diffusion-v1-5/stable-diffusion-v1-5", "unet/diffusion_pytorch_model.fp16.safetensors"): {
+        "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "sha256": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+        "size": 1_719_125_304,
+    },
+    ("stable-diffusion-v1-5/stable-diffusion-v1-5", "vae/diffusion_pytorch_model.fp16.safetensors"): {
+        "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+        "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+        "size": 167_335_342,
+    },
+    ("latent-consistency/lcm-lora-sdv1-5", "pytorch_lora_weights.safetensors"): {
+        "revision": "cf2fced511dbe7e26c8d1d397e728fbab875db4b",
+        "sha256": "8f90d840e075ff588a58e22c6586e2ae9a6f7922996ee6649a7f01072333afe4",
+        "size": 134_621_556,
+    },
+    ("madebyollin/taesd", "taesd_decoder.safetensors"): {
+        "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+        "sha256": "f0fb51dd10d41c26612c070fa0b52ea0215a5ff90792134b4971109dd713c019",
+        "size": 4_895_612,
+    },
     # Granite Embedding 107M multilingual, a text embedding model of IBM (Apache-2.0), and its tokenizer: everything_ai.embed
     ("ibm-granite/granite-embedding-107m-multilingual", "model.safetensors"): {
         "revision": "d6cffd338414d6a1c1f5decfad5fec62eebc90d5",

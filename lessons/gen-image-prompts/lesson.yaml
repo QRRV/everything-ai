@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-image-prompts
+minutes: 25
+title:
+  en: "Describing a picture: prompts for an image generator"
+  nl: "Een beeld beschrijven: prompts voor een beeldgenerator"
+goal:
+  en: "build a prompt for an image generator from a subject and modifiers, put what should stay out in a negative prompt, keep a prompt within the 75 tokens its text encoder reads, and say what a seed changes and what you need to make the same picture again."
+  nl: "een prompt voor een beeldgenerator bouwen uit een onderwerp en modifiers, wat weg moet in een negative prompt zetten, een prompt houden binnen de 75 tokens die de text encoder leest, en zeggen wat een seed verandert en wat je nodig hebt om hetzelfde beeld opnieuw te maken."
+summary:
+  - en: "A text-to-image model makes a picture from a prompt. Stable Diffusion 1.5, an open model from 2022, learned from pictures on the web with the text that went with them. A prompt for it is a description, not an instruction: the subject first, then prompt modifiers, words for the style (watercolor), the light (at sunset) and the framing (aerial view). Every word pulls at the picture, and one word can change the whole picture, or push the subject out, as *aerial view* did with the lighthouse."
+    nl: "Een text-to-image model maakt een beeld bij een prompt. Stable Diffusion 1.5, een open model uit 2022, leerde van beelden op het web met de tekst die erbij stond. Een prompt voor dit model is een beschrijving, geen opdracht: het onderwerp vooraan, dan prompt modifiers, woorden voor de stijl (watercolor), het licht (at sunset) en het kader (aerial view). Elk woord trekt aan het beeld, en één woord kan het hele beeld veranderen, of het onderwerp wegduwen, zoals *aerial view* met de vuurtoren deed."
+  - en: "*no boats* in the prompt adds the word *boats*, and the picture gets boats. What should stay out goes in the negative prompt: at every step the model also works out what the negative prompt would make, and steers away from it, with a guidance of 2 in the course's settings."
+    nl: "*no boats* in de prompt voegt het woord *boats* toe, en het beeld krijgt boten. Wat weg moet staat in de negative prompt: bij elke stap rekent het model ook uit wat de negative prompt zou maken, en stuurt daarvan weg, met een guidance van 2 in de instellingen van de course."
+  - en: "The seed decides the random numbers the picture starts from: the same prompt with another seed gives another picture, and the same prompt, negative prompt and seed give the same picture again, with the same model and settings. The text encoder reads 77 tokens: a start token, 75 tokens of the prompt and an end token. Words after token 75 are lost, so the most important words come first; CLIP's tokenizer counts them."
+    nl: "De seed bepaalt de willekeurige getallen waar het beeld mee begint: dezelfde prompt met een andere seed geeft een ander beeld, en dezelfde prompt, negative prompt en seed geven weer hetzelfde beeld, met hetzelfde model en dezelfde instellingen. De text encoder leest 77 tokens: een starttoken, 75 tokens van de prompt en een eindtoken. Woorden na token 75 vallen weg, en de belangrijkste woorden komen vooraan; de tokenizer van CLIP telt de tokens."
+can_now:
+  - en: "build a prompt from a subject and modifiers"
+    nl: "een prompt bouwen uit een onderwerp en modifiers"
+    by: build
+  - en: "move what should stay out of a prompt into a negative prompt"
+    nl: "wat weg moet uit een prompt naar een negative prompt verplaatsen"
+    by: negative
+  - en: "keep a prompt within the 75 tokens the text encoder reads"
+    nl: "een prompt houden binnen de 75 tokens die de text encoder leest"
+    by: fit
+  - en: "say what you need to make the same picture again"
+    nl: "zeggen wat je nodig hebt om hetzelfde beeld opnieuw te maken"
+    by: seed
+further_reading:
+  - en: "Robin Rombach and others (2022), [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752), CVPR: the model behind Stable Diffusion"
+    nl: "Robin Rombach en anderen (2022), [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752), CVPR: het model achter Stable Diffusion (in het Engels)"
+  - en: "Simian Luo and others (2023), [LCM-LoRA: A Universal Stable-Diffusion Acceleration Module](https://arxiv.org/abs/2311.05556): how the course makes a picture in 4 steps"
+    nl: "Simian Luo en anderen (2023), [LCM-LoRA: A Universal Stable-Diffusion Acceleration Module](https://arxiv.org/abs/2311.05556): hoe de course een beeld in 4 stappen maakt (in het Engels)"
+  - en: "Jonathan Ho and Tim Salimans (2022), [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598): the guidance that makes a negative prompt work"
+    nl: "Jonathan Ho en Tim Salimans (2022), [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598): de guidance waardoor een negative prompt werkt (in het Engels)"
+  - en: "Alec Radford and others (2021), [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020): CLIP, whose text encoder reads the prompt"
+    nl: "Alec Radford en anderen (2021), [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020): CLIP, met de text encoder die de prompt leest (in het Engels)"

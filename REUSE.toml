@@ -747,3 +747,15 @@ path = "data/dutch-tokenizer-counts.tsv"
 precedence = "override"
 SPDX-FileCopyrightText = ["Christian Federmann, Tom Kocmi and Ying Xin (NTREX-128, github.com/MicrosoftTranslator/NTREX)", "2026 Everything AI contributors (the counts)"]
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = ["data/clip-tokenizer/vocab.json.gz", "data/clip-tokenizer/merges.txt.gz"]
+precedence = "override"
+SPDX-FileCopyrightText = "2021 OpenAI (CLIP tokenizer, openai/clip-vit-large-patch14, as shipped with stable-diffusion-v1-5)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["data/course-image-prompts.json", "data/course-image-prompts/*.jpg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Everything AI contributors (the course's run; pictures made by Stable Diffusion 1.5, CreativeML OpenRAIL-M, with LCM-LoRA, openrail++, from prompts the course wrote)"
+SPDX-License-Identifier = "CC-BY-4.0"
