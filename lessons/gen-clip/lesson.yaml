@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-clip
+minutes: 45
+title:
+  en: "Pictures and words in one space: CLIP"
+  nl: "Beelden en woorden in één ruimte: CLIP"
+goal:
+  en: "compare pictures and texts with CLIP: compute a table of cosine similarities, turn it into probabilities for classes the model was never trained on, search pictures with a text, and say why the form of the pictures matters."
+  nl: "beelden en teksten vergelijken met CLIP: een tabel van cosine similarities berekenen, daaruit kansen maken voor klassen waar het model nooit op getraind is, beelden doorzoeken met een tekst, en zeggen waarom de vorm van de beelden ertoe doet."
+summary:
+  - en: "CLIP (Radford and colleagues, OpenAI, 2021) has an image encoder and a text encoder that each end in a vector, scaled to length 1, so that the dot product of a picture's vector and a text's vector is their cosine similarity. It learned from 400 million pictures with the text beside them on the web, by contrastive learning: in a batch of 32,768 pairs every picture's own caption is the right class among all the captions, and every caption's own picture among all the pictures. The course's CLIP is OpenCLIP's ViT-B/32 of LAION, trained on two billion pairs: a Vision Transformer of 88 million parameters reads a picture as 7 by 7 squares, and a transformer of 63 million parameters reads the text."
+    nl: "CLIP (Radford en collega's, OpenAI, 2021) heeft een image encoder en een text encoder, en elke encoder eindigt in een vector met lengte 1, zodat het inproduct van de vector van een beeld en de vector van een tekst de cosine similarity van de twee is. CLIP leerde van 400 miljoen beelden met de tekst ernaast op het web, met contrastive learning: in een batch van 32.768 paren is het eigen bijschrift van elk beeld de goede klasse tussen alle bijschriften, en het eigen beeld van elk bijschrift tussen alle beelden. De CLIP van de course is de ViT-B/32 van LAION uit OpenCLIP, getraind op twee miljard paren: een Vision Transformer van 88 miljoen parameters leest een beeld als 7 bij 7 vierkantjes, en een transformer van 63 miljoen parameters leest de tekst."
+  - en: "`similarities` scales every row of the pictures and of the texts to length 1 and gives `pictures @ texts.T`, a table with a row for each picture and a column for each text. `zero_shot` gives `torch.softmax(scale * sims, dim=1)`: with a scale of 100, as CLIP learned, a difference of 0.05 between two similarities becomes 5, and the bag of the worked example gets 99.3% instead of 51.2%. `search` takes `torch.topk(pictures @ text, k).indices`, the pictures that fit a text best, the best first. All three run on the vectors of the course's run, and in the demo on your own words."
+    nl: "`similarities` schaalt elke rij van de beelden en van de teksten naar lengte 1 en geeft `pictures @ texts.T`, een tabel met een rij voor elk beeld en een kolom voor elke tekst. `zero_shot` geeft `torch.softmax(scale * sims, dim=1)`: met een schaal van 100 (zoals CLIP leerde) wordt een verschil van 0,05 tussen twee similarities een verschil van 5, en de tas van het uitgewerkte voorbeeld krijgt 99,3% in plaats van 51,2%. `search` neemt `torch.topk(pictures @ text, k).indices`, de best passende beelden bij een tekst, het beste eerst. Alle drie werken op de vectoren van de run van de course, en in de demo op je eigen woorden."
+  - en: "CLIP was never trained on Fashion-MNIST, and still sorted 765 of its 1,000 test pictures right with the ten texts *a photo of a …*, against 723 with the names alone and 806 with *a low resolution gray photo of a …*. With the pictures inverted, dark clothes on white as in a web shop, *a photo of a …* reached 853: zero-shot classification works best on pictures that look like the ones the model learned from. Most mistakes fall among T-shirt, shirt, pullover and coat, which look alike at 28 by 28 pixels."
+    nl: "CLIP is nooit getraind op Fashion-MNIST, en sorteerde toch 765 van de 1.000 testbeelden goed met de tien teksten *a photo of a …*, tegen 723 met slechts de namen en 806 met *a low resolution gray photo of a …*. Met de beelden omgekeerd (donkere kleding op wit, zoals in een webwinkel) haalde *a photo of a …* er 853: zero-shot classification werkt het best op beelden zoals de beelden waar het model van leerde. De meeste fouten vallen tussen T-shirt, overhemd, trui en jas, en bij 28 bij 28 pixels lijken deze vier op elkaar."
+can_now:
+  - en: "compute the cosine similarity of every picture with every text, from vectors of any length"
+    nl: "de cosine similarity van elk beeld met elke tekst berekenen, uit vectoren met elke lengte"
+    by: similarities
+  - en: "turn similarities into probabilities for classes with softmax and a scale, and say what the scale does"
+    nl: "met softmax en een schaal kansen voor klassen maken van similarities, en zeggen wat de schaal doet"
+    by: zero_shot
+  - en: "search pictures with a text: the pictures with the highest similarity, the best first"
+    nl: "beelden doorzoeken met een tekst: de beelden met de hoogste similarity, het beste eerst"
+    by: search
+  - en: "say why zero-shot classification works better on pictures that look like the ones the model learned from"
+    nl: "zeggen waarom zero-shot classification beter werkt op beelden zoals de beelden waar het model van leerde"
+    by: dark
+further_reading:
+  - en: "Alec Radford and others (2021), [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020): CLIP, its 400 million pairs, its contrastive training and its zero-shot results, prompts included"
+    nl: "Alec Radford en anderen (2021), [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020): CLIP, de 400 miljoen paren, de contrastive training en de zero-shot resultaten, met de prompts (in het Engels)"
+  - en: "Mehdi Cherti and others (2023), [Reproducible scaling laws for contrastive language-image learning](https://arxiv.org/abs/2212.07143): OpenCLIP's models on LAION, the course's ViT-B/32 among them"
+    nl: "Mehdi Cherti en anderen (2023), [Reproducible scaling laws for contrastive language-image learning](https://arxiv.org/abs/2212.07143): de modellen van OpenCLIP op LAION, met de ViT-B/32 van de course (in het Engels)"
+  - en: "LAION, [CLIP-ViT-B-32-laion2B-s34B-b79K](https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K): the model card of the course's CLIP, with how it was trained and its limits"
+    nl: "LAION, [CLIP-ViT-B-32-laion2B-s34B-b79K](https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K): de model card van de CLIP van de course, met de training en de grenzen (in het Engels)"
+  - en: "Han Xiao, Kashif Rasul and Roland Vollgraf (2017), [Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms](https://arxiv.org/abs/1708.07747): the ten classes of clothes the lesson sorts"
+    nl: "Han Xiao, Kashif Rasul en Roland Vollgraf (2017), [Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms](https://arxiv.org/abs/1708.07747): de tien klassen kleding uit de les (in het Engels)"

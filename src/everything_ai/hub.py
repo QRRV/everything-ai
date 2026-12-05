@@ -142,6 +142,13 @@ PINNED = {
         "sha256": "fae8f2eb4e4646993c1c2c8c73765eb46d7a8cf6579e1ca974374cd10f303434",
         "size": 308_017_523,
     },
+    # OpenCLIP ViT-B/32 of LAION, trained on LAION-2B (MIT): an image encoder and a text encoder that put a picture and
+    # its caption close together (gen-clip, gen-project-picker); everything_ai.clip writes it out in PyTorch
+    ("laion/CLIP-ViT-B-32-laion2B-s34B-b79K", "open_clip_model.safetensors"): {
+        "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+        "sha256": "ac4f8c4b88af6d963118cbf40ad93176d092abbedfcb752601ae1866352656e6",
+        "size": 605_143_316,
+    },
     # Granite Embedding 107M multilingual, a text embedding model of IBM (Apache-2.0), and its tokenizer: everything_ai.embed
     ("ibm-granite/granite-embedding-107m-multilingual", "model.safetensors"): {
         "revision": "d6cffd338414d6a1c1f5decfad5fec62eebc90d5",

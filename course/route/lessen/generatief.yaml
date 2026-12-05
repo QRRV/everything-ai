@@ -147,9 +147,9 @@ lessons:
   idea: "CLIP has an image encoder and a text encoder that put a picture and a caption that belong together close to each other, because it learned from hundreds of millions of image and caption pairs; comparing a picture with texts such as 'a photo of a bag' sorts it into classes it was never trained on, and comparing a text with many pictures finds the best matches."
   covers: [taalbeeld-pretraining#0]
   requires: [gen-latent-diffusion, math-norms-cosine, ml-softmax]
-  introduces: [c:clip, c:image-encoder, c:zero-shot-classification]
-  mentions: [c:caption]
-  data: [fashion-mnist]
+  introduces: [c:clip, c:image-encoder, c:zero-shot-classification, c:contrastive-learning]
+  mentions: [c:caption, c:vision-transformer]
+  data: [model-openclip-vit-b-32, course-clip, fashion-mnist]
   ladder: [python, torch]
   needs: any
 
