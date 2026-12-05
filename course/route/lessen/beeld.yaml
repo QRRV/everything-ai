@@ -836,7 +836,7 @@ lessons:
   requires: [cv-fcn]
   introduces: [c:promptable-segmentation]
   uses: [c:semantic-segmentation, c:fully-convolutional-network, c:segmentation-mask, c:intersection-over-union, c:erosion, c:morphological-operation, c:structuring-element, c:binary-image, c:logit, c:sigmoid, c:probability, c:pretrained-model, c:model-parameter, c:feature-map, c:per-channel-normalization, c:bilinear-interpolation, c:interpolation, c:classification, c:class, c:label, c:pixel, c:tensor, c:shape, c:axis, c:median, c:mean, c:standard-deviation, py:no-grad, py:with, py:pil-image, py:torch-tensor, py:np-array, py:np-argmax, py:np-sum, py:boolean-mask, py:mask-and-or, py:slicing, py:indexing, py:tuple, py:none, py:if, py:len, py:keyword-argument, py:method, py:def, py:return, py:import, py:print, py:comment, py:variable, py:arithmetic, py:comparison, py:int, py:float, py:bool, q:predict, q:choice, q:exercise-with-check, q:slider-task, q:explain, q:run-cell]
-  mentions: [c:transformer, c:paper, c:imagenet]
+  mentions: [c:transformer, c:paper, c:imagenet, c:image-encoder]
   ladder: [torch]
   data: [model-sam2-1-hiera-tiny, caltech-101-download-only, course-photos]
   reference_data: []

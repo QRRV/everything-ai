@@ -198,6 +198,7 @@ routes:
   # ---------- basis: fundament/proeven ----------
   - sys-how-fast
   - soc-people-and-machines
+  - gen-new-digits
   # ---------- basis: taal/tekst-verwerken ----------
   - {id: lm-naive-bayes, extra: true}
   # ---------- basis: fundament/onderzoek-basis ----------
@@ -1441,6 +1442,37 @@ routes:
   - soc-digital-welfare-state
   - soc-trust-and-hype
   - soc-public-participation
+- id: generatief
+  domein: generatief
+  title: "Generative AI: the basics"
+  title_nl: "Generatieve AI: de basis"
+  short: "Generative AI"
+  short_nl: "Generatieve AI"
+  # The basics: docs/onderzoek/reports/Voorstel domein Generatieve AI.md (besluit 1.18, advice 6). Its taster is in the
+  # kern (gen-new-digits). Every lesson builds on the kern alone, so the route borrows nothing.
+  milestones:
+    - after: gen-3d-assets
+      en: "Basics done: you prompted an image generator and know its milestones and its harms, trained a GAN and a small diffusion model, looked inside Stable Diffusion step by step, built your own generator, steered it with a sketch and let CLIP pick its best picture, played inside a world model and turned a generated 3D object around."
+      nl: "Basis af: je hebt een beeldgenerator geprompt en kent de mijlpalen en de schade, een GAN en een klein diffusiemodel getraind, stap voor stap in Stable Diffusion gekeken, je eigen generator gebouwd, met een schets gestuurd en CLIP het beste beeld laten kiezen, in een wereldmodel gespeeld en een gegenereerd 3D-object rondgedraaid."
+  steps:
+  # ---------- basis: generatief/idee ----------
+  - gen-image-prompts
+  - gen-image-milestones
+  - gen-image-harms
+  # ---------- basis: generatief/gans ----------
+  - gen-gan
+  # ---------- basis: generatief/diffusie ----------
+  - gen-denoising
+  - gen-latent-diffusion
+  - gen-project-generator
+  # ---------- basis: generatief/sturen ----------
+  - gen-control-sketch
+  # ---------- basis: generatief/multimodaal ----------
+  - gen-clip
+  - gen-project-picker
+  # ---------- basis: generatief/video-en-3d ----------
+  - gen-world-models
+  - gen-3d-assets
 
 goals:
 - {id: doel-attention, goal: attn-multi-head, title_nl: "Ik wil attention snappen"}

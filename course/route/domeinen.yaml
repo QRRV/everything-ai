@@ -247,14 +247,13 @@ fundament:
                   wat-ai-in-de-wetenschap-doet#0, moravec-s-paradox-en-embodiment#0, ai-act-opbouw-en-verboden-praktijken#0+2,
                   profiling-en-prestatiemetrics#0+1, theorie-expressiviteit-en-loss-landscapes#0]
     nieuw:
-    - {titel: "Een machine die iets nieuws maakt: nieuwe cijfers samplen uit een geleerde verdeling", proef: generatief}
     - {titel: "Geluid als getallen: een golf en een spectrogram", proef: spraak}
     - {titel: "Waarnemen, denken, doen: een gesimuleerde robot die een lijn volgt", proef: robotica}
     - {titel: "Samenwerken of verraden: een toernooi van strategieën in het prisoner's dilemma", proef: multi-agent}
     - {titel: "AI in een vakgebied: een echte vraag uit de wetenschap met open data", proef: toepassingen}
     - {titel: "Waarom kan een netwerk alles leren? De universele benaderingsstelling, en een netwerk dat zelfs willekeurige labels uit zijn hoofd leert", proef: dl-verdieping}
     - {titel: "Kies je domein: de kaart van alle domeinen, hun projecten en hoe ze samenhangen", proef: null}
-    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proeflessen van systemen en mens staan in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast), en mens en machine (wat moeilijk is voor wie, en wat de AI Act verbiedt, soc-people-and-machines). Zes komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
+    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proeflessen van systemen, mens en generatief staan in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast), mens en machine (wat moeilijk is voor wie, en wat de AI Act verbiedt, soc-people-and-machines), en iets nieuws uit wat een model zag (nieuwe cijfers samplen, gen-new-digits). Vijf komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
 
   # ---------------- gedeelde modules: binnengehaald door de domeinen die ze nodig hebben ----------------
   - id: data-bronnen
@@ -561,7 +560,7 @@ domeinen:
   titel_en: "Generative AI and multimodal models"
   kaart: [D12]
   doel: "Modellen die nieuwe beelden en meer maken: autoencoders, VAE's, GAN's, diffusie, flow matching, en modellen die beeld en tekst koppelen."
-  proef: nieuw
+  proef: [gen-new-digits]
   gebruikt: {basis: [], gevorderd: [wiskunde, signalen-en-meetkunde, trainen, attention], expert: []}
   project:
     id: gen

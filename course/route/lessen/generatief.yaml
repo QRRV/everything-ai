@@ -1,0 +1,197 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Lessons of the domain generatief (generative AI: what generative modeling is, GANs, diffusion, steering, images and
+# text together, and video, 3D and world models), level basis, and the domain's taster in the kern. The plan:
+# docs/onderzoek/reports/Voorstel domein Generatieve AI.md (besluit 1.18, advice 6). The route generatief in routes.yaml
+# starts where the core ends and gives the order. Every lesson runs on a CPU: the course's own small models train in
+# seconds, and the image generator (Stable Diffusion 1.5 with LCM-LoRA, written by the course in plain PyTorch) runs
+# behind a button, with recorded runs for the checks and the tests.
+# Planning data; "introduces" is the plan and "uses" is filled in fully when a lesson is built. Format: ../FORMAT.md.
+map: v2.3
+lessons:
+
+# --- proeven: the taster of the domain, in the kern -----------------------------------------------------------------
+- id: gen-new-digits
+  title: "Something new from what it saw: sampling digits"
+  level: basis
+  domein: fundament
+  module: proeven
+  idea: "A generative model learns how its examples are spread and then draws new ones: count how often each pixel of a handwritten digit has ink, flip a weighted coin per pixel and you get a speckled new digit; first split the digits into groups with k-means and draw from one group at a time, and the new digits look like real ones; the nearest training image shows whether a drawn digit is new or a copy."
+  covers: [fundamenten-van-generatief-modelleren#0]
+  requires: [lm-sampling, ml-kmeans, data-images-as-arrays]
+  introduces: [c:generative-model]
+  data: [qmnist]
+  ladder: [python, numpy]
+  needs: any
+
+# --- idee: what generative modeling is, with text-to-image systems as the case ----------------------------------------
+- id: gen-image-prompts
+  title: "Describing a picture: prompts for an image generator"
+  level: basis
+  domein: generatief
+  module: idee
+  idea: "A text-to-image model makes a picture from a description: the subject comes first, words for style, light and framing steer the look, a negative prompt names what should stay out, and the seed decides which of many possible pictures you get; the model reads at most 77 tokens of a prompt, so words after that are lost."
+  covers: [text-to-image-systemen-als-casus#0]
+  requires: [gen-new-digits, start-prompt-basics, lm-tokens-outside]
+  introduces: [c:text-to-image-model, c:negative-prompt, c:prompt-modifier]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: gen-image-milestones
+  title: "From DALL-E to FLUX: milestones of image generation"
+  level: basis
+  domein: generatief
+  module: idee
+  idea: "In a few years image generators went from blurry pictures to images that are hard to tell from photos: DALL-E (January 2021), GLIDE and latent diffusion (December 2021), DALL-E 2 and Imagen (spring 2022), Midjourney's open beta and Stable Diffusion with open weights (summer 2022), SDXL, DALL-E 3, Stable Diffusion 3 and FLUX.1 (2023 and 2024), and image generation inside chat models (2025); some keep their weights closed and some publish them."
+  covers: [text-to-image-systemen-als-casus#3]
+  requires: [gen-image-prompts, data-pandas]
+  introduces: [c:open-weights-image-model]
+  mentions: [c:latent-diffusion, c:chat-model]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: gen-image-harms
+  title: "Bias, copies and fakes: what image generators get wrong"
+  level: basis
+  domein: generatief
+  module: idee
+  idea: "An image generator repeats its training data: the images it draws for a job can be more one-sided than the real workforce, it can now and then reproduce a training image almost exactly, and it makes convincing fakes of real people; you count the gap between drawn and real shares, search a generator's output for near copies of its training data, and see what labels, watermarks and laws do against misuse."
+  covers: [text-to-image-systemen-als-casus#1]
+  requires: [gen-image-milestones, math-norms-cosine, rai-bias-in-data]
+  introduces: [c:bias-amplification]
+  mentions: [c:training-data-extraction, c:watermark, c:misuse]
+  data: [qmnist]
+  ladder: [python, numpy]
+  needs: any
+
+# --- gans: GANs -----------------------------------------------------------------------------------------------------
+- id: gen-gan
+  title: "Forger against detective: a GAN"
+  level: basis
+  domein: generatief
+  module: gans
+  idea: "A generative adversarial network trains two networks against each other: a generator turns random numbers into fake samples and a discriminator learns to tell them from real ones, and each step of one makes the other's job harder; on points in a ring you watch the fakes move toward the real points, and sometimes all crowd onto a few spots."
+  covers: [gans#0]
+  requires: [gen-new-digits, torch-loss-curves, ml-log-loss]
+  introduces: [c:generative-adversarial-network, c:discriminator]
+  data: []
+  ladder: [python, torch]
+  needs: any
+
+# --- diffusie: diffusion and flow matching ----------------------------------------------------------------------------
+- id: gen-denoising
+  title: "From noise to a picture, step by step"
+  level: basis
+  domein: generatief
+  module: diffusie
+  idea: "A diffusion model learns to undo noise: add a little noise to an example again and again until only noise is left, train a small network to guess the clean example from a noisy one, and then start from pure noise and remove a bit at each step; on points in a spiral you watch a cloud of noise flow back onto the spiral."
+  covers: [diffusiemodellen#0]
+  requires: [gen-new-digits, torch-mlp-digits, torch-loss-curves]
+  introduces: [c:diffusion-model, c:denoising]
+  data: [qmnist]
+  ladder: [python, torch]
+  needs: any
+
+- id: gen-latent-diffusion
+  title: "Inside Stable Diffusion: text encoder, denoiser and decoder"
+  level: basis
+  domein: generatief
+  module: diffusie
+  idea: "A latent diffusion model such as Stable Diffusion works in three parts: a text encoder turns the prompt into vectors, a denoiser removes noise in a small latent image of 64 by 64 by 4 numbers, 48 times fewer than the picture, guided by those vectors, and a decoder turns the latent into pixels; it learned from billions of images with their captions, which newer models often rewrite with a captioning model."
+  covers: [diffusiemodellen#1, text-to-image-systemen-als-casus#2]
+  requires: [gen-denoising, gen-image-prompts, ml-embeddings-idea, attn-idea, cnn-convolution-idea, torch-pretrained]
+  introduces: [c:latent-diffusion, c:text-encoder, c:diffusers, c:recaptioning]
+  mentions: [c:caption, c:decoder]
+  data: []
+  ladder: [python, torch]
+  needs: any
+
+- id: gen-project-generator
+  title: "Project: your own image generator"
+  level: basis
+  domein: generatief
+  module: diffusie
+  kind: project
+  project: gen
+  idea: "Your own image generator, in your own project folder: a function that makes a picture from a prompt, a negative prompt, a seed and a number of steps, and saves it with its settings; you show that the same settings give the same picture, and lay out a sheet of seeds and step counts to choose from."
+  covers: []
+  requires: [gen-latent-diffusion, py-own-modules]
+  introduces: []
+  data: []
+  ladder: [python, torch]
+  needs: any
+
+# --- sturen: steering and editing -----------------------------------------------------------------------------------
+- id: gen-control-sketch
+  title: "Steering with a sketch: ControlNet and adapters"
+  level: basis
+  domein: generatief
+  module: sturen
+  idea: "A prompt says what should be in a picture, but not where: ControlNet and the smaller T2I-Adapter add a second input, such as a sketch or the edges of a photo, that steers the layout while the prompt sets the rest, and IP-Adapter takes an example image as part of the prompt; you draw a sketch with NumPy and see how strongly the picture follows it."
+  covers: [controleerbare-generatie-en-beeldbewerking#0]
+  requires: [gen-latent-diffusion]
+  introduces: [c:controlnet, c:t2i-adapter, c:ip-adapter]
+  mentions: [c:adapter]
+  data: []
+  ladder: [python, numpy, torch]
+  needs: any
+
+# --- multimodaal: images and text together --------------------------------------------------------------------------
+- id: gen-clip
+  title: "Pictures and words in one space: CLIP"
+  level: basis
+  domein: generatief
+  module: multimodaal
+  idea: "CLIP has an image encoder and a text encoder that put a picture and a caption that belong together close to each other, because it learned from hundreds of millions of image and caption pairs; comparing a picture with texts such as 'a photo of a bag' sorts it into classes it was never trained on, and comparing a text with many pictures finds the best matches."
+  covers: [taalbeeld-pretraining#0]
+  requires: [gen-latent-diffusion, math-norms-cosine, ml-softmax]
+  introduces: [c:clip, c:image-encoder, c:zero-shot-classification]
+  mentions: [c:caption]
+  data: [fashion-mnist]
+  ladder: [python, torch]
+  needs: any
+
+- id: gen-project-picker
+  title: "Project: let CLIP pick the best picture"
+  level: basis
+  domein: generatief
+  module: multimodaal
+  kind: project
+  project: gen
+  idea: "Your generator gets two new inputs and a judge: an optional sketch that steers the layout, and CLIP, which scores how well each of several candidate pictures fits the prompt; your generator makes a few seeds, keeps the best with its score and settings, and you check by eye whether CLIP's choice is yours."
+  covers: []
+  requires: [gen-clip, gen-control-sketch, gen-project-generator]
+  introduces: []
+  data: []
+  ladder: [python, torch]
+  needs: any
+
+# --- video-en-3d: video, 3D and world models ------------------------------------------------------------------------
+- id: gen-world-models
+  title: "A game inside a model: world models and Genie 3"
+  level: basis
+  domein: generatief
+  module: video-en-3d
+  idea: "An interactive world model predicts the next picture of a world from the pictures so far and the action you take, so you can walk through a world that exists only inside the model, as in Google DeepMind's Genie 3 of August 2025; you learn from recorded play what comes next in a small grid game, play inside your model, and see where its memory falls short."
+  covers: [videogeneratie-en-world-models#0]
+  requires: [gen-denoising, rl-what-is-rl]
+  introduces: [c:world-model]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: gen-3d-assets
+  title: "From a picture to a 3D object"
+  level: basis
+  domein: generatief
+  module: video-en-3d
+  idea: "Text-to-3D and image-to-3D tools make an object you can turn around, usually as a mesh of points and triangles; you load a mesh that an open image-to-3D model made from one picture, turn it with a rotation matrix, draw it from several sides, and find where the model had to guess the back."
+  covers: [3d-en-4d-generatie#0]
+  requires: [gen-image-prompts, math-matrix-multiply]
+  introduces: [c:text-to-3d, c:image-to-3d]
+  mentions: [c:rotation-matrix]
+  data: []
+  ladder: [python, numpy]
+  needs: any
