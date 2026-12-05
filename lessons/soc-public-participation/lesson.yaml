@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: soc-public-participation
+minutes: 30
+title:
+  en: "Deciding together: citizens' assemblies, Polis and the Habermas machine"
+  nl: "Samen beslissen: burgerberaden, Polis en de Habermas-machine"
+goal:
+  en: "explain what a citizens' assembly, Polis and the Habermas machine are, how each lets people decide together about AI, why a majority is not the same as common ground, and what an AI mediator does well and less well, with the citizens' assembly on AI in French-speaking Switzerland, vTaiwan and the public rules for a chatbot as examples."
+  nl: "uitleggen wat een burgerberaad, Polis en de Habermas-machine zijn, hoe mensen er samen mee over AI beslissen, waarom een meerderheid iets anders is dan gedeelde grond, en wat een AI-bemiddelaar goed en minder goed doet, met het burgerberaad over AI in Franstalig Zwitserland, vTaiwan en de publieke regels voor een chatbot als voorbeelden."
+summary:
+  - en: "Citizens can help decide about AI themselves. A citizens' assembly is a group of residents drawn by lot to reflect the population, who study a policy question, deliberate together and give recommendations. In November 2025, 40 randomly selected citizens of Romandie met about AI for four days over two weekends; the assembly started from a survey of 734 residents of French-speaking Switzerland and approved 20 proposals by vote, centered on privacy, transparency and meaningful human control. In Edinburgh, a day-long assembly of 99 participants recommended a standing citizens' assembly on AI and society; 60 per cent of UK adults do not feel they have meaningful input on government decisions about AI."
+    nl: "Burgers kunnen zelf meebeslissen over AI. Een burgerberaad is een door loting gekozen groep inwoners die zich verdiept in een beleidsvraag, samen beraadslaagt en aanbevelingen doet, als afspiegeling van de bevolking. In november 2025 kwamen 40 willekeurig gekozen burgers uit Romandië in twee weekenden vier dagen bijeen over AI. Het burgerberaad begon bij een enquête onder 734 inwoners van Franstalig Zwitserland en nam per stemming 20 voorstellen aan over privacy, transparantie en echte menselijke controle. In Edinburgh raadde een bijeenkomst van één dag met 99 deelnemers een vast burgerberaad over AI en samenleving aan; 60 procent van de volwassenen in het Verenigd Koninkrijk vindt geen echte inbreng te hebben in besluiten van de overheid over AI."
+  - en: "Polis is open source software in which participants write short statements and vote agree, disagree or pass on the statements of others; from the votes, Polis finds opinion groups and looks for common ground, statements that every group supports. Taiwan's vTaiwan has used it since August 2015, and in 2023 about 1,000 Americans wrote 1,127 statements and cast 38,252 votes on rules for a chatbot with it. The Habermas machine is an AI mediator of Google DeepMind, published in Science in October 2024: it drafts a statement of common ground from the opinions of a small group and revises it after the critiques of the group. In experiments with 5,734 participants, people preferred its statements to those of human mediators, while a later article of the researchers noted that it at times gave minority views too much weight."
+    nl: "Polis is software, open source, waarin deelnemers korte stellingen schrijven en met eens, oneens of overslaan stemmen op de stellingen van anderen; uit de stemmen vindt Polis opiniegroepen en zoekt naar gedeelde grond, stellingen waar elke groep achter staat. Het Taiwanese vTaiwan gebruikt Polis sinds augustus 2015, en in 2023 schreven ongeveer 1.000 Amerikanen er 1.127 stellingen mee en brachten 38.252 stemmen uit over regels voor een chatbot. De Habermas-machine is een AI-bemiddelaar van Google DeepMind uit Science van oktober 2024: de machine schrijft uit de meningen van een kleine groep een stelling met gedeelde grond, en herziet de stelling na de kritiek van de groep. In experimenten met 5.734 deelnemers kozen mensen vaker voor de stellingen van de machine dan voor de stellingen van menselijke bemiddelaars, terwijl een later stuk van de onderzoekers liet zien dat de machine standpunten van een minderheid soms te veel gewicht gaf."
+  - en: "In Python, `share` keeps `[v for v in votes if v != \"pass\"]` and gives the share of `\"agree\"` among those votes; `common` keeps the statements with `min(by_group.values()) >= bar`, so that every opinion group reaches the bar; and `preferred` counts the people with `machine > mediator` and divides by the number of people. A majority is not common ground, and an AI that drafts the statement of a group saves time, but people should check, change and vote on what is said in their name."
+    nl: "In Python houdt `share` de stemmen `[v for v in votes if v != \"pass\"]` over en geeft het aandeel `\"agree\"` daarvan; `common` houdt de stellingen met `min(by_group.values()) >= bar` over, zodat elke opiniegroep de lat haalt; en `preferred` telt de mensen met `machine > mediator` en deelt door het aantal mensen. Een meerderheid is geen gedeelde grond. Een AI kan de stelling van een groep opschrijven en zo tijd besparen, maar mensen horen te controleren, aan te passen en te stemmen over wat er in naam van de groep wordt gezegd."
+can_now:
+  - en: "work out the share of agree on a statement, without the passes"
+    nl: "het aandeel eens bij een stelling uitrekenen, zonder overslaan"
+    by: share
+  - en: "find the statements that every opinion group supports, at least up to a bar"
+    nl: "de stellingen vinden waar elke opiniegroep achter staat, minstens tot een lat"
+    by: common
+  - en: "work out how often people rated the statement of a machine higher than the one of a human mediator"
+    nl: "uitrekenen hoe vaak mensen de stelling van een machine hoger beoordeelden dan de stelling van een menselijke bemiddelaar"
+    by: preferred
+  - en: "say how a city can let an AI draft the statement of a citizens' assembly while the people keep the decision"
+    nl: "zeggen hoe een stad een AI de stelling van een burgerberaad kan laten opschrijven terwijl de mensen het besluit houden"
+    by: verify
+further_reading:
+  - en: "EPFL AI Center, [*Citizen's Assembly on AI*](https://ai.epfl.ch/innovation/citizens-assembly-on-ai): the assembly of 40 citizens of Romandie and its 20 proposals"
+    nl: "EPFL AI Center, [*Citizen's Assembly on AI*](https://ai.epfl.ch/innovation/citizens-assembly-on-ai): het burgerberaad van 40 burgers uit Romandië en de 20 voorstellen (in het Engels)"
+  - en: "The Computational Democracy Project, [*Polis*](https://compdemocracy.org/Polis): how Polis finds opinion groups and common ground"
+    nl: "The Computational Democracy Project, [*Polis*](https://compdemocracy.org/Polis): hoe Polis opiniegroepen en gedeelde grond vindt (in het Engels)"
+  - en: "M. H. Tessler and others, [*AI can help humans find common ground in democratic deliberation*](https://deepmind.google/research/publications/ai-can-help-humans-find-common-ground-in-democratic-deliberation/), Science, 2024: the Habermas machine"
+    nl: "M. H. Tessler en anderen, [*AI can help humans find common ground in democratic deliberation*](https://deepmind.google/research/publications/ai-can-help-humans-find-common-ground-in-democratic-deliberation/), Science, 2024: de Habermas-machine (in het Engels)"
+  - en: "Anthropic and the Collective Intelligence Project, [*Collective Constitutional AI*](https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input): rules for a chatbot written by about 1,000 Americans with Polis"
+    nl: "Anthropic en het Collective Intelligence Project, [*Collective Constitutional AI*](https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input): regels voor een chatbot, geschreven door ongeveer 1.000 Amerikanen met Polis (in het Engels)"
