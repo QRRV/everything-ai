@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: prob-kinds-of-uncertainty
+minutes: 35
+title:
+  en: "Two kinds of not knowing: chance and ignorance"
+  nl: "Twee soorten niet weten: toeval en onwetendheid"
+goal:
+  en: "tell uncertainty that data takes away from uncertainty that stays, measure both in a simulation, and let a classifier answer with a set of labels when it is unsure."
+  nl: "onzekerheid uit onwetendheid onderscheiden van onzekerheid uit toeval, beide meten in een simulatie, en een classifier laten antwoorden met een set labels als het model twijfelt."
+summary:
+  - en: "A thumbtack lands point up with some share p. Not knowing p is epistemic uncertainty: it shrinks with every drop you see. Not knowing how the next drop lands is aleatoric uncertainty: it stays, even when you know p exactly. Your `spread_of_estimates(p, n, repeats, seed)` simulates 1,000 experiments of n drops with p = 0.6, takes the share of point-up drops in each row with `drops.mean(axis=1)`, and gives the standard deviation of those estimates: about 0.15 with 10 drops, 0.05 with 100 and 0.016 with 1,000. The spread of one drop stays √(0.6 × 0.4) ≈ 0.49 however many drops you see."
+    nl: "Een punaise landt met een aandeel p met de punt omhoog. Het aandeel p niet kennen is epistemische onzekerheid: deze krimpt met elke nieuwe worp. Niet weten hoe de volgende worp landt is aleatorische onzekerheid: deze blijft, ook als je p precies kent. Je `spread_of_estimates(p, n, repeats, seed)` simuleert 1.000 experimenten van n worpen met p = 0,6, neemt met `drops.mean(axis=1)` het aandeel worpen met de punt omhoog in elke rij, en geeft de standaardafwijking van deze schattingen: ongeveer 0,15 bij 10 worpen, 0,05 bij 100 en 0,016 bij 1.000. De spreiding van één worp blijft √(0,6 × 0,4) ≈ 0,49, hoeveel worpen je ook ziet."
+  - en: "Your `predicted_spread(p, n)` predicts that simulation without running it: the spread of one drop divided by √n, 0.49 / 10 ≈ 0.049 for 100 drops. A hundred times more data makes the epistemic uncertainty ten times smaller, while the aleatoric uncertainty does not change. Data helps against ignorance, and not against chance. A degree of belief can hold both kinds at once, and the difference decides what to do next: collect more data, or accept that some cases stay uncertain."
+    nl: "Je `predicted_spread(p, n)` voorspelt deze simulatie zonder de simulatie uit te voeren: de spreiding van één worp gedeeld door √n, 0,49 / 10 ≈ 0,049 bij 100 worpen. Honderd keer zoveel data maakt de epistemische onzekerheid tien keer zo klein, terwijl de aleatorische onzekerheid niet verandert. Data helpt tegen onwetendheid, en niet tegen toeval. Een mate van geloof kan beide soorten tegelijk bevatten, en het verschil bepaalt wat je daarna doet: meer data verzamelen, of aanvaarden dat sommige gevallen onzeker blijven."
+  - en: "A logistic regression on the 1,224 fours and nines of the course's digits reads 197 of the 204 test digits right. Your `prediction_set(ranked, mass)` takes labels from most likely down while their probabilities together are below the mass: a 9 at 0.8 gives [9, 4] at a mass of 0.9, and a 4 at 0.97 gives [4]. At 0.9 the sets hold the right digit 203 times, and 57 sets have two digits. Five models that each learn from their own random 20 images disagree by 0.50 on average; with 600 images each, by 0.05: that disagreement is epistemic uncertainty. Digits that stay near the middle with many images hold a rest that more data of the same kind does not take away."
+    nl: "Een logistische regressie op de 1.224 vieren en negens van de cijfers van de course leest 197 van de 204 testcijfers goed. Je `prediction_set(ranked, mass)` neemt labels vanaf het waarschijnlijkste zolang de kansen samen onder de kansmassa liggen: een 9 met 0,8 geeft [9, 4] bij een kansmassa van 0,9, en een 4 met 0,97 geeft [4]. Bij 0,9 bevatten de sets 203 keer het juiste cijfer, en 57 sets hebben twee cijfers. Vijf modellen met elk een eigen willekeurige 20 beelden liggen gemiddeld 0,50 uit elkaar; met elk 600 beelden 0,05: deze onenigheid is epistemische onzekerheid. Cijfers dicht bij het midden, ook met veel beelden, houden een rest over, en meer data van dezelfde soort neemt deze rest niet weg."
+can_now:
+  - en: "measure the spread of an estimate in a simulation with a seed"
+    nl: "de spreiding van een schatting meten in een simulatie met een seed"
+    by: spread_of_estimates
+  - en: "predict that spread from the spread of one outcome, divided by √n"
+    nl: "deze spreiding voorspellen uit de spreiding van één uitkomst, gedeeld door √n"
+    by: predicted_spread
+  - en: "turn the probabilities of a classifier into a prediction set at a chosen mass"
+    nl: "de kansen van een classifier omzetten in een prediction set bij een gekozen kansmassa"
+    by: prediction_set
+  - en: "recognize aleatoric uncertainty in a picture that fits two labels"
+    nl: "aleatorische onzekerheid herkennen in een plaatje dat bij twee labels past"
+    by: ambiguous
+  - en: "recognize epistemic uncertainty when models meet something they never saw, and say what helps"
+    nl: "epistemische onzekerheid herkennen als modellen iets nieuws tegenkomen, en zeggen wat helpt"
+    by: new_style
+further_reading:
+  - en: "Eyke Hüllermeier and Willem Waegeman, [Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods](https://arxiv.org/abs/1910.09457) (Machine Learning, 2021): the two kinds of uncertainty and how methods capture them"
+    nl: "Eyke Hüllermeier en Willem Waegeman, [Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods](https://arxiv.org/abs/1910.09457) (Machine Learning, 2021): de twee soorten onzekerheid en hoe methoden deze soorten vastleggen (in het Engels)"
