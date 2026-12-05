@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: fuzzy-sets
+minutes: 30
+title:
+  en: "Warm is vague: fuzzy sets"
+  nl: "Warm is vaag: fuzzy verzamelingen"
+goal:
+  en: "give a vague word a fuzzy set with a degree of membership for every value, work out the degrees of a whole array at once, and put a degree and a probability side by side."
+  nl: "een vaag woord een fuzzy verzameling geven met een lidmaatschapsgraad voor elke waarde, de graden van een hele array tegelijk uitrekenen, en een graad en een kans naast elkaar zetten."
+summary:
+  - en: "Many words have no sharp edge. A crisp set, warm from 25 °C, makes 24.9 °C cool and 25.0 °C warm. A fuzzy set gives every value a degree of membership between 0 and 1: warm is 0 at 18 °C or colder, 1 at 28 °C or warmer, and a straight line in between. Your `warm(t)` gives 0.4 for 22 °C, 0.69 for 24.9 °C and 0.7 for 25 °C: no jump. Computing with such degrees, where a statement can be partly true, is fuzzy logic; Lotfi Zadeh proposed fuzzy sets in 1965."
+    nl: "Veel woorden hebben geen scherpe grens. Een scherpe verzameling (warm vanaf 25 °C) maakt 24,9 °C koel en 25,0 °C warm. Een fuzzy verzameling geeft elke waarde een lidmaatschapsgraad tussen 0 en 1: warm is 0 bij 18 °C of kouder, 1 bij 28 °C of warmer, en een rechte lijn ertussen. Je `warm(t)` geeft 0,4 voor 22 °C, 0,69 voor 24,9 °C en 0,7 voor 25 °C: geen sprong. Rekenen met zulke graden, waarbij een uitspraak gedeeltelijk waar kan zijn, heet fuzzy logica; Lotfi Zadeh stelde fuzzy verzamelingen voor in 1965."
+  - en: "Your `warm_all(temps)` does the same for a whole array: the straight line `(temps - 18) / 10` for every temperature at once, then two boolean masks, `degrees[degrees < 0] = 0` and `degrees[degrees > 1] = 1`. It works for a week, a month or a table of any shape. In a simulated month of 31 days, 7 days are not warm at all, 2 fully warm and 22 warm to some degree, while the sharp edge calls 6 days warm."
+    nl: "Je `warm_all(temps)` doet hetzelfde voor een hele array: de rechte lijn `(temps - 18) / 10` voor elke temperatuur tegelijk, en dan twee boolean masks, `degrees[degrees < 0] = 0` en `degrees[degrees > 1] = 1`. De functie werkt voor een week, een maand of een tabel van elke vorm. In een gesimuleerde maand van 31 dagen zijn 7 dagen helemaal niet warm, 2 helemaal warm en 22 in enige graad warm, terwijl de scherpe grens 6 dagen warm noemt."
+  - en: "Vagueness is not chance: nothing about 22 °C is unknown, and measuring again gives 0.4 again. A probability is about what you do not know yet. Your `chance_of_warm(forecast, edge)` takes 1,000 simulated temperatures for tomorrow, around 22 °C with a spread of 3 °C, and gives the share at or above the edge: 0.176 for 25 °C. With a spread of 0 that chance is 0, with 5 °C it is 0.29, and the degree of 22 °C stays 0.40 at every spread: a surer forecast changes the chance, never the meaning of the word."
+    nl: "Vaagheid is geen toeval: aan 22 °C is niets onbekend, en een nieuwe meting geeft weer 0,4. Een kans gaat over wat je nog niet weet. Je `chance_of_warm(forecast, edge)` neemt 1.000 gesimuleerde temperaturen voor morgen, rond 22 °C met een spreiding van 3 °C, en geeft het aandeel op of boven de grens: 0,176 voor 25 °C. Met een spreiding van 0 is deze kans 0, met 5 °C is de kans 0,29, en de graad van 22 °C blijft bij elke spreiding 0,40: een zekerdere voorspelling verandert de kans, en nooit de betekenis van het woord."
+can_now:
+  - en: "give a vague word a fuzzy set with a straight line between two temperatures"
+    nl: "een vaag woord een fuzzy verzameling geven met een rechte lijn tussen twee temperaturen"
+    by: warm
+  - en: "work out the degrees of a whole array at once with two boolean masks"
+    nl: "de graden van een hele array tegelijk uitrekenen met twee boolean masks"
+    by: warm_all
+  - en: "estimate the chance of a crisp set as the share of simulated outcomes in it"
+    nl: "de kans op een scherpe verzameling schatten als het aandeel gesimuleerde uitkomsten erin"
+    by: chance_of_warm
+  - en: "tell a degree of membership from a probability"
+    nl: "een lidmaatschapsgraad onderscheiden van een kans"
+    by: degree
+  - en: "recognize a question that is vague rather than uncertain"
+    nl: "een vage vraag onderscheiden van een onzekere vraag"
+    by: vague
+further_reading:
+  - en: "Lotfi A. Zadeh, [Fuzzy sets](https://doi.org/10.1016/S0019-9958%2865%2990241-X) (Information and Control, 1965): the paper that proposed fuzzy sets"
+    nl: "Lotfi A. Zadeh, [Fuzzy sets](https://doi.org/10.1016/S0019-9958%2865%2990241-X) (Information and Control, 1965): de publicatie met het voorstel voor fuzzy verzamelingen (in het Engels)"

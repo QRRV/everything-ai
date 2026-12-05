@@ -181,7 +181,7 @@ def _note(text_: str, style: str = _UI) -> str:
 def number(x: float, lang: str, digits: int = 2) -> str:
     """A number for the text: a decimal comma in Dutch, and a real minus sign."""
     out = f"{x + 0.0:.{digits}f}".replace("-", "−")
-    out = out[1:] if set(out[1:]) <= set("0.") else out
+    out = out[1:] if out.startswith("−") and set(out[1:]) <= set("0.") else out   # no "−0.00"
     return out.replace(".", ",") if lang == "nl" else out
 
 
