@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: decide-expected-utility
+minutes: 35
+title:
+  en: "Take the umbrella? Expected utility"
+  nl: "Paraplu mee? Verwachte utiliteit"
+goal:
+  en: "turn a probability into a decision: give every outcome a utility, weigh the utilities by their probabilities, take the choice with the highest expected utility, and compute where the choice flips, for an umbrella and for a spam filter."
+  nl: "van een kans een beslissing maken: elke uitkomst een utiliteit geven, de utiliteiten wegen met de kansen, de keuze met de hoogste verwachte utiliteit nemen, en uitrekenen waar de keuze omslaat, voor een paraplu en voor een spamfilter."
+summary:
+  - en: "A probability says what you believe; a decision also needs what you want. Give every outcome of every choice a utility, a number for how good it is to you: with an umbrella 75 in the rain and 80 on a dry day, without one 0 in the rain and 100 on a dry day. The expected utility of a choice weighs each utility by its probability and adds them up, and decision theory takes the choice with the highest one. At a chance of rain of 0.3 the umbrella gives 78.5 and no umbrella 70: take it, although a dry day is more likely."
+    nl: "Een kans zegt wat je gelooft; een beslissing vraagt ook wat je wilt. Geef elke uitkomst van elke keuze een utiliteit, een getal voor hoe goed de uitkomst voor jou is: met paraplu 75 bij regen en 80 bij droog weer, zonder paraplu 0 bij regen en 100 bij droog weer. De verwachte utiliteit van een keuze weegt elke utiliteit met de kans erop en telt alles op, en de beslistheorie kiest de keuze met de hoogste. Bij een kans op regen van 0,3 geeft de paraplu 78,5 en geen paraplu 70: neem de paraplu mee, ook al is een droge dag waarschijnlijker."
+  - en: "Your `expected_utility(probs, utilities)` adds up `probs[i] * utilities[i]`, and your `best(rain, table)` gives the name of the choice with the highest expected utility. The two choices are worth the same at a chance of rain of 20/95, about 0.21: below it the umbrella stays at home, above it you take it. Someone who gives getting soaked a utility of 50 takes the umbrella only from about 0.44. A spam filter decides the same way: your `to_spam(p, lost, missed)` moves a mail when (1 − p) × `lost` is less than p × `missed`, so from `lost` / (`lost` + `missed`): 0.5 only when both mistakes cost the same, and about 0.91 when losing a real mail costs ten times as much."
+    nl: "Je `expected_utility(probs, utilities)` telt `probs[i] * utilities[i]` op, en je `best(rain, table)` geeft de naam van de keuze met de hoogste verwachte utiliteit. De twee keuzes zijn evenveel waard bij een kans op regen van 20/95, ongeveer 0,21: daaronder blijft de paraplu thuis, daarboven neem je de paraplu mee. Geef je nat worden een utiliteit van 50, dan neem je de paraplu pas mee vanaf ongeveer 0,44. Een spamfilter beslist net zo: je `to_spam(p, lost, missed)` verplaatst een mail als (1 − p) × `lost` kleiner is dan p × `missed`, en dat gebeurt vanaf `lost` / (`lost` + `missed`): alleen 0,5 als beide fouten evenveel kosten, en ongeveer 0,91 als een verloren echte mail tien keer zoveel kost."
+  - en: "Over the 1,095 days of the course's weather, following the careful forecaster with `best` gives 81.9 a day, against 78.0 for always the umbrella, 60.1 for never and 90.0 for knowing the weather in advance. The climate forecaster says 40 % every day, so its forecast never changes the choice and is worth nothing here. Expected utility is only as good as its probabilities: with calibrated chances it works, and an overconfident forecaster leaves your umbrella at home on days that bring rain. In 1738 Daniel Bernoulli judged gambles by the utility of what they pay, and in 1947 von Neumann and Morgenstern showed which consistent rules lead to choosing by expected utility."
+    nl: "Volg je de zorgvuldige voorspeller met `best`, dan krijg je over de 1.095 dagen van het weer van de course 81,9 per dag, tegen 78,0 voor altijd de paraplu, 60,1 voor nooit en 90,0 voor het weer van tevoren weten. De klimaatvoorspeller zegt elke dag 40 %, en deze voorspelling verandert de keuze nooit en is hier niets waard. Een verwachte utiliteit is zo goed als de kansen erin: met kansen met een goede kalibratie werkt het, en een te zekere voorspeller laat je paraplu thuis op dagen met regen. In 1738 beoordeelde Daniel Bernoulli gokken op de utiliteit van de opbrengst, en in 1947 lieten von Neumann en Morgenstern zien welke consequente regels leiden tot kiezen op verwachte utiliteit."
+can_now:
+  - en: "compute the expected utility of a choice from the probabilities and utilities of its outcomes"
+    nl: "de verwachte utiliteit van een keuze uitrekenen met de kansen en utiliteiten van de uitkomsten"
+    by: expected_utility
+  - en: "pick the choice with the highest expected utility from a table of choices"
+    nl: "de keuze met de hoogste verwachte utiliteit kiezen uit een tabel met keuzes"
+    by: best
+  - en: "find the probability where the best choice flips"
+    nl: "de kans vinden waar de beste keuze omslaat"
+    by: flip
+  - en: "turn a classifier's probability into a decision with the costs of its two kinds of mistakes"
+    nl: "van de kans van een classifier een beslissing maken met de prijzen van de twee soorten fouten"
+    by: to_spam
+  - en: "explain when a threshold of 0.5 is the best one"
+    nl: "uitleggen wanneer een threshold van 0,5 de beste is"
+    by: threshold
+further_reading:
+  - en: "Daniel Bernoulli, [Exposition of a New Theory on the Measurement of Risk](https://doi.org/10.2307/1909829) (Econometrica, 1954): the English translation of the paper of 1738 in which a gamble is judged by the utility of what it pays"
+    nl: "Daniel Bernoulli, [Exposition of a New Theory on the Measurement of Risk](https://doi.org/10.2307/1909829) (Econometrica, 1954): de Engelse vertaling van het stuk uit 1738 waarin een gok beoordeeld wordt op de utiliteit van wat de gok oplevert (in het Engels)"
+  - en: "Katie Steele and H. Orri Stefánsson, [Decision Theory](https://plato.stanford.edu/entries/decision-theory/) (Stanford Encyclopedia of Philosophy): expected utility, the rules behind it and its critics"
+    nl: "Katie Steele en H. Orri Stefánsson, [Decision Theory](https://plato.stanford.edu/entries/decision-theory/) (Stanford Encyclopedia of Philosophy): verwachte utiliteit, de regels erachter en de kritiek erop (in het Engels)"
