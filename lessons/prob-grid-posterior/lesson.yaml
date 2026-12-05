@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: prob-grid-posterior
+minutes: 30
+title:
+  en: "Learning a number with Bayes: prior, likelihood and posterior"
+  nl: "Een getal leren met Bayes: prior, likelihood en posterior"
+goal:
+  en: "learn an unknown share from data with Bayes' rule on a grid: multiply a prior by the likelihood of the drops, divide by the sum, and read off a credible interval that narrows as the data comes in."
+  nl: "een onbekend aandeel uit data leren met de regel van Bayes op een rooster: een prior vermenigvuldigen met de likelihood van de worpen, delen door de som, en een credible interval aflezen dat smaller wordt naarmate de data binnenkomt."
+summary:
+  - en: "Bayes' rule can learn a whole number, such as the share of drops in which a thumbtack lands point up. Put every possible share on a grid, 0 to 1 in steps of 0.01, and give each one a belief before you see anything: the prior, 101 numbers that add up to 1. A flat prior gives every share 1/101. Working with such a grid instead of every value in between is called grid approximation."
+    nl: "De regel van Bayes kan een heel getal leren, zoals het aandeel worpen waarin een punaise met de punt omhoog landt. Zet elk mogelijk aandeel op een rooster, van 0 tot 1 in stappen van 0,01, en geef elk aandeel een geloof voordat je iets ziet: de prior, 101 getallen samen goed voor 1. Een vlakke prior geeft elk aandeel 1/101. Rekenen met zo'n rooster in plaats van met alle waarden ertussen heet grid approximation."
+  - en: "The likelihood of the drops for a share p is p for every drop point up times 1 − p for every drop on its side: `GRID ** ups * (1 - GRID) ** (drops - ups)`. Multiply it by the prior and divide by the sum, and you have the posterior. After 6 of 10 drops point up, the posterior is highest at 0.6, but 0.4 and 0.8 are still quite believable; after 3 of 3, the share in the data says 1, while the posterior still allows anything from about 0.5 to 1."
+    nl: "De likelihood van de worpen voor een aandeel p is p voor elke worp met de punt omhoog keer 1 − p voor elke worp op de zijkant: `GRID ** ups * (1 - GRID) ** (drops - ups)`. Vermenigvuldig met de prior en deel door de som, en je hebt de posterior. Na 6 van 10 worpen met de punt omhoog is de posterior het hoogst bij 0,6, en toch zijn 0,4 en 0,8 nog best geloofwaardig; na 3 van 3 zegt het aandeel in de data 1, terwijl de posterior nog alles van ongeveer 0,5 tot 1 toelaat."
+  - en: "Adding the posterior up from the left with `np.cumsum` gives the 90 % credible interval: from where the total reaches 0.05 to where it reaches 0.95. It runs from 0.35 to 0.80 after 6 of 10, and from 0.52 to 0.68 after 60 of 100; four times the drops halve its width. A classifier that gets 9 of 10 test examples right is not a surer bet than one with 85 of 100: its interval, from 0.64 to 0.97, holds the whole interval of the other."
+    nl: "De posterior van links af optellen met `np.cumsum` geeft het credible interval van 90 %: van waar het totaal 0,05 haalt tot waar het 0,95 haalt. Het loopt van 0,35 tot 0,80 na 6 van 10, en van 0,52 tot 0,68 na 60 van 100; vier keer zoveel worpen halveren de breedte. Een classifier met 9 van 10 testvoorbeelden goed is geen betere gok dan een classifier met 85 van 100: het interval van 0,64 tot 0,97 bevat het hele interval van de andere."
+can_now:
+  - en: "compute a posterior on a grid: multiply a prior by the likelihood of the data, and divide by the sum"
+    nl: "een posterior op een rooster uitrekenen: een prior vermenigvuldigen met de likelihood van de data, en delen door de som"
+    by: posterior
+  - en: "read off a credible interval by adding a posterior up from the left"
+    nl: "een credible interval aflezen door een posterior van links af op te tellen"
+    by: interval
+  - en: "explain why four times the data makes a credible interval half as wide"
+    nl: "uitleggen waarom vier keer zoveel data een credible interval half zo breed maakt"
+    by: narrow
+  - en: "judge whether a share measured on a few examples says enough to compare two models"
+    nl: "beoordelen of een aandeel gemeten op een paar voorbeelden genoeg zegt om twee modellen te vergelijken"
+    by: classifier
+further_reading:
+  - en: "Thomas Bayes, [An Essay towards Solving a Problem in the Doctrine of Chances](https://doi.org/10.1098/rstl.1763.0053) (Philosophical Transactions of the Royal Society, 1763): the question of this lesson: given how often an event happened in a number of trials, how probable it is that its chance lies between two values"
+    nl: "Thomas Bayes, [An Essay towards Solving a Problem in the Doctrine of Chances](https://doi.org/10.1098/rstl.1763.0053) (Philosophical Transactions of the Royal Society, 1763): de vraag van deze les: als je weet hoe vaak iets gebeurde in een aantal pogingen, hoe waarschijnlijk het is dat de kans erop tussen twee waarden ligt (in het Engels)"
+  - en: "Allen B. Downey, [Think Bayes, chapter 4: Estimating Proportions](https://allendowney.github.io/ThinkBayes2/chap04.html): the same grid of 101 values in Python, for a coin instead of a thumbtack"
+    nl: "Allen B. Downey, [Think Bayes, hoofdstuk 4: Estimating Proportions](https://allendowney.github.io/ThinkBayes2/chap04.html): hetzelfde rooster van 101 waarden in Python, voor een munt in plaats van een punaise (in het Engels)"
