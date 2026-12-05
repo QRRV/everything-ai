@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: fuzzy-membership
+minutes: 30
+title:
+  en: "Very warm and not cold: membership functions and hedges"
+  nl: "Heel warm en niet koud: lidmaatschapsfuncties en hedges"
+goal:
+  en: "draw a fuzzy set as a triangle, combine two degrees with AND, OR and NOT, and change a word with the hedge very."
+  nl: "een fuzzy verzameling tekenen als driehoek, twee graden combineren met EN, OF en NIET, en een woord veranderen met de hedge heel."
+summary:
+  - en: "A membership function gives the degree of a fuzzy set for every value, drawn as a curve. Temperature with the terms cold, mild and warm is a linguistic variable: a quantity with words as its values, each with its own membership function. Mild is a triangle, 0 at 10 °C, 1 at 18 °C and 0 again at 26 °C. Your `triangle(x, a, b, c)` takes the lower of two straight sides, `(x - a) / (b - a)` and `(c - x) / (c - b)`, and never goes below 0: mild is 0.5 at 14 °C and at 22 °C, and a lopsided triangle works too."
+    nl: "Een lidmaatschapsfunctie geeft voor elke waarde de graad van een fuzzy verzameling, getekend als een lijn. Temperatuur met de termen koud, mild en warm is een linguïstische variabele: een grootheid met woorden als waarden, elk met een eigen lidmaatschapsfunctie. Mild is een driehoek: 0 bij 10 °C, 1 bij 18 °C en weer 0 bij 26 °C. Je `triangle(x, a, b, c)` neemt de laagste van twee rechte kanten, `(x - a) / (b - a)` en `(c - x) / (c - b)`, en komt nooit onder 0: mild is 0,5 bij 14 °C en bij 22 °C, en een scheve driehoek werkt ook."
+  - en: "Your `combine(a, b)` combines two degrees: AND as the minimum or as the product, both a t-norm, a rule for AND that gives 1 only when both parts are 1; OR as the maximum; and NOT as one minus the degree. For warm 0.4 and mild 0.5 at 22 °C, AND gives 0.4 with the minimum and 0.2 with the product, OR gives 0.5, and NOT warm gives 0.6. A sensible AND is never truer than its weakest part, so neither the sum nor the average is an AND."
+    nl: "Je `combine(a, b)` combineert twee graden: EN als het minimum of als het product, beide een t-norm (een regel voor EN met de uitkomst 1 alleen als beide delen 1 zijn); OF als het maximum; en NIET als één min de graad. Voor warm 0,4 en mild 0,5 bij 22 °C geeft EN 0,4 met het minimum en 0,2 met het product, OF geeft 0,5, en NIET warm geeft 0,6. Een zinnige EN is nooit waarder dan het zwakste deel, en de som en het gemiddelde zijn geen EN."
+  - en: "A linguistic hedge such as very or somewhat changes a word: very takes the square of the degree, somewhat the square root, and 0 and 1 stay the same. Your `not_very(degrees)` works on a whole array at once: `1 - degrees ** 2` turns 0.4 into 0.84 and 0.7 into 0.51. The order counts, since very not warm, `(1 - degrees) ** 2`, gives 0.36 and 0.09. The degrees of different words need not add up to 1: at 22 °C, mild and warm are 0.9 together, and at 30 °C warm and very warm are both 1."
+    nl: "Een linguïstische hedge zoals heel of enigszins verandert een woord: heel neemt het kwadraat van de graad, enigszins de wortel, en 0 en 1 blijven gelijk. Je `not_very(degrees)` werkt op een hele array tegelijk: `1 - degrees ** 2` maakt van 0,4 0,84 en van 0,7 0,51. De volgorde telt: `(1 - degrees) ** 2` is heel niet warm, en geeft 0,36 en 0,09. De graden van verschillende woorden hoeven niet op te tellen tot 1: bij 22 °C zijn mild en warm samen 0,9, en bij 30 °C zijn warm en heel warm allebei 1."
+can_now:
+  - en: "draw a fuzzy set as a triangle with two straight sides"
+    nl: "een fuzzy verzameling tekenen als driehoek met twee rechte kanten"
+    by: triangle
+  - en: "combine two degrees with AND as the minimum or the product, OR as the maximum and NOT"
+    nl: "twee graden combineren met EN als het minimum of het product, OF als het maximum, en NIET"
+    by: combine
+  - en: "change the words of a whole array of degrees with a hedge and NOT, in the right order"
+    nl: "de woorden van een hele array met graden veranderen met een hedge en NIET, in de goede volgorde"
+    by: not_very
+  - en: "pick a sensible fuzzy AND, never truer than its weakest part"
+    nl: "een zinnige fuzzy EN kiezen, nooit waarder dan het zwakste deel"
+    by: pick_and
+  - en: "explain why the degrees of different words need not add up to 1"
+    nl: "uitleggen waarom de graden van verschillende woorden niet hoeven op te tellen tot 1"
+    by: add_up
+further_reading:
+  - en: "Lotfi A. Zadeh, [The concept of a linguistic variable and its application to approximate reasoning, I](https://doi.org/10.1016/0020-0255%2875%2990036-5) (Information Sciences, 1975): the paper on linguistic variables and hedges"
+    nl: "Lotfi A. Zadeh, [The concept of a linguistic variable and its application to approximate reasoning, I](https://doi.org/10.1016/0020-0255%2875%2990036-5) (Information Sciences, 1975): de publicatie over linguïstische variabelen en hedges (in het Engels)"
