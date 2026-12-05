@@ -311,7 +311,7 @@ def _player(x: float, y: float, cell: float) -> str:
 
 
 def frame_svg(frame, x: float, y: float, cell: float, *, made: bool = False, wrong=()) -> str:
-    """A frame: its 9 tiles with the player in the middle. `made`: a frame the model made, with an orange edge;
+    """A frame: its 9 tiles with the player in the middle. `made`: a frame the model made, with a blue edge;
     `wrong`: the tiles that differ from the real game, edged in purple."""
     out = []
     for i in range(3):
@@ -371,18 +371,18 @@ def _text(x: float, y: float, s: str, *, anchor: str = "start", bold: bool = Fal
 IDEA_TEXT = {
     "en": {"title": "What the model counted", "from": "floor all around",
            "then": "then a step to the right, and next came:",
-           "times": "{k} times", "say": "Of the {n} steps to the right from floor all around, {k} gave floor all around again: the model predicts that frame, edged in orange.",
-           "alt": "The frame of floor all around, and the four frames that came after a step to the right in the recorded play, each with how often it came; the most frequent one is edged in orange."},
+           "times": "{k} times", "say": "Of the {n} steps to the right from floor all around, {k} gave floor all around again: the model predicts that frame, edged in blue.",
+           "alt": "The frame of floor all around, and the four frames that came after a step to the right in the recorded play, each with how often it came; the most frequent one is edged in blue."},
     "nl": {"title": "Wat het model telde", "from": "overal vloer",
            "then": "dan een stap naar rechts, en daarna kwam:",
-           "times": "{k} keer", "say": "Van de {n} stappen naar rechts vanaf overal vloer gaven er {k} weer overal vloer: het model voorspelt dat beeld, met de oranje rand.",
-           "alt": "Het beeld met overal vloer, en de vier beelden na een stap naar rechts in het opgenomen spel, elk met hoe vaak het beeld kwam; het vaakste beeld heeft een oranje rand."},
+           "times": "{k} keer", "say": "Van de {n} stappen naar rechts vanaf overal vloer gaven er {k} weer overal vloer: het model voorspelt dat beeld, met de blauwe rand.",
+           "alt": "Het beeld met overal vloer, en de vier beelden na een stap naar rechts in het opgenomen spel, elk met hoe vaak het beeld kwam; het vaakste beeld heeft een blauwe rand."},
 }
 
 
 def counts_svg(counts: list, lang: str, *, start=EMPTY) -> str:
     """A frame, and the frames that came after it with their counts, most frequent first; the first one edged in
-    orange, as the model's prediction."""
+    blue, as the model's prediction."""
     w = IDEA_TEXT[_lang(lang)]
     cell = 15
     body = [frame_svg(start, 0, 6, cell), _text(54, 22, w["from"], bold=True), _text(54, 40, w["then"])]
@@ -486,7 +486,7 @@ PICTURE_TEXT = {
                        "none": "Your `predict` stops with an error or takes too long, so nothing can be drawn yet."},
            "dream": {"title": "Your dream of the walk",
                      "game": "the game", "dreamed": "your dream",
-                     "say": "Three steps to the left and three back, from beside the wall. Your dream, with the course's model and `predict`, edged in orange, under the real game; a tile that differs from the game is edged in purple: {m} in all.",
+                     "say": "Three steps to the left and three back, from beside the wall. Your dream, with the course's model and `predict`, edged in blue, under the real game; a tile that differs from the game is edged in purple: {m} in all.",
                      "none": "Your `dream` stops with an error, takes too long, or gives something other than a list of frames, so nothing can be drawn yet."},
            "mistakes": {"title": "Your count of the mistakes",
                         "frame": "frame", "say": "Your `mistakes` on the dream of the walk: the tiles of each frame that differ from the real game, out of 9.",
@@ -504,7 +504,7 @@ PICTURE_TEXT = {
                        "none": "Je `predict` stopt met een fout of duurt te lang, en er is nog niets te tekenen."},
            "dream": {"title": "Je droom van de wandeling",
                      "game": "het spel", "dreamed": "je droom",
-                     "say": "Drie stappen naar links en drie terug, vanaf de muur. Je droom (met het model en de `predict` van de course) heeft een oranje rand, onder het echte spel; een tegel met een verschil met het spel heeft een paarse rand: {m} in totaal.",
+                     "say": "Drie stappen naar links en drie terug, vanaf de muur. Je droom (met het model en de `predict` van de course) heeft een blauwe rand, onder het echte spel; een tegel met een verschil met het spel heeft een paarse rand: {m} in totaal.",
                      "none": "Je `dream` stopt met een fout, duurt te lang, of geeft iets anders dan een lijst van beelden, en er is nog niets te tekenen."},
            "mistakes": {"title": "Je telling van de fouten",
                         "frame": "beeld", "say": "Je `mistakes` op de droom van de wandeling: de tegels van elk beeld met een verschil met het echte spel, van de 9.",
