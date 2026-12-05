@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: gen-new-digits
+minutes: 25
+title:
+  en: "Something new from what it saw: sampling digits"
+  nl: "Iets nieuws uit wat het zag: cijfers samplen"
+goal:
+  en: "draw new handwritten digits with one weighted coin per pixel, first with the probabilities of all digits and then per group found by k-means, tell a drawn digit from a copy by its nearest training digit, and say why taking every pixel above 0.5 gives each group one picture."
+  nl: "nieuwe handgeschreven cijfers trekken met één gewogen munt per pixel, eerst met de kansen van alle cijfers en dan per groep die k-means vond, een getrokken cijfer van een kopie onderscheiden met het dichtstbijzijnde trainingscijfer, en zeggen waarom elke groep steeds dezelfde afbeelding geeft als alleen de pixels boven 0,5 inkt krijgen."
+summary:
+  - en: "A generative model learns how its examples are spread, and then draws new examples from what it learned, as the bigram model drew new text. For handwritten digits: make every pixel ink or no ink, count the share of the training digits with ink at each pixel, and flip a weighted coin per pixel, `rng.random(784) < p`. Each coin is flipped on its own, without looking at its neighbors, so the result is a speckled blob, a mix of all ten digits."
+    nl: "Een generatief model leert hoe de voorbeelden verdeeld zijn, en trekt dan nieuwe voorbeelden uit wat het leerde, zoals het bigram-model nieuwe tekst schreef. Voor handgeschreven cijfers: maak elke pixel inkt of geen inkt, tel per pixel welk deel van de trainingscijfers er inkt heeft, en gooi per pixel een gewogen munt op, `rng.random(784) < p`. Elke munt wordt los opgegooid, en het resultaat is een gespikkelde vlek, een mengsel van alle tien cijfers."
+  - en: "k-means first splits the training digits into groups of digits that look alike; the centroid of a group is the share of its digits with ink at each pixel, the probabilities of that group. Draw a group with its share of the digits as its probability, `rng.choice(k, p=shares)`, and then the coins of that group: with 50 groups, most drawn digits can be read, with speckles."
+    nl: "k-means verdeelt de trainingscijfers eerst in groepen cijfers die op elkaar lijken; de centroid van een groep is per pixel het deel van de cijfers met inkt, de kansen van de groep. Trek een groep met het aandeel van de cijfers als kans, `rng.choice(k, p=shares)`, en dan de munten van de groep: met 50 groepen zijn de meeste getrokken cijfers te lezen, met spikkels."
+  - en: "A drawn digit is new when no training digit is the same or almost the same: count the pixels that differ from each training digit, `(ink != digit).sum(axis=1)`, and take the smallest count. With more groups the digits look better and come closer to the training digits; with one group per training digit, every drawn digit is a copy. Being far from every training digit does not make a digit good: noise is far from all of them too."
+    nl: "Een getrokken cijfer is nieuw als geen enkel trainingscijfer hetzelfde of bijna hetzelfde is: tel hoeveel pixels van elk trainingscijfer verschillen, `(ink != digit).sum(axis=1)`, en neem het kleinste aantal. Met meer groepen worden de cijfers mooier en komen dichter bij de trainingscijfers; met één groep per trainingscijfer is elk getrokken cijfer een kopie. Ver van elk trainingscijfer liggen maakt een cijfer nog niet goed: ruis ligt ook ver van alle trainingscijfers."
+can_now:
+  - en: "draw a digit with one weighted coin per pixel"
+    nl: "een cijfer trekken met één gewogen munt per pixel"
+    by: draw
+  - en: "draw a group with its share as its probability, and then a digit from it"
+    nl: "een groep trekken met het aandeel als kans, en daarna een cijfer uit de groep"
+    by: groups
+  - en: "tell a new digit from a copy by its nearest training digit"
+    nl: "een nieuw cijfer van een kopie onderscheiden met het dichtstbijzijnde trainingscijfer"
+    by: nearest
+  - en: "say why taking every pixel above 0.5 gives each group one picture"
+    nl: "zeggen waarom elke groep steeds dezelfde afbeelding geeft als alleen de pixels boven 0,5 inkt krijgen"
+    by: greedy
+further_reading:
+  - en: "Christopher Bishop (2006), *Pattern Recognition and Machine Learning*, Springer, section 9.3.3, *Mixtures of Bernoulli distributions*: the model of this lesson, with its groups fitted by the EM algorithm instead of k-means, on handwritten digits"
+    nl: "Christopher Bishop (2006), *Pattern Recognition and Machine Learning*, Springer, paragraaf 9.3.3, *Mixtures of Bernoulli distributions*: het model van deze les, met groepen die het EM-algoritme vindt in plaats van k-means, op handgeschreven cijfers (in het Engels)"
+  - en: "Nicholas Carlini and others (2023), [Extracting Training Data from Diffusion Models](https://arxiv.org/abs/2301.13188), USENIX Security Symposium: how often an image generator draws a copy of one of its training images"
+    nl: "Nicholas Carlini en anderen (2023), [Extracting Training Data from Diffusion Models](https://arxiv.org/abs/2301.13188), USENIX Security Symposium: hoe vaak een beeldgenerator een kopie van een van de trainingsafbeeldingen trekt (in het Engels)"
+  - en: "Chhavi Yadav and Léon Bottou (2019), [Cold Case: The Lost MNIST Digits](https://arxiv.org/abs/1905.10498): where the QMNIST digits of this lesson come from"
+    nl: "Chhavi Yadav en Léon Bottou (2019), [Cold Case: The Lost MNIST Digits](https://arxiv.org/abs/1905.10498): waar de QMNIST-cijfers van deze les vandaan komen (in het Engels)"
