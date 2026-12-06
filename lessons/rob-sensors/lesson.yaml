@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-sensors
+minutes: 35
+title:
+  en: "What a robot feels and sees: sensors and their data"
+  nl: "Wat een robot voelt en ziet: sensoren en sensordata"
+goal:
+  en: "tell sensors that measure the robot itself from sensors that measure the world around it, turn the ticks of a wheel encoder into meters, turn a lidar scan of distances at angles into a point cloud of x and y, and read the gyroscope and accelerometer of an IMU."
+  nl: "sensoren voor de robot zelf onderscheiden van sensoren voor de wereld rond de robot, de ticks van een wielencoder omrekenen naar meters, een lidarscan van afstanden bij hoeken omzetten in een point cloud van x en y, en de gyroscoop en versnellingsmeter van een IMU lezen."
+summary:
+  - en: "A robot carries sensors of two kinds. A proprioceptive sensor measures the robot itself: a wheel encoder counts how far a wheel has turned, an IMU measures how the robot turns and accelerates, and a joint angle sensor gives the angle of each joint. An exteroceptive sensor measures the world around it: cameras, lidar, radar, GPS, and the light sensors of a line follower."
+    nl: "Een robot draagt twee soorten sensoren. Een proprioceptieve sensor meet de robot zelf: een wielencoder telt hoe ver een wiel gedraaid is, een IMU meet hoe de robot draait en versnelt, en een hoeksensor geeft de hoek van elk gewricht. Een exteroceptieve sensor meet de wereld rond de robot: camera's, lidar, radar, GPS, en de lichtsensoren van een lijnvolger."
+  - en: "A wheel encoder gives ticks, whole numbers. With 360 ticks per turn and a wheel with a radius of 5 cm, `ticks / 360 * 2 * np.pi * 0.05` is how far the wheel rolled: 720 ticks are 0.628 m. Turning backward counts the ticks down."
+    nl: "Een wielencoder geeft ticks, hele getallen. Met 360 ticks per omwenteling en een wiel met een straal van 5 cm is `ticks / 360 * 2 * np.pi * 0.05` hoe ver het wiel gerold is: 720 ticks zijn 0,628 m. Achteruit draaien telt de ticks terug."
+  - en: "A lidar spins a laser around and measures the distance at each angle. A ray at angle a with distance d ends at x = d · cos a and y = d · sin a in the robot's own frame, and with arrays, `np.array([d * np.cos(a), d * np.sin(a)]).T` turns a whole scan into a point cloud, one row per ray. Between two rays the lidar sees nothing: at 1.3 m, rays 10° apart are 23 cm apart, and a table leg of 5 cm fits between them. Clear glass lets the laser through."
+    nl: "Een lidar draait een laser rond en meet de afstand bij elke hoek. Een straal met hoek a en afstand d eindigt op x = d · cos a en y = d · sin a in het eigen assenstelsel van de robot, en met arrays maakt `np.array([d * np.cos(a), d * np.sin(a)]).T` van een hele scan een point cloud, één rij per straal. Tussen twee stralen ziet de lidar niets: op 1,3 m liggen stralen met 10° ertussen 23 cm uit elkaar, en een tafelpoot van 5 cm past ertussen. Helder glas laat de laser door."
+  - en: "Radar does the same with radio waves: coarser than lidar, and it keeps working in fog, rain and the dark, and measures speed as well. GPS gives a place on Earth to within a few meters outdoors, and does not work indoors. A camera gives a grid of pixels, and what they show takes a model to work out."
+    nl: "Radar doet hetzelfde met radiogolven: grover dan lidar, en radar blijft werken in mist, regen en donker en meet daarbij snelheid. GPS geeft buiten een plek op aarde tot op een paar meter, en werkt binnen niet. Een camera geeft een raster van pixels, en voor wat er op het beeld staat is een model nodig."
+  - en: "An IMU is read as a series over time. Its gyroscope gives how fast the robot turns, here 10 readings a second, and the readings times the time between them add up to the angle turned. Its accelerometer feels gravity: standing still on a table, it reads about 9.8 m/s² upward."
+    nl: "Een IMU lees je als een reeks in de tijd. De gyroscoop geeft hoe snel de robot draait, hier 10 metingen per seconde, en de metingen keer de tijd ertussen tellen op tot de gedraaide hoek. De versnellingsmeter voelt de zwaartekracht: stilstaand op een tafel meet een versnellingsmeter ongeveer 9,8 m/s² omhoog."
+can_now:
+  - en: "tell sensors that measure the robot itself (proprioceptive) from sensors that measure the world around it (exteroceptive)"
+    nl: "sensoren voor de robot zelf (proprioceptief) onderscheiden van sensoren voor de wereld rond de robot (exteroceptief)"
+    by: kinds
+  - en: "turn the ticks of a wheel encoder into meters"
+    nl: "de ticks van een wielencoder omrekenen naar meters"
+    by: ticks
+  - en: "turn a lidar scan of distances at angles into a point cloud of x and y with NumPy"
+    nl: "een lidarscan van afstanden bij hoeken met NumPy omzetten in een point cloud van x en y"
+    by: points
+  - en: "say what the accelerometer of a robot reads while the robot stands still"
+    nl: "zeggen wat de versnellingsmeter van een stilstaande robot meet"
+    by: standing
+further_reading:
+  - en: "Wikipedia, [Rotary encoder](https://en.wikipedia.org/wiki/Rotary_encoder): how an encoder on an axle counts turns, with light through a disk with slits or with magnets"
+    nl: "Wikipedia, [Rotary encoder](https://en.wikipedia.org/wiki/Rotary_encoder): hoe een encoder op een as omwentelingen telt, met licht door een schijf met sleuven of met magneten (in het Engels)"
+  - en: "Wikipedia, [Lidar](https://en.wikipedia.org/wiki/Lidar): how timing a pulse of laser light gives a distance, and where lidar is used"
+    nl: "Wikipedia, [Lidar](https://en.wikipedia.org/wiki/Lidar): hoe de tijd van een laserpuls een afstand geeft, en waar lidar gebruikt wordt (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (2nd edition, MIT Press, 2011), chapter 4: the sensors of mobile robots and what their readings are worth"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (tweede editie, MIT Press, 2011), hoofdstuk 4: de sensoren van mobiele robots en wat de metingen waard zijn (in het Engels)"
