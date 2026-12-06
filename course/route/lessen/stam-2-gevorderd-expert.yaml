@@ -642,9 +642,9 @@ lessons:
   module: signalen-en-meetkunde
   idea: "Rotating a 2D vector is multiplying by a complex number of length 1, e to the power i times the angle."
   covers: [complexe-getallen#0, complexe-getallen#1, complexe-getallen#2]
-  requires: [math-transpose, math-exp-log]
-  introduces: [c:complex-number, c:rotation, c:euler-formula, c:complex-plane, c:polar-form, c:complex-conjugate, c:rotation-matrix, c:root-of-unity, c:conjugate-transpose, s:imaginary-unit, py:complex, py:np-angle, py:np-conj, py:np-sin-cos, py:slice-step]
-  uses: [c:matrix, c:transpose, s:transpose-t, c:vector, c:dot-product, c:matrix-multiplication, s:exp, py:np-exp, py:np-dot, py:math-module, py:np-array, py:slicing, py:for, py:list, py:append, py:def, py:return, py:import-as, py:print, py:comment, q:predict, q:choice, q:explain, q:exercise-with-check, q:run-cell]
+  requires: [math-coordinates-rotation, math-exp-log]
+  introduces: [c:complex-number, c:euler-formula, c:complex-plane, c:polar-form, c:complex-conjugate, c:root-of-unity, c:conjugate-transpose, s:imaginary-unit, py:complex, py:np-angle, py:np-conj, py:slice-step]
+  uses: [c:rotation, c:rotation-matrix, py:np-sin-cos, c:radian, c:sine-and-cosine, c:matrix, c:transpose, s:transpose-t, c:vector, c:dot-product, c:matrix-multiplication, s:exp, py:np-exp, py:np-dot, py:math-module, py:np-array, py:slicing, py:for, py:list, py:append, py:def, py:return, py:import-as, py:print, py:comment, q:predict, q:choice, q:explain, q:exercise-with-check, q:run-cell]
   mentions: [c:query, c:key, c:token, c:language-model]
   ladder: [python, numpy]
   needs: any

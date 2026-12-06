@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: math-coordinates-rotation
+minutes: 40
+title:
+  en: "Move, turn and scale: coordinates and transformations"
+  nl: "Verschuiven, draaien en schalen: coördinaten en transformaties"
+goal:
+  en: "describe points with coordinates in a coordinate frame, move them with a translation vector, scale them with a diagonal matrix and turn them with a rotation matrix made of the sine and cosine of an angle in radians, and turn and move at once with one 3 by 3 matrix in homogeneous coordinates."
+  nl: "punten beschrijven met coördinaten in een assenstelsel, punten verschuiven met een translatievector, schalen met een diagonaalmatrix en draaien met een rotatiematrix uit de sinus en cosinus van een hoek in radialen, en in één keer draaien en verschuiven met één matrix van 3 bij 3 in homogene coördinaten."
+summary:
+  - en: "A coordinate frame is an origin with two axes at right angles and a unit; every point is a pair of coordinates, and in NumPy a shape is an array with one point per row, such as a house of five corners with shape (5, 2)."
+    nl: "Een assenstelsel is een oorsprong met twee assen haaks op elkaar en een eenheid; elk punt is een paar coördinaten, en in NumPy is een vorm een array met één punt per rij, zoals een huisje van vijf hoekpunten met shape (5, 2)."
+  - en: "To move a shape, add a translation vector t to every point: `points + t`, by broadcasting. To scale it, multiply by a matrix with the two factors on its diagonal: with 1.5 and 0.5, the house becomes 3 wide and 1.25 high."
+    nl: "Een vorm verschuif je door bij elk punt een translatievector t op te tellen: `points + t`, met broadcasting. Een vorm schaal je met een matrix met de twee factoren op de diagonaal: met 1,5 en 0,5 wordt het huisje 3 breed en 1,25 hoog."
+  - en: "Angles are in radians: a full turn is 2π radians, 360 degrees, so 30 degrees is 0.524 radians. The point at angle θ on the circle of radius 1 is (cos θ, sin θ); `np.cos` and `np.sin` take radians, so `np.cos(90)` is the cosine of 90 radians, not of 90 degrees."
+    nl: "Hoeken staan in radialen: een hele slag is 2π radialen, 360 graden, en 30 graden is 0,524 radialen. Het punt bij hoek θ op de cirkel met straal 1 is (cos θ, sin θ); `np.cos` en `np.sin` werken met radialen, en `np.cos(90)` is de cosinus van 90 radialen, niet van 90 graden."
+  - en: "The rotation matrix [[cos θ, −sin θ], [sin θ, cos θ]] turns a point by θ counterclockwise around the origin: its columns are where (1, 0) and (0, 1) go. With the points as rows, `points @ R.T` turns them all. A turn keeps every distance to the origin, and the order of turning and moving matters: a quarter turn and then a move by (2, 0) take (1, 0) to (2, 1), the other order to (0, 3)."
+    nl: "De rotatiematrix [[cos θ, −sin θ], [sin θ, cos θ]] draait een punt over θ tegen de klok in om de oorsprong: de kolommen zijn de plekken waar (1, 0) en (0, 1) heen gaan. Met de punten als rijen draait `points @ R.T` alle punten. Een draaiing houdt elke afstand tot de oorsprong gelijk, en de volgorde van draaien en verschuiven telt: een kwartslag en dan een verschuiving met (2, 0) brengen (1, 0) naar (2, 1), de andere volgorde naar (0, 3)."
+  - en: "Homogeneous coordinates add a 1 to every point, (x, y, 1), so that one 3 by 3 matrix turns and moves at once, with the move in its last column and (0, 0, 1) as its bottom row. A robot vacuum at (2, 1), facing 30 degrees, sees a point 2 m ahead; that matrix puts it at (3.73, 2.00) in the room. A frame on a frame is a product, read from right to left: `A @ B @ p`."
+    nl: "Homogene coördinaten zetten een 1 bij elk punt, (x, y, 1), zodat één matrix van 3 bij 3 in één keer draait en verschuift, met de verschuiving in de laatste kolom en (0, 0, 1) als onderste rij. Een robotstofzuiger staat op (2, 1), met de voorkant op 30 graden, en ziet een punt 2 m vooruit; de matrix zet het punt op (3,73; 2,00) in de kamer. Een assenstelsel op een assenstelsel is een product, van rechts naar links gelezen: `A @ B @ p`."
+can_now:
+  - en: "build the rotation matrix of any angle in radians with `np.cos` and `np.sin`"
+    nl: "de rotatiematrix van elke hoek in radialen bouwen met `np.cos` en `np.sin`"
+    by: rotation
+  - en: "turn every row of an array of points around the origin, and then move it by a translation vector"
+    nl: "elke rij van een array met punten om de oorsprong draaien, en daarna verschuiven met een translatievector"
+    by: turn-and-move
+  - en: "write the 3 by 3 matrix in homogeneous coordinates that takes points from the frame of a robot to the room"
+    nl: "de matrix van 3 bij 3 in homogene coördinaten schrijven waarmee punten van het assenstelsel van een robot naar de kamer gaan"
+    by: frame-matrix
+  - en: "chain frames as a product of matrices, read from right to left"
+    nl: "assenstelsels aan elkaar koppelen als een product van matrices, van rechts naar links gelezen"
+    by: chain
+further_reading:
+  - en: "Wikipedia, [Rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix): turns in two and three dimensions, and why a rotation matrix keeps every length"
+    nl: "Wikipedia, [Rotation matrix](https://en.wikipedia.org/wiki/Rotation_matrix): draaiingen in twee en drie dimensies, en waarom een rotatiematrix elke lengte gelijk houdt (in het Engels)"
+  - en: "Wikipedia, [Homogeneous coordinates](https://en.wikipedia.org/wiki/Homogeneous_coordinates): the extra coordinate, and how it also describes perspective in pictures"
+    nl: "Wikipedia, [Homogeneous coordinates](https://en.wikipedia.org/wiki/Homogeneous_coordinates): de extra coördinaat, en hoe je er ook perspectief in afbeeldingen mee beschrijft (in het Engels)"
+  - en: "Jacques Denavit and Richard Hartenberg, [A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices](https://doi.org/10.1115/1.4011045) (Journal of Applied Mechanics, 1955): one 4 by 4 matrix for every joint of a mechanism"
+    nl: "Jacques Denavit en Richard Hartenberg, [A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices](https://doi.org/10.1115/1.4011045) (Journal of Applied Mechanics, 1955): één matrix van 4 bij 4 voor elk gewricht van een mechanisme (in het Engels)"

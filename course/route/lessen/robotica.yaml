@@ -19,8 +19,9 @@ lessons:
   module: grafen-en-ruimte
   idea: "A point is a pair of coordinates in a coordinate frame: you move a shape by adding a translation vector, scale it with a diagonal matrix and turn it with a matrix made of the sine and cosine of an angle in radians; with one extra coordinate (homogeneous coordinates) a single 3 by 3 matrix turns and moves at once, which is how coordinates seen from a moving object become coordinates of the room."
   covers: [meetkunde-en-transformaties#0]
-  requires: [math-matrix-multiply, math-norms-cosine, np-broadcasting]
-  introduces: [c:coordinate-frame, c:radian, c:sine-and-cosine, c:translation-vector, c:homogeneous-coordinates]
+  requires: [math-transpose, math-norms-cosine, np-broadcasting]
+  introduces: [c:coordinate-frame, c:translation-vector, c:radian, c:sine-and-cosine, c:rotation, c:rotation-matrix, c:homogeneous-coordinates, py:np-sin-cos]
+  uses: [c:transpose, s:transpose-t, c:matrix, c:matrix-multiplication, c:shape-rule, py:matmul-operator, c:vector, c:dot-product, c:norm, c:distance, c:cosine-similarity, py:np-linalg-norm, c:broadcasting, c:array, c:shape, c:axis, py:np-array, py:np-round, py:nested-list, py:list, py:keyword-argument, py:def, py:return, py:arithmetic, py:float, py:import, py:import-as, py:print, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:exercise-with-check, q:run-cell]
   data: []
   ladder: [python, numpy]
   needs: any

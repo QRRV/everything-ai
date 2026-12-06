@@ -22,14 +22,6 @@ def header():
 
 
 @app.cell(hide_code=True)
-def text_before():
-    mo.md(r"""
-    **Also from outside the course:** the **sine and cosine of an angle**, where the point at angle $\theta$ on the circle of radius 1 around the origin is $(\cos\theta, \sin\theta)$; and **angles in radians**, where a full turn is $2\pi$ and a quarter turn $\pi/2$. `np.cos` and `np.sin` take angles in radians, and `np.pi` is $\pi$, as `math.pi` is. If either is rusty, read [Unit circle](https://en.wikipedia.org/wiki/Unit_circle) first.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
 def text_quick_check():
     mo.md(r"""
     ### Quick check
@@ -119,11 +111,11 @@ def text_idea():
         """),
         L.formula(r"\begin{aligned} w z &= (a\cos\theta - b\sin\theta) \\ &\quad + (a\sin\theta + b\cos\theta)\,i \end{aligned}"),
         mo.md(r"""
-        Its real and imaginary parts are exactly what the **rotation matrix** makes of the vector $(a, b)$:
+        Its real and imaginary parts are exactly what the rotation matrix of [Move, turn and scale: coordinates and transformations](/course/open/math-coordinates-rotation?lang=en) makes of the vector $(a, b)$:
         """),
         L.formula(r"\begin{aligned} &\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} \\ &\quad = \begin{pmatrix} a\cos\theta - b\sin\theta \\ a\sin\theta + b\cos\theta \end{pmatrix} \end{aligned}"),
         mo.md(r"""
-        So multiplying by a complex number of length 1 is a **rotation** by its angle: counterclockwise for a positive angle. A number of length $r$ is $r$ times a number of length 1, so in general, multiplying two complex numbers multiplies their lengths and adds their angles. Multiplying out also shows that the conjugate of a product is the product of the conjugates: $\overline{zw} = \bar z\,\bar w$.
+        So multiplying by a complex number of length 1 is a rotation by its angle: counterclockwise for a positive angle. A number of length $r$ is $r$ times a number of length 1, so in general, multiplying two complex numbers multiplies their lengths and adds their angles. Multiplying out also shows that the conjugate of a product is the product of the conjugates: $\overline{zw} = \bar z\,\bar w$.
 
         **Step 3: Euler's formula.** The number of length 1 at angle $\theta$ has a short name:
         """),
@@ -155,8 +147,6 @@ def text_idea():
         | $\varphi$ | phi | the **angle** of $z$: its direction, counterclockwise from the positive real axis, in radians | `np.angle(z)` |
         | **polar form** | | $z$ written with its length $r$ and its angle $\varphi$: $r e^{i\varphi}$ | |
         | **complex conjugate**, $\bar z$ | z bar | $a - bi$, the mirror image of $a + bi$ in the real axis | `np.conj(z)` |
-        | **rotation** | | turning vectors around the origin by an angle, without changing their length | |
-        | **rotation matrix** | | the matrix that does a rotation; in 2D, by $\theta$, the rows $(\cos\theta, -\sin\theta)$ and $(\sin\theta, \cos\theta)$ | |
         | **Euler's formula** | | $e^{i\theta} = \cos\theta + i\sin\theta$ | |
         | $e^{i\theta}$ | e to the i theta | the complex number of length 1 at angle $\theta$ | `np.exp(1j * theta)` |
         | **root of unity** | | a complex number $z$ with $z^n = 1$; the $n$ of them, $e^{2\pi i k/n}$, lie at equal steps around the circle | |
@@ -299,7 +289,7 @@ def text_connections():
     mo.md(r"""
     ## Wrap-up
 
-    **How this connects.** The rotation matrix is a matrix as in [Flipping a matrix: the transpose](/course/open/math-transpose?lang=en), and its transpose turns back, as the conjugate does; the rule $e^{a} e^{b} = e^{a+b}$ comes from [Exponents and logarithms](/course/open/math-exp-log?lang=en). The lesson on rotary position embeddings, RoPE, turns the pairs of each query and key the way your `rotate_pairs` turns a vector: pair $j$ of a token at position $m$ by $m$ times a fixed angle of that pair. By exercise 3, the dot product of a query at position $m$ and a key at position $n$ then depends on their positions only through $m - n$.
+    **How this connects.** The rotation matrix comes from [Move, turn and scale: coordinates and transformations](/course/open/math-coordinates-rotation?lang=en), and its transpose turns back, as the conjugate does; the rule $e^{a} e^{b} = e^{a+b}$ comes from [Exponents and logarithms](/course/open/math-exp-log?lang=en). The lesson on rotary position embeddings, RoPE, turns the pairs of each query and key the way your `rotate_pairs` turns a vector: pair $j$ of a token at position $m$ by $m$ times a fixed angle of that pair. By exercise 3, the dot product of a query at position $m$ and a key at position $n$ then depends on their positions only through $m - n$.
     """)
     return
 

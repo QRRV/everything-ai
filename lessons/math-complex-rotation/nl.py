@@ -22,14 +22,6 @@ def header():
 
 
 @app.cell(hide_code=True)
-def text_before():
-    mo.md(r"""
-    **Ook van buiten de course:** de **sinus en cosinus van een hoek**, waarbij het punt bij hoek $\theta$ op de cirkel met straal 1 rond de oorsprong $(\cos\theta, \sin\theta)$ is; en **hoeken in radialen**, waarbij een hele draai $2\pi$ is en een kwartslag $\pi/2$. `np.cos` en `np.sin` verwachten een hoek in radialen, en `np.pi` is $\pi$, net als `math.pi`. Is een van beide weggezakt, lees dan eerst [Eenheidscirkel](https://nl.wikipedia.org/wiki/Eenheidscirkel).
-    """)
-    return
-
-
-@app.cell(hide_code=True)
 def text_quick_check():
     mo.md(r"""
     ### Instapcheck
@@ -119,11 +111,11 @@ def text_idea():
         """),
         L.formula(r"\begin{aligned} w z &= (a\cos\theta - b\sin\theta) \\ &\quad + (a\sin\theta + b\cos\theta)\,i \end{aligned}"),
         mo.md(r"""
-        Het reële en het imaginaire deel zijn precies wat de **rotatiematrix** van de vector $(a, b)$ maakt:
+        Het reële en het imaginaire deel zijn precies wat de rotatiematrix uit [Verschuiven, draaien en schalen: coördinaten en transformaties](/course/open/math-coordinates-rotation?lang=nl) van de vector $(a, b)$ maakt:
         """),
         L.formula(r"\begin{aligned} &\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} a \\ b \end{pmatrix} \\ &\quad = \begin{pmatrix} a\cos\theta - b\sin\theta \\ a\sin\theta + b\cos\theta \end{pmatrix} \end{aligned}"),
         mo.md(r"""
-        Vermenigvuldigen met een complex getal met lengte 1 is dus een **rotatie** over zijn hoek: tegen de klok in bij een positieve hoek. Een getal met lengte $r$ is $r$ keer een getal met lengte 1, dus in het algemeen worden bij het vermenigvuldigen van twee complexe getallen hun lengtes vermenigvuldigd en hun hoeken opgeteld. Uitwerken laat ook zien dat de geconjugeerde van een product het product van de geconjugeerden is: $\overline{zw} = \bar z\,\bar w$.
+        Vermenigvuldigen met een complex getal met lengte 1 is dus een rotatie over zijn hoek: tegen de klok in bij een positieve hoek. Een getal met lengte $r$ is $r$ keer een getal met lengte 1, dus in het algemeen worden bij het vermenigvuldigen van twee complexe getallen hun lengtes vermenigvuldigd en hun hoeken opgeteld. Uitwerken laat ook zien dat de geconjugeerde van een product het product van de geconjugeerden is: $\overline{zw} = \bar z\,\bar w$.
 
         **Stap 3: de formule van Euler.** Het getal met lengte 1 bij hoek $\theta$ heeft een korte naam:
         """),
@@ -155,8 +147,6 @@ def text_idea():
         | $\varphi$ | phi | de **hoek** van $z$: zijn richting, tegen de klok in vanaf de positieve reële as, in radialen | `np.angle(z)` |
         | **poolvorm** | | $z$ geschreven met zijn lengte $r$ en zijn hoek $\varphi$: $r e^{i\varphi}$ | |
         | **complex geconjugeerde**, $\bar z$ | z streep | $a - bi$, het spiegelbeeld van $a + bi$ in de reële as | `np.conj(z)` |
-        | **rotatie** | | vectoren om de oorsprong draaien over een hoek, zonder hun lengte te veranderen | |
-        | **rotatiematrix** | | de matrix die een rotatie uitvoert; in 2D, over $\theta$, met de rijen $(\cos\theta, -\sin\theta)$ en $(\sin\theta, \cos\theta)$ | |
         | **formule van Euler** | | $e^{i\theta} = \cos\theta + i\sin\theta$ | |
         | $e^{i\theta}$ | e-macht i theta | het complexe getal met lengte 1 bij hoek $\theta$ | `np.exp(1j * theta)` |
         | **eenheidswortel** | | een complex getal $z$ met $z^n = 1$; de $n$ eenheidswortels, $e^{2\pi i k/n}$, liggen op gelijke afstanden rond de cirkel | |
@@ -299,7 +289,7 @@ def text_connections():
     mo.md(r"""
     ## Afronding
 
-    **Samenhang.** De rotatiematrix is een matrix zoals in [Een matrix omklappen: de getransponeerde](/course/open/math-transpose?lang=nl), en zijn getransponeerde draait terug, net als de geconjugeerde; de regel $e^{a} e^{b} = e^{a+b}$ komt uit [Exponenten en logaritmen](/course/open/math-exp-log?lang=nl). De les over rotary position embeddings, RoPE, draait de paren van elke query en key zoals jouw `rotate_pairs` een vector draait: paar $j$ van een token op positie $m$ over $m$ keer een vaste hoek van dat paar. Volgens oefening 3 speelt van de posities $m$ en $n$ van een query en een key dan alleen $m - n$ een rol in hun inproduct. <!-- termen:ok -->
+    **Samenhang.** De rotatiematrix komt uit [Verschuiven, draaien en schalen: coördinaten en transformaties](/course/open/math-coordinates-rotation?lang=nl), en de getransponeerde ervan draait terug, net als de geconjugeerde; de regel $e^{a} e^{b} = e^{a+b}$ komt uit [Exponenten en logaritmen](/course/open/math-exp-log?lang=nl). De les over rotary position embeddings, RoPE, draait de paren van elke query en key zoals jouw `rotate_pairs` een vector draait: paar $j$ van een token op positie $m$ over $m$ keer een vaste hoek van dat paar. Volgens oefening 3 speelt van de posities $m$ en $n$ van een query en een key dan alleen $m - n$ een rol in hun inproduct. <!-- termen:ok -->
     """)
     return
 
