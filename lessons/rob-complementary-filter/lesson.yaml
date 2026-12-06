@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-complementary-filter
+minutes: 35
+title:
+  en: "Gyro plus gravity: a complementary filter"
+  nl: "Gyro plus zwaartekracht: een complementary filter"
+goal:
+  en: "write one step of a complementary filter that blends a gyroscope and an accelerometer, run it over a whole drive, find the blend factor that keeps a tilt angle steady, and say which sensor to trust in which situation."
+  nl: "één stap van een complementary filter schrijven met een gyroscoop en een versnellingsmeter, het filter over een hele rit laten lopen, de mengfactor voor een stabiele kanteling vinden, en zeggen welke sensor je in welke situatie vertrouwt."
+summary:
+  - en: "A gyroscope measures how fast a robot turns, in degrees per second. Adding up its readings gives the tilt: each step, the tilt changes by the rate times the time step DT. That is smooth and quick, but a gyroscope that reads 0.5 degrees per second too much adds 0.5° every second, 30° in a minute: the error piles up and never shrinks by itself."
+    nl: "Een gyroscoop meet hoe snel een robot draait, in graden per seconde. Optellen van de metingen geeft de kanteling: elke stap verandert de kanteling met de draaisnelheid keer de tijdstap DT. Dat gaat glad en snel, en toch telt een gyroscoop met 0,5 graad per seconde te veel elke seconde 0,5° extra op, 30° in een minuut: de fout stapelt zich op en krimpt nooit vanzelf."
+  - en: "An accelerometer measures acceleration. Standing still or moving at a steady speed, it feels only gravity, and the direction of gravity gives the tilt. That angle never drifts, but every bump, brake and hum of a motor shakes the reading by a few degrees. It feels every acceleration, not only gravity, and says nothing about the heading around the vertical axis."
+    nl: "Een versnellingsmeter meet versnelling. Bij stilstand of een vaste snelheid voelt de sensor alleen de zwaartekracht, en de richting van de zwaartekracht geeft de kanteling. Deze hoek loopt nooit weg, en toch schudt elke hobbel, rem of brommende motor de meting een paar graden heen en weer. De sensor voelt elke versnelling, niet alleen de zwaartekracht, en zegt niets over de koers om de verticale as."
+  - en: "A complementary filter takes each sensor where it is good: every step, it adds up the gyroscope and pulls the result a little to the accelerometer, in code `gyro_angle = angle + rate * DT` and `ALPHA * gyro_angle + (1 - ALPHA) * accel`. With α = 0.98, a shake of the accelerometer comes through for 2%, and every step closes 2% of the gap to the accelerometer: after one second at 100 steps per second, an old error has shrunk to 13%."
+    nl: "Een complementary filter gebruikt elke sensor waar de sensor goed in is: elke stap telt het filter de gyroscoop op en trekt het de uitkomst een klein stukje naar de versnellingsmeter, in code `gyro_angle = angle + rate * DT` en `ALPHA * gyro_angle + (1 - ALPHA) * accel`. Met α = 0,98 komt een schok van de versnellingsmeter voor 2% door, en sluit elke stap 2% van het gat naar de versnellingsmeter: na één seconde met 100 stappen per seconde is een oude fout gekrompen tot 13%."
+  - en: "On a robot that rocks 10° forward and back, the accelerometer alone is on average 2.47° off, and the gyroscope alone drifts 4.8° in 10 seconds; with α = 0.98, the filter is on average 0.29° off. With a gyroscope that reads 0.5 degrees per second too much and a robot that stands still, the filter settles 0.245° off instead of drifting 30° in a minute. α = 1 is the gyroscope alone, α = 0 the accelerometer alone."
+    nl: "Bij een robot met een schommeling van 10° naar voren en achteren zit de versnellingsmeter alleen gemiddeld 2,47° ernaast en loopt de gyroscoop alleen in 10 seconden 4,8° weg; met α = 0,98 zit het filter gemiddeld 0,29° ernaast. Met een gyroscoop van 0,5 graad per seconde te veel en een stilstaande robot komt het filter tot rust op 0,245° ernaast, in plaats van 30° weg te lopen in een minuut. α = 1 is de gyroscoop alleen, α = 0 de versnellingsmeter alleen."
+  - en: "Fast changes call for the gyroscope, the long run for the accelerometer, and the heading, the position and the speed for other sensors. Léon Foucault gave the gyroscope its name in 1852, Walter T. Higgins compared the complementary filter with a more general filter in 1975, and Sebastian Madgwick described a filter in 2010 that does the same in three dimensions."
+    nl: "Snelle veranderingen vragen om de gyroscoop, de lange termijn om de versnellingsmeter, en de koers, de plek en de snelheid om andere sensoren. Léon Foucault gaf de gyroscoop in 1852 de naam, Walter T. Higgins vergeleek het complementary filter in 1975 met een algemener filter, en Sebastian Madgwick beschreef in 2010 een filter voor hetzelfde in drie dimensies."
+can_now:
+  - en: "write one step of a complementary filter that blends a gyroscope and an accelerometer into one tilt angle"
+    nl: "één stap van een complementary filter schrijven, met een gyroscoop en een versnellingsmeter gemengd tot één kanteling"
+    by: blend
+  - en: "run a complementary filter over all readings of a drive, each estimate built on the one before"
+    nl: "een complementary filter over alle metingen van een rit laten lopen, elke schatting gebouwd op de vorige"
+    by: estimate
+  - en: "say when to trust a gyroscope, when an accelerometer, and when neither of the two"
+    nl: "zeggen wanneer je een gyroscoop vertrouwt, wanneer een versnellingsmeter, en wanneer geen van beide"
+    by: trust
+  - en: "explain what the blend factor α does, from the accelerometer alone at 0 to the gyroscope alone at 1"
+    nl: "uitleggen wat de mengfactor α doet, van de versnellingsmeter alleen bij 0 tot de gyroscoop alleen bij 1"
+    by: alpha
+further_reading:
+  - en: "Wikipedia, [Gyroscope](https://en.wikipedia.org/wiki/Gyroscope): from the spinning wheel of Foucault to the small vibrating chips in phones and robots"
+    nl: "Wikipedia, [Gyroscope](https://en.wikipedia.org/wiki/Gyroscope): van het draaiende wiel van Foucault tot de kleine trillende chips in telefoons en robots (in het Engels)"
+  - en: "Wikipedia, [Accelerometer](https://en.wikipedia.org/wiki/Accelerometer): how it measures acceleration, and why it feels gravity when it stands still"
+    nl: "Wikipedia, [Accelerometer](https://en.wikipedia.org/wiki/Accelerometer): hoe de sensor versnelling meet, en waarom de sensor bij stilstand de zwaartekracht voelt (in het Engels)"
+  - en: "Wikipedia, [Inertial measurement unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit): gyroscopes and accelerometers together, and why their errors call for other sensors"
+    nl: "Wikipedia, [Inertial measurement unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit): gyroscopen en versnellingsmeters samen, en waarom de fouten om andere sensoren vragen (in het Engels)"
