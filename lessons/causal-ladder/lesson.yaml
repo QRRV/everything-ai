@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: causal-ladder
+minutes: 35
+title:
+  en: "Seeing, doing, imagining: the ladder of causation"
+  nl: "Zien, doen, verbeelden: de ladder van causaliteit"
+goal:
+  en: "tell apart the three rungs of the ladder of causation in a simulated town: compare the people with a pill and without it, set the pill for everyone and for no one, see why a coin experiment finds the same effect, and work out what one person would have scored with the other choice."
+  nl: "de drie treden van de ladder van causaliteit uit elkaar houden in een gesimuleerd dorp: de mensen met en zonder een pil vergelijken, de pil bij iedereen en bij niemand vastzetten, zien waarom een muntexperiment hetzelfde effect vindt, en uitrekenen wat één persoon met de andere keuze had gescoord."
+summary:
+  - en: "Judea Pearl sorts questions about causes into three rungs: seeing (what goes together with what?), doing (what happens if I change something?) and imagining (what would have happened otherwise?). Data you only watch answers the first rung. The lesson uses a town of 2,000 made-up people with a known rule: sporty people score 10 points higher anyway, a vitamin pill adds 4 points without sport and 2 with sport, and sporty people take the pill more often, 70 % against 20 % of the rest."
+    nl: "Judea Pearl deelt vragen over oorzaken in op drie treden: zien (wat hoort bij wat?), doen (wat gebeurt er als ik iets verander?) en verbeelden (wat was er anders gebeurd?). Met alleen kijken naar data beantwoord je de eerste trede. De les gebruikt een dorp van 2.000 verzonnen mensen met een bekende regel: sporters scoren hoe dan ook 10 punten hoger, een vitaminepil voegt 4 punten toe zonder sport en 2 met sport, en sporters nemen de pil vaker, 70 % tegen 20 % van de rest."
+  - en: "Your `seeing(took, fitness)` compares the means of `fitness[took == 1]` and `fitness[took == 0]`: 7.63 in the town, because most people with the pill are sporty, and sport is a confounder. Your `doing(sporty, noise)` plays the town twice with its rule, the pill for everyone and for no one, an intervention written do(pill = 1): 3.20, the effect of the pill itself. In the real world nobody can run a town twice, and a randomized controlled trial lets a coin decide who gets the pill; seeing in the town of the coin gives 3.20 as well."
+    nl: "Je `seeing(took, fitness)` vergelijkt de gemiddelden van `fitness[took == 1]` en `fitness[took == 0]`: 7,63 in het dorp, want de meeste mensen met de pil sporten, en sport is een confounder. Je `doing(sporty, noise)` speelt het dorp twee keer met de regel, de pil voor iedereen en voor niemand, een interventie geschreven als do(pil = 1): 3,20, het effect van de pil zelf. In de echte wereld kan niemand een dorp twee keer laten lopen, en een randomized controlled trial laat een munt beslissen wie de pil krijgt; zien in het dorp van de munt geeft ook 3,20."
+  - en: "The more sport decides who takes the pill, the further seeing drifts from doing: 3.48 when everyone takes it with a chance of 0.2, and 9.21 when sporty people take it with a chance of 0.9. Your `instead(fitness, took, sporty)` answers a counterfactual: Sam took the pill, does no sport and scores 71.6, and without the pill would have scored 67.6. No experiment answers that question about one person; a model of how the outcome comes about does."
+    nl: "Hoe meer sport beslist wie de pil neemt, hoe verder zien van doen afdrijft: 3,48 als iedereen de pil neemt met een kans van 0,2, en 9,21 als sporters de pil nemen met een kans van 0,9. Je `instead(fitness, took, sporty)` beantwoordt een counterfactual: Sam nam de pil, sport niet en scoort 71,6, en had zonder de pil 67,6 gescoord. Geen experiment beantwoordt zo'n vraag over één persoon; een model van hoe de uitkomst ontstaat wel."
+can_now:
+  - en: "compare the mean outcome of the people with a cause and without it"
+    nl: "de gemiddelde uitkomst van de mensen met en zonder een oorzaak vergelijken"
+    by: seeing
+  - en: "work out the effect of an intervention by setting the cause for everyone and for no one"
+    nl: "het effect van een interventie uitrekenen door de oorzaak bij iedereen en bij niemand vast te zetten"
+    by: doing
+  - en: "explain why a coin experiment finds the effect of the cause itself"
+    nl: "uitleggen waarom een muntexperiment het effect van de oorzaak zelf vindt"
+    by: coin
+  - en: "work out a counterfactual for one person with the rule of a world"
+    nl: "een counterfactual voor één persoon uitrekenen met de regel van een wereld"
+    by: instead
+  - en: "say on which rung of the ladder of causation a question stands"
+    nl: "zeggen op welke trede van de ladder van causaliteit een vraag staat"
+    by: rung
+further_reading:
+  - en: "Judea Pearl and Dana Mackenzie, [The Book of Why, chapter 1](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf) (Basic Books, 2018): the ladder of causation, from seeing to imagining, told for a wide audience"
+    nl: "Judea Pearl en Dana Mackenzie, [The Book of Why, hoofdstuk 1](https://bayes.cs.ucla.edu/WHY/why-ch1.pdf) (Basic Books, 2018): de ladder van causaliteit, van zien tot verbeelden, verteld voor een breed publiek (in het Engels)"
+  - en: "Medical Research Council, [Streptomycin Treatment of Pulmonary Tuberculosis](https://doi.org/10.1136/bmj.2.4582.769) (British Medical Journal, 1948): a trial in which random numbers decided which patients got the drug"
+    nl: "Medical Research Council, [Streptomycin Treatment of Pulmonary Tuberculosis](https://doi.org/10.1136/bmj.2.4582.769) (British Medical Journal, 1948): een proef waarin willekeurige getallen bepaalden welke patiënten het middel kregen (in het Engels)"
