@@ -388,7 +388,7 @@ def text_connections():
     mo.md(r"""
     ## Afronding
 
-    **Samenhang.** In [Op hoeveel manieren kan het bewegen? Vrijheidsgraden](/course/open/rob-degrees-of-freedom?lang=nl) had een robotstofzuiger drie vrijheidsgraden en twee wielmotoren, en in [Verandering in kleine stappen: differentiaalvergelijkingen](/course/open/math-euler-steps?lang=nl) bracht een stap van Euler een grootheid verder met de snelheid van verandering. In deze les rekende je twee wielsnelheden om naar hoe snel een robot rijdt en draait. Daarna bracht je de pose stap voor stap verder met de methode van Euler, en voorspelde je het pad: een rechte lijn, een cirkel of een draai op de plek. Het domein *Robotica en embodied AI* bouwt hierop voort: de volgende les, *Waar ben ik? Odometrie en gegist bestek*, zet dezelfde stappen met de gemeten wielsnelheden van een robot, om bij te houden waar de robot is.
+    **Samenhang.** In [Op hoeveel manieren kan het bewegen? Vrijheidsgraden](/course/open/rob-degrees-of-freedom?lang=nl) had een robotstofzuiger drie vrijheidsgraden en twee wielmotoren, en in [Verandering in kleine stappen: differentiaalvergelijkingen](/course/open/math-euler-steps?lang=nl) bracht een stap van Euler een grootheid verder met de snelheid van verandering. In deze les rekende je twee wielsnelheden om naar hoe snel een robot rijdt en draait. Daarna bracht je de pose stap voor stap verder met de methode van Euler, en voorspelde je het pad: een rechte lijn, een cirkel of een draai op de plek. Het domein *Robotica en embodied AI* bouwt hierop voort: de volgende les, *Waar ben ik? Odometry en gegist bestek*, zet dezelfde stappen met de gemeten wielsnelheden van een robot, om bij te houden waar de robot is.
     """)
     return
 

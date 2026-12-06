@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-odometry
+minutes: 35
+title:
+  en: "Where am I? Odometry and dead reckoning"
+  nl: "Waar ben ik? Odometry en gegist bestek"
+goal:
+  en: "turn the ticks of two wheel encoders into the new pose of a robot, add up the poses of a whole drive by dead reckoning, and explain why a small error in the heading grows into a large error in the position."
+  nl: "de ticks van twee wielencoders omrekenen naar de nieuwe pose van een robot, de poses van een hele rit optellen met gegist bestek, en uitleggen waarom een kleine fout in de koers uitgroeit tot een grote fout in de plek."
+summary:
+  - en: "A wheel encoder counts ticks as its wheel turns, a fixed number for every turn: with a circumference of 0.36 m and 360 ticks per turn, one tick is 1 mm of rolling. Odometry turns those ticks into the motion of the robot. The ticks times the meters per tick give how far each wheel rolled; the middle of the robot moved the average of the two, and the robot turned by their difference divided by the distance W between the wheels: in code `distance = (left + right) / 2` and `turn = (right - left) / WIDTH`."
+    nl: "Een wielencoder telt ticks terwijl het wiel draait, een vast aantal per omwenteling: met een omtrek van 0,36 m en 360 ticks per omwenteling is één tick 1 mm rollen. Odometry maakt van deze ticks de beweging van de robot. De ticks keer de meters per tick geven hoe ver elk wiel rolde; het midden van de robot ging het gemiddelde van de twee vooruit, en de robot draaide met het verschil gedeeld door de afstand W tussen de wielen: in code `distance = (left + right) / 2` en `turn = (right - left) / WIDTH`."
+  - en: "The pose then moves one step with the heading at the start of the step: x by the distance times cos θ, y by the distance times sin θ, and the turn is added to θ. These are the Euler steps of the differential drive, with distances in the place of speeds times dt. Repeating this for every reading, each time from the pose the step before gave, is dead reckoning: working out where you are from where you started and every move since, as sailors did with a compass, a clock and an estimate of the speed."
+    nl: "Daarna gaat de pose één stap verder met de koers aan het begin van de stap: x met de afstand keer cos θ, y met de afstand keer sin θ, en de draai komt bij θ. Dit zijn de stappen van Euler van de differential drive, met afstanden in plaats van snelheden keer dt. Dit herhalen bij elke meting, telkens vanaf de pose uit de vorige stap, is gegist bestek: je plek uitrekenen uit het vertrekpunt en elke beweging sinds de start, zoals zeelieden deden met een kompas, een klok en een schatting van de snelheid."
+  - en: "Each pose builds on the one before, so the error of every step stays in all the poses after it. A right wheel that is 1% smaller than the program thinks turns the robot 0.05 radians per meter without the program noticing: after 10 m the heading is about 29° off, and the robot is 2.48 m from where its odometry says it is, against 0.62 m after 5 m. Twice the distance gives about four times the error, since an error in the heading sends every next step in the wrong direction."
+    nl: "Elke pose bouwt voort op de vorige pose, en de fout van elke stap blijft in alle poses daarna zitten. Een rechterwiel van 1% kleiner dan het programma denkt draait de robot 0,05 radiaal per meter zonder dat het programma iets merkt: na 10 m zit de koers ongeveer 29° ernaast, en staat de robot 2,48 m van de plek volgens de odometry, tegen 0,62 m na 5 m. Twee keer zo ver geeft ongeveer vier keer zo veel fout, want een fout in de koers stuurt elke volgende stap de verkeerde kant op."
+  - en: "Errors come in three kinds. A worn tire, a wrong width or an encoder whose ticks differ from what the program counts on makes the same error on every drive, and you can measure it once and correct it. Slip on a wet tile, a bump over a door sill or gravel comes by chance. When the robot is carried, pushed or stands on a conveyor belt, the encoders count nothing at all. Odometry cannot see the world, so its errors never shrink by themselves."
+    nl: "Fouten zijn er in drie soorten. Een versleten band, een verkeerde breedte of een encoder met andere ticks dan het programma verwacht geeft bij elke rit dezelfde fout, en deze fout kun je één keer meten en verbeteren. Slip op een natte tegel, een hobbel over een drempel of grind komt bij toeval. Wordt de robot gedragen of geduwd, of staat de robot op een lopende band, dan tellen de encoders helemaal niets. Odometry ziet de wereld niet, en de fouten krimpen nooit vanzelf."
+  - en: "A robot that has to keep track of itself for long checks its pose now and then against the world, for example with a camera that reads codes on the floor, as many warehouse robots do. Counting wheel turns is old: Vitruvius described a hodometer that dropped a stone into a vessel every mile, Borenstein and Feng measured the errors of odometry on mobile robots in 1995 with a square drive called UMBmark, and the Mars rovers Spirit and Opportunity checked their wheel odometry with a camera."
+    nl: "Moet een robot lang bijhouden waar de robot is, dan controleert de robot de pose af en toe met de wereld, bijvoorbeeld met een camera voor codes op de vloer, zoals veel magazijnrobots doen. Wielomwentelingen tellen is oud: Vitruvius beschreef een hodometer met een steentje in een vat bij elke mijl, Borenstein en Feng maten in 1995 de fouten van odometry bij mobiele robots met een vierkante rit onder de naam UMBmark, en de Mars-rovers Spirit en Opportunity controleerden de odometry van de wielen met een camera."
+can_now:
+  - en: "turn the ticks of two wheel encoders in one step into the new pose of a robot"
+    nl: "de ticks van twee wielencoders in één stap omrekenen naar de nieuwe pose van een robot"
+    by: odometry
+  - en: "add up the poses of a whole drive by dead reckoning, each step from the pose before"
+    nl: "de poses van een hele rit optellen met gegist bestek, elke stap vanaf de vorige pose"
+    by: track
+  - en: "tell an error that is the same on every drive from one that comes by chance or one the encoders cannot count"
+    nl: "een fout met bij elke rit hetzelfde effect onderscheiden van een fout bij toeval of een fout buiten het zicht van de encoders"
+    by: errors
+  - en: "explain why a robot that uses odometry has to check its pose against the world now and then"
+    nl: "uitleggen waarom een robot met odometry de pose af en toe met de wereld moet controleren"
+    by: fix
+further_reading:
+  - en: "Wikipedia, [Odometry](https://en.wikipedia.org/wiki/Odometry): estimating a change in position from wheel turns, and why the errors pile up"
+    nl: "Wikipedia, [Odometry](https://en.wikipedia.org/wiki/Odometry): een verandering van plek schatten uit wielomwentelingen, en waarom de fouten zich opstapelen (in het Engels)"
+  - en: "Wikipedia, [Dead reckoning](https://en.wikipedia.org/wiki/Dead_reckoning): finding a position from a known start, the heading, the speed and the time, at sea and in robots"
+    nl: "Wikipedia, [Dead reckoning](https://en.wikipedia.org/wiki/Dead_reckoning): een plek vinden uit een bekende start, de koers, de snelheid en de tijd, op zee en bij robots (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, second edition, 2011), chapter 5: localization, with odometry and how its errors grow"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, tweede editie, 2011), hoofdstuk 5: lokalisatie, met odometry en hoe de fouten groeien (in het Engels)"
