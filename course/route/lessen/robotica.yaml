@@ -99,6 +99,7 @@ lessons:
   data: []
   ladder: [python]
   needs: any
+  uses: [c:actuator, c:sensor, c:robot, c:sense-plan-act, c:wheel-encoder, c:exteroceptive-sensor, c:proprioceptive-sensor, c:lidar, py:def, py:return, py:for, py:if, py:comparison, py:none, py:tuple, py:arithmetic, py:float, py:int, py:print, py:round, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:exercise-with-check, q:run-cell]
 
 - id: rob-sensor-fusion
   title: "Two noisy sensors know more than one: sensor fusion"

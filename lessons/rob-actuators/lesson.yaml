@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-actuators
+minutes: 35
+title:
+  en: "Motors and grippers: how a robot moves things"
+  nl: "Motoren en grijpers: hoe een robot dingen beweegt"
+goal:
+  en: "work out what a gearbox does to the speed and the torque of a motor, pick the smallest gearbox that lets a motor hold a load on an arm, tell electric, hydraulic, pneumatic, series elastic and quasi-direct-drive actuators apart, and pick a gripper for an object."
+  nl: "uitrekenen wat een overbrenging doet met de snelheid en het koppel van een motor, de kleinste overbrenging kiezen waarmee een motor een last aan een arm houdt, elektrische, hydraulische en pneumatische actuatoren, series elastic actuators en quasi-direct drive onderscheiden, en een grijper kiezen bij een voorwerp."
+summary:
+  - en: "An actuator turns energy into motion. Most robots use electric motors: fast, precise and easy to control, and weak on their own, so a gearbox sits between the motor and the joint. Hydraulics push oil under high pressure for great force, as in an excavator and in the Unimate of 1961. Pneumatics push air: fast and cheap, and hard to stop at an exact spot."
+    nl: "Een actuator maakt van energie beweging. De meeste robots gebruiken elektromotoren: snel, precies en makkelijk te sturen, en zonder hulp te zwak; tussen de motor en het gewricht zit een overbrenging. Hydrauliek duwt olie onder hoge druk voor een grote kracht, zoals in een graafmachine en in de Unimate van 1961. Pneumatiek duwt lucht: snel en goedkoop, en lastig precies op één plek te stoppen."
+  - en: "Torque is how hard something turns: a force times its distance from the axle, in N·m. Holding m kg level at the end of an arm L m long takes m · 9.81 · L, so 2 kg at 0.5 m takes 9.81 N·m."
+    nl: "Koppel is hoe hard iets draait: een kracht keer de afstand tot de as, in N·m. Een last van m kg recht houden aan het eind van een arm van L m kost m · 9,81 · L, en 2 kg op 0,5 m kost 9,81 N·m."
+  - en: "A gearbox of ratio n:1 turns the joint n times slower with n times the torque, minus friction: `rpm / ratio` and `torque * ratio * EFFICIENCY`. A motor of 3000 rpm and 0.5 N·m behind 30:1 gives 100 rpm and 13.5 N·m at the joint, enough for that arm. The smallest gearbox that holds the load keeps the arm fastest."
+    nl: "Een overbrenging met een overbrengingsverhouding van n:1 laat het gewricht n keer zo langzaam draaien met n keer het koppel, min wrijving: `rpm / ratio` en `torque * ratio * EFFICIENCY`. Een motor van 3000 omw/min en 0,5 N·m achter 30:1 geeft 100 omw/min en 13,5 N·m op het gewricht, genoeg voor deze arm. De kleinste overbrenging voor de last houdt de arm het snelst."
+  - en: "A series elastic actuator puts a spring between the gearbox and the load: how far the spring stretches tells the force, and the spring softens a bump. A quasi-direct drive uses a large motor with a small gear ratio, so a push on a leg turns the motor back, and the current in the motor tells how hard the push was: legged robots land and feel the ground with it."
+    nl: "Een series elastic actuator zet een veer tussen de overbrenging en de last: hoe ver de veer uitrekt geeft de kracht, en de veer vangt een stoot op. Een quasi-direct drive gebruikt een grote motor met een kleine overbrenging, en een duw tegen een poot draait de motor terug; de stroom door de motor geeft aan hoe hard de duw was. Robots op poten landen en voelen de grond hiermee."
+  - en: "A gripper has to fit its object. A suction cup needs a flat, smooth side, two hard fingers grip what is small, round and strong, and soft fingers take what bruises or crumbles."
+    nl: "Een grijper moet passen bij het voorwerp. Een zuignap heeft een vlakke, gladde kant nodig, twee harde vingers pakken wat klein, rond en stevig is, en zachte vingers nemen wat kneust of brokkelt."
+can_now:
+  - en: "work out the speed and the torque at a joint behind a gearbox, friction included"
+    nl: "de snelheid en het koppel op een gewricht achter een overbrenging uitrekenen, met wrijving"
+    by: geared
+  - en: "pick the smallest gearbox that lets a motor hold a load at the end of an arm"
+    nl: "de kleinste overbrenging kiezen waarmee een motor een last aan het eind van een arm houdt"
+    by: ratio
+  - en: "pick a gripper with two fingers, a suction cup or soft fingers for an object"
+    nl: "bij een voorwerp een grijper kiezen met twee vingers, een zuignap of zachte vingers"
+    by: grippers
+  - en: "say why a robot leg that lands and feels the ground uses a large motor with a small gear ratio"
+    nl: "zeggen waarom een robotpoot voor landen en voelen een grote motor met een kleine overbrenging heeft"
+    by: leg
+further_reading:
+  - en: "Wikipedia, [Gear train](https://en.wikipedia.org/wiki/Gear_train): how two gears trade speed for torque, and how the ratio follows from their numbers of teeth"
+    nl: "Wikipedia, [Gear train](https://en.wikipedia.org/wiki/Gear_train): hoe twee tandwielen snelheid ruilen voor koppel, en hoe de overbrenging volgt uit de aantallen tanden (in het Engels)"
+  - en: "Kevin Lynch and Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), section 8.9: motors, gearing and friction in a robot joint"
+    nl: "Kevin Lynch en Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), hoofdstuk 8, de paragraaf over motoren, overbrenging en wrijving in een robotgewricht (in het Engels)"
+  - en: "Gill Pratt and Matthew Williamson, *Series elastic actuators* (IEEE/RSJ International Conference on Intelligent Robots and Systems, 1995): the paper that put a spring between the motor and the load"
+    nl: "Gill Pratt en Matthew Williamson, *Series elastic actuators* (IEEE/RSJ International Conference on Intelligent Robots and Systems, 1995): de publicatie over een veer tussen de motor en de last (in het Engels)"
