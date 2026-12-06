@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: causal-project-effect
+minutes: 45
+title:
+  en: "Project: association or cause?"
+  nl: "Project: verband of oorzaak?"
+goal:
+  en: "build a world of causes in your project folder, draw simulated people from it, set a cause for everyone or by a coin, and find out which of three estimates finds the effect you built in: the raw comparison, the comparison within groups of the confounders, or an experiment."
+  nl: "een wereld van oorzaken bouwen in je projectmap, er gesimuleerde mensen uit trekken, een oorzaak vastzetten voor iedereen of met een munt, en uitzoeken welke van drie schattingen het ingebouwde effect vindt: de ruwe vergelijking, de vergelijking binnen groepen van de confounders, of een experiment."
+summary:
+  - en: "A simulation makes data with random numbers from rules you chose yourself, so you know the true answer. Your world in `work/projects/prob/world.py` is a network with `\"parents\"` and `\"tables\"`, as in your first step, and now every arrow claims a cause. Your `draw(network, numbers)` goes through the nodes in the order of `order(parents)`, every node after its parents, and makes each node yes when its random number lies below `tables[node][row(person, parents[node])][True]`. In the course's world, being behind makes tutoring more likely, 70 % against 10 %, and makes passing less likely; tutoring adds 0.2 to the chance to pass for a student who is behind and 0.1 for the rest. Of 5,000 simulated students, 69 % of those with tutoring pass and 80 % of those without."
+    nl: "Een simulatie maakt data met willekeurige getallen uit regels van je eigen keuze, en je kent het echte antwoord. Je wereld in `work/projects/prob/world.py` is een netwerk met `\"parents\"` en `\"tables\"`, zoals in je eerste stap, en nu beweert elke pijl een oorzaak. Je `draw(network, numbers)` gaat de nodes langs in de volgorde van `order(parents)`, elke node na de ouders, en maakt een node ja als het willekeurige getal onder `tables[node][row(person, parents[node])][True]` ligt. In de wereld van de course maakt een achterstand bijles waarschijnlijker, 70 % tegenover 10 %, en slagen minder waarschijnlijk; bijles maakt de kans om te slagen 0,2 groter bij een achterstand en 0,1 groter voor de rest. Van 5.000 gesimuleerde leerlingen slaagt 69 % van de leerlingen met bijles en 80 % van de leerlingen zonder."
+  - en: "The causal effect of a cause on an outcome is how much the chance of the outcome changes when you change the cause. Your `intervene(network, cause, p)` gives the cause no parents and one row, `{(): {True: p, False: 1 - p}}`. With `p` 1 and 0, your `ask` of the first step works out the effect built in: 84.5 % of the students pass when everyone gets tutoring, 71.5 % when nobody does, an effect of 0.13. With `p` 0.5 a coin decides who gets tutoring: an experiment, the idea behind a randomized controlled trial. The coin knows nothing about the students, so the raw comparison of the experiment finds the effect: 0.130."
+    nl: "Het causaal effect van een oorzaak op een uitkomst is hoeveel de kans op de uitkomst verandert als je de oorzaak verandert. Je `intervene(network, cause, p)` geeft de oorzaak geen ouders en één rij, `{(): {True: p, False: 1 - p}}`. Met `p` 1 en 0 rekent je `ask` uit de eerste stap het ingebouwde effect uit: 84,5 % van de leerlingen slaagt als iedereen bijles krijgt, 71,5 % als niemand bijles krijgt, een effect van 0,13. Met `p` 0,5 beslist een munt wie bijles krijgt: een experiment, het idee achter een randomized controlled trial. De munt weet niets van de leerlingen, en de ruwe vergelijking van het experiment vindt het effect: 0,130."
+  - en: "The raw comparison of the students as they are gives −0.107: the association points the other way from the effect, an example of Simpson's paradox (Simpson, 1951). Your `within(people, cause, effect, confounders)` goes through every combination of the values of the confounders with `situations`, keeps the group of people that `fits` it, and adds up `len(group) / len(people) * gap(group, cause, effect)`: 0.134 within the groups of being behind. Comparing within groups needs the right diagram with no confounder missing; the coin needs no diagram. The report puts the three estimates next to the effect built in and saves them as `work/projects/prob/report.md`."
+    nl: "De ruwe vergelijking van de leerlingen zonder experiment geeft −0,107: het verband wijst de andere kant op dan het effect, een voorbeeld van de paradox van Simpson (Simpson, 1951). Je `within(people, cause, effect, confounders)` gaat met `situations` elke combinatie van de waarden van de confounders langs, houdt de groep mensen bij `fits`, en telt `len(group) / len(people) * gap(group, cause, effect)` op: 0,134 binnen de groepen van de achterstand. Vergelijken binnen groepen vraagt het goede diagram zonder ontbrekende confounder; de munt heeft geen diagram nodig. Het verslag zet de drie schattingen naast het ingebouwde effect en bewaart de schattingen als `work/projects/prob/report.md`."
+can_now:
+  - en: "write a world of causes as a network, with the parents in the order of the rows"
+    nl: "een wereld van oorzaken als netwerk schrijven, met de ouders in de volgorde van de rijen"
+    by: world
+  - en: "draw simulated people from any network, every node after its parents"
+    nl: "gesimuleerde mensen trekken uit elk netwerk, elke node na de ouders"
+    by: draw
+  - en: "set a cause for everyone, for nobody or by a coin, and work out the effect built in"
+    nl: "een oorzaak vastzetten voor iedereen, voor niemand of met een munt, en het ingebouwde effect uitrekenen"
+    by: intervene
+  - en: "compare within the groups of any number of confounders"
+    nl: "vergelijken binnen de groepen van een willekeurig aantal confounders"
+    by: within
+  - en: "explain why an experiment with a coin finds a causal effect without a diagram"
+    nl: "uitleggen waarom een experiment met een munt een causaal effect vindt zonder diagram"
+    by: coin
+further_reading:
+  - en: "Ronald Fisher, [The arrangement of field experiments](https://repository.rothamsted.ac.uk/item/8v61q/the-arrangement-of-field-experiments) (Journal of the Ministry of Agriculture, 1926): why the plots of a field trial should get their treatment by chance"
+    nl: "Ronald Fisher, [The arrangement of field experiments](https://repository.rothamsted.ac.uk/item/8v61q/the-arrangement-of-field-experiments) (Journal of the Ministry of Agriculture, 1926): waarom elk stuk grond van een proefveld de behandeling door het toeval hoort te krijgen (in het Engels)"
+  - en: "Edward Simpson, [The Interpretation of Interaction in Contingency Tables](https://doi.org/10.1111/j.2517-6161.1951.tb00088.x) (Journal of the Royal Statistical Society, 1951): the paradox of an association that turns around in every part of a table"
+    nl: "Edward Simpson, [The Interpretation of Interaction in Contingency Tables](https://doi.org/10.1111/j.2517-6161.1951.tb00088.x) (Journal of the Royal Statistical Society, 1951): de paradox van een verband dat in elk deel van een tabel omdraait (in het Engels)"
+  - en: "Donald Rubin, [Estimating causal effects of treatments in randomized and nonrandomized studies](https://doi.org/10.1037/h0037350) (Journal of Educational Psychology, 1974): estimating a causal effect with chance deciding and without"
+    nl: "Donald Rubin, [Estimating causal effects of treatments in randomized and nonrandomized studies](https://doi.org/10.1037/h0037350) (Journal of Educational Psychology, 1974): een causaal effect schatten met en zonder toeval (in het Engels)"
