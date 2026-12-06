@@ -305,7 +305,14 @@ def use_course_versions() -> list[tuple[str, str, str, str]]:
         mod = types.ModuleType(name)
         sys.modules[name] = mod
         _STAND_INS.add(name)
-        exec(compile(course_code(package, module), f"<course {name}>", "exec"), mod.__dict__)
+        try:
+            exec(compile(course_code(package, module), f"<course {name}>", "exec"), mod.__dict__)
+        except Exception:   # the course's version imports a file of yours that does not work, such as a robot/sim.py
+            # with a mistake in it: no stand-in then, so your code that imports the module meets that error and its
+            # check explains it, instead of the run stopping here
+            del sys.modules[name]
+            _STAND_INS.discard(name)
+            continue
         setattr(pkg, module, mod)
         out.append((package, module, st, lesson))
     return out

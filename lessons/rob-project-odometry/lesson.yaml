@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-project-odometry
+minutes: 40
+title:
+  en: "Project: a robot that knows where it is"
+  nl: "Project: je robot houdt de eigen plek bij"
+goal:
+  en: "build the odometry of a simulated robot in your own project folder, drive the robot along a course, and measure how far its estimate is from where it really is."
+  nl: "de odometry van een gesimuleerde robot bouwen in je eigen projectmap, de robot over een parcours laten rijden, en meten hoe ver de schatting van de echte plek ligt."
+summary:
+  - en: "The course puts a simulated robot in your project, in `work/projects/robot/sim.py`: two wheels 0.2 m apart, and on each wheel an encoder that counts one tick for every millimeter it turns. `new_robot()` makes one, and `move(robot, left_speed, right_speed)` drives it for one time step of 0.01 seconds and gives back the ticks of both wheels. Where the robot really is stays in `robot[\"pose\"]`, which the odometry never reads. Like a real robot, it has flaws the encoders cannot see: its right wheel is 1% smaller than the program thinks, and both wheels slip a little by chance."
+    nl: "De course zet een gesimuleerde robot in je project, in `work/projects/robot/sim.py`: twee wielen op 0,2 m van elkaar, en op elk wiel een encoder met één tick voor elke millimeter draaien. `new_robot()` maakt een robot, en `move(robot, left_speed, right_speed)` laat de robot één tijdstap van 0,01 seconde rijden en geeft de ticks van beide wielen terug. De echte plek van de robot staat in `robot[\"pose\"]`, en de odometry leest deze plek nooit. Net als een echte robot heeft de robot gebreken buiten het zicht van de encoders: het rechterwiel is 1% kleiner dan het programma denkt, en beide wielen slippen bij toeval een beetje."
+  - en: "Your `update(pose, left_ticks, right_ticks)` turns the ticks of one reading into the next pose: `distance` is the mean of what the wheels rolled, `turn` their difference divided by the width, and `x` and `y` move `distance` along the old heading before the robot turns. Your `drive(robot, commands)` imports it from your own module and, for every time step of every command, reads the ticks from `sim.move` and lets `odometry.update` make the next pose. Your `off(estimate, truth)` gives the meters between two poses with `np.linalg.norm` and the difference of their headings in degrees, times `180 / np.pi`."
+    nl: "Je `update(pose, left_ticks, right_ticks)` maakt van de ticks van één meting de volgende pose: `distance` is het gemiddelde van wat de wielen rolden, `turn` het verschil gedeeld door de breedte, en `x` en `y` gaan `distance` langs de oude koers, en pas daarna draait de robot. Je `drive(robot, commands)` importeert deze functie uit je eigen module, leest voor elke tijdstap van elk commando de ticks uit `sim.move` en laat `odometry.update` de volgende pose maken. Je `off(estimate, truth)` geeft de meters tussen twee poses met `np.linalg.norm` en het verschil van de koersen in graden, keer `180 / np.pi`."
+  - en: "After one lap of 6 meters, the odometry says the robot is back at the start, and the robot is 0.4 m away, facing 21.3° further to the right: every straight turns it a little, and a heading that is off sends every next meter to the side. Two laps end 0.78 m off, five laps 1.78 m and 99.9°. Driving slower or counting finer ticks barely helps, since the error is the same on every meter. Measuring the right wheel once and counting 0.99 mm for each of its ticks brings one lap down to 2 cm; what is left is the slip, which comes by chance."
+    nl: "Na één rondje van 6 meter zegt de odometry dat de robot weer bij de start staat, en de robot staat 0,4 m verderop, 21,3° verder naar rechts gedraaid: elk recht stuk draait de robot een beetje, en een koers ernaast stuurt elke volgende meter opzij. Twee rondjes eindigen 0,78 m ernaast, vijf rondjes 1,78 m en 99,9°. Langzamer rijden of fijnere ticks tellen helpt nauwelijks, want de fout is in elke meter even groot. Het rechterwiel één keer meten en 0,99 mm tellen voor elke tick van dit wiel brengt één rondje terug naar 2 cm; wat overblijft is de slip, en slip komt bij toeval."
+can_now:
+  - en: "write the odometry of a robot as a module of your own that turns the ticks of one reading into the next pose"
+    nl: "de odometry van een robot schrijven als eigen module, van de ticks van één meting naar de volgende pose"
+    by: update
+  - en: "drive a simulated robot along a course and collect the poses its odometry estimates, with one module importing another"
+    nl: "een gesimuleerde robot over een parcours laten rijden en de poses volgens de odometry verzamelen, waarbij de ene module de andere importeert"
+    by: drive
+  - en: "measure how far an estimated pose is from the true one, in meters and in degrees"
+    nl: "meten hoe ver een geschatte pose van de echte ligt, in meters en in graden"
+    by: "off"
+  - en: "tell an error that is the same on every meter, which you can measure once and correct, from slip that comes by chance"
+    nl: "een fout met in elke meter dezelfde grootte, één keer te meten en te verbeteren, onderscheiden van slip bij toeval"
+    by: calibrate
+further_reading:
+  - en: "Wikipedia, [Rotary encoder](https://en.wikipedia.org/wiki/Rotary_encoder): how the encoder on a wheel turns its turning into ticks"
+    nl: "Wikipedia, [Rotary encoder](https://en.wikipedia.org/wiki/Rotary_encoder): hoe de encoder op een wiel het draaien omzet in ticks (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, second edition, 2011), chapter 5: the errors of odometry, such as unequal wheels and slip, and how they grow"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, tweede editie, 2011), hoofdstuk 5: de fouten van odometry, zoals ongelijke wielen en slip, en hoe de fouten groeien (in het Engels)"
