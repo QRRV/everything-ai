@@ -1,0 +1,550 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Lessons of the domain robotica (robotics and embodied AI: what a robot is, motion, sensing and localization, control,
+# planning, grasping and moving, robots that learn, robots and people, and vehicles), level basis. The plan:
+# docs/onderzoek/reports/Voorstel domein Robotica.md (besluit 1.18, advice 6). The route robotica in routes.yaml starts
+# where the core ends and gives the order. Also here: two lessons of the kern that the domain needs first (coordinates
+# and turning with a matrix, math-coordinates-rotation, and the domain's taster, rob-line-follower) and the basis lesson
+# of the shared module signalen-en-meetkunde it needs (math-euler-steps). Every lesson runs on a CPU, with NumPy and
+# simulations the course writes in its own code.
+# Planning data; "introduces" is the plan and "uses" is filled in fully when a lesson is built. Format: ../FORMAT.md.
+map: v2.3
+lessons:
+
+# --- grafen-en-ruimte: coordinates and transformations, in the kern --------------------------------------------------
+- id: math-coordinates-rotation
+  title: "Move, turn and scale: coordinates and transformations"
+  level: basis
+  domein: fundament
+  module: grafen-en-ruimte
+  idea: "A point is a pair of coordinates in a coordinate frame: you move a shape by adding a translation vector, scale it with a diagonal matrix and turn it with a matrix made of the sine and cosine of an angle in radians; with one extra coordinate (homogeneous coordinates) a single 3 by 3 matrix turns and moves at once, which is how coordinates seen from a moving object become coordinates of the room."
+  covers: [meetkunde-en-transformaties#0]
+  requires: [math-matrix-multiply, math-norms-cosine, np-broadcasting]
+  introduces: [c:coordinate-frame, c:radian, c:sine-and-cosine, c:translation-vector, c:homogeneous-coordinates]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- proeven: the taster of the domain, in the kern -----------------------------------------------------------------
+- id: rob-line-follower
+  title: "Sense, think, act: a simulated robot that follows a line"
+  level: basis
+  domein: fundament
+  module: proeven
+  idea: "A robot is a machine that senses its world, decides and acts on it, in a loop many times a second: a simulated robot on two wheels reads two light sensors above a dark line, a rule of yours turns the difference into a steering command, and the motors move it a small step; the same loop of sense, plan and act runs in every robot, from a vacuum cleaner to a self-driving car."
+  covers: [wat-een-robot-is#0, wat-een-robot-is#2]
+  requires: [math-coordinates-rotation, rl-what-is-rl]
+  introduces: [c:robot, c:embodied-ai, c:sensor, c:actuator, c:sense-plan-act]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- signalen-en-meetkunde: the basis lesson of the shared module that the domain needs -------------------------------
+- id: math-euler-steps
+  title: "Change one small step at a time: differential equations"
+  level: basis
+  domein: fundament
+  module: signalen-en-meetkunde
+  idea: "A differential equation says how fast something changes from what it is now, such as coffee that cools faster the hotter it is; you solve one step by step by adding the rate of change times a small time step (Euler's method), see the steps follow the exact curve when they are small and run off when they are too large, and use the same loop for growth, decay and something pulled back toward a target."
+  covers: [differentiaalvergelijkingen#0]
+  requires: [math-slope, np-vectorization]
+  introduces: [c:differential-equation, c:euler-method, c:time-step]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- robots: what a robot is made of --------------------------------------------------------------------------------
+- id: rob-kinds-of-robots
+  title: "Arms, wheels, legs and wings: kinds of robots"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Robots come in a few body plans, each suited to its own tasks: arms that stay in one place, mobile robots on wheels, legged robots, flying robots and soft robots; you sort a list of robots by body plan and by what they do, and place three milestones on a timeline: Unimate in a car factory in 1961, Shakey that planned its own moves, and Honda's walking ASIMO."
+  covers: [wat-een-robot-is#1, wat-een-robot-is#3]
+  requires: [rob-line-follower]
+  introduces: [c:robot-arm, c:mobile-robot, c:legged-robot, c:aerial-robot, c:soft-robot]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-sensors
+  title: "What a robot feels and sees: sensors and their data"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "A robot senses itself (wheel encoders count turns, an IMU measures turning and acceleration) and its world (cameras, lidar, radar and GPS), and each sensor gives its own kind of data: you turn the ticks of a wheel encoder into meters, a lidar scan of distances at angles into a point cloud of x and y, and read an IMU as a series of readings over time."
+  covers: [sensoren-en-actuatoren#0, sensoren-en-actuatoren#4]
+  requires: [rob-kinds-of-robots]
+  introduces: [c:proprioceptive-sensor, c:exteroceptive-sensor, c:wheel-encoder, c:imu, c:lidar, c:radar, c:point-cloud]
+  warns: [encoder]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-actuators
+  title: "Motors and grippers: how a robot moves things"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "An actuator turns energy into motion: electric motors with a gearbox, hydraulics and pneumatics for great force, and series elastic or quasi-direct-drive actuators that can feel a push and give way; you compute what a gear ratio does to torque and speed, pick a motor that can lift a load, and compare grippers with two fingers, with suction and with soft fingers."
+  covers: [sensoren-en-actuatoren#1, sensoren-en-actuatoren#2]
+  requires: [rob-sensors]
+  introduces: [c:torque, c:gear-ratio, c:gripper, c:series-elastic-actuator, c:quasi-direct-drive]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-sensor-fusion
+  title: "Two noisy sensors know more than one: sensor fusion"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Every sensor errs in its own way: GPS is noisy but stays around the truth, wheels are smooth but their small errors add up, a camera sees color and lidar sees distance; two measurements weighted by how much you trust each (inverse-variance weighting) give an estimate better than either alone, which is why a self-driving car carries cameras, lidar, radar and GPS at once."
+  covers: [sensoren-en-actuatoren#3]
+  requires: [rob-sensors, prob-expectation]
+  introduces: [c:sensor-fusion, c:inverse-variance-weighting]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- beweging: degrees of freedom and wheeled motion ------------------------------------------------------------------
+- id: rob-degrees-of-freedom
+  title: "How many ways can it move? Degrees of freedom"
+  level: basis
+  domein: robotica
+  module: beweging
+  idea: "The degrees of freedom of a robot are how many numbers you need to say exactly where all its parts are: a flat arm with two hinges has two, and every setting of its joints is one point in its configuration space; you count them for arms, a car and a loop of four bars with Grübler's formula, and draw the configuration space of a two-link arm next to the arm itself."
+  covers: [wiskunde-van-beweging#0]
+  requires: [rob-actuators]
+  introduces: [c:degrees-of-freedom, c:configuration-space, c:grubler-formula, c:revolute-joint, c:prismatic-joint]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-differential-drive
+  title: "Steering with two wheels: the kinematics of a mobile robot"
+  level: basis
+  domein: robotica
+  module: beweging
+  idea: "A robot with two driven wheels steers by turning them at different speeds: their average is how fast it drives and their difference how fast it turns; its pose is x, y and a heading, and an Euler step with sines and cosines moves the pose forward, so you can predict the path for any pair of wheel speeds: a straight line, a circle or a spiral."
+  covers: [kinematica#0]
+  requires: [rob-degrees-of-freedom, math-euler-steps]
+  introduces: [c:differential-drive, c:kinematics, c:pose, c:heading]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- waarnemen: where the robot is ------------------------------------------------------------------------------------
+- id: rob-odometry
+  title: "Where am I? Odometry and dead reckoning"
+  level: basis
+  domein: robotica
+  module: waarnemen
+  idea: "Without a map or GPS a robot can still estimate where it is by adding up its own motion: from the ticks of its wheel encoders it computes how far each wheel went and updates its pose step by step (odometry, a form of dead reckoning); a wheel that is one percent too small makes the estimate drift further from the truth with every meter, and you watch that error grow."
+  covers: [toestandsschatting-en-lokalisatie#0]
+  requires: [rob-differential-drive]
+  introduces: [c:odometry, c:dead-reckoning]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-complementary-filter
+  title: "Gyro plus gravity: a complementary filter"
+  level: basis
+  domein: robotica
+  module: waarnemen
+  idea: "A gyroscope measures how fast a robot tilts, which is smooth but drifts once you add it up; an accelerometer sees the direction of gravity, which never drifts but shakes with every bump; a complementary filter trusts the gyroscope for fast changes and the accelerometer in the long run, one line of code for a steady tilt angle, and the Madgwick filter does the same in three dimensions."
+  covers: [toestandsschatting-en-lokalisatie#0]
+  requires: [rob-odometry, rob-sensor-fusion]
+  introduces: [c:complementary-filter, c:gyroscope, c:accelerometer]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-project-odometry
+  title: "Project: a robot that knows where it is"
+  level: basis
+  domein: robotica
+  module: waarnemen
+  kind: project
+  project: robot
+  idea: "In your own project folder, a simulated robot on two wheels and an odometry module of yours that turns the ticks of its wheel encoders into a pose; you drive a course, draw the true path next to the estimated one, and save how far the estimate is off at the end."
+  covers: []
+  requires: [rob-odometry, py-own-modules]
+  introduces: []
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- regelen: feedback and the PID controller -------------------------------------------------------------------------
+- id: rob-feedback
+  title: "Measure, compare, correct: feedback control"
+  level: basis
+  domein: robotica
+  module: regelen
+  idea: "Feedback control compares where a robot is with where it should be (the setpoint) and acts on the difference, the control error: switching full power on and off (bang-bang control) makes a simulated cart shoot back and forth past its target, pushing in proportion to the error (proportional control) brings it in smoothly, and too strong a push makes it overshoot again."
+  covers: [regeltechniek#0]
+  requires: [rob-differential-drive]
+  introduces: [c:feedback-control, c:setpoint, c:control-error, c:bang-bang-control, c:proportional-control]
+  mentions: [c:negative-feedback]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-pid
+  title: "P, I and D: the PID controller"
+  level: basis
+  domein: robotica
+  module: regelen
+  idea: "Proportional control alone stops short when friction or a slope pushes back, which leaves a steady-state error; adding the sum of past errors (the I term) removes it and adding how fast the error changes (the D term) damps the overshoot; you tune the three gains of a PID controller on a simulated cart and compare the curves."
+  covers: [regeltechniek#0]
+  requires: [rob-feedback]
+  introduces: [c:pid-controller, c:steady-state-error]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-project-go-to-goal
+  title: "Project: drive to a goal"
+  level: basis
+  domein: robotica
+  module: regelen
+  kind: project
+  project: robot
+  idea: "In your project folder, a controller that steers your robot to a goal using its own odometry: turn toward the goal in proportion to the heading error, drive in proportion to the distance and stop when close; the robot drives to a list of goals one after another, and you save how close it got to each and how far its own estimate was from the truth."
+  covers: []
+  requires: [rob-project-odometry, rob-feedback]
+  introduces: []
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- plannen: paths, navigation and how a robot chooses what to do ----------------------------------------------------
+- id: rob-grid-planning
+  title: "A path through the room: planning on a grid"
+  level: basis
+  domein: robotica
+  module: plannen
+  idea: "A robot plans on a map of free and occupied cells (an occupancy grid) built from its lidar: grow every obstacle by the robot's radius so the robot can be treated as a point, then let A* find the shortest path with diagonal steps that cost the square root of two; a wider robot takes another route or finds none."
+  covers: [bewegingsplanning-en-navigatie#0]
+  requires: [search-astar, rob-sensors]
+  introduces: [c:occupancy-grid, c:obstacle-inflation]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-navigation-stack
+  title: "From a map to the wheels: a navigation stack"
+  level: basis
+  domein: robotica
+  module: plannen
+  idea: "A navigation stack splits the work: a global planner finds a route on the map, a costmap marks how close each cell is to an obstacle, and a local planner picks the wheel speeds for the next moment; you write the Dynamic Window Approach, which tries a set of speeds, simulates each short arc and scores it on heading, clearance and speed, and watch it steer around an obstacle the map did not have."
+  covers: [bewegingsplanning-en-navigatie#1]
+  requires: [rob-grid-planning, rob-differential-drive]
+  introduces: [c:navigation-stack, c:global-planner, c:local-planner, c:costmap, c:dynamic-window-approach]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-subsumption
+  title: "Layers of reflexes: behavior-based robots"
+  level: basis
+  domein: robotica
+  module: plannen
+  idea: "A robot can act well without a plan or an inner picture of the world: in behavior-based robotics simple behaviors each link sensors straight to motors, and in the subsumption architecture of Rodney Brooks a higher layer such as avoiding obstacles overrides a lower one such as wandering; you stack three behaviors on a simulated robot and see sensible behavior come from rules that each fit on one line."
+  covers: [d19-robotarchitecturen-en-autonomie#0]
+  requires: [rob-sensors, rob-differential-drive]
+  introduces: [c:behavior-based-robotics, c:reactive-control]
+  mentions: [c:subsumption-architecture]
+  warns: [layer]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-behavior-trees
+  title: "States and trees: how a robot chooses what to do next"
+  level: basis
+  domein: robotica
+  module: plannen
+  idea: "A finite-state machine says what a robot does in each state and which event moves it to the next: a vacuum robot cleans, returns to its dock when the battery runs low, and charges; a behavior tree builds the same from small blocks, a sequence that stops at the first failure and a fallback that tries options in turn, which is easier to extend and is what the navigation software Nav2 uses."
+  covers: [d19-robotarchitecturen-en-autonomie#1]
+  requires: [rob-subsumption]
+  introduces: [c:finite-state-machine, c:behavior-tree]
+  warns: [fallback]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- grijpen-en-lopen: wheels and pick-and-place ------------------------------------------------------------------------
+- id: rob-wheels
+  title: "Cars, omni wheels and mecanum: other ways to roll"
+  level: basis
+  domein: robotica
+  module: grijpen-en-lopen
+  idea: "Wheels are the simplest way to move, and the wheels decide which moves are possible: a car with Ackermann steering cannot move sideways and turns on a circle set by its wheelbase and steering angle, while omni wheels and mecanum wheels let a robot slide in any direction; you compute the turning circle of a car and the four wheel speeds a mecanum robot needs for a given motion."
+  covers: [locomotie#0, kinematica#0]
+  requires: [rob-differential-drive]
+  introduces: [c:ackermann-steering, c:omni-wheel, c:mecanum-wheel]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-pick-and-place
+  title: "Pick it up, put it down: pick-and-place"
+  level: basis
+  domein: robotica
+  module: grijpen-en-lopen
+  idea: "Most robot arms in factories do pick-and-place: they move the gripper, the end effector, through a fixed list of waypoints, above the part, down, close, up, across, down, open; you program a gantry robot that moves along x, y and z, check that no move cuts through an obstacle, and compute how long one cycle takes at its top speed."
+  covers: [manipulatie#0]
+  requires: [rob-behavior-trees, rob-degrees-of-freedom]
+  introduces: [c:pick-and-place, c:end-effector, c:waypoint]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- robots: software and platforms -------------------------------------------------------------------------------------
+- id: rob-ros
+  title: "Programs that talk: how ROS 2 organizes a robot's software"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "The software of a robot is many small programs (nodes) that send each other messages: a node publishes on a topic and every node that subscribes gets the message, services answer a question and actions report progress on a long task; you build a tiny publish-subscribe system in Python that links a sensor, a controller and the motors, and look up a point through a tree of coordinate frames, as ROS 2 does with tf."
+  covers: [software-en-hardware-om-mee-te-oefenen#0]
+  requires: [rob-feedback]
+  introduces: [c:ros, c:ros-node, c:ros-topic, c:publish-subscribe, c:transform-tree]
+  warns: [node]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-robot-description
+  title: "A robot in a file: URDF and MJCF"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Software needs to know what a robot is built of: a robot description lists its links and the joints between them, each joint with its type, axis and limits, in an XML format such as URDF (from ROS) or MJCF (from MuJoCo); you read a small URDF with the XML parser of Python, find the tree of links and joints, count the degrees of freedom and draw the arm it describes."
+  covers: [software-en-hardware-om-mee-te-oefenen#1]
+  requires: [rob-ros, rob-degrees-of-freedom]
+  introduces: [c:robot-description, c:urdf, c:mjcf, c:kinematic-tree, py:xml-etree]
+  mentions: [c:mujoco]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-tools-and-platforms
+  title: "Tools and cheap robots to practice on"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Nobody writes the software of a robot from zero: MoveIt 2 plans arm motions, Nav2 drives mobile robots, Drake simulates and optimizes, and LeRobot records data and trains robots; cheap platforms such as the SO-100 and SO-101 arms, TurtleBot, Duckietown and F1TENTH let you practice for the price of a laptop or less; you choose a platform for a goal and a budget, and see how a leader arm moved by hand steers a follower arm (teleoperation) to record what a robot should learn."
+  covers: [software-en-hardware-om-mee-te-oefenen#2, software-en-hardware-om-mee-te-oefenen#3]
+  requires: [rob-robot-description]
+  introduces: [c:teleoperation, c:leader-follower-arm]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- leren: robots that learn -------------------------------------------------------------------------------------------
+- id: rob-simulators
+  title: "A world in a computer: physics simulators"
+  level: basis
+  domein: robotica
+  module: leren
+  idea: "Robots are trained and tested in simulation first, because there a crash costs nothing and time runs faster: a physics simulator such as MuJoCo, Isaac Sim, Gazebo or PyBullet takes small time steps and handles gravity and contact; you write a tiny one for a bouncing ball, see a time step that is too large make the ball sink into the floor or gain energy, and meet the reality gap between simulation and the real world."
+  covers: [simulatie-en-sim-to-real#0]
+  requires: [math-euler-steps, rob-robot-description]
+  introduces: [c:physics-simulator, c:reality-gap]
+  mentions: [c:simulator, c:simulation, c:mujoco]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-learning-from-demonstration
+  title: "Show it how: learning from demonstration"
+  level: basis
+  domein: robotica
+  module: leren
+  idea: "Instead of programming every move you can show a robot what to do, by moving its arm by hand (kinesthetic teaching) or by steering it from a distance (teleoperation); you align a few recorded movements in time, average them into one, and turn that into a movement primitive that reaches a new goal by stretching the movement toward it."
+  covers: [robot-learning#0]
+  requires: [rob-tools-and-platforms]
+  introduces: [c:learning-from-demonstration, c:kinesthetic-teaching, c:movement-primitive]
+  mentions: [c:demonstration, c:imitation-learning, c:behavior-cloning]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-vla
+  title: "Seeing, reading, acting: vision-language-action models"
+  level: basis
+  domein: robotica
+  module: leren
+  idea: "A vision-language-action model is a transformer that takes camera images and an instruction in words and gives the next actions of a robot; RT-2 did this by writing every action as tokens, one of 256 bins for each motor value; you turn continuous actions into tokens and back, measure the error the bins add, and place RT-1, RT-2, Octo, OpenVLA, pi0, GR00T, Gemini Robotics and SmolVLA on a timeline of data and size."
+  covers: [robot-foundation-models-en-vla-s#0]
+  requires: [rob-learning-from-demonstration, attn-idea, lm-tokens-outside]
+  introduces: [c:vision-language-action-model, c:action-tokenization, c:robot-foundation-model]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-llm-brain
+  title: "A language model as the planner of a robot"
+  level: basis
+  domein: robotica
+  module: leren
+  idea: "A large language model knows a lot about everyday tasks but cannot move: systems such as SayCan, Inner Monologue, ProgPrompt, PaLM-E and VoxPoser let it plan with the skills a robot has, write the plan as a program and hear back what worked; you run a written plan in a simulated kitchen with a set of robot skills, check every step for success, and make the plan try again when a step fails."
+  covers: [robot-foundation-models-en-vla-s#1]
+  requires: [rob-vla, agent-idea]
+  introduces: [c:robot-skill, c:success-detection]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-world-models
+  title: "Imagining before acting: world models for robots"
+  level: basis
+  domein: robotica
+  module: leren
+  idea: "A robot that can predict what its actions will do can try them in its head first: you fit a dynamics model on recorded steps of a simulated cart (the next state from the state and the action, with least squares), plan by trying action sequences in the model and choosing the best, and compare its predictions with the simulator; video world models such as Genie, Cosmos and UniSim do the same with images and serve as simulators for training robots."
+  covers: [world-models-voor-embodied-ai#0, world-models-voor-embodied-ai#1]
+  requires: [rob-simulators, ml-linear-regression-numpy]
+  introduces: [c:dynamics-model, c:video-world-model]
+  mentions: [c:world-model, c:simulator]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- robots: where robots work ------------------------------------------------------------------------------------------
+- id: rob-robots-at-work
+  title: "Robots in factories and warehouses"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Industrial robots, such as serial arms, SCARA, Cartesian and parallel robots, weld, paint and assemble behind fences, while cobots work next to people; in warehouses autonomous mobile robots bring the shelves to the person who picks, as the robots of Kiva did for Amazon; you compare how far a picker walks with and without robots and compute the cycle time of a robot cell."
+  covers: [toepassingsvelden#0, toepassingsvelden#1]
+  requires: [rob-pick-and-place]
+  introduces: [c:industrial-robot, c:cobot, c:scara-robot, c:autonomous-mobile-robot]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-robots-everywhere
+  title: "Robots in hospitals, fields and homes"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Outside the factory robots assist surgeons, milk cows and pick fruit, vacuum floors, carry supplies through hospitals and inspect pipes, bridges and power lines; you simulate a robot vacuum that bounces at random next to one that drives in lanes, compare how much of the room each has covered over time, and read what makes a field, a farm or a home hard for a robot."
+  covers: [toepassingsvelden#2, toepassingsvelden#3, toepassingsvelden#4, toepassingsvelden#5]
+  requires: [rob-robots-at-work, rob-differential-drive]
+  introduces: [c:surgical-robot, c:service-robot, c:field-robot]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-humanoids
+  title: "Humanoid robots: the machines and the reality"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Humanoid robots have a human shape so they fit places built for people, and many companies now build them, yet few do paid work so far, mostly in pilots; you compute how long a battery lasts at a given power, set claimed numbers next to measured ones, and list what a humanoid still has to show before it works a full shift."
+  covers: [humanoide-robots#0, humanoide-robots#1]
+  requires: [rob-robots-everywhere]
+  introduces: [c:humanoid-robot]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-challenges
+  title: "Races and cups: how challenges drive robotics"
+  level: basis
+  domein: robotica
+  module: robots
+  idea: "Competitions with a clear task and a score push robotics forward and show where it stands: no car finished the first DARPA Grand Challenge in 2004 and five did in 2005, robots met city traffic in the Urban Challenge, and RoboCup aims at a robot team that beats the human world champions at soccer; you rank teams from a race log and see how the scores change over the years."
+  covers: [wat-een-robot-is#4]
+  requires: [rob-humanoids]
+  introduces: [c:robot-competition]
+  data: []
+  ladder: [python]
+  needs: any
+
+# --- mens-en-robot: robots and people -----------------------------------------------------------------------------------
+- id: rob-among-people
+  title: "Distance, gaze and looks: robots among people"
+  level: basis
+  domein: robotica
+  module: mens-en-robot
+  idea: "People keep distances to each other without thinking (proxemics) and look at what another person looks at, and they expect the same of a robot; a robot that looks almost but not quite human can feel eerie (the uncanny valley of Masahiro Mori); you write an approach planner that stops at a polite distance and turns toward the person, and sort robot designs by how human they look."
+  covers: [mensrobotinteractie#0, mensrobotinteractie#1]
+  requires: [rob-differential-drive, rob-humanoids]
+  introduces: [c:human-robot-interaction, c:proxemics, c:uncanny-valley]
+  mentions: [c:joint-attention]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-cobot-safety
+  title: "Working next to a robot safely: speed, distance and force"
+  level: basis
+  domein: robotica
+  module: mens-en-robot
+  idea: "A cobot may work beside people only when it cannot hurt them: speed and separation monitoring slows the robot as a person comes closer and stops it in time, and power and force limiting keeps any contact below set limits, as the standards ISO 10218 and ISO/TS 15066 describe; you compute the distance a robot needs to stop in time from reaction time, braking time and speeds, and the highest speed allowed at each distance."
+  covers: [d19-fysieke-hri-en-teleoperatie#0]
+  requires: [rob-among-people, rob-robots-at-work]
+  introduces: [c:speed-and-separation-monitoring, c:power-and-force-limiting, c:protective-separation-distance]
+  mentions: [c:reaction-time]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+# --- voertuigen: vehicles and drones -------------------------------------------------------------------------------------
+- id: rob-driving-levels
+  title: "Who is driving? Levels of driving automation"
+  level: basis
+  domein: robotica
+  module: voertuigen
+  idea: "SAE J3016 sorts driving automation into six levels by who steers and brakes, who watches the road and who takes over when something goes wrong: cruise control and lane keeping (ADAS) are levels 1 and 2, with a driver who stays in charge, while at level 4 nobody needs to drive inside a set area, the operational design domain; you sort systems by level, including trucks and delivery robots on sidewalks."
+  covers: [autonome-voertuigen#0, autonome-voertuigen#2]
+  requires: [rob-challenges]
+  introduces: [c:driving-automation-level, c:adas, c:operational-design-domain]
+  mentions: [c:level-of-automation]
+  data: []
+  ladder: [python]
+  needs: any
+
+- id: rob-robotaxis
+  title: "Cars without a driver: robotaxis today"
+  level: basis
+  domein: robotica
+  module: voertuigen
+  idea: "Robotaxis carry paying passengers with nobody behind the wheel in a growing number of cities, with people at a distance who help when a car gets stuck (remote assistance); you compare crash rates per million miles of a made-up robotaxi fleet and of human drivers, and see why the comparison only holds on the same roads, in the same weather and for the same kind of crash."
+  covers: [autonome-voertuigen#1]
+  requires: [rob-driving-levels]
+  introduces: [c:robotaxi, c:remote-assistance]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-car-sensors-maps
+  title: "How a self-driving car knows where it is: sensors and HD maps"
+  level: basis
+  domein: robotica
+  module: voertuigen
+  idea: "A self-driving car combines cameras, radar and lidar, and compares what its lidar sees with a high-definition map that knows every curb and lane to within centimeters; you shift and turn a lidar scan until it matches the map best (map matching) and find where the car is far more closely than GPS could."
+  covers: [autonome-voertuigen#3]
+  requires: [rob-robotaxis, rob-sensor-fusion]
+  introduces: [c:hd-map, c:map-matching]
+  data: []
+  ladder: [python, numpy]
+  needs: any
+
+- id: rob-drones
+  title: "Drones: flying robots at work"
+  level: basis
+  domein: robotica
+  module: voertuigen
+  idea: "Drones with several rotors inspect power lines and wind turbines, map fields for farmers, deliver blood and medicine, and help in search and rescue; you compute how long a drone can fly on its battery, plan a survey of a field in lanes with enough overlap between the photos, and see how wind and a payload shorten the flight."
+  covers: [drones#0]
+  requires: [rob-driving-levels]
+  introduces: [c:drone, c:multirotor]
+  data: []
+  ladder: [python, numpy]
+  needs: any

@@ -237,7 +237,6 @@ fundament:
     nieuw:
     - {titel: "Verzamelingen, logica en tellen"}
     - {titel: "Grafen: knopen, kanten en paden"}
-    - {titel: "Coördinaten, lijnen en vlakken, en een vorm verschuiven, draaien en schalen met een matrix"}
     tekst: "Verzamelingen en logica, tellen (permutaties en combinaties), grafen, en coördinaten met verschuiven, draaien en schalen. Klassieke ML, klassieke AI, multi-agent, taal, beeld en robotica hebben dit al op basisniveau nodig; zoeken in een doolhof (agents) is al zoeken in een graaf."
 
   - id: proeven
@@ -248,12 +247,11 @@ fundament:
                   profiling-en-prestatiemetrics#0+1, theorie-expressiviteit-en-loss-landscapes#0]
     nieuw:
     - {titel: "Geluid als getallen: een golf en een spectrogram", proef: spraak}
-    - {titel: "Waarnemen, denken, doen: een gesimuleerde robot die een lijn volgt", proef: robotica}
     - {titel: "Samenwerken of verraden: een toernooi van strategieën in het prisoner's dilemma", proef: multi-agent}
     - {titel: "AI in een vakgebied: een echte vraag uit de wetenschap met open data", proef: toepassingen}
     - {titel: "Waarom kan een netwerk alles leren? De universele benaderingsstelling, en een netwerk dat zelfs willekeurige labels uit zijn hoofd leert", proef: dl-verdieping}
     - {titel: "Kies je domein: de kaart van alle domeinen, hun projecten en hoe ze samenhangen", proef: null}
-    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proeflessen van systemen, mens en generatief staan in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast), mens en machine (wat moeilijk is voor wie, en wat de AI Act verbiedt, soc-people-and-machines), en iets nieuws uit wat een model zag (nieuwe cijfers samplen, gen-new-digits). Vijf komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
+    tekst: "Korte proeflessen voor de domeinen die er nog geen goede in het fundament hebben, en een les waarin je je domein kiest. De proeflessen van systemen, mens, generatief en robotica staan in de route: hoe snel is je model (FLOPs, FLOP/s en tokens per seconde, sys-how-fast), mens en machine (wat moeilijk is voor wie, en wat de AI Act verbiedt, soc-people-and-machines), iets nieuws uit wat een model zag (nieuwe cijfers samplen, gen-new-digits), en waarnemen, denken, doen (een gesimuleerde robot die een lijn volgt, rob-line-follower). Vier komen nog. De andere domeinen hebben hun proefles al: beeld (afbeeldingen als getallen, convolutie), taal en LLM's (de taalmodellen), klassieke ML, klassieke AI en RL (meer modellen, zonder labels, agents), onzekerheid (Bayes, samenhang en oorzaak), verantwoord (wie er in de data zit), bouwen (AI-hulpmiddelen gebruiken) en onderzoek."
 
   # ---------------- gedeelde modules: binnengehaald door de domeinen die ze nodig hebben ----------------
   - id: data-bronnen
@@ -273,10 +271,8 @@ fundament:
     titel: "Signalen, meetkunde en grafen"
     onderwerpen: [complexe-getallen, fourier-analyse-en-signaalverwerking, meetkunde-en-transformaties, differentiaalvergelijkingen, discrete-wiskunde-en-grafen]
     nieuw:
-    - {titel: "Sinus, cosinus en draaien met een matrix"}
     - {titel: "Een signaal als som van golven: de Fourier-transformatie"}
     - {titel: "Grafen: knopen, kanten en paden"}
-    - {titel: "Een differentiaalvergelijking stap voor stap oplossen"}
     tekst: "Complexe getallen als draaiing, sinus en cosinus, rotatiematrices en coördinatenstelsels, de Fourier-transformatie en het spectrogram, differentiaalvergelijkingen met de Euler-stap, grafen en hun algoritmen. Nodig voor beeld, spraak, robotica, generatief, klassieke AI en LLM's (RoPE). Dit stuk van het fundament ontbreekt nu bijna helemaal."
 
   - id: trainen
@@ -845,7 +841,7 @@ domeinen:
   titel_en: "Robotics and embodied AI"
   kaart: [D19]
   doel: "AI met een lichaam: beweging, regelen, waarnemen en lokaliseren, plannen, grijpen en lopen, en robots die leren."
-  proef: nieuw
+  proef: [rob-line-follower]
   gebruikt: {basis: [signalen-en-meetkunde], gevorderd: [wiskunde], expert: []}
   project:
     id: robot

@@ -44,7 +44,7 @@ lessons:
   covers: [geschiedenis#1]
   requires: [hist-before-computers, py-while]
   introduces: [c:cybernetics, c:negative-feedback]
-  mentions: [c:reinforcement-learning]
+  mentions: [c:reinforcement-learning, c:robot]
   data: []
   ladder: [python]
   needs: any
@@ -57,6 +57,7 @@ lessons:
   covers: [geschiedenis#3]
   requires: [hist-cybernetics, py-dicts]
   introduces: [c:lisp, c:microworld, c:blocks-world]
+  mentions: [c:robot-arm]
   data: []
   ladder: [python]
   needs: any
@@ -143,6 +144,7 @@ lessons:
   covers: [regionale-geschiedenis-nl-be#1, regionale-geschiedenis-nl-be#2, regionale-geschiedenis-nl-be#5]
   requires: [hist-lowlands-ideas, py-tuples-sets]
   introduces: [c:commonkads, c:naming-game]
+  mentions: [c:robot]
   data: []
   ladder: [python]
   needs: any
@@ -155,6 +157,7 @@ lessons:
   covers: [d1-ai-in-fictie-en-populaire-cultuur#0, d1-ai-in-fictie-en-populaire-cultuur#1]
   requires: [hist-before-computers, py-dicts]
   introduces: [c:robot-archetype]
+  mentions: [c:robot]
   data: []
   ladder: [python]
   needs: any
@@ -220,7 +223,7 @@ lessons:
   covers: [turing-test-en-chinese-room#1, smalle-algemene-en-superintelligente-ai#1]
   requires: [phil-imitation-game, py-dicts]
   introduces: [c:chinese-room, c:strong-ai, c:weak-ai]
-  mentions: [c:cognitive-science]
+  mentions: [c:cognitive-science, c:robot]
   data: []
   ladder: [python]
   needs: any
@@ -307,7 +310,7 @@ lessons:
   covers: [embodiment-en-rationaliteit#1]
   requires: [phil-dreyfus-and-embodiment, py-if]
   introduces: [c:subsumption-architecture, c:nouvelle-ai]
-  mentions: [c:world-model]
+  mentions: [c:world-model, c:robot, c:sensor, c:mobile-robot, c:behavior-based-robotics]
   data: []
   ladder: [python]
   needs: any
@@ -1362,6 +1365,7 @@ lessons:
   requires: [law-fair-use, py-imports]
   introduces: [c:robots-txt]
   mentions: [c:text-and-data-mining, c:opt-out, c:provider, c:access-control, c:ai-office, c:common-crawl]
+  warns: [robot]
   data: []
   ladder: [python]
   needs: any

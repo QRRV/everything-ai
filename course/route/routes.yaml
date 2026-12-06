@@ -186,6 +186,7 @@ routes:
   - agent-idea
   # ---------- basis: fundament/grafen-en-ruimte ----------
   - math-graphs
+  - math-coordinates-rotation
   # ---------- basis: fundament/taalmodellen ----------
   - lm-what-is-a-language-model
   - lm-tokens-outside
@@ -199,6 +200,7 @@ routes:
   - sys-how-fast
   - soc-people-and-machines
   - gen-new-digits
+  - rob-line-follower
   # ---------- basis: taal/tekst-verwerken ----------
   - {id: lm-naive-bayes, extra: true}
   # ---------- basis: fundament/onderzoek-basis ----------
@@ -1507,6 +1509,70 @@ routes:
   - causal-ladder
   - causal-diagrams
   - causal-project-effect
+
+- id: robotica
+  domein: robotica
+  title: "Robotics and embodied AI: the basics"
+  title_nl: "Robotica en embodied AI: de basis"
+  short: "Robotics"
+  short_nl: "Robotica"
+  # The basics: docs/onderzoek/reports/Voorstel domein Robotica.md (besluit 1.18, advice 6). Its taster is in the kern
+  # (rob-line-follower), with the lesson on coordinates and turning it needs (math-coordinates-rotation). The route
+  # borrows the basis lesson of the shared module signalen-en-meetkunde on differential equations (math-euler-steps).
+  milestones:
+    - after: rob-drones
+      en: "Basics done: you know what robots are made of, turned encoder ticks into a pose and drove your own simulated robot to a goal with feedback, planned paths around obstacles, programmed reflexes, states and a pick-and-place cycle, wrote a tiny physics simulator, turned robot actions into tokens, and worked out how safely robots, robotaxis and drones share the world with people."
+      nl: "Basis af: je weet waar robots uit bestaan, hebt van encoder ticks een pose gemaakt en je eigen gesimuleerde robot met feedback naar een doel laten rijden, paden om obstakels gepland, reflexen, toestanden en een pick-and-place-cyclus geprogrammeerd, een kleine physics simulator geschreven, acties van een robot in tokens omgezet, en uitgerekend hoe veilig robots, robotaxi's en drones de wereld met mensen delen."
+  steps:
+  # ---------- basis: robotica/robots ----------
+  - rob-kinds-of-robots
+  - rob-sensors
+  - rob-actuators
+  - rob-sensor-fusion
+  # ---------- basis: fundament/signalen-en-meetkunde ----------
+  - math-euler-steps
+  # ---------- basis: robotica/beweging ----------
+  - rob-degrees-of-freedom
+  - rob-differential-drive
+  # ---------- basis: robotica/waarnemen ----------
+  - rob-odometry
+  - rob-complementary-filter
+  - rob-project-odometry
+  # ---------- basis: robotica/regelen ----------
+  - rob-feedback
+  - rob-pid
+  - rob-project-go-to-goal
+  # ---------- basis: robotica/plannen ----------
+  - rob-grid-planning
+  - rob-navigation-stack
+  - rob-subsumption
+  - rob-behavior-trees
+  # ---------- basis: robotica/grijpen-en-lopen ----------
+  - rob-wheels
+  - rob-pick-and-place
+  # ---------- basis: robotica/robots ----------
+  - rob-ros
+  - rob-robot-description
+  - rob-tools-and-platforms
+  # ---------- basis: robotica/leren ----------
+  - rob-simulators
+  - rob-learning-from-demonstration
+  - rob-vla
+  - rob-llm-brain
+  - rob-world-models
+  # ---------- basis: robotica/robots ----------
+  - rob-robots-at-work
+  - rob-robots-everywhere
+  - rob-humanoids
+  - rob-challenges
+  # ---------- basis: robotica/mens-en-robot ----------
+  - rob-among-people
+  - rob-cobot-safety
+  # ---------- basis: robotica/voertuigen ----------
+  - rob-driving-levels
+  - rob-robotaxis
+  - rob-car-sensors-maps
+  - rob-drones
 
 goals:
 - {id: doel-attention, goal: attn-multi-head, title_nl: "Ik wil attention snappen"}

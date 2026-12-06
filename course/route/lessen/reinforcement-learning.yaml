@@ -172,7 +172,7 @@ lessons:
   covers: [imitation-learning-en-inverse-rl#0]
   requires: [rl-sarsa, ml-knn]
   introduces: [c:imitation-learning, c:behavior-cloning, c:demonstration, c:compounding-error]
-  mentions: [c:distribution-shift]
+  mentions: [c:distribution-shift, c:robot-arm]
   data: []
   ladder: [python, numpy]
   needs: any
@@ -186,7 +186,7 @@ lessons:
   covers: [beloningsontwerp#0]
   requires: [rl-sarsa]
   introduces: [c:reward-misspecification]
-  mentions: [c:reward-hacking, c:specification-gaming]
+  mentions: [c:reward-hacking, c:specification-gaming, c:robot, c:robot-arm]
   data: []
   ladder: [python, numpy]
   needs: any
@@ -214,7 +214,7 @@ lessons:
   covers: [tooling-en-experimentele-praktijk#0]
   requires: [rl-sarsa]
   introduces: [c:gymnasium, c:observation-space, c:action-space, c:truncation]
-  mentions: [c:observation]
+  mentions: [c:observation, c:robot-arm]
   data: []
   ladder: [python, numpy]
   needs: any
@@ -228,7 +228,7 @@ lessons:
   covers: [tooling-en-experimentele-praktijk#1]
   requires: [rl-gymnasium]
   introduces: [c:benchmark-environment, c:cartpole, c:sparse-reward, c:discretization, c:mujoco]
-  mentions: [c:benchmark, c:pixel]
+  mentions: [c:benchmark, c:pixel, c:physics-simulator]
   data: []
   ladder: [python, numpy]
   needs: any
@@ -310,6 +310,7 @@ lessons:
   covers: [mijlpalen-als-casus#0, mijlpalen-als-casus#1]
   requires: [rl-real-world]
   introduces: [c:self-play, c:alphazero]
+  mentions: [c:robot]
   data: []
   ladder: [python]
   needs: any
