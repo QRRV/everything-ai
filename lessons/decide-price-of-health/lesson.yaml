@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: decide-price-of-health
+minutes: 35
+title:
+  en: "What a year of health may cost: utilities in public decisions"
+  nl: "Wat een jaar gezondheid mag kosten: utiliteiten in publieke beslissingen"
+goal:
+  en: "compute the QALYs of a treatment and its cost per QALY against the usual treatment, compare that cost with the reference value for the burden of the disease, weigh a road measure with the value of a statistical life, and see what such numbers leave out."
+  nl: "de QALY's van een behandeling uitrekenen en de kosten per QALY tegen de gewone behandeling, deze kosten naast de referentiewaarde bij de ziektelast leggen, een maatregel op de weg wegen met de waarde van een statistisch leven, en zien wat zulke getallen weglaten."
+summary:
+  - en: "A health system has a fixed budget, so public bodies put numbers on health. A QALY counts a year in full health as 1 and a year in worse health as its quality, from 0 to 1: two years at 0.9 and three at 0.5 give 3.3 QALYs. A new treatment is compared with the usual one, and the extra cost divided by the extra QALYs is its cost per QALY: 40,000 euros more for 0.5 QALY more is 80,000 euros per QALY. The Zorginstituut advises the Dutch minister on the basispakket and compares that cost with a reference value that grows with the burden of disease: 20,000 euros per QALY up to a burden of 0.4, 50,000 up to 0.7 and 80,000 above it, and none below 0.1."
+    nl: "Een zorgstelsel heeft een vast budget, en overheden geven gezondheid een getal. Een QALY telt een jaar in volledige gezondheid als 1 en een jaar in slechtere gezondheid als de kwaliteit ervan, van 0 tot 1: twee jaar met 0,9 en drie met 0,5 geven 3,3 QALY's. Een nieuwe behandeling wordt vergeleken met de gewone. De kosten per QALY zijn de extra kosten gedeeld door de extra QALY's: 40.000 euro meer voor 0,5 QALY meer is 80.000 euro per QALY. Het Zorginstituut adviseert de minister over het basispakket en legt deze kosten naast een referentiewaarde: 20.000 euro per QALY tot een ziektelast van 0,4, 50.000 tot 0,7 en 80.000 daarboven, en geen referentiewaarde onder 0,1."
+  - en: "Your `qalys(years, quality)` adds up `years[i] * quality[i]`, your `cost_per_qaly(cost_new, cost_old, qalys_new, qalys_old)` divides the extra cost by the extra QALYs, and your `reference_value(burden)` gives the value for every band. A treatment of 75,000 euros per QALY for a disease with a burden of 0.85 is within; one of 40,000 euros for a burden of 0.35 is not, although it is cheaper. The reference value is a guide, not a hard limit: the Zorginstituut weighs necessity, effectiveness, cost-effectiveness and feasibility together, and the minister decides."
+    nl: "Je `qalys(years, quality)` telt `years[i] * quality[i]` op, je `cost_per_qaly(cost_new, cost_old, qalys_new, qalys_old)` deelt de extra kosten door de extra QALY's, en je `reference_value(burden)` geeft de waarde bij elke band. Een behandeling van 75.000 euro per QALY voor een ziekte met een ziektelast van 0,85 valt erbinnen; een van 40.000 euro bij een ziektelast van 0,35 niet, terwijl deze behandeling goedkoper is. De referentiewaarde is een richtlijn en geen harde grens: het Zorginstituut weegt noodzakelijkheid, effectiviteit, kosteneffectiviteit en uitvoerbaarheid samen, en de minister beslist."
+  - en: "Road safety weighs measures with the value of a statistical life: 6.3 million euros for the Dutch KiM, in prices of 2020, and 14.2 million dollars for the US Department of Transportation. A roundabout of 2 million euros a year that prevents 0.5 deaths a year is worth 3.15 million euros a year: worth its cost. A micromort, a chance of one in a million of dying, is then worth about 6.30 euros. For the six made-up treatments, the reference values by burden pay 14.7 million euros a year for 648 QALYs; a flat 50,000 euros would pay 10.6 million for 640 QALYs, but leave out the heaviest diseases. Schelling's essay of 1968 gave the idea of a statistical life, and Howard proposed the micromort in 1980."
+    nl: "Bij verkeersveiligheid wegen overheden maatregelen met de waarde van een statistisch leven: 6,3 miljoen euro bij het KiM, in prijzen van 2020, en 14,2 miljoen dollar bij het Amerikaanse ministerie van Transport. Een rotonde van 2 miljoen euro per jaar met 0,5 doden minder per jaar is 3,15 miljoen euro per jaar waard: de kosten waard. Een kans van één op een miljoen om te overlijden heet een micromort, en is dan ongeveer 6,30 euro waard. Voor de zes verzonnen behandelingen betalen de referentiewaarden naar ziektelast 14,7 miljoen euro per jaar voor 648 QALY's; een vaste 50.000 euro betaalt 10,6 miljoen voor 640 QALY's, en laat de zwaarste ziekten in de steek. Het essay van Schelling uit 1968 gaf het idee van een statistisch leven, en Howard stelde in 1980 de micromort voor."
+can_now:
+  - en: "compute the QALYs of a treatment from the years and the quality in each phase"
+    nl: "de QALY's van een behandeling uitrekenen met de jaren en de kwaliteit in elke fase"
+    by: qalys
+  - en: "compute the cost per QALY of a new treatment against the usual one"
+    nl: "de kosten per QALY van een nieuwe behandeling tegen de gewone uitrekenen"
+    by: cost_per_qaly
+  - en: "give the reference value for a burden of disease, the edges included"
+    nl: "de referentiewaarde bij een ziektelast geven, de grenzen meegerekend"
+    by: reference_value
+  - en: "say whether a treatment is within the reference value for its disease"
+    nl: "zeggen of een behandeling binnen de referentiewaarde van de eigen ziekte valt"
+    by: within
+  - en: "weigh a road safety measure with the value of a statistical life"
+    nl: "een maatregel voor verkeersveiligheid wegen met de waarde van een statistisch leven"
+    by: road
+further_reading:
+  - en: "Milton C. Weinstein, George Torrance and Alistair McGuire, [QALYs: The Basics](https://doi.org/10.1111/j.1524-4733.2009.00515.x) (Value in Health, 2009): what a QALY is, where the qualities come from and how agencies use QALYs"
+    nl: "Milton C. Weinstein, George Torrance en Alistair McGuire, [QALYs: The Basics](https://doi.org/10.1111/j.1524-4733.2009.00515.x) (Value in Health, 2009): wat een QALY is, waar de kwaliteiten vandaan komen en hoe instanties QALY's gebruiken (in het Engels)"
+  - en: "Ronald A. Howard, [Microrisks for Medical Decision Analysis](https://doi.org/10.1017/S026646230000742X) (International Journal of Technology Assessment in Health Care, 1989): the micromort, and how to put a value on small risks"
+    nl: "Ronald A. Howard, [Microrisks for Medical Decision Analysis](https://doi.org/10.1017/S026646230000742X) (International Journal of Technology Assessment in Health Care, 1989): de micromort, en hoe je kleine risico's een waarde geeft (in het Engels)"
