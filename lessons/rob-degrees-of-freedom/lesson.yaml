@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-degrees-of-freedom
+minutes: 35
+title:
+  en: "How many ways can it move? Degrees of freedom"
+  nl: "Op hoeveel manieren kan het bewegen? Vrijheidsgraden"
+goal:
+  en: "count the degrees of freedom of a flat mechanism with Grübler's formula, place the hand of an arm of two links from its two angles, see every setting of that arm as one point of its configuration space, and say how many degrees of freedom a vehicle or a thing in the air has."
+  nl: "de vrijheidsgraden van een plat mechanisme tellen met de formule van Grübler, de hand van een arm van twee delen plaatsen uit de twee hoeken, elke stand van deze arm zien als één punt van de configuration space, en zeggen hoeveel vrijheidsgraden een voertuig of een ding in de lucht heeft."
+summary:
+  - en: "The degrees of freedom of a robot are how many numbers you need to say exactly where all its parts are. A body on a flat surface has three: x, y and the direction it points. A body free in space has six: three for where it is and three angles for how it is turned."
+    nl: "De vrijheidsgraden van een robot zijn het aantal getallen dat je nodig hebt om precies te zeggen waar alle onderdelen zijn. Een lichaam op een plat vlak heeft er drie: x, y en de richting. Een lichaam dat vrij in de ruimte beweegt heeft er zes: drie voor de plek en drie hoeken voor hoe het gedraaid is."
+  - en: "A revolute joint is a hinge and leaves one angle; a prismatic joint is a slide and leaves one distance. Grübler's formula counts a flat mechanism: 3 freedoms for every body but the ground, minus 3 − f for every joint that leaves f of them, or `3 * (bodies - 1)` minus `3 - f` per joint. An arm of two links has 2 degrees of freedom, a loop of four bars with four hinges 9 − 8 = 1, and a triangle of bars 0: it is rigid."
+    nl: "Een draaigewricht is een scharnier en laat één hoek over; een schuifgewricht laat twee delen langs één lijn schuiven en laat één afstand over. De formule van Grübler telt bij een plat mechanisme 3 vrijheden voor elk lichaam behalve de grond, min 3 − f voor elk gewricht dat er f overlaat: `3 * (bodies - 1)` min `3 - f` per gewricht. Een arm van twee delen heeft 2 vrijheidsgraden, een vierhoek van vier staven met vier scharnieren 9 − 8 = 1, en een driehoek van staven 0: deze driehoek is star."
+  - en: "The hand of an arm with an upper arm L1 and a forearm L2 follows from the shoulder angle θ1 and the elbow angle θ2 with sines and cosines: the elbow lies at L1 in the direction θ1, and the hand at L2 from the elbow in the direction θ1 + θ2, so `a2 = (theta1 + theta2) * np.pi / 180` and `x = elbow_x + L2 * np.cos(a2)`. At 30° and 60°, with 0.5 m and 0.4 m, the hand is at (0.433, 0.65)."
+    nl: "De hand van een arm met een bovenarm L1 en een onderarm L2 volgt met sinussen en cosinussen uit de schouderhoek θ1 en de elleboogshoek θ2: de elleboog ligt op L1 in de richting θ1, en de hand op L2 van de elleboog in de richting θ1 + θ2. In code: `a2 = (theta1 + theta2) * np.pi / 180` en `x = elbow_x + L2 * np.cos(a2)`. Bij 30° en 60° en armdelen van 0,5 m en 0,4 m staat de hand op (0,433; 0,65)."
+  - en: "All pairs of angles together form the configuration space of the arm: a square in which every point is one setting of the whole arm, and which wraps around at its edges. A box beside the arm becomes a forbidden region in that square, and moving without hitting anything becomes finding a path for one point around it."
+    nl: "Alle paren hoeken samen vormen de configuration space van de arm: een vierkant waarin elk punt één stand van de hele arm is, en dat aan de randen rondloopt. Een doos naast de arm wordt een verboden gebied in dit vierkant, en bewegen zonder iets te raken wordt een pad zoeken voor één punt om het gebied heen."
+  - en: "Things along a track have 1 degree of freedom, things on a flat floor 3, and things free in air or water 6. Industrial arms have six joints because three numbers fix where the gripper is and three how it is turned. Degrees of freedom are not motors: a robot vacuum has two wheel motors and three degrees of freedom, and still cannot drive sideways."
+    nl: "Dingen langs een spoor hebben 1 vrijheidsgraad, dingen op een vlakke vloer 3, en dingen vrij in lucht of water 6. Industriële armen hebben zes gewrichten: drie getallen leggen vast waar de grijper is, en drie hoe de grijper gedraaid is. Vrijheidsgraden zijn geen motoren: een robotstofzuiger heeft twee wielmotoren en drie vrijheidsgraden, en kan toch niet zijwaarts rijden."
+can_now:
+  - en: "count the degrees of freedom of a flat mechanism of bodies and joints with Grübler's formula"
+    nl: "de vrijheidsgraden van een plat mechanisme van lichamen en gewrichten tellen met de formule van Grübler"
+    by: grubler
+  - en: "work out where the hand of an arm of two links is from its shoulder angle and elbow angle"
+    nl: "uitrekenen waar de hand van een arm van twee delen is uit de schouderhoek en de elleboogshoek"
+    by: hand
+  - en: "say how many degrees of freedom something has along a track, on a floor and free in air or water"
+    nl: "zeggen hoeveel vrijheidsgraden iets heeft langs een spoor, op een vloer en vrij in lucht of water"
+    by: count
+  - en: "explain why most industrial robot arms have six joints"
+    nl: "uitleggen waarom de meeste industriële robotarmen zes gewrichten hebben"
+    by: six
+further_reading:
+  - en: "Wikipedia, [Degrees of freedom (mechanics)](https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)): bodies in the plane and in space, joints, and the degrees of freedom of the human arm"
+    nl: "Wikipedia, [Degrees of freedom (mechanics)](https://en.wikipedia.org/wiki/Degrees_of_freedom_(mechanics)): lichamen in het vlak en in de ruimte, gewrichten, en de vrijheidsgraden van de menselijke arm (in het Engels)"
+  - en: "Wikipedia, [Chebychev–Grübler–Kutzbach criterion](https://en.wikipedia.org/wiki/Chebychev%E2%80%93Gr%C3%BCbler%E2%80%93Kutzbach_criterion): the formula of this lesson for mechanisms in the plane and in space, with linkages as examples"
+    nl: "Wikipedia, [Chebychev–Grübler–Kutzbach criterion](https://en.wikipedia.org/wiki/Chebychev%E2%80%93Gr%C3%BCbler%E2%80%93Kutzbach_criterion): de formule van deze les voor mechanismen in het vlak en in de ruimte, met voorbeelden van stangenmechanismen (in het Engels)"
+  - en: "Kevin Lynch and Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), chapter 2: configuration space, degrees of freedom and Grübler's formula, with many examples"
+    nl: "Kevin Lynch en Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), hoofdstuk 2: configuration space, vrijheidsgraden en de formule van Grübler, met veel voorbeelden (in het Engels)"

@@ -125,9 +125,11 @@ lessons:
   covers: [wiskunde-van-beweging#0]
   requires: [rob-actuators]
   introduces: [c:degrees-of-freedom, c:configuration-space, c:grubler-formula, c:revolute-joint, c:prismatic-joint]
+  mentions: [c:industrial-robot]
   data: []
   ladder: [python, numpy]
   needs: any
+  uses: [c:robot, c:actuator, c:robot-arm, c:mobile-robot, c:gripper, c:gear-ratio, c:torque, c:coordinate-frame, c:radian, c:sine-and-cosine, c:rotation, py:np-sin-cos, py:def, py:return, py:for, py:list, py:tuple, py:arithmetic, py:float, py:int, py:import, py:import-as, py:print, py:round, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:exercise-with-check, q:run-cell]
 
 - id: rob-differential-drive
   title: "Steering with two wheels: the kinematics of a mobile robot"
