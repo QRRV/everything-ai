@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: causal-diagrams
+minutes: 35
+title:
+  en: "Confounder, mediator or collider: reading a causal diagram"
+  nl: "Confounder, mediator of collider: een causaal diagram lezen"
+goal:
+  en: "read a causal diagram: tell a confounder, a mediator and a collider apart, compare within groups where that removes a confounder, leave a mediator alone to see the whole effect, and see how choosing data by a collider creates an association out of nothing."
+  nl: "een causaal diagram lezen: een confounder, een mediator en een collider uit elkaar houden, binnen groepen vergelijken als dat een confounder weghaalt, een mediator met rust laten om het hele effect te zien, en zien hoe data kiezen via een collider een verband uit het niets maakt."
+summary:
+  - en: "A causal diagram draws every variable as a box, with an arrow from each cause to what it affects. To estimate what X does to Y, it matters how a third variable Z hangs together with the two. A confounder causes both, as sport causes taking a pill and fitness; a mediator lies on a path from X to Y, as practice lies between a learning app and a test score; a collider is caused by both, as admission to a sports academy is caused by talent and effort. Data alone cannot tell the three shapes apart: the diagram comes from what you know about the world."
+    nl: "Een causaal diagram tekent elke variabele als een vak, met een pijl van elke oorzaak naar wat de oorzaak beïnvloedt. Wil je schatten wat X met Y doet, dan telt hoe een derde variabele Z met de twee samenhangt. Een confounder veroorzaakt allebei, zoals sport het nemen van een pil en fitheid; een mediator ligt op een weg van X naar Y, zoals oefenen tussen een leerapp en de score op een toets; een collider heeft allebei als oorzaak, zoals toelating tot een sportacademie talent en inzet. Uit data alleen haal je de drie vormen niet uit elkaar: het diagram komt uit wat je over de wereld weet."
+  - en: "The lesson simulates three worlds of 2,000 made-up people with an effect built in: the pill adds 3 points, the app 3 on average, talent nothing. Your `within(x, y, z)` compares within each group of z and weights each group by its share: 3.00 in the world of the pill, where everyone together gives 7.98, so it removes the confounder. In the world of the app, `within` gives 1.00 and everyone together 2.99: holding the mediator fixed hides the part of the effect that runs through practice."
+    nl: "De les simuleert drie werelden van 2.000 verzonnen mensen met een ingebouwd effect: de pil voegt 3 punten toe, de app gemiddeld 3, talent niets. Je `within(x, y, z)` vergelijkt binnen elke groep van z en weegt elke groep met het deel van de mensen: 3,00 in de wereld van de pil, waar iedereen samen 7,98 geeft, en de confounder is weg. In de wereld van de app geeft `within` 1,00 en iedereen samen 2,99: de mediator vastzetten verbergt het deel van het effect via oefenen."
+  - en: "In the academy, everyone together gives 0.00, which is right, and within admission −6.69; the admitted alone give −7.56. Choosing data by a collider makes an association out of nothing: Berkson's paradox, a form of selection bias, as in a food guide where good food seems to go with a poor location because places with poor food in a poor location closed. Your `role(parents)` reads the shape from a dictionary of parents, and your `estimate` compares within groups for a confounder and everyone together otherwise: 3.00, 2.99 and 0.00."
+    nl: "In de academie geeft iedereen samen 0,00, en dat klopt, en binnen toelating −6,69; alleen de toegelaten sporters geven −7,56. Data kiezen via een collider maakt een verband uit het niets: de paradox van Berkson, een vorm van selection bias, net als in een eetgids waar goed eten samen lijkt te gaan met een slechte plek omdat zaken met slecht eten op een slechte plek dichtgingen. Je `role(parents)` leest de vorm af uit een dictionary met ouders, en je `estimate` vergelijkt binnen groepen bij een confounder en anders iedereen samen: 3,00, 2,99 en 0,00."
+can_now:
+  - en: "compare within the groups of a third variable and weight each group by its share"
+    nl: "binnen de groepen van een derde variabele vergelijken en elke groep wegen met het deel van de mensen"
+    by: within
+  - en: "explain why holding a mediator fixed hides part of an effect"
+    nl: "uitleggen waarom een mediator vastzetten een deel van een effect verbergt"
+    by: mediator
+  - en: "read from a causal diagram whether a variable is a confounder, a mediator or a collider"
+    nl: "uit een causaal diagram aflezen of een variabele een confounder, een mediator of een collider is"
+    by: role
+  - en: "pick the comparison a causal diagram calls for"
+    nl: "de vergelijking kiezen waar een causaal diagram om vraagt"
+    by: estimate
+  - en: "recognize Berkson's paradox in data chosen by a collider"
+    nl: "de paradox van Berkson herkennen in data gekozen via een collider"
+    by: berkson
+further_reading:
+  - en: "Joseph Berkson, [Limitations of the Application of Fourfold Table Analysis to Hospital Data](https://doi.org/10.2307/3002000) (Biometrics Bulletin, 1946): the hospital patients behind Berkson's paradox"
+    nl: "Joseph Berkson, [Limitations of the Application of Fourfold Table Analysis to Hospital Data](https://doi.org/10.2307/3002000) (Biometrics Bulletin, 1946): de patiënten in het ziekenhuis achter de paradox van Berkson (in het Engels)"
+  - en: "Judea Pearl, [Causal diagrams for empirical research](https://doi.org/10.1093/biomet/82.4.669) (Biometrika, 1995): how to read from a diagram which variables to take into account when you estimate an effect"
+    nl: "Judea Pearl, [Causal diagrams for empirical research](https://doi.org/10.1093/biomet/82.4.669) (Biometrika, 1995): hoe je uit een diagram afleest met welke variabelen je rekening houdt bij het schatten van een effect (in het Engels)"
