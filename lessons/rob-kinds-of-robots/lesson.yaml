@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-kinds-of-robots
+minutes: 30
+title:
+  en: "Arms, wheels, legs and wings: kinds of robots"
+  nl: "Armen, wielen, poten en vleugels: soorten robots"
+goal:
+  en: "tell the body plans of robots apart (a robot arm, a mobile robot on wheels, a legged robot, an aerial robot and a soft robot), say what each is good at and where it gets stuck, sort robots by body plan in code from what they move with, and put three milestones of robotics in order of year."
+  nl: "de lichaamsbouw van robots uit elkaar houden (een robotarm, een mobiele robot op wielen, een legged robot, een vliegende robot en een soft robot), zeggen waar elk goed in is en waar elk vastloopt, robots in code indelen naar waarmee een robot beweegt, en drie mijlpalen van de robotica op volgorde van jaar zetten."
+summary:
+  - en: "The body of a robot decides where it can go and what it can handle. A robot arm stays in one place: links joined by joints on a fixed base, with a gripper or a tool at the end. It is precise and strong, and it only reaches what is within its arm's length."
+    nl: "Het lichaam van een robot bepaalt waar de robot kan komen en wat de robot aankan. Een robotarm blijft op één plek: schakels met gewrichten op een vaste voet, met een grijper of gereedschap aan het eind. Een arm is precies en sterk, en komt alleen bij wat binnen armlengte ligt."
+  - en: "A mobile robot moves itself around. Most drive on wheels or tracks: simple, cheap and efficient on a flat floor, stopped by stairs. A legged robot walks and climbs stairs and rough ground, and has to keep its balance; with three feet on the ground it can stand like a stool. An aerial robot flies over everything, only as long as its battery lasts."
+    nl: "Een mobiele robot verplaatst zichzelf. De meeste rijden op wielen of rupsbanden: eenvoudig, goedkoop en zuinig op een vlakke vloer, en een trap houdt een robot op wielen tegen. Een legged robot loopt en neemt trappen en ruw terrein, en moet in evenwicht blijven; met drie voeten op de grond staat een legged robot als een kruk. Een vliegende robot vliegt over alles heen, zolang de accu het volhoudt."
+  - en: "A soft robot is made of material that bends all over, such as silicone, often moved by air: it grips a strawberry without bruising it and squeezes through gaps. Soft says what a robot is made of, not how it moves: a soft gripper sits still, a soft crawler moves."
+    nl: "Een soft robot is gemaakt van materiaal dat overal buigt, zoals siliconen, vaak bewogen met lucht: een soft robot pakt een aardbei zonder kneuzen en wringt zich door kieren. Soft zegt waarvan een robot gemaakt is, niet hoe de robot beweegt: een zachte grijper staat stil, een zachte kruiper beweegt."
+  - en: "In code, a robot is a dict such as `{\"material\": \"hard\", \"base\": \"fixed\", \"rotors\": 0, \"legs\": 0, \"wheels\": 0}`, and `body_plan(robot)` asks questions in a fixed order: soft, a fixed base, rotors, legs, and wheels or tracks for the rest. The order decides: four legs with wheels on them count as legged."
+    nl: "In code is een robot een dict zoals `{\"material\": \"hard\", \"base\": \"fixed\", \"rotors\": 0, \"legs\": 0, \"wheels\": 0}`, en `body_plan(robot)` stelt vragen in een vaste volgorde: zacht, een vaste voet, rotors, poten, en wielen of rupsbanden voor de rest. De volgorde beslist: vier poten met wielen eraan tellen als legged."
+  - en: "Three milestones: Unimate, an arm in a car factory of General Motors in New Jersey, in 1961; Shakey, a robot on wheels at SRI from 1966 that planned its own moves; and ASIMO, Honda's robot on two legs, in 2000. `sorted` puts pairs such as `(1961, \"Unimate\")` in order of their first number, the year."
+    nl: "Drie mijlpalen: Unimate, een arm in een autofabriek van General Motors in New Jersey, in 1961; Shakey, een plannende robot op wielen bij SRI vanaf 1966; en ASIMO, de robot van Honda op twee benen, in 2000. `sorted` zet paren zoals `(1961, \"Unimate\")` op volgorde van het eerste getal, het jaar."
+can_now:
+  - en: "sort robots by body plan: robot arm, mobile robot on wheels or tracks, legged robot, aerial robot and soft robot"
+    nl: "robots indelen naar lichaamsbouw: robotarm, mobiele robot op wielen of rupsbanden, legged robot, vliegende robot en soft robot"
+    by: plans
+  - en: "write a function that reads a robot from a dict and gives its body plan, with questions in a fixed order"
+    nl: "met een functie een robot uit een dict lezen en de lichaamsbouw geven, met vragen in een vaste volgorde"
+    by: body-plan
+  - en: "put milestones in order of year with `sorted`, and name Unimate, Shakey and ASIMO"
+    nl: "mijlpalen op volgorde van jaar zetten met `sorted`, en Unimate, Shakey en ASIMO noemen"
+    by: in-order
+  - en: "choose a body plan for a job from where the robot has to go"
+    nl: "een lichaamsbouw kiezen voor een taak vanuit waar de robot moet komen"
+    by: stairs
+further_reading:
+  - en: "Wikipedia, [Unimate](https://en.wikipedia.org/wiki/Unimate): the arm of 1961, who built it and what it did in the factory"
+    nl: "Wikipedia, [Unimate](https://en.wikipedia.org/wiki/Unimate): de arm van 1961, wie de arm bouwde en wat de arm in de fabriek deed (in het Engels)"
+  - en: "Wikipedia, [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot): the robot on wheels at SRI that planned its own moves, and the search methods that came out of it"
+    nl: "Wikipedia, [Shakey the robot](https://en.wikipedia.org/wiki/Shakey_the_robot): de plannende robot op wielen bij SRI, en de zoekmethoden uit dat werk (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (2nd edition, MIT Press, 2011), chapter 2: how robots move on wheels and legs, and when a walking robot stands without falling"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (tweede editie, MIT Press, 2011), hoofdstuk 2: hoe robots bewegen op wielen en poten, en wanneer een lopende robot blijft staan zonder te vallen (in het Engels)"

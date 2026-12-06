@@ -65,8 +65,9 @@ lessons:
   module: robots
   idea: "Robots come in a few body plans, each suited to its own tasks: arms that stay in one place, mobile robots on wheels, legged robots, flying robots and soft robots; you sort a list of robots by body plan and by what they do, and place three milestones on a timeline: Unimate in a car factory in 1961, Shakey that planned its own moves, and Honda's walking ASIMO."
   covers: [wat-een-robot-is#1, wat-een-robot-is#3]
-  requires: [rob-line-follower]
+  requires: [rob-line-follower, py-dicts]
   introduces: [c:robot-arm, c:mobile-robot, c:legged-robot, c:aerial-robot, c:soft-robot]
+  uses: [c:robot, c:sensor, c:actuator, c:sense-plan-act, py:dict, py:if, py:bool, py:comparison, py:def, py:return, py:for, py:tuple, py:sorted, py:list, py:append, py:print, py:string-literal, py:str, py:int, py:indexing, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:exercise-with-check, q:run-cell]
   data: []
   ladder: [python]
   needs: any
