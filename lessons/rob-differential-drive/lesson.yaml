@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-differential-drive
+minutes: 35
+title:
+  en: "Steering with two wheels: the kinematics of a mobile robot"
+  nl: "Sturen met twee wielen: de kinematica van een mobiele robot"
+goal:
+  en: "work out how fast a robot with two driven wheels drives and turns from its two wheel speeds, move its pose forward with Euler steps, and say which pairs of wheel speeds drive a straight line, a circle or a turn on the spot."
+  nl: "uit de twee wielsnelheden uitrekenen hoe snel een robot met twee aangedreven wielen rijdt en draait, de pose verder brengen met stappen van Euler, en zeggen welke paren wielsnelheden een rechte lijn, een cirkel of een draai op de plek rijden."
+summary:
+  - en: "A robot with a differential drive has two wheels on one axle, each with its own motor, and steers by turning them at different speeds. The middle of the robot drives at the average of the two wheel speeds, v = (l + r) / 2, and the robot turns at their difference divided by the distance W between the wheels, ω = (r − l) / W, in radians per second; a faster right wheel turns it to the left, the positive way. This is the kinematics of the robot: how wheel speeds become motion, without the forces behind it."
+    nl: "Een robot met een differential drive heeft twee wielen op één as, elk met een eigen motor, en stuurt door de wielen met verschillende snelheden te laten draaien. Het midden van de robot rijdt op het gemiddelde van de twee wielsnelheden, v = (l + r) / 2, en de robot draait met het verschil gedeeld door de afstand W tussen de wielen, ω = (r − l) / W, in radialen per seconde; een sneller rechterwiel draait de robot naar links, de positieve kant op. Dit is de kinematica van de robot: hoe wielsnelheden beweging worden, zonder de krachten erachter."
+  - en: "The pose of the robot is where it is and which way it faces: the x and y of its middle, and its heading θ, the direction it faces as an angle from the x axis. An Euler step with a time step dt moves the pose forward: x by v · cos θ · dt, y by v · sin θ · dt and θ by ω · dt, in code `x = x + v * np.cos(heading) * DT` and `heading = heading + omega * DT`. Each step uses the heading at its start."
+    nl: "De pose van de robot is waar de robot is en welke kant de robot op kijkt: de x en y van het midden, en de koers θ, de richting als hoek vanaf de x-as. Een stap van Euler met een tijdstap dt brengt de pose verder: x met v · cos θ · dt, y met v · sin θ · dt en θ met ω · dt, in code `x = x + v * np.cos(heading) * DT` en `heading = heading + omega * DT`. Elke stap gebruikt de koers aan het begin van de stap."
+  - en: "With fixed wheel speeds, v and ω stay the same. Equal speeds give ω = 0 and a straight line, forward or backward. Equal speeds in opposite directions give v = 0 and a turn on the spot. Any other pair drives a circle with a radius of v / ω: at 0.1 and 0.3 m/s with the wheels 0.2 m apart, the robot drives 0.2 m/s and turns 1 radian per second, on a circle of 0.2 m, once around in 6.28 seconds. With one wheel standing still, the robot circles around that wheel."
+    nl: "Met vaste wielsnelheden blijven v en ω gelijk. Gelijke snelheden geven ω = 0 en een rechte lijn, vooruit of achteruit. Gelijke snelheden in tegengestelde richting geven v = 0 en een draai op de plek. Elk ander paar rijdt een cirkel met een straal van v / ω: bij 0,1 en 0,3 m/s en wielen 0,2 m uit elkaar rijdt de robot 0,2 m/s en draait de robot 1 radiaal per seconde, op een cirkel van 0,2 m, één keer rond in 6,28 seconden. Met één wiel stil draait de robot om dat wiel."
+  - en: "When the speeds change, the path changes with them: a wheel that speeds up to match the other one opens a circle up into a straight line: a spiral. The formulas assume wheels that roll without slipping; on a rug, a wet floor or a slope, the real robot drifts away from the computed path."
+    nl: "Veranderen de snelheden, dan verandert het pad mee: een wiel dat versnelt tot de snelheid van het andere wiel vouwt een cirkel open tot een rechte lijn: een spiraal. De formules gaan uit van wielen zonder slip; op een vloerkleed, een natte vloer of een helling raakt de echte robot van het berekende pad af."
+  - en: "A robot with two wheels has three degrees of freedom on the floor and still cannot slide sideways: at each moment it can only drive along its heading and turn. To end up 30 cm to its left, a robot vacuum turns a quarter turn on the spot, drives 30 cm and turns back. Tracked vehicles and power wheelchairs steer the same way, and so do robot vacuums such as the Roomba of 2002."
+    nl: "Een robot met twee wielen heeft drie vrijheidsgraden op de vloer en kan toch niet zijwaarts schuiven: op elk moment kan de robot alleen langs de koers rijden en draaien. Voor een plek 30 cm naar links draait een robotstofzuiger een kwartslag op de plek, en daarna rijdt de robot 30 cm en draait terug. Rupsvoertuigen en elektrische rolstoelen sturen op dezelfde manier, net als robotstofzuigers zoals de Roomba uit 2002."
+can_now:
+  - en: "work out how fast a robot with a differential drive drives and turns from the speeds of its two wheels"
+    nl: "uitrekenen hoe snel een robot met een differential drive rijdt en draait uit de snelheden van de twee wielen"
+    by: speeds
+  - en: "move the pose of a mobile robot forward one Euler step with the sine and cosine of its heading"
+    nl: "de pose van een mobiele robot één stap van Euler verder brengen met de sinus en cosinus van de koers"
+    by: step
+  - en: "tell from two wheel speeds whether a robot drives a straight line or a circle, or turns on the spot"
+    nl: "aan twee wielsnelheden zien of een robot een rechte lijn of een cirkel rijdt, of op de plek draait"
+    by: paths
+  - en: "explain why a robot on two wheels has to turn to get to a spot beside it"
+    nl: "uitleggen waarom een robot op twee wielen moet draaien om op een plek naast de robot te komen"
+    by: sideways
+further_reading:
+  - en: "Wikipedia, [Differential wheeled robot](https://en.wikipedia.org/wiki/Differential_wheeled_robot): two separately driven wheels, how the robot turns, and its kinematics"
+    nl: "Wikipedia, [Differential wheeled robot](https://en.wikipedia.org/wiki/Differential_wheeled_robot): twee los aangedreven wielen, hoe de robot draait, en de kinematica (in het Engels)"
+  - en: "Kevin Lynch and Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), chapter 13: wheeled mobile robots, the differential drive among them"
+    nl: "Kevin Lynch en Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), hoofdstuk 13: mobiele robots op wielen, met de differential drive (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, second edition, 2011), chapter 3: the kinematics of mobile robots on wheels"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, tweede editie, 2011), hoofdstuk 3: de kinematica van mobiele robots op wielen (in het Engels)"
