@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-line-follower
+minutes: 30
+title:
+  en: "Sense, think, act: a simulated robot that follows a line"
+  nl: "Waarnemen, denken, doen: een gesimuleerde robot volgt een lijn"
+goal:
+  en: "simulate a robot on two wheels that follows a dark line in a loop of sense, think and act: put its two light sensors from its own frame into the room with a turn and a move, steer with `turn = k * (left - right)`, drive one time step with its motors, and say why a k that is too large makes it lose the line."
+  nl: "een robot op twee wielen een donkere lijn laten volgen in een cyclus van waarnemen, denken en doen: de twee lichtsensoren met een draaiing en een verschuiving van het eigen assenstelsel naar de kamer zetten, sturen met `turn = k * (left - right)`, met de motoren één tijdstap rijden, en zeggen waarom de robot met een te grote k de lijn kwijtraakt."
+summary:
+  - en: "A robot is a machine with a body that senses its world, decides what to do and acts on it, in a loop many times a second: the loop of sense-plan-act. A sensor measures something, such as how dark the floor is; an actuator, such as a motor, makes the robot move. AI that learns and acts through such a body, real or simulated, is embodied AI. The loop is the loop of agent and environment from reinforcement learning, with a body."
+    nl: "Een robot is een machine met een lichaam, gebouwd om waar te nemen, te beslissen en te handelen, vele keren per seconde: de cyclus van sense-plan-act. Een sensor meet iets, zoals hoe donker de vloer is; een actuator, zoals een motor, laat de robot bewegen. AI met zo'n lichaam, echt of gesimuleerd, heet embodied AI. De cyclus is de cyclus van agent en environment uit reinforcement learning, met een lichaam."
+  - en: "The robot of the lesson drives at 0.3 m per second on two wheels and looks down with two light sensors, 8 cm ahead and 2.5 cm to each side, which read 1 on the middle of a dark line about 3 cm wide and 0 beside it. To read the floor, the points of the sensors go from the robot's own frame to the room: `ahead @ rotation(theta).T + np.array([x, y])`."
+    nl: "De robot van de les rijdt met 0,3 m per seconde op twee wielen en kijkt omlaag met twee lichtsensoren, 8 cm vooruit en 2,5 cm opzij. Een sensor meet 1 midden op een donkere lijn van ongeveer 3 cm breed, en 0 ernaast. Om de vloer te lezen gaan de punten van de sensoren van het eigen assenstelsel van de robot naar de kamer: `ahead @ rotation(theta).T + np.array([x, y])`."
+  - en: "The rule `turn = k * (left - right)` turns toward the darker side, in radians per second, positive to the left: equal readings mean the robot sits on the line. One time step of `dt = 0.05` s moves the robot by `v * np.cos(theta) * dt` along x and `v * np.sin(theta) * dt` along y, and adds `turn * dt` to `theta`; then the loop starts again, 20 times a second."
+    nl: "De regel `turn = k * (left - right)` draait naar de donkere kant, in radialen per seconde, positief naar links: bij gelijke metingen zit de robot op de lijn. Eén tijdstap van `dt = 0.05` s verschuift de robot met `v * np.cos(theta) * dt` langs x en `v * np.sin(theta) * dt` langs y, en telt `turn * dt` op bij `theta`; daarna begint de cyclus opnieuw, 20 keer per seconde."
+  - en: "On a closed track, k from 1 to 8 follows the whole lap. With k = 0.5 the robot turns too little and leaves the line in a sharp bend; at 16 it stays on the line but swings from side to side; from 24 on, every turn takes the sensors further past the line than the one before, and the robot is gone within a second. The robot never sees the line, only two numbers: with its sensors swapped, the same rule steers away from the line."
+    nl: "Op een gesloten baan volgt de robot met k van 1 tot 8 de hele ronde. Met k = 0,5 draait de robot te weinig en verlaat de lijn in een scherpe bocht; bij 16 blijft de robot op de lijn, en slingert heen en weer; vanaf 24 brengt elke draai de sensoren verder voorbij de lijn dan de vorige, en binnen een seconde is de robot weg. De robot ziet de lijn nooit, alleen twee getallen: met omgewisselde sensoren stuurt dezelfde regel van de lijn weg."
+can_now:
+  - en: "put points from the own frame of a robot into the room with a turn and a move"
+    nl: "punten van het eigen assenstelsel van een robot met een draaiing en een verschuiving naar de kamer zetten"
+    by: sensors
+  - en: "write a rule that turns the readings of two sensors into a steering command"
+    nl: "een regel schrijven waarmee de metingen van twee sensoren een stuuropdracht worden"
+    by: steer
+  - en: "move a robot on wheels one time step along the direction it faces, and turn it"
+    nl: "een robot op wielen één tijdstap laten rijden in de richting van de voorkant, en de robot laten draaien"
+    by: move
+  - en: "say why a rule that turns too strongly makes a robot lose the line"
+    nl: "zeggen waarom een robot met een te sterke regel de lijn kwijtraakt"
+    by: bigger
+further_reading:
+  - en: "Valentino Braitenberg (1984), *Vehicles: Experiments in Synthetic Psychology*, MIT Press: little vehicles with two sensors wired to two motors, whose simple wiring already looks like behavior"
+    nl: "Valentino Braitenberg (1984), *Vehicles: Experiments in Synthetic Psychology*, MIT Press: kleine voertuigen met twee sensoren aan twee motoren, waarvan de eenvoudige bedrading al op gedrag lijkt (in het Engels)"
+  - en: "Wikipedia, [Braitenberg vehicle](https://en.wikipedia.org/wiki/Braitenberg_vehicle): the vehicles of that book, and what changes when the wires from the sensors cross"
+    nl: "Wikipedia, [Braitenberg vehicle](https://en.wikipedia.org/wiki/Braitenberg_vehicle): de voertuigen uit dat boek, en wat er verandert als de draden van de sensoren kruisen (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza (2011), *Introduction to Autonomous Mobile Robots*, second edition, MIT Press, chapter 3: how robots on wheels move, the model behind `move`"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza (2011), *Introduction to Autonomous Mobile Robots*, tweede editie, MIT Press, hoofdstuk 3: hoe robots op wielen bewegen, het model achter `move` (in het Engels)"
