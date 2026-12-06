@@ -390,7 +390,7 @@ lessons:
   requires: [sys-compute-6nd, sys-memory-roofline, sys-profiler]
   introduces: [c:mfu, c:hfu, py:cuda-synchronize]
   uses: [c:throughput, py:torch-profiler, c:six-nd-rule, c:flops, c:flops-per-token, c:parameter-count, c:model-parameter, c:token, c:gpu, c:memory-bound, c:compute-bound, c:ridge-point, c:roofline, c:mixed-precision, c:mlp, c:relu, c:adamw, c:optimizer, c:forward-pass, c:backward-pass, c:gpt, c:mini-batch, c:batch-size, c:training-loop, c:loss, c:cross-entropy, py:nn-linear, py:torch-randn, py:manual-seed, py:torch-optim, py:zero-grad, py:backward, py:optimizer-step, py:item, py:with, py:for, py:range, py:if, py:comprehension, py:def, py:return, py:print, py:comment, py:underscore-name, py:import, q:predict, q:choice, q:explain, q:exercise-with-check, q:run-cell]
-  mentions: [c:operator-fusion]
+  mentions: [c:operator-fusion, c:time-step]
   ladder: [torch]
   compute_minutes: 3
   fallback: [cpu]

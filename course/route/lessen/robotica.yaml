@@ -37,6 +37,7 @@ lessons:
   requires: [math-coordinates-rotation, rl-what-is-rl]
   introduces: [c:robot, c:embodied-ai, c:sensor, c:actuator, c:sense-plan-act]
   uses: [c:coordinate-frame, c:rotation, c:rotation-matrix, c:translation-vector, c:radian, c:sine-and-cosine, py:np-sin-cos, c:agent, c:environment, c:action, c:policy, c:matrix-multiplication, c:transpose, py:matmul-operator, c:broadcasting, py:np-indexing, py:np-array, py:tuple, py:for, py:range, py:def, py:return, py:arithmetic, py:float, py:import, py:import-as, py:print, py:comment, py:variable, py:underscore-name, py:round, q:predict, q:choice, q:exercise-with-check, q:run-cell]
+  mentions: [c:time-step]
   data: []
   ladder: [python, numpy]
   needs: any
@@ -49,8 +50,9 @@ lessons:
   module: signalen-en-meetkunde
   idea: "A differential equation says how fast something changes from what it is now, such as coffee that cools faster the hotter it is; you solve one step by step by adding the rate of change times a small time step (Euler's method), see the steps follow the exact curve when they are small and run off when they are too large, and use the same loop for growth, decay and something pulled back toward a target."
   covers: [differentiaalvergelijkingen#0]
-  requires: [math-slope, np-vectorization]
+  requires: [math-slope, math-exp-log]
   introduces: [c:differential-equation, c:euler-method, c:time-step]
+  uses: [c:derivative, s:d-derivative, c:finite-difference, c:exponent, s:exp, py:np-exp, c:vectorization, py:np-arange, py:np-round, c:array, c:function-argument, py:def, py:return, py:for, py:range, py:list, py:append, py:indexing, py:round, py:float, py:arithmetic, py:import, py:import-as, py:print, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   data: []
   ladder: [python, numpy]
   needs: any

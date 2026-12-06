@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: math-euler-steps
+minutes: 40
+title:
+  en: "Change one small step at a time: differential equations"
+  nl: "Verandering in kleine stappen: differentiaalvergelijkingen"
+goal:
+  en: "read a differential equation as a rule for how fast something changes from what it is now, solve one in steps with Euler's method, see the steps follow the exact curve more closely as the time step shrinks, and see them swing and run off when the time step is too large."
+  nl: "een differentiaalvergelijking lezen als een regel voor hoe snel iets verandert vanuit wat het nu is, er een in stappen oplossen met de methode van Euler, zien hoe de stappen de exacte kromme beter volgen bij een kleinere tijdstap, en zien hoe de stappen slingeren en weglopen bij een te grote tijdstap."
+summary:
+  - en: "A differential equation says how fast a quantity changes, from what it is now. Coffee at T °C in a room at 20 °C cools by dT/dt = −0.1 · (T − 20) degrees per minute: −7 at 90 °C, 0 at 20 °C, and positive below 20 °C, so a cold drink warms up. dT/dt is the derivative of T over time, the slope of its curve."
+    nl: "Een differentiaalvergelijking zegt hoe snel een grootheid verandert, vanuit wat de grootheid nu is. Koffie van T °C in een kamer van 20 °C koelt af met dT/dt = −0,1 · (T − 20) graden per minuut: −7 bij 90 °C, 0 bij 20 °C, en positief onder 20 °C, zodat een koud drankje opwarmt. dT/dt is de afgeleide van T naar de tijd, de helling van de kromme."
+  - en: "Solving the equation means finding the curve with that slope everywhere from a start value. For the coffee it is known exactly, T(t) = 20 + 70 · e^(−0.1 · t), 45.75 °C after 10 minutes; most equations, such as those of a robot that drives and turns, have no such formula."
+    nl: "De vergelijking oplossen betekent de kromme vinden met overal deze helling, vanaf een beginwaarde. Voor de koffie is de kromme precies bekend, T(t) = 20 + 70 · e^(−0,1 · t), 45,75 °C na 10 minuten; de meeste vergelijkingen, bijvoorbeeld van een rijdende en draaiende robot, hebben geen formule als deze."
+  - en: "Euler's method solves an equation in steps: from the value now, go one time step dt along the slope, `value = value + rate(value) * dt`, and look again. In code, the equation is a function such as `cooling(T)`, and one loop takes the steps for growth, decay and a pull toward a target alike. A function is a value: `euler(cooling, 90.0, 2.0, 5)` hands `cooling` to `euler`."
+    nl: "De methode van Euler lost een vergelijking in stappen op: ga vanuit de waarde van nu één tijdstap dt langs de helling, `value = value + rate(value) * dt`, en kijk opnieuw. In code is de vergelijking een functie zoals `cooling(T)`, en één loop zet de stappen voor groei, afname en een trek naar een doel. Een functie is een waarde: `euler(cooling, 90.0, 2.0, 5)` geeft `cooling` aan `euler`."
+  - en: "Each step keeps the slope of its start while the curve bends, so the steps end a little off: after 10 minutes, steps of 1 minute give 44.41 °C, of half a minute 45.09 °C and of a tenth 45.62 °C, against 45.75 °C. Half the step, about half the error, for twice the work. Check a result by halving `dt`."
+    nl: "Elke stap houdt de helling van het begin terwijl de kromme buigt, en de stappen eindigen daardoor een beetje ernaast: na 10 minuten geven stappen van 1 minuut 44,41 °C, van een halve minuut 45,09 °C en van een tiende 45,62 °C, tegen 45,75 °C. Halve stap, ongeveer halve fout, voor twee keer zoveel werk. Controleer een uitkomst door `dt` te halveren."
+  - en: "A time step that is too large overshoots. Each step multiplies the coffee's difference with the room by 1 − 0.1 · dt: with 10 minutes the first step lands on 20 °C, with 15 the steps swing around 20 °C and settle, with 20 they swing forever, and with 25 every swing is larger: Euler's method runs off. The time step needs the same unit of time as the rate."
+    nl: "Een te grote tijdstap schiet door. Elke stap vermenigvuldigt het verschil van de koffie met de kamer met 1 − 0,1 · dt: bij 10 minuten landt de eerste stap op 20 °C, bij 15 slingeren de stappen om 20 °C en komen tot rust, bij 20 slingeren de stappen eeuwig, en bij 25 is elke slinger groter: de methode van Euler loopt weg. De tijdstap heeft dezelfde tijdseenheid nodig als de snelheid."
+can_now:
+  - en: "write a differential equation as a Python function that gives the rate of change at a value"
+    nl: "een differentiaalvergelijking schrijven als een functie in Python met de snelheid van verandering bij een waarde"
+    by: cooling
+  - en: "solve a differential equation in steps with Euler's method, for any rate, start value, time step and number of steps"
+    nl: "een differentiaalvergelijking in stappen oplossen met de methode van Euler, voor elke snelheid, beginwaarde, tijdstap en elk aantal stappen"
+    by: euler
+  - en: "compare Euler steps with an exact curve, and see the error shrink with the time step"
+    nl: "stappen van Euler vergelijken met een exacte kromme, en zien hoe de fout met de tijdstap krimpt"
+    by: error-after
+  - en: "say why a time step that is too large makes the steps swing and run off"
+    nl: "zeggen waarom een te grote tijdstap de stappen laat slingeren en weglopen"
+    by: too-big
+further_reading:
+  - en: "Wikipedia, [Euler method](https://en.wikipedia.org/wiki/Euler_method): the method with a worked example, and how its error shrinks with the step"
+    nl: "Wikipedia, [Euler method](https://en.wikipedia.org/wiki/Euler_method): de methode met een uitgewerkt voorbeeld, en hoe de fout met de stap krimpt (in het Engels)"
+  - en: "Wikipedia, [Newton's law of cooling](https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling): the law behind the coffee of this lesson, and where it holds"
+    nl: "Wikipedia, [Newton's law of cooling](https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling): de wet achter de koffie uit deze les, en wanneer de wet klopt (in het Engels)"
+  - en: "Steven Strogatz, *Nonlinear Dynamics and Chaos* (2nd edition, 2015), chapter 2: equations of one changing quantity, drawn as flows on a line, and solving them in steps"
+    nl: "Steven Strogatz, *Nonlinear Dynamics and Chaos* (tweede editie, 2015), hoofdstuk 2: vergelijkingen van één veranderende grootheid, getekend als stromen op een lijn, en hoe je zulke vergelijkingen in stappen oplost (in het Engels)"
