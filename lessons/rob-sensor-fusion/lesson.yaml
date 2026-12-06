@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-sensor-fusion
+minutes: 35
+title:
+  en: "Two noisy sensors know more than one: sensor fusion"
+  nl: "Twee sensoren met ruis weten meer dan één: sensor fusion"
+goal:
+  en: "fuse two readings of the same distance by weighting each with 1 / its variance, see that the result is better than either sensor alone, do the same for any number of sensors with NumPy, and say which sensor of a self-driving car to trust in which situation."
+  nl: "twee metingen van dezelfde afstand combineren door elke meting te wegen met 1 / de variantie, zien dat het resultaat beter is dan elke sensor apart, hetzelfde doen voor elk aantal sensoren met NumPy, en zeggen welke sensor van een zelfrijdende auto je in welke situatie vertrouwt."
+summary:
+  - en: "Every sensor errs in its own way. GPS jumps a few meters around the true position but stays around it, wheel encoders are smooth but their small errors add up, a camera sees color but has to guess distance, a lidar measures distance but fails on glass and in fog, and a radar sees through fog but coarsely. Combining several sensors into one estimate that is better than any of them alone is sensor fusion."
+    nl: "Elke sensor zit er op een eigen manier naast. GPS springt een paar meter rond de echte plek maar blijft eromheen, wielencoders zijn rustig maar kleine fouten van de encoders tellen op, een camera ziet kleur maar moet afstand raden, een lidar meet afstand maar faalt op glas en in mist, en een radar kijkt door mist heen maar grof. Meerdere sensoren combineren tot één schatting, beter dan elke sensor apart: dat heet sensor fusion."
+  - en: "Inverse-variance weighting gives each reading the weight 1 / its variance: `estimate = (w1 * z1 + w2 * z2) / (w1 + w2)`, and the estimate has the variance `1 / (w1 + w2)`, smaller than that of either sensor. A sonar at 2.30 m with variance 0.04 and an infrared sensor at 2.05 m with variance 0.01 get the weights 25 and 100, and give 2.1 m with variance 0.008."
+    nl: "Inverse-variance weighting geeft elke meting het gewicht 1 / de variantie: `estimate = (w1 * z1 + w2 * z2) / (w1 + w2)`, en de schatting heeft de variantie `1 / (w1 + w2)`, kleiner dan de variantie van elke sensor apart. Een sonar op 2,30 m met variantie 0,04 en een infraroodsensor op 2,05 m met variantie 0,01 krijgen de gewichten 25 en 100, en geven 2,1 m met variantie 0,008."
+  - en: "The plain average lets a poor sensor pull as hard as a good one: with equal weights, the sonar and the infrared sensor spread 0.112 m, worse than the infrared sensor alone. Two equally good sensors with a standard deviation of 10 cm give an average that is off by about 7 cm, not 5: the variance halves, the standard deviation shrinks by √2."
+    nl: "Het gewone gemiddelde laat een slechte sensor even hard trekken als een goede: met gelijke gewichten spreiden de sonar en de infraroodsensor 0,112 m, slechter dan de infraroodsensor alleen. Twee even goede sensoren met een standaardafwijking van 10 cm geven een gemiddelde dat er zo'n 7 cm naast zit, geen 5: de variantie halveert, de standaardafwijking krimpt met √2."
+  - en: "With NumPy the same works for any number of sensors at once: `weights = 1 / variances`, `np.sum(weights * readings) / np.sum(weights)` and `1 / np.sum(weights)`. A self-driving car with camera, radar and lidar trusts the lidar most in clear weather, and the radar in fog. Fusion only helps when the sensors do not err in the same way at the same time."
+    nl: "Met NumPy werkt hetzelfde voor elk aantal sensoren tegelijk: `weights = 1 / variances`, `np.sum(weights * readings) / np.sum(weights)` en `1 / np.sum(weights)`. Een zelfrijdende auto met camera, radar en lidar vertrouwt bij helder weer de lidar het meest, en in mist de radar. Fusie helpt alleen als de sensoren er niet op hetzelfde moment op dezelfde manier naast zitten."
+can_now:
+  - en: "fuse two readings of the same distance by inverse-variance weighting, and give the variance of the result"
+    nl: "twee metingen van dezelfde afstand combineren met inverse-variance weighting, en de variantie van het resultaat geven"
+    by: fuse
+  - en: "fuse the readings of any number of sensors at once with NumPy"
+    nl: "de metingen van elk aantal sensoren tegelijk combineren met NumPy"
+    by: all
+  - en: "say which sensor of a self-driving car to trust in fog, in the dark and for colors and signs"
+    nl: "zeggen welke sensor van een zelfrijdende auto je vertrouwt in mist, in het donker en voor kleuren en borden"
+    by: trust
+  - en: "explain why a robot combines GPS, which jumps but does not drift, with wheel encoders, which are smooth but drift"
+    nl: "uitleggen waarom een robot GPS, dat springt maar niet wegdrijft, combineert met wielencoders, die rustig zijn maar wegdrijven"
+    by: drift
+further_reading:
+  - en: "Wikipedia, [Inverse-variance weighting](https://en.wikipedia.org/wiki/Inverse-variance_weighting): the formula for two or more measurements, and why no other weighted average has a smaller variance"
+    nl: "Wikipedia, [Inverse-variance weighting](https://en.wikipedia.org/wiki/Inverse-variance_weighting): de formule voor twee of meer metingen, en waarom geen ander gewogen gemiddelde een kleinere variantie heeft (in het Engels)"
+  - en: "Wikipedia, [Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion): fusion at the level of readings, features and decisions, with examples from cars, phones and robots"
+    nl: "Wikipedia, [Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion): fusie op het niveau van metingen, features en beslissingen, met voorbeelden uit auto's, telefoons en robots (in het Engels)"
+  - en: "Sebastian Thrun, Wolfram Burgard and Dieter Fox, *Probabilistic Robotics* (MIT Press, 2005), chapter 3: the Kalman filter, which fuses measurements one after the other while the robot moves"
+    nl: "Sebastian Thrun, Wolfram Burgard en Dieter Fox, *Probabilistic Robotics* (MIT Press, 2005), hoofdstuk 3: het Kalman-filter, dat metingen een voor een combineert terwijl de robot beweegt (in het Engels)"
