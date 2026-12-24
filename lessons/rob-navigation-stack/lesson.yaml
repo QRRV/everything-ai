@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-navigation-stack
+minutes: 40
+title:
+  en: "From a map to the wheels: a navigation stack"
+  nl: "Van de kaart naar de wielen: een navigation stack"
+goal:
+  en: "split driving to a goal into a costmap, a global planner and a local planner, simulate the arc of a pair of speeds, make a costmap of distances, and write the dynamic window approach, which picks the safe arc with the best score."
+  nl: "rijden naar een doel opdelen in een costmap, een global planner en een local planner, de boog van een paar snelheden uitrekenen, een costmap van afstanden maken, en de dynamic window approach schrijven: de veilige boog met de beste score kiezen."
+summary:
+  - en: "A navigation stack splits driving to a goal into parts. The costmap gives every cell the distance from its middle to the nearest lidar point: `center = ((c + 0.5) * CELL, (r + 0.5) * CELL)` and `dist[r, c] = np.min(np.linalg.norm(points - center, axis=1))`. While the robot drives, the points its lidar sees within 1 m join the costmap. Real costmaps turn that distance into a cost, high near an obstacle and low in open space."
+    nl: "Een navigation stack verdeelt rijden naar een doel in delen. De costmap geeft elke cel de afstand van het midden tot het dichtstbijzijnde lidarpunt: `center = ((c + 0.5) * CELL, (r + 0.5) * CELL)` en `dist[r, c] = np.min(np.linalg.norm(points - center, axis=1))`. Tijdens de rit komen de punten binnen 1 m van de lidar erbij. Echte costmaps maken van de afstand een kostprijs, groot bij een obstakel en klein in open ruimte."
+  - en: "The global planner is A* on the costmap, with every cell within 0.28 m of a point closed. It plans the route again once a second, and whenever the costmap gets new points. The local goal is the point of the route 0.6 m ahead of the robot."
+    nl: "De global planner is A* op de costmap, met elke cel binnen 0,28 m van een punt dicht. De global planner plant de route opnieuw elke seconde, en elke keer dat de costmap nieuwe punten krijgt. Het lokale doel is het punt van de route 0,6 m voor de robot uit."
+  - en: "The local planner uses the dynamic window approach. Ten times a second, it tries the 55 pairs of speed and turn rate the robot can reach in a tenth of a second, simulates the arc of the next second for each with Euler steps, and drops every arc that comes within `SAFE` = 0.28 m of a point. Every safe arc scores `toward + min(clear, CAP) + v_try / V_MAX`: heading toward the local goal, clearance up to 0.5 m, and speed. The robot drives the best pair for a tenth of a second."
+    nl: "De local planner gebruikt de dynamic window approach. Tien keer per seconde probeert de local planner de 55 paren snelheid en draaisnelheid binnen bereik in een tiende seconde, rekent voor elk paar de boog van de volgende seconde uit met stappen van Euler, en laat elke boog binnen `SAFE` = 0,28 m van een punt vallen. Elke veilige boog scoort `toward + min(clear, CAP) + v_try / V_MAX`: richting naar het lokale doel, vrije ruimte tot 0,5 m, en snelheid. De robot rijdt een tiende seconde met het beste paar."
+  - en: "In a room with a box the map does not have, the local planner alone stops in front of the box after 5.2 s: every arc toward its local goal comes too close. With a new global plan once a second, the robot drives below the box and through the narrow door to the goal in 12.7 s, along 4.65 m. `SAFE` is 0.28 m and not the radius of 0.2 m, as the costmap measures from the middle of a cell, up to 7 cm from the robot."
+    nl: "In een kamer met een doos buiten de kaart stopt de local planner alleen na 5,2 s voor de doos: elke boog naar het lokale doel komt te dicht bij de doos. Met elke seconde een nieuw globaal plan rijdt de robot onder de doos langs en door de smalle deur naar het doel, in 12,7 s, over 4,65 m. `SAFE` is 0,28 m en niet de straal van 0,2 m, want de costmap meet vanaf het midden van een cel, tot 7 cm van de robot."
+  - en: "In 1997, Dieter Fox, Wolfram Burgard and Sebastian Thrun described the dynamic window approach for their robot RHINO. In 2010, a PR2 robot at Willow Garage drove 42.2 km through an office with a navigation stack of A*, a costmap and the dynamic window approach."
+    nl: "In 1997 beschreven Dieter Fox, Wolfram Burgard en Sebastian Thrun de dynamic window approach voor de robot RHINO. In 2010 reed een PR2-robot bij Willow Garage 42,2 km door een kantoor met een navigation stack van A*, een costmap en de dynamic window approach."
+can_now:
+  - en: "simulate the arc a robot drives in the next second at a speed and a turn rate, with Euler steps"
+    nl: "de boog van een robot in de volgende seconde uitrekenen bij een snelheid en een draaisnelheid, met stappen van Euler"
+    by: arc
+  - en: "make a costmap that gives every cell the distance to the nearest obstacle"
+    nl: "een costmap maken met voor elke cel de afstand tot het dichtstbijzijnde obstakel"
+    by: costmap
+  - en: "write the local planner of the dynamic window approach: drop the arcs that come too close, and pick the one with the best score"
+    nl: "de local planner van de dynamic window approach schrijven: de bogen te dicht bij een obstakel laten vallen, en de boog met de beste score kiezen"
+    by: choose
+  - en: "explain why a costmap that measures from the middle of each cell needs a safe distance larger than the robot's radius"
+    nl: "uitleggen waarom een costmap met afstanden vanaf het midden van elke cel een veilige afstand groter dan de straal van de robot nodig heeft"
+    by: safe
+further_reading:
+  - en: "Wikipedia, [Dynamic window approach](https://en.wikipedia.org/wiki/Dynamic_window_approach): the local planner of Fox, Burgard and Thrun, with its dynamic window and its score"
+    nl: "Wikipedia, [Dynamic window approach](https://en.wikipedia.org/wiki/Dynamic_window_approach): de local planner van Fox, Burgard en Thrun, met het dynamic window en de score (in het Engels)"
+  - en: "Dieter Fox, Wolfram Burgard and Sebastian Thrun (1997), [The Dynamic Window Approach to Collision Avoidance](https://www.cs.cmu.edu/~dfox/abstracts/colli-ieee.abstract.html): the summary of the paper, about the robot RHINO"
+    nl: "Dieter Fox, Wolfram Burgard en Sebastian Thrun (1997), [The Dynamic Window Approach to Collision Avoidance](https://www.cs.cmu.edu/~dfox/abstracts/colli-ieee.abstract.html): de samenvatting van het paper, over de robot RHINO (in het Engels)"
+  - en: "Roland Siegwart, Illah Nourbakhsh and Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, second edition, 2011), chapter 6: planning and navigation, from maps of cells to avoiding obstacles"
+    nl: "Roland Siegwart, Illah Nourbakhsh en Davide Scaramuzza, *Introduction to Autonomous Mobile Robots* (MIT Press, tweede editie, 2011), hoofdstuk 6: plannen en navigeren, van kaarten van cellen tot obstakels ontwijken (in het Engels)"
