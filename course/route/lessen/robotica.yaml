@@ -204,6 +204,7 @@ lessons:
   data: []
   ladder: [python, numpy]
   needs: any
+  uses: [c:robot, c:robot-arm, c:sensor, c:differential-drive, c:kinematics, c:heading, c:euler-method, c:time-step, py:def, py:return, py:if, py:comparison, py:for, py:range, py:list, py:append, py:tuple, py:arithmetic, py:float, py:print, py:round, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 - id: rob-pid
   title: "P, I and D: the PID controller"

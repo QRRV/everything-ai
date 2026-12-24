@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-feedback
+minutes: 35
+title:
+  en: "Measure, compare, correct: feedback control"
+  nl: "Meten, vergelijken, bijsturen: regelen met terugkoppeling"
+goal:
+  en: "write on-off control and the control loop of proportional control for a cart on a track, find the gain that brings the cart to its goal soonest, and name the measuring, comparing and correcting in machines that steer themselves."
+  nl: "aan-uitregeling en de regelkring van proportionele regeling schrijven voor een karretje op een spoor, de versterking vinden waarmee het karretje het snelst bij het doel komt, en het meten, vergelijken en bijsturen aanwijzen in machines met een eigen regelkring."
+summary:
+  - en: "Feedback control steers a machine by measuring what it does, again and again, and correcting with the difference from what it should do. The value it steers to is the setpoint, and the setpoint minus the measurement is the control error: `error = goal - position`. A positive error means the cart is short of the goal, a negative error that it is past. The push always works against the error, which makes it negative feedback."
+    nl: "Regelen met terugkoppeling stuurt een machine door steeds opnieuw te meten wat de machine doet, en bij te sturen met het verschil met wat de machine hoort te doen. De waarde waar de regeling naartoe stuurt is de gewenste waarde, en de gewenste waarde min de meting is de regelfout: `error = goal - position`. Een positieve regelfout betekent dat het karretje voor het doel staat, een negatieve dat het karretje voorbij is. De duw werkt altijd tegen de fout in: negatieve feedback."
+  - en: "The cart of this lesson has weight: its motor pushes, at most 5 m/s² either way, and friction takes away 2 m/s² for every m/s it drives. In every time step of 0.05 s, `cart_step(position, speed, push)` lets it move, and the loop measures again: measure, compare, correct, and let a time step pass."
+    nl: "Het karretje van deze les heeft gewicht: de motor duwt, hooguit 5 m/s² de ene of de andere kant op, en wrijving haalt er 2 m/s² af voor elke m/s waarmee het karretje rijdt. Elke tijdstap van 0,05 s laat `cart_step(position, speed, push)` het karretje bewegen, en meet de kring opnieuw: meten, vergelijken, bijsturen, en een tijdstap laten voorbijgaan."
+  - en: "Bang-bang control, or on-off control, pushes at full power toward the goal: `MAX_PUSH` while the error is positive and `-MAX_PUSH` while it is negative. The cart gets to the goal at full speed and shoots 29 cm past; the push turns around 42 times in 10 seconds, and the cart keeps shaking 2.7 cm around the goal."
+    nl: "Aan-uitregeling duwt met volle kracht richting het doel: `MAX_PUSH` zolang de fout positief is en `-MAX_PUSH` zolang de fout negatief is. Het karretje komt met volle snelheid bij het doel en schiet 29 cm voorbij; de duw keert in 10 seconden 42 keer om, en het karretje blijft 2,7 cm rond het doel schudden."
+  - en: "Proportional control pushes in proportion to the error, `push = gain * (GOAL - position)`, with a gain K. With K = 2, the cart shoots 3.6 cm past at most and stays within 5 cm of the goal from 2.05 s on. With K = 0.5, it is still 6.5 cm short after 10 seconds; with K = 8, it shoots 27 cm past, and with K = 16 it behaves almost like on-off control. Real sensors and motors react late, which makes a real loop shoot past sooner."
+    nl: "Proportionele regeling duwt in verhouding tot de fout, `push = gain * (GOAL - position)`, met een versterking K. Met K = 2 schiet het karretje hooguit 3,6 cm voorbij en blijft het karretje vanaf 2,05 s binnen 5 cm van het doel. Met K = 0,5 staat het karretje na 10 seconden nog 6,5 cm voor het doel; met K = 8 schiet het karretje 27 cm voorbij, en met K = 16 lijkt de regeling bijna op aan-uitregeling. Echte sensoren en motoren reageren te laat, en een echte kring schiet daardoor sneller voorbij."
+  - en: "A thermostat, a car on cruise control and a robot vacuum all measure, compare and correct. Ktesibios kept the water of a clock at one level with a float in the third century BC, Cornelis Drebbel built a temperature regulator early in the seventeenth century, James Watt fitted a centrifugal governor to a steam engine in 1788, and James Clerk Maxwell worked out in 1868 when the swings of an engine with a governor die out."
+    nl: "Een thermostaat, een auto op cruisecontrol en een robotstofzuiger meten, vergelijken en sturen bij. Ktesibios hield in de derde eeuw voor Christus het water van een klok met een vlotter op één hoogte, Cornelis Drebbel bouwde vroeg in de zeventiende eeuw een temperatuurregelaar, James Watt zette in 1788 een centrifugaalregulateur op een stoommachine, en James Clerk Maxwell rekende in 1868 uit wanneer de schommelingen van een machine met een regulateur uitdoven."
+can_now:
+  - en: "write on-off control that pushes at full power toward a goal, from the sign of the control error"
+    nl: "aan-uitregeling schrijven: met volle kracht richting een doel duwen, volgens het teken van de regelfout"
+    by: on_off
+  - en: "write the loop of feedback control: measure, compare with the setpoint, push in proportion to the error, and move"
+    nl: "de kring van terugkoppeling schrijven: meten, vergelijken met de gewenste waarde, duwen in verhouding tot de fout, en bewegen"
+    by: drive
+  - en: "find the measuring, the comparing and the correcting in a machine that steers itself"
+    nl: "het meten, het vergelijken en het bijsturen aanwijzen in een machine met een eigen regelkring"
+    by: loop
+  - en: "explain why a gain that is too weak arrives late, and a gain that is too strong shoots past"
+    nl: "uitleggen waarom een te zwakke versterking laat aankomt, en een te sterke versterking voorbij het doel schiet"
+    by: stronger
+further_reading:
+  - en: "Wikipedia, [Bang–bang control](https://en.wikipedia.org/wiki/Bang%E2%80%93bang_control): full power one way or the other, and where control like that is used"
+    nl: "Wikipedia, [Bang–bang control](https://en.wikipedia.org/wiki/Bang%E2%80%93bang_control): volle kracht de ene of de andere kant op, en waar zo'n regeling gebruikt wordt (in het Engels)"
+  - en: "Wikipedia, [Proportional control](https://en.wikipedia.org/wiki/Proportional_control): a correction in proportion to the error, and what its gain does"
+    nl: "Wikipedia, [Proportional control](https://en.wikipedia.org/wiki/Proportional_control): een correctie in verhouding tot de fout, en wat de versterking doet (in het Engels)"
+  - en: "Wikipedia, [Centrifugal governor](https://en.wikipedia.org/wiki/Centrifugal_governor): the two heavy balls on a steam engine, and how they keep its speed steady"
+    nl: "Wikipedia, [Centrifugal governor](https://en.wikipedia.org/wiki/Centrifugal_governor): de twee zware ballen op een stoommachine, en hoe de ballen de snelheid gelijk houden (in het Engels)"
