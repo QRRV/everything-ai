@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-behavior-trees
+minutes: 35
+title:
+  en: "States and trees: how a robot chooses what to do next"
+  nl: "State machines en behavior trees: hoe een robot de volgende taak kiest"
+goal:
+  en: "let a robot switch between whole tasks: write a finite-state machine for a robot vacuum that cleans, goes back to its dock and charges, build the same as a behavior tree with a sequence and a fallback, and add a pause button with one block."
+  nl: "een robot laten wisselen tussen hele taken: een finite-state machine schrijven voor een robotstofzuiger met drie taken (schoonmaken, terug naar het laadstation, laden), hetzelfde bouwen als behavior tree met een sequence en een fallback, en met één blok een pauzeknop toevoegen."
+summary:
+  - en: "A robot vacuum cleans, goes back to its dock when its battery runs low, and charges: whole tasks that last minutes. A finite-state machine picks the task with states and transitions: here, the state is the task, `\"clean\"`, `\"dock\"` or `\"charge\"`, and `step(state, robot)` gives the next state from the battery and from whether the robot is at the dock. With no transition, the state stays the same."
+    nl: "Een robotstofzuiger maakt schoon en gaat terug naar het laadstation als de batterij bijna leeg is; daar laadt de robot. Dat zijn hele taken van minuten. Een finite-state machine kiest de taak met states en overgangen: hier is de state de taak, `\"clean\"`, `\"dock\"` of `\"charge\"`, en `step(state, robot)` geeft de volgende state op grond van de batterij en van de plek van de robot. Zonder overgang blijft de state hetzelfde."
+  - en: "A behavior tree builds the same from small blocks, and picks the task anew at every tick, ten times a second. Each block gives back `\"success\"`, `\"failure\"` or `\"running\"`. Conditions such as `needs_charge` test something; tasks such as `go_to_dock`, `charge` and `clean` set `robot[\"task\"]`. A `sequence` ticks its children in turn and stops at the first that does not succeed; a `fallback` ticks them in turn until one does not fail."
+    nl: "Een behavior tree bouwt hetzelfde uit kleine blokken, en kiest de taak bij elke tick opnieuw, tien keer per seconde. Elk blok geeft `\"success\"`, `\"failure\"` of `\"running\"` terug. Voorwaarden zoals `needs_charge` testen iets; taken zoals `go_to_dock`, `charge` en `clean` zetten `robot[\"task\"]`. Een `sequence` geeft de kinderen één voor één een tick en stopt bij het eerste kind dat niet slaagt; een `fallback` gaat door tot er een kind niet faalt."
+  - en: "The tree of the robot vacuum, `tree`, is `fallback([recharge, clean], robot)`, with `recharge` the sequence of `needs_charge`, `go_to_dock` and `charge`. The tree keeps nothing from one tick to the next, so `needs_charge` succeeds below 20%, and at the dock until the battery is full. The state machine and the tree give the same run: low at 80.1 s, at the dock at 93.0 s with 7.0%, full at 111.6 s."
+    nl: "De boom van de robotstofzuiger, `tree`, is `fallback([recharge, clean], robot)`, met `recharge` als sequence van `needs_charge`, `go_to_dock` en `charge`. De boom bewaart niets van de ene tick naar de volgende; `needs_charge` slaagt onder 20%, en bij het laadstation tot de batterij vol is. De state machine en de boom geven dezelfde rit: bijna leeg op 80,1 s, bij het laadstation op 93,0 s met 7,0%, vol op 111,6 s."
+  - en: "A pause button takes one block in the tree: `pause` is the sequence of `paused` and `stand_still`, and it goes first in the fallback of `tree`, so it can stop the robot at any moment. After `recharge`, it would not work on the way to the dock; after `clean`, never. The state machine needs a pause state with a transition from every state, and a way to know which state to go back to."
+    nl: "Een pauzeknop kost één blok in de boom: `pause` is de sequence van `paused` en `stand_still`, en komt vooraan in de fallback van `tree`, zodat `pause` de robot op elk moment kan stoppen. Na `recharge` zou de knop niet werken op weg naar het laadstation, en na `clean` nooit. De state machine heeft een pauze-state nodig met een overgang vanuit elke state, en een manier om te weten naar welke state de robot terug moet."
+  - en: "George Mealy in 1955 and Edward Moore in 1956 described machines with a finite number of states, for switching circuits. In 2004, the Roomba Discovery of iRobot drove back to its Home Base to charge. Behavior trees became known in computer games, such as Halo 2 in 2005; Petter Ögren used them for unmanned aircraft in 2012, and Nav2, the navigation software of ROS 2, runs its navigation as a behavior tree."
+    nl: "George Mealy in 1955 en Edward Moore in 1956 beschreven machines met een eindig aantal states, voor schakelingen. In 2004 reed de Roomba Discovery van iRobot vanzelf terug naar de Home Base om te laden. Behavior trees werden bekend in computerspellen, zoals Halo 2 in 2005; Petter Ögren gebruikte behavior trees in 2012 voor onbemande vliegtuigen, en Nav2, de navigatiesoftware van ROS 2, voert de navigatie uit als behavior tree."
+can_now:
+  - en: "write a finite-state machine with three states for a robot vacuum"
+    nl: "een finite-state machine met drie states schrijven voor een robotstofzuiger"
+    by: step
+  - en: "write the sequence of a behavior tree, which stops at the first child that does not succeed"
+    nl: "de sequence van een behavior tree schrijven, met een stop bij het eerste kind dat niet slaagt"
+    by: sequence
+  - en: "add a new behavior to a behavior tree with one block in the right place"
+    nl: "met één blok op de goede plek een nieuw gedrag toevoegen aan een behavior tree"
+    by: tree
+  - en: "explain why a new behavior is easier to add to a behavior tree than to a state machine"
+    nl: "uitleggen waarom een nieuw gedrag makkelijker toe te voegen is aan een behavior tree dan aan een state machine"
+    by: remember
+further_reading:
+  - en: "Michele Colledanchise and Petter Ögren, [*Behavior Trees in Robotics and AI: An Introduction*](https://arxiv.org/abs/1709.00084) (2018): sequences, fallbacks and how to build a robot's tasks from them, open on arXiv"
+    nl: "Michele Colledanchise en Petter Ögren, [*Behavior Trees in Robotics and AI: An Introduction*](https://arxiv.org/abs/1709.00084) (2018): sequences, fallbacks en hoe je daar de taken van een robot mee bouwt, vrij te lezen op arXiv (in het Engels)"
+  - en: "Wikipedia, [Behavior tree (artificial intelligence, robotics and control)](https://en.wikipedia.org/wiki/Behavior_tree_%28artificial_intelligence,_robotics_and_control%29): sequence, fallback and the three answers of a block"
+    nl: "Wikipedia, [Behavior tree (artificial intelligence, robotics and control)](https://en.wikipedia.org/wiki/Behavior_tree_%28artificial_intelligence,_robotics_and_control%29): sequence, fallback en de drie antwoorden van een blok (in het Engels)"
+  - en: "Nav2, [Detailed Behavior Tree Walkthrough](https://docs.nav2.org/behavior_trees/overview/detailed_behavior_tree_walkthrough.html): the tree Nav2 navigates with, and its fallback to recoveries"
+    nl: "Nav2, [Detailed Behavior Tree Walkthrough](https://docs.nav2.org/behavior_trees/overview/detailed_behavior_tree_walkthrough.html): de boom waarmee Nav2 navigeert, met de fallback naar herstelstappen (in het Engels)"
+  - en: "Wikipedia, [Finite-state machine](https://en.wikipedia.org/wiki/Finite-state_machine): states and transitions, with the machines of Mealy and Moore"
+    nl: "Wikipedia, [Finite-state machine](https://en.wikipedia.org/wiki/Finite-state_machine): states en overgangen, met de machines van Mealy en Moore (in het Engels)"

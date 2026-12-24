@@ -286,10 +286,11 @@ lessons:
   level: basis
   domein: robotica
   module: plannen
-  idea: "A finite-state machine says what a robot does in each state and which event moves it to the next: a vacuum robot cleans, returns to its dock when the battery runs low, and charges; a behavior tree builds the same from small blocks, a sequence that stops at the first failure and a fallback that tries options in turn, which is easier to extend and is what the navigation software Nav2 uses."
+  idea: "A finite-state machine says what a robot does in each state and which test moves it to the next: a vacuum robot cleans, returns to its dock when the battery runs low, and charges; a behavior tree builds the same from small blocks, a sequence that stops at the first child that does not succeed and a fallback that tries options in turn, which is easier to extend and is what the navigation software Nav2 uses."
   covers: [d19-robotarchitecturen-en-autonomie#1]
   requires: [rob-subsumption]
   introduces: [c:finite-state-machine, c:behavior-tree]
+  uses: [c:robot, c:mobile-robot, c:behavior-based-robotics, c:reactive-control, c:time-step, c:distance, py:def, py:return, py:if, py:comparison, py:bool, py:none, py:dict, py:list, py:indexing, py:for, py:min-max, py:len, py:round, py:print, py:comment, py:variable, py:underscore-name, py:float, py:arithmetic, py:string-literal, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   warns: [fallback]
   data: []
   ladder: [python]
