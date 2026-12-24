@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-project-go-to-goal
+minutes: 45
+title:
+  en: "Project: drive to a goal"
+  nl: "Project: naar een doel rijden"
+goal:
+  en: "give the simulated robot of your project a controller that steers it to a goal with its own odometry, drive it to a list of goals, and measure how close it really comes."
+  nl: "de gesimuleerde robot van je project een regelaar geven, zodat de robot met de eigen odometry naar een doel stuurt, de robot langs een lijst doelen laten rijden, en meten hoe dichtbij de robot echt komt."
+summary:
+  - en: "A robot that should reach a place has to steer: measure where it is, compare that with the goal, and correct. Your controller does this with two proportional controllers. It turns in proportion to the heading error, the angle between its heading and the direction of the goal, which `np.arctan2` gives and which is brought back between −π and π so the robot turns the short way. It drives forward in proportion to the distance, at most at a top speed of 0.5 m/s. With a turn gain of 3 and a drive gain of 1, a goal at (1, 1) for a robot at the origin facing along x gives a bearing of 0.7854 radians, a turn of 2.3562 radians per second and the top speed."
+    nl: "Een robot met een plek als doel moet sturen: meten waar de robot is, vergelijken met het doel, en bijsturen. Je regelaar doet dit met twee proportionele regelaars. De robot draait in verhouding tot de koersfout (de hoek tussen de koers en de richting van het doel, uit `np.arctan2` en teruggebracht tot tussen −π en π, zodat de robot de korte kant op draait). De robot rijdt vooruit in verhouding tot de afstand, hooguit met een topsnelheid van 0,5 m/s. Met een draaiversterking van 3 en een rijversterking van 1 geeft een doel op (1; 1) voor een robot in de oorsprong, in de richting van x, een richting van 0,7854 radiaal, een draai van 2,3562 radiaal per seconde en de topsnelheid."
+  - en: "Your `steer(pose, goal)` turns the forward speed and the turning into the speeds of the two wheels: the left wheel gets `forward - turn * sim.WIDTH / 2` and the right wheel `forward + turn * sim.WIDTH / 2`. Your `go_to(robot, pose, goal)` measures the distance to the goal with the odometry on every time step, stops once it is below 5 cm or after 20 seconds, and otherwise takes the speeds from your controller, drives one step with `sim.move` and updates the pose with your `odometry.update`. Your `tour(robot, goals)` drives to every goal in turn, starts each drive from the last pose of the odometry, and logs how far the robot really stopped from the goal and how far its odometry is from the truth, with your `measure.off`. On a slider, a turn gain of 0.5 or less makes a robot without flaws circle around a goal behind it, while a gain of 20 asks a wheel for 4.57 m/s at the start."
+    nl: "Je `steer(pose, goal)` maakt van de snelheid vooruit en het draaien de snelheden van de twee wielen: het linkerwiel krijgt `forward - turn * sim.WIDTH / 2` en het rechterwiel `forward + turn * sim.WIDTH / 2`. Je `go_to(robot, pose, goal)` meet elke tijdstap met de odometry de afstand tot het doel, stopt zodra de afstand onder 5 cm komt of na 20 seconden, en haalt anders de snelheden uit je regelaar, rijdt één stap met `sim.move` en werkt de pose bij met je `odometry.update`. Je `tour(robot, goals)` rijdt na elkaar naar elk doel, begint elke rit bij de laatste pose van de odometry, en noteert hoe ver van het doel de robot echt stopte en hoe ver de odometry van de echte plek ligt, met je `measure.off`. Op een schuif laat een draaiversterking van 0,5 of minder een robot zonder gebreken rond een doel achter de robot cirkelen, en een versterking van 20 vraagt bij de start 4,57 m/s van een wiel."
+  - en: "The controller only sees the odometry, and brings the estimate within 5 cm of every goal. The robot itself drifts: with its right wheel 1% smaller than the program thinks, one round of four goals, (2, 0), (2, 1), (0, 1) and back to (0, 0), ends 47 cm from the start, two rounds 88 cm and five rounds 1.82 m, about as much as the lap of the first step of the project. A higher turn gain, a smaller stopping distance or a lower top speed barely helps, since each only steers the estimate more tightly. Counting 0.99 mm for every tick of the right wheel brings one round down to 7 cm: a controller can only bring a robot as close as its measurement is right."
+    nl: "De regelaar ziet alleen de odometry, en brengt de schatting binnen 5 cm van elk doel. De robot zelf drijft af: met het rechterwiel 1% kleiner dan het programma denkt, eindigt één rondje langs vier doelen (2; 0), (2; 1), (0; 1) en terug naar (0; 0) 47 cm van de start, twee rondjes 88 cm en vijf rondjes 1,82 m, ongeveer zoveel als het rondje van de eerste stap van het project. Een hogere draaiversterking, een kleinere stopafstand of een lagere topsnelheid helpt nauwelijks, want elk stuurt alleen de schatting strakker. Tel je 0,99 mm voor elke tick van het rechterwiel, dan zakt één rondje naar 7 cm: een regelaar brengt een robot nooit dichter bij het doel dan de meting klopt."
+can_now:
+  - en: "steer a robot on two wheels toward a goal with two proportional controllers, one for the heading error and one for the distance, and turn their output into the speeds of the wheels"
+    nl: "een robot op twee wielen naar een doel sturen met twee proportionele regelaars, één voor de koersfout en één voor de afstand, en de uitkomst omzetten in de snelheden van de wielen"
+    by: steer
+  - en: "drive a robot to a goal in a loop that measures, compares and corrects on every time step, and stops once the robot is close"
+    nl: "een robot naar een doel laten rijden met een loop: elke tijdstap meten, vergelijken en bijsturen, en stoppen zodra de robot dichtbij is"
+    by: go_to
+  - en: "drive a robot to a list of goals in turn and log how far it really missed each goal and how far its odometry drifted"
+    nl: "een robot na elkaar naar een lijst doelen laten rijden en noteren hoe ver de robot echt naast elk doel stopte en hoe ver de odometry afdreef"
+    by: tour
+  - en: "explain why a better controller cannot make up for a measurement that is off, and what does help"
+    nl: "uitleggen waarom een betere regelaar een meting met een fout niet goedmaakt, en wat wel helpt"
+    by: better
+further_reading:
+  - en: "Wikipedia, [Atan2](https://en.wikipedia.org/wiki/Atan2): the angle of a point from the origin, from −π to π, as `np.arctan2` gives it"
+    nl: "Wikipedia, [Atan2](https://en.wikipedia.org/wiki/Atan2): de hoek van een punt vanaf de oorsprong, van −π tot π, zoals `np.arctan2` de hoek geeft (in het Engels)"
+  - en: "Peter Corke, *Robotics, Vision and Control* (Springer, second edition, 2017), chapter 4, Mobile Robot Vehicles: steering a robot on wheels to a point, along a line and to a pose"
+    nl: "Peter Corke, *Robotics, Vision and Control* (Springer, tweede editie, 2017), hoofdstuk 4, Mobile Robot Vehicles: een robot op wielen naar een punt, langs een lijn en naar een pose sturen (in het Engels)"

@@ -230,10 +230,11 @@ lessons:
   idea: "In your project folder, a controller that steers your robot to a goal using its own odometry: turn toward the goal in proportion to the heading error, drive in proportion to the distance and stop when close; the robot drives to a list of goals one after another, and you save how close it got to each and how far its own estimate was from the truth."
   covers: []
   requires: [rob-project-odometry, rob-feedback]
-  introduces: []
+  introduces: [py:np-arctan2]
   data: []
   ladder: [python, numpy]
   needs: any
+  uses: [c:robot, c:sensor, c:mobile-robot, c:wheel-encoder, c:odometry, c:pose, c:heading, c:differential-drive, c:kinematics, c:time-step, c:radian, c:sine-and-cosine, c:distance, c:norm, c:vector, c:feedback-control, c:setpoint, c:control-error, c:proportional-control, c:package, c:module, p:import-own-code, py:import, py:import-as, py:def, py:return, py:for, py:range, py:if, py:comparison, py:list, py:append, py:tuple, py:indexing, py:dict, py:arithmetic, py:float, py:min-max, py:print, py:round, py:comment, py:variable, py:underscore-name, py:np-sin-cos, py:np-linalg-norm, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 # --- plannen: paths, navigation and how a robot chooses what to do ----------------------------------------------------
 - id: rob-grid-planning
