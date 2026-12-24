@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-pick-and-place
+minutes: 40
+title:
+  en: "Pick it up, put it down: pick-and-place"
+  nl: "Oppakken en neerzetten: pick-and-place"
+goal:
+  en: "program the waypoints of a pick-and-place cycle for a gantry robot, check a straight move against a wall at many points along it, and work out how long one cycle takes and how many parts an hour that makes."
+  nl: "de waypoints van een cyclus voor een portaalrobot programmeren, een rechte beweging in veel punten controleren op een wand, en uitrekenen hoe lang één cyclus duurt en hoeveel onderdelen per uur dat geeft."
+summary:
+  - en: "Pick-and-place is the most common job of robots in factories: picking an object up in one place and putting it down in another. The tool at the end of the robot that does the work is its end effector, here a gripper. A gantry robot has three prismatic joints at right angles over a table, along x, y and z, so its joint values are the position of the gripper itself; it has 3 degrees of freedom and cannot turn the gripper."
+    nl: "Pick-and-place is de meest gewone klus van robots in fabrieken: iets op de ene plek oppakken en op een andere plek neerzetten. Het gereedschap aan het eind van de robot dat het werk doet is de end effector, hier een grijper. Een portaalrobot heeft drie schuifgewrichten haaks op elkaar boven een tafel, langs x, y en z, en de gewrichtswaarden zijn meteen de plek van de grijper; de robot heeft 3 vrijheidsgraden en kan de grijper niet draaien."
+  - en: "The program is a list of waypoints, points the end effector passes through in order, with a straight move from each to the next. One cycle has six: above the part at the safe height, down to the part where the gripper closes, up, across to above the spot, down to the spot where it opens, and up again. In code, the last three are `(sx, sy, safe), (sx, sy, sz), (sx, sy, safe)`. The gripper moves across only at the safe height of 22 cm, so the part it carries clears the 18 cm wall of the box."
+    nl: "Het programma is een lijst waypoints: punten waar de end effector op volgorde langs gaat, met een rechte beweging van elk waypoint naar het volgende. Eén cyclus heeft er zes: boven het onderdeel op de veilige hoogte, omlaag naar het onderdeel waar de grijper sluit, omhoog, opzij tot boven de plek, omlaag naar de plek waar de grijper opengaat, en weer omhoog. In code zijn de laatste drie `(sx, sy, safe), (sx, sy, sz), (sx, sy, safe)`. De grijper gaat alleen op de veilige hoogte van 22 cm opzij, zodat het onderdeel tussen de vingers over de wand van 18 cm heen gaat."
+  - en: "A point on the straight move from a to b lies at a + s · (b − a), with s from 0 at a to 1 at b. To check a move, look at many points along it and ask of each whether it lies inside the obstacle: in code, `for i in range(101)` with `s = i / 100` and `x = a[0] + s * (b[0] - a[0])`. The shortcut from the part straight to above the spot is inside the wall at s = 0.55. Points too far apart can miss a thin wall, and a real check gives the obstacle a margin."
+    nl: "Een punt op de rechte beweging van a naar b ligt op a + s · (b − a), met s van 0 bij a tot 1 bij b. Om een beweging te controleren bekijk je veel punten langs de beweging, en vraag je bij elk punt of het punt in het obstakel ligt: in code `for i in range(101)` met `s = i / 100` en `x = a[0] + s * (b[0] - a[0])`. De kortere weg van het onderdeel recht naar boven de plek zit bij s = 0,55 in de wand. Punten te ver uit elkaar kunnen een dunne wand missen, en een echte check geeft het obstakel een marge."
+  - en: "Each move takes its length divided by the speed, `np.linalg.norm(p - here) / speed`, and a cycle starts where the last one ended, at the last waypoint. With 2.2 m of moves at 0.5 m/s and 0.25 s each to close and to open the gripper, one cycle takes 4.9 s, about 735 parts an hour. The two moves across take 3 of the 4.9 s."
+    nl: "Elke beweging duurt de lengte gedeeld door de snelheid, `np.linalg.norm(p - here) / speed`, en een cyclus begint waar de vorige eindigde, bij het laatste waypoint. Met 2,2 m aan bewegingen bij 0,5 m/s en 0,25 s voor sluiten en 0,25 s voor openen duurt één cyclus 4,9 s, ongeveer 735 onderdelen per uur. De twee bewegingen opzij kosten 3 van de 4,9 s."
+  - en: "A fixed list of waypoints is played back the same way every time and does not notice a missed part: for that, the gripper needs a sensor and the program a check, as in a sequence of a behavior tree. The Unimate of 1961 at General Motors played back spots recorded on a magnetic drum; the delta robot, built in the early 1980s by a team led by Reymond Clavel at EPFL to pack pralines, picks hundreds of parts a minute."
+    nl: "Een vaste lijst waypoints wordt elke keer op dezelfde manier afgespeeld en merkt een gemist onderdeel niet: de grijper heeft een sensor nodig en het programma een check, zoals in een sequence van een behavior tree. De Unimate van 1961 bij General Motors speelde plekken af van een magnetische trommel; de deltarobot (begin jaren tachtig gebouwd door een team onder leiding van Reymond Clavel aan de EPFL, om bonbons te verpakken) pakt honderden onderdelen per minuut."
+can_now:
+  - en: "write the waypoints of a pick-and-place cycle that moves across only at a safe height"
+    nl: "de waypoints van een cyclus voor pick-and-place schrijven, met bewegingen opzij alleen op een veilige hoogte"
+    by: points
+  - en: "check whether a straight move passes through a wall, at many points along it"
+    nl: "controleren of een rechte beweging door een wand gaat, in veel punten langs de beweging"
+    by: hits
+  - en: "work out the cycle time of a list of waypoints, and how many parts an hour that makes"
+    nl: "de cyclustijd van een lijst waypoints uitrekenen, en hoeveel onderdelen per uur dat geeft"
+    by: cycle
+  - en: "say why a fixed list of waypoints does not notice a missed part, and what it takes to notice one"
+    nl: "zeggen waarom een vaste lijst waypoints een gemist onderdeel niet merkt, en wat er nodig is om het te merken"
+    by: miss
+further_reading:
+  - en: "Wikipedia, [Cartesian coordinate robot](https://en.wikipedia.org/wiki/Cartesian_coordinate_robot): robots with three prismatic joints at right angles, gantry robots among them"
+    nl: "Wikipedia, [Cartesian coordinate robot](https://en.wikipedia.org/wiki/Cartesian_coordinate_robot): robots met drie schuifgewrichten haaks op elkaar, waaronder portaalrobots (in het Engels)"
+  - en: "Wikipedia, [Unimate](https://en.wikipedia.org/wiki/Unimate): the robot of 1961 at General Motors, taught by leading its gripper through the spots"
+    nl: "Wikipedia, [Unimate](https://en.wikipedia.org/wiki/Unimate): de robot uit 1961 bij General Motors, aangeleerd door de grijper langs de plekken te leiden (in het Engels)"
+  - en: "Wikipedia, [Delta robot](https://en.wikipedia.org/wiki/Delta_robot): three light arms that keep the gripper level, a design of Reymond Clavel at EPFL"
+    nl: "Wikipedia, [Delta robot](https://en.wikipedia.org/wiki/Delta_robot): drie lichte armen houden de grijper horizontaal, een ontwerp van Reymond Clavel aan de EPFL (in het Engels)"
+  - en: "Kevin Lynch and Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), chapter 9: trajectory generation, from a straight move between two points to paths through via points"
+    nl: "Kevin Lynch en Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), hoofdstuk 9: banen plannen, van een rechte beweging tussen twee punten tot banen langs tussenpunten (in het Engels)"

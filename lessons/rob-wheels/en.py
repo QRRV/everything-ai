@@ -407,7 +407,7 @@ def text_connections():
     mo.md(r"""
     ## Wrap-up
 
-    **How this connects.** In [Steering with two wheels: the kinematics of a mobile robot](/course/open/rob-differential-drive?lang=en), a robot drove along its heading and turned, and to get to a spot beside it, it had to turn first. In this lesson you met two other ways to roll. A car turns its front wheels so that the axles of all four wheels meet at one center: you computed the radius of its turn, R = L / tan δ, and the angles of its two front wheels. A robot on mecanum wheels slides in any direction: you gave each wheel its row in a matrix, and one matrix product gave all four wheel speeds. The domain *Robotics and embodied AI* builds on this: the next lesson, *Pick it up, put it down: pick-and-place*, moves from robots that roll to a robot arm that picks up a part and puts it down somewhere else.
+    **How this connects.** In [Steering with two wheels: the kinematics of a mobile robot](/course/open/rob-differential-drive?lang=en), a robot drove along its heading and turned, and to get to a spot beside it, it had to turn first. In this lesson you met two other ways to roll. A car turns its front wheels so that the axles of all four wheels meet at one center: you computed the radius of its turn, R = L / tan δ, and the angles of its two front wheels. A robot on mecanum wheels slides in any direction: you gave each wheel its row in a matrix, and one matrix product gave all four wheel speeds. The domain *Robotics and embodied AI* builds on this: the next lesson, *Pick it up, put it down: pick-and-place*, moves from robots that roll to a robot over a table that picks up a part and puts it down somewhere else.
     """)
     return
 
