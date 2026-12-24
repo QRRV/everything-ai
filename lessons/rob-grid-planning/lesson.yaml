@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-grid-planning
+minutes: 35
+title:
+  en: "A path through the room: planning on a grid"
+  nl: "Een pad door de kamer: plannen op een raster"
+goal:
+  en: "turn lidar points into an occupancy grid, grow its obstacles by the robot's radius, and let A* with diagonal moves find the shortest path that fits the robot."
+  nl: "lidarpunten omzetten in een occupancy grid, de obstakels vergroten met de straal van de robot, en A* met schuine stappen het kortste pad laten vinden waar de robot doorheen past."
+summary:
+  - en: "An occupancy grid cuts the floor into square cells, here of 10 by 10 cm: 40 rows and 60 columns for a room of 6 by 4 m. A cell that holds a lidar point is occupied, 1, and every other cell is free, 0. A point (x, y) lies in row `int(y / CELL)` and column `int(x / CELL)`: the point (3.05, 0.75) lands in row 7, column 30. The 809 points of the room fill 242 of the 2400 cells. Real occupancy grids hold the probability that a cell is occupied, built up from many scans."
+    nl: "Een occupancy grid deelt de vloer op in vierkante cellen, hier van 10 bij 10 cm: 40 rijen en 60 kolommen voor een kamer van 6 bij 4 m. Een cel met een lidarpunt erin is bezet, 1, en elke andere cel is vrij, 0. Een punt (x, y) ligt in rij `int(y / CELL)` en kolom `int(x / CELL)`: het punt (3,05; 0,75) komt in rij 7, kolom 30. De 809 punten van de kamer vullen 242 van de 2400 cellen. Echte occupancy grids bewaren de kans dat een cel bezet is, opgebouwd uit veel scans."
+  - en: "A* searches the free cells with eight moves: a straight move costs 1 cell, a diagonal move √2 ≈ 1.41 cells by Pythagoras, so `step = np.linalg.norm([dr, dc])`, and the new path is `g_next = g + step`. The estimate h is the straight-line distance to the goal. With a cost of 1 for every move, a zigzag of diagonals looks as short as a straight line, and the path becomes 4.90 m where 4.66 m is enough."
+    nl: "A* zoekt over de vrije cellen met acht stappen: een rechte stap kost 1 cel, een schuine √2 ≈ 1,41 cel volgens Pythagoras, met `step = np.linalg.norm([dr, dc])`, en het nieuwe pad is `g_next = g + step`. De schatting h is de afstand in een rechte lijn tot het doel. Kost elke stap 1, dan lijkt een zigzag van schuine stappen even kort als een rechte lijn, en wordt het pad 4,90 m waar 4,66 m genoeg is."
+  - en: "A* treats the robot as a point, and the shortest path brushes past every corner: for a point, 4.32 m, one cell from the post of the narrow door. Obstacle inflation grows every occupied cell by the robot's radius: in a copy made with `grid.copy()`, every cell with `dr * dr + dc * dc <= radius * radius` closes. Wherever the robot's center can go on the grown grid, the whole robot stays clear of the walls. Grown by 3 cells, 0.3 m, 1040 cells are closed, and the path is 4.66 m."
+    nl: "A* ziet de robot als een punt, en het kortste pad schampt langs elke hoek: voor een punt 4,32 m, één cel naast de post van de smalle deur. Obstacle inflation maakt elke bezette cel groter met de straal van de robot: in een kopie gemaakt met `grid.copy()` gaat elke cel met `dr * dr + dc * dc <= radius * radius` dicht. Overal waar het midden van de robot op het vergrote raster kan komen, blijft de hele robot vrij van de muren. Vergroot met 3 cellen, 0,3 m, zijn 1040 cellen dicht, en is het pad 4,66 m."
+  - en: "A wider robot takes another route, or finds none. Up to a radius of 0.3 m, the robot fits through the narrow door of 70 cm; at 0.4 and 0.5 m, it takes the wide door of 1.1 m, along 6.51 and 6.83 m; at 0.6 m, both doors close, and A* gives `None`: no way exists for a robot that wide. The radius goes in whole cells, rounded up."
+    nl: "Een bredere robot neemt een andere route, of vindt geen route. Tot een straal van 0,3 m past de robot door de smalle deur van 70 cm; bij 0,4 en 0,5 m neemt de robot de brede deur van 1,1 m, over 6,51 en 6,83 m; bij 0,6 m gaan beide deuren dicht, en geeft A* `None`: er bestaat geen weg voor een robot van deze breedte. De straal gaat in hele cellen, naar boven afgerond."
+  - en: "In 1979, Tomás Lozano-Pérez and Michael Wesley grew obstacles by the shape of a moving object, so that the object could be treated as a point. In 1985, Hans Moravec and Alberto Elfes built maps of cells from the 24 sonar sensors of the robot Neptune, with cells of 15 cm. A* itself came out of the work on Shakey in 1968."
+    nl: "In 1979 maakten Tomás Lozano-Pérez en Michael Wesley obstakels groter met de vorm van een bewegend voorwerp, zodat het voorwerp een punt mocht zijn. In 1985 bouwden Hans Moravec en Alberto Elfes kaarten van cellen uit de 24 sonarsensoren van de robot Neptune, met cellen van 15 cm. A* zelf kwam in 1968 voort uit het werk aan Shakey."
+can_now:
+  - en: "turn lidar points into an occupancy grid of cells"
+    nl: "lidarpunten omzetten in een occupancy grid van cellen"
+    by: grid
+  - en: "grow the obstacles of a grid by the robot's radius, so the robot can be treated as a point"
+    nl: "de obstakels van een raster vergroten met de straal van de robot, zodat de robot een punt mag zijn"
+    by: inflate
+  - en: "let A* find the shortest path on a grid, with diagonal moves that cost the square root of two"
+    nl: "A* het kortste pad laten vinden op een raster, met schuine stappen van de wortel uit twee"
+    by: astar
+  - en: "explain what it means when A* finds no path for a wide robot"
+    nl: "uitleggen wat het betekent als A* geen pad vindt voor een brede robot"
+    by: no-path
+further_reading:
+  - en: "Wikipedia, [Occupancy grid mapping](https://en.wikipedia.org/wiki/Occupancy_grid_mapping): how a robot builds an occupancy grid from noisy readings, with a probability for each cell"
+    nl: "Wikipedia, [Occupancy grid mapping](https://en.wikipedia.org/wiki/Occupancy_grid_mapping): hoe een robot een occupancy grid opbouwt uit metingen met ruis, met een kans per cel (in het Engels)"
+  - en: "Hans Moravec and Alberto Elfes (1985), [High Resolution Maps from Wide Angle Sonar](https://frc.ri.cmu.edu/~hpm/talks/MRL.1984/ieee85.html): the maps of cells that the robot Neptune built from its ring of sonar sensors"
+    nl: "Hans Moravec en Alberto Elfes (1985), [High Resolution Maps from Wide Angle Sonar](https://frc.ri.cmu.edu/~hpm/talks/MRL.1984/ieee85.html): de kaarten van cellen uit de ring sonarsensoren van de robot Neptune (in het Engels)"
+  - en: "Wikipedia, [Motion planning](https://en.wikipedia.org/wiki/Motion_planning): planning the motion of a robot, from grids to the space of all its positions"
+    nl: "Wikipedia, [Motion planning](https://en.wikipedia.org/wiki/Motion_planning): de beweging van een robot plannen, van rasters tot de ruimte van alle standen van de robot (in het Engels)"
