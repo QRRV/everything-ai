@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-pid
+minutes: 35
+title:
+  en: "P, I and D: the PID controller"
+  nl: "P, I en D: de PID-regelaar"
+goal:
+  en: "work out the steady-state error that proportional control leaves on a slope, write a PID controller for a cart, and tune its I and D gains so the cart gets to its goal soonest."
+  nl: "de blijvende regelfout uitrekenen van proportionele regeling op een helling, een PID-regelaar schrijven voor een karretje, en de I- en D-versterking zo afstellen dat het karretje het snelst bij het doel is."
+summary:
+  - en: "The cart of this lesson stands on a slope that pulls it back 1 m/s², and drives 1 m up to its goal. Proportional control with K = 4 stops 25 cm short: there, the push 4 × 0.25 = 1 m/s² holds the slope exactly, and closer to the goal the push would be weaker than the slope. A control error that stays once everything has come to rest is a steady-state error: `error = slope / gain`. A gain twice as strong halves it, and no gain removes it."
+    nl: "Het karretje van deze les staat op een helling, en de helling trekt het karretje 1 m/s² terug. Het doel ligt 1 m hoger. Proportionele regeling met K = 4 blijft 25 cm te kort: daar houdt de duw 4 × 0,25 = 1 m/s² de helling precies tegen, en dichter bij het doel zou de duw zwakker zijn dan de helling. Blijft er een regelfout over als alles tot rust is gekomen, dan is dat een blijvende regelfout: `error = slope / gain`. Twee keer zo veel versterking halveert de fout, en geen enkele versterking maakt de fout nul."
+  - en: "A PID controller pushes with three terms: `push = kp * error + ki * total + kd * change`. The P term looks at the error now. The I term looks at the past: `total = total + error * DT` adds up the errors, and keeps growing while the cart stays short. The D term looks ahead: `change = (error - last) / DT` is how fast the error changes, negative while the cart closes in, so the D term brakes."
+    nl: "Een PID-regelaar duwt met drie termen: `push = kp * error + ki * total + kd * change`. De P-term kijkt naar de fout van nu. De I-term kijkt naar het verleden: `total = total + error * DT` telt de fouten op, en blijft groeien zolang het karretje te kort blijft. De D-term kijkt vooruit: `change = (error - last) / DT` is hoe snel de fout verandert, negatief zolang het karretje nadert, en zo remt de D-term."
+  - en: "On the slope, P alone stands still 25 cm short. With Ki = 1, the cart gets to the goal, shoots 6 cm past and stays within 5 cm from 4.65 s on. With Kd = 0.5 as well, it shoots 0.7 cm past and stays within 5 cm from 1.65 s on, the soonest of all the gains on the plane. At the goal, the I term alone pushes the 1 m/s² that holds the cart on the slope."
+    nl: "Op de helling blijft alleen P stilstaan op 25 cm voor het doel. Met Ki = 1 komt het karretje bij het doel. Het schiet dan 6 cm voorbij en blijft vanaf 4,65 s binnen 5 cm. Met ook Kd = 0,5 schiet het karretje 0,7 cm voorbij en blijft het vanaf 1,65 s binnen 5 cm, het snelst van alle versterkingen in het vlak. Op het doel duwt alleen de I-term nog de 1 m/s² waarmee het karretje op de helling blijft staan."
+  - en: "Too much I winds up: far from the goal, the sum grows large and has to shrink again after the goal, and with Ki = 4 the cart shoots 48 cm past. Too much D brakes more than needed: with Ki = 1 and Kd = 4, the cart creeps up, and needs 9.15 s. Real controllers cap the sum of the I term."
+    nl: "Te veel I loopt op: ver van het doel wordt de som groot, en na het doel moet de som weer krimpen; met Ki = 4 schiet het karretje 48 cm voorbij. Te veel D remt meer dan nodig: met Ki = 1 en Kd = 4 kruipt het karretje omhoog, en duurt het 9,15 s. Echte regelaars begrenzen de som van de I-term."
+  - en: "Elmer Sperry built an automatic ship steering gear by feel in 1911. In 1922, Nicolas Minorsky described steering with three terms after watching a helmsman, and in trials on the USS New Mexico the D term brought the error from 2 degrees down to 1/6 of a degree. In 1942, John G. Ziegler and Nathaniel B. Nichols published rules to tune the three gains."
+    nl: "Elmer Sperry bouwde in 1911 op gevoel een automatische stuurinrichting voor schepen. In 1922 beschreef Nicolas Minorsky sturen met drie termen, na het kijken naar een roerganger, en bij proeven op de USS New Mexico bracht de D-term de fout van 2 graden terug naar 1/6 graad. In 1942 publiceerden John G. Ziegler en Nathaniel B. Nichols regels om de drie versterkingen af te stellen."
+can_now:
+  - en: "work out the steady-state error that proportional control leaves when something keeps pushing back"
+    nl: "de blijvende regelfout uitrekenen van proportionele regeling als iets steeds terugduwt"
+    by: short
+  - en: "write a PID controller: the sum of the errors, how fast the error changes, and the push of the three terms"
+    nl: "een PID-regelaar schrijven: de som van de fouten, hoe snel de fout verandert, en de duw van de drie termen"
+    by: pid
+  - en: "say what the P, the I and the D term each look at: the error now, the errors so far, and how fast it changes"
+    nl: "zeggen waar de P-, de I- en de D-term elk naar kijken: de fout van nu, de fouten tot nu toe, en hoe snel de fout verandert"
+    by: terms
+  - en: "explain why only the I term removes a steady-state error"
+    nl: "uitleggen waarom alleen de I-term een blijvende regelfout weghaalt"
+    by: still
+further_reading:
+  - en: "Wikipedia, [Proportional–integral–derivative controller](https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller): the three terms, how to tune them, and the history from ship steering on"
+    nl: "Wikipedia, [Proportional–integral–derivative controller](https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller): de drie termen, het afstellen, en de geschiedenis vanaf het sturen van schepen (in het Engels)"
+  - en: "Wikipedia, [Integral windup](https://en.wikipedia.org/wiki/Integral_windup): why a large sum in the I term makes a controller shoot past, and how controllers prevent it"
+    nl: "Wikipedia, [Integral windup](https://en.wikipedia.org/wiki/Integral_windup): waarom een grote som in de I-term een regelaar laat doorschieten, en hoe regelaars dat voorkomen (in het Engels)"
+  - en: "Wikipedia, [Ziegler–Nichols method](https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method): tuning the three gains from the gain at which a machine starts to swing"
+    nl: "Wikipedia, [Ziegler–Nichols method](https://en.wikipedia.org/wiki/Ziegler%E2%80%93Nichols_method): de drie versterkingen afstellen vanuit de versterking waarbij een machine gaat schommelen (in het Engels)"
