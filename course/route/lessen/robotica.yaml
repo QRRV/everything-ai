@@ -270,11 +270,12 @@ lessons:
   level: basis
   domein: robotica
   module: plannen
-  idea: "A robot can act well without a plan or an inner picture of the world: in behavior-based robotics simple behaviors each link sensors straight to motors, and in the subsumption architecture of Rodney Brooks a higher layer such as avoiding obstacles overrides a lower one such as wandering; you stack three behaviors on a simulated robot and see sensible behavior come from rules that each fit on one line."
+  idea: "A robot can act well without a plan or an inner picture of the world: in behavior-based robotics simple behaviors each link sensors straight to motors, and in the subsumption architecture of Rodney Brooks a higher level such as avoiding obstacles overrides a lower one such as wandering; you stack three behaviors on a simulated robot and see sensible behavior come from rules of a few lines each."
   covers: [d19-robotarchitecturen-en-autonomie#0]
   requires: [rob-sensors, rob-differential-drive]
   introduces: [c:behavior-based-robotics, c:reactive-control]
   mentions: [c:subsumption-architecture]
+  uses: [c:robot, c:sensor, c:actuator, c:mobile-robot, c:sense-plan-act, c:exteroceptive-sensor, c:proprioceptive-sensor, c:wheel-encoder, c:differential-drive, c:pose, c:heading, c:euler-method, c:time-step, c:sine-and-cosine, c:radian, c:distance, py:import, py:math-module, py:def, py:return, py:if, py:comparison, py:bool, py:none, py:dict, py:tuple, py:list, py:indexing, py:for, py:min-max, py:round, py:print, py:comment, py:variable, py:underscore-name, py:float, py:arithmetic, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   warns: [layer]
   data: []
   ladder: [python, numpy]

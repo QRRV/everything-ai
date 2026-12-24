@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-subsumption
+minutes: 35
+title:
+  en: "Layers of reflexes: behavior-based robots"
+  nl: "Reflexen op elkaar gestapeld: behavior-based robots"
+goal:
+  en: "build a robot's control from behaviors stacked in levels: write a behavior that avoids what is close ahead and one that follows a wall, let the highest level with a proposal win, and see sensible behavior come from rules without a map or a plan."
+  nl: "de besturing van een robot opbouwen uit gedragingen in niveaus: een gedraging voor ontwijken en een voor de muur volgen schrijven, het hoogste niveau met een voorstel laten winnen, en zinnig gedrag zien ontstaan uit regels zonder kaart of plan."
+summary:
+  - en: "Behavior-based robotics builds a robot from simple behaviors, each a short rule from what the sensors read to a proposal for the motors: reactive control, with no map, no plan and no model of the world in between. In the subsumption architecture of Rodney Brooks, the behaviors are stacked in levels, and a level that proposes something overrides every level below it."
+    nl: "Behavior-based robotics bouwt een robot uit eenvoudige gedragingen, elk een korte regel van wat de sensoren meten naar een voorstel voor de motoren: reactive control, zonder kaart, zonder plan en zonder model van de wereld ertussen. In de subsumption architecture van Rodney Brooks liggen de gedragingen in niveaus op elkaar, en een niveau met een voorstel gaat boven elk niveau eronder."
+  - en: "The robot of the lesson is round, 30 cm across, in a room of 4 by 3 m with a box. Three distance sensors, left, ahead and right, each give the smallest distance in their cone, up to 2 m, in a dict `seen`. Level 0, `wander`, always proposes `(0.3, 0.0)`. Level 1, `follow_wall`, keeps a wall on the right between 0.3 and 0.45 m. Level 2, `avoid`, proposes `(0.0, TURN)` when `seen[\"ahead\"] < NEAR`, a turn to the left on the spot, and `None` otherwise."
+    nl: "De robot van de les is rond, 30 cm breed, in een kamer van 4 bij 3 m met een doos. Drie afstandssensoren, links, vooruit en rechts, geven elk de kleinste afstand in de kegel, tot 2 m, in een dict `seen`. Niveau 0, rondrijden met `wander`, stelt altijd `(0.3, 0.0)` voor. Niveau 1, de muur volgen met `follow_wall`, houdt een muur rechts tussen 0,3 en 0,45 m. Niveau 2, ontwijken met `avoid`, stelt `(0.0, TURN)` voor als `seen[\"ahead\"] < NEAR`, een draai naar links op de plek, en anders `None`."
+  - en: "`subsume` goes up the levels from level 0: `if proposal is not None:` then `action = proposal`. What is left is the proposal of the highest level that has one; with none at all, `action` stays `(0.0, 0.0)`. A level with nothing to say must give `None`: standing still is a proposal too, and overrides the levels below."
+    nl: "`subsume` gaat vanaf niveau 0 de niveaus omhoog: `if proposal is not None:` en dan `action = proposal`. Zo blijft het voorstel van het hoogste niveau met een voorstel over; zonder enig voorstel blijft `action` op `(0.0, 0.0)`. Een niveau met niets te zeggen moet `None` geven: stilstaan is ook een voorstel, en gaat boven de niveaus eronder."
+  - en: "Level 0 alone hits the box after 4.4 s. With avoid on top, the robot bounces from wall to wall for 60 s without touching anything. With all three levels, it follows the walls 79% of the time and goes almost once around the room in 60 s. With follow the wall on top of avoid, the robot drives into a wall after 11.3 s: a wall at an angle is ahead and on the right at once."
+    nl: "Alleen niveau 0 botst na 4,4 s tegen de doos. Met ontwijken erboven kaatst de robot 60 s lang van muur naar muur zonder iets te raken. Met alle drie de niveaus volgt de robot 79% van de tijd de muren, en gaat in 60 s bijna één keer de kamer rond. Met de muur volgen boven ontwijken rijdt de robot na 11,3 s tegen een muur: een muur schuin voor de robot is tegelijk voor en rechts."
+  - en: "In 1986, Rodney Brooks of MIT described the subsumption architecture. Brooks's robot Allen avoided contact at its lowest level, wandered at the next and explored at the third. A patent of iRobot from 2002 describes a vacuum robot whose arbiter selects one behavior at a time, such as spiraling, following a wall or bouncing off obstacles."
+    nl: "In 1986 beschreef Rodney Brooks van MIT de subsumption architecture. Allen, een robot van Brooks, vermeed contact op het laagste niveau; op het volgende niveau zwierf Allen rond, en op het derde verkende Allen de omgeving. Een patent van iRobot uit 2002 beschrijft een stofzuigrobot met een arbiter: een keuze voor één gedrag tegelijk, zoals een spiraal rijden, een muur volgen of van obstakels afketsen."
+can_now:
+  - en: "write a behavior that turns a robot away from what is close ahead, and has nothing to say otherwise"
+    nl: "een gedraging schrijven voor het wegdraaien van wat dichtbij voor de robot is, met `None` als er niets dichtbij is"
+    by: avoid
+  - en: "stack behaviors in levels, so the highest level with a proposal wins"
+    nl: "gedragingen in niveaus stapelen, zodat het hoogste niveau met een voorstel wint"
+    by: subsume
+  - en: "write a behavior that follows a wall on the right with three rules"
+    nl: "met drie regels een gedraging schrijven voor het volgen van een muur rechts"
+    by: follow_wall
+  - en: "explain why the order of the levels matters for a robot's safety"
+    nl: "uitleggen waarom de volgorde van de niveaus uitmaakt voor de veiligheid van een robot"
+    by: order
+further_reading:
+  - en: "Rodney Brooks, [*A Robust Layered Control System for a Mobile Robot*](https://hdl.handle.net/1721.1/6432), MIT AI Memo 864 (1985): the levels of competence and how a higher level takes over, open at MIT"
+    nl: "Rodney Brooks, [*A Robust Layered Control System for a Mobile Robot*](https://hdl.handle.net/1721.1/6432), MIT AI Memo 864 (1985): de niveaus van bekwaamheid en hoe een hoger niveau het overneemt, vrij te lezen bij het MIT (in het Engels)"
+  - en: "Wikipedia, [Subsumption architecture](https://en.wikipedia.org/wiki/Subsumption_architecture): the layers of Brooks, with the robots Allen, Herbert and Genghis"
+    nl: "Wikipedia, [Subsumption architecture](https://en.wikipedia.org/wiki/Subsumption_architecture): de niveaus van Brooks, met de robots Allen, Herbert en Genghis (in het Engels)"
+  - en: "Wikipedia, [Allen (robot)](https://en.wikipedia.org/wiki/Allen_%28robot%29): the robot with sonar and three layers, from avoiding contact to exploring"
+    nl: "Wikipedia, [Allen (robot)](https://en.wikipedia.org/wiki/Allen_%28robot%29): de robot met sonar en drie niveaus, van contact vermijden tot verkennen (in het Engels)"
