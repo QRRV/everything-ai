@@ -290,6 +290,7 @@ lessons:
   covers: [d19-robotarchitecturen-en-autonomie#1]
   requires: [rob-subsumption]
   introduces: [c:finite-state-machine, c:behavior-tree]
+  mentions: [c:ros-2]
   uses: [c:robot, c:mobile-robot, c:behavior-based-robotics, c:reactive-control, c:time-step, c:distance, py:def, py:return, py:if, py:comparison, py:bool, py:none, py:dict, py:list, py:indexing, py:for, py:min-max, py:len, py:round, py:print, py:comment, py:variable, py:underscore-name, py:float, py:arithmetic, py:string-literal, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   warns: [fallback]
   data: []
@@ -334,10 +335,11 @@ lessons:
   idea: "The software of a robot is many small programs (nodes) that send each other messages: a node publishes on a topic and every node that subscribes gets the message, services answer a question and actions report progress on a long task; you build a tiny publish-subscribe system in Python that links a sensor, a controller and the motors, and look up a point through a tree of coordinate frames, as ROS 2 does with tf."
   covers: [software-en-hardware-om-mee-te-oefenen#0]
   requires: [rob-feedback]
-  introduces: [c:ros, c:ros-node, c:ros-topic, c:publish-subscribe, c:transform-tree]
+  introduces: [c:ros-2, c:ros-node, c:ros-topic, c:publish-subscribe, c:transform-tree]
+  uses: [c:robot, c:mobile-robot, c:sensor, c:actuator, c:lidar, c:feedback-control, c:proportional-control, c:control-error, c:setpoint, c:time-step, c:coordinate-frame, c:homogeneous-coordinates, c:rotation-matrix, c:matrix-multiplication, c:action, c:agent, c:reinforcement-learning, py:def, py:return, py:for, py:range, py:if, py:comparison, py:bool, py:list, py:tuple, py:append, py:dict, py:len, py:indexing, py:slicing, py:np-array, py:matmul-operator, py:np-sin-cos, py:import, py:import-as, py:print, py:comment, py:variable, py:underscore-name, py:float, py:arithmetic, py:string-literal, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   warns: [node]
   data: []
-  ladder: [python]
+  ladder: [python, numpy]
   needs: any
 
 - id: rob-robot-description

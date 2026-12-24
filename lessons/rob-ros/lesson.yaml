@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-ros
+minutes: 40
+title:
+  en: "Programs that talk: how ROS 2 organizes a robot's software"
+  nl: "Pratende programma's: hoe ROS 2 de software van een robot ordent"
+goal:
+  en: "build the software of a cart from nodes that send each other messages over topics, write what the middleware does with one message and the node that works out the push, look up where a point lies through a tree of coordinate frames, and choose between a topic, a service and an action."
+  nl: "de software van een karretje bouwen uit nodes met berichten over topics: schrijven wat de middleware met één bericht doet, de node voor de duw schrijven, via een boom van assenstelsels opzoeken waar een punt ligt, en kiezen tussen een topic, een service en een action."
+summary:
+  - en: "A real robot runs dozens of programs at once. ROS 2, the Robot Operating System 2, is open-source software that lets them work together; despite its name, it is not an operating system but a set of libraries and tools on top of one, mostly Linux. Each program is a node: a program with one job, such as reading a laser scanner or driving the motors. Nodes do not call each other's functions: they send each other messages."
+    nl: "Een echte robot draait tientallen programma's tegelijk. ROS 2, het Robot Operating System 2, is opensourcesoftware waarmee deze programma's samenwerken; ondanks de naam is ROS 2 geen besturingssysteem: ROS 2 is een verzameling libraries en tools bovenop een besturingssysteem, meestal Linux. Elk programma is een node: een programma met één taak, zoals een laserscanner uitlezen of de motoren aansturen. Nodes roepen geen functies van elkaar aan: nodes sturen elkaar berichten."
+  - en: "A message goes over a topic, a channel with a name such as `/position`. In publish-subscribe, a node publishes a message on a topic without knowing who listens, and every node that subscribed to the topic gets a copy. The middleware hands out the messages: in ROS 2 that is DDS, and the nodes find each other on the network without a central program. In code, delivering one message is a loop over the subscriptions: `if wanted == topic:` then `out.append((node, message))`."
+    nl: "Een bericht gaat over een topic, een kanaal met een naam zoals `/position`. Bij publish-subscribe publiceert een node een bericht op een topic zonder te weten wie er luistert, en elke node met een abonnement op het topic krijgt een kopie. De middleware deelt de berichten uit: in ROS 2 is dat DDS, en de nodes vinden elkaar in het netwerk zonder centraal programma. In code is één bericht bezorgen een loop over de abonnementen: `if wanted == topic:` en dan `out.append((node, message))`."
+  - en: "The cart of the lesson on feedback control drives as four nodes: `sensor` publishes where the cart is on `/position`, `controller` publishes the push `GAIN * (GOAL - position)` on `/push`, `motors` pushes the cart, and `logger` writes everything down. The cart drives exactly as before: 3.6 cm past the goal, then still at 1 m. When the logger crashes, the cart drives on, since no other node waits for it. A new node needs only one more subscription."
+    nl: "Het karretje uit de les over terugkoppeling rijdt als vier nodes: `sensor` publiceert de plek van het karretje op `/position`, `controller` publiceert de duw `GAIN * (GOAL - position)` op `/push`, `motors` duwt het karretje, en `logger` schrijft alles op. Het karretje rijdt precies als eerst: 3,6 cm voorbij het doel, en daarna stil op 1 m. Bij een crash van de logger rijdt het karretje door, want geen andere node wacht op de logger. Voor een nieuwe node is één abonnement meer genoeg."
+  - en: "Not everything is a stream. A service is a request with one response, such as asking for the map. An action is a long task with a goal, feedback along the way and a result, and it can be canceled halfway: driving to a charging dock while an app shows the distance still to go is an action. In ROS 2, an action is built from services and topics."
+    nl: "Niet alles is een stroom. Een service is een verzoek met één antwoord, zoals een verzoek om de kaart. Een action is een lange taak met een doel, feedback onderweg en een resultaat, en is halverwege af te breken: naar een laadstation rijden terwijl een app de resterende afstand laat zien is een action. In ROS 2 is een action gebouwd uit services en topics."
+  - en: "Each part of a robot has its own coordinate frame. A transform tree, kept in ROS 2 by the library tf2, gives every frame one parent and the matrix from the frame to that parent, such as `map`, `odom`, `base_link` and `laser`. To put a point the laser sees on the map, go up the tree and multiply by each matrix in turn: in code, `p = T @ p` and `frame = parent`. The point 1 m ahead of the laser lies at (2.5, 2.2) on the map. ROS began at Stanford and Willow Garage, where its code got its name in 2007; ROS 2, on DDS, had its first full release in December 2017."
+    nl: "Elk deel van een robot heeft een eigen assenstelsel. In ROS 2 houdt de library tf2 een transform tree bij, met assenstelsels zoals `map`, `odom`, `base_link` en `laser`: elk assenstelsel heeft één ouder en de matrix van het assenstelsel naar de ouder. Een punt van de laser komt op de kaart door omhoog te gaan in de boom en steeds met de volgende matrix te vermenigvuldigen: in code `p = T @ p` en `frame = parent`. Het punt 1 m voor de laser ligt op (2,5; 2,2) op de kaart. ROS begon aan Stanford en bij Willow Garage, waar de code in 2007 de naam kreeg; ROS 2, op DDS, had de eerste volledige versie in december 2017."
+can_now:
+  - en: "say what a node, a topic and publish-subscribe are, and write what the middleware does with one message"
+    nl: "zeggen wat een node, een topic en publish-subscribe zijn, en schrijven wat de middleware met één bericht doet"
+    by: deliver
+  - en: "write a node that gets a message and gives the messages it publishes"
+    nl: "een node schrijven, met een bericht als invoer en de berichten om te publiceren als uitvoer"
+    by: controller
+  - en: "look up where a point lies at the root of a transform tree, by going up from frame to parent"
+    nl: "opzoeken waar een punt ligt in de wortel van een transform tree, door omhoog te gaan van assenstelsel naar ouder"
+    by: where
+  - en: "choose between a topic, a service and an action for a way two nodes should talk"
+    nl: "kiezen tussen een topic, een service en een action voor de manier waarop twee nodes praten"
+    by: talk
+further_reading:
+  - en: "ROS 2 documentation, [Understanding nodes](https://docs.ros.org/en/lyrical/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) and [Understanding topics](https://docs.ros.org/en/lyrical/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html): the first steps with a real ROS 2, from the command line"
+    nl: "ROS 2-documentatie, [Understanding nodes](https://docs.ros.org/en/lyrical/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html) en [Understanding topics](https://docs.ros.org/en/lyrical/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html): de eerste stappen met een echte ROS 2, vanaf de opdrachtregel (in het Engels)"
+  - en: "ROS 2 documentation, [About tf2](https://docs.ros.org/en/lyrical/Concepts/Intermediate/About-Tf2.html): the transform tree of a real robot, and how nodes look up frames in it"
+    nl: "ROS 2-documentatie, [About tf2](https://docs.ros.org/en/lyrical/Concepts/Intermediate/About-Tf2.html): de transform tree van een echte robot, en hoe nodes er assenstelsels in opzoeken (in het Engels)"
+  - en: "Wikipedia, [Publish–subscribe pattern](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern): the same way of exchanging messages, outside robotics"
+    nl: "Wikipedia, [Publish–subscribe pattern](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern): dezelfde manier van berichten uitwisselen, buiten de robotica (in het Engels)"
+  - en: "Evan Ackerman and Erico Guizzo, [Wizards of ROS: Willow Garage and the Making of the Robot Operating System](https://spectrum.ieee.org/amp/wizards-of-ros-willow-garage-and-the-making-of-the-robot-operating-system-2650276292), IEEE Spectrum, 7 November 2017: the story of ROS, told by the people who built it"
+    nl: "Evan Ackerman en Erico Guizzo, [Wizards of ROS](https://spectrum.ieee.org/amp/wizards-of-ros-willow-garage-and-the-making-of-the-robot-operating-system-2650276292), IEEE Spectrum, 7 november 2017: het verhaal van Willow Garage en ROS, verteld door de makers (in het Engels)"
