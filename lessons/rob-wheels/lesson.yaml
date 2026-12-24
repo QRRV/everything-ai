@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-wheels
+minutes: 40
+title:
+  en: "Cars, omni wheels and mecanum: other ways to roll"
+  nl: "Auto's, omniwielen en mecanum: andere manieren om te rollen"
+goal:
+  en: "work out how tight a car with Ackermann steering turns and how far each of its front wheels turns, and the four wheel speeds a robot on mecanum wheels needs to drive, slide or turn."
+  nl: "uitrekenen hoe krap een auto met Ackermann-besturing draait en hoe ver elk voorwiel draait, en welke vier wielsnelheden een robot op mecanumwielen nodig heeft om te rijden, te schuiven of te draaien."
+summary:
+  - en: "A car steers with its front wheels, and its wheels roll forward and backward without sliding sideways. For all four to roll without sliding, the car turns around one center on the line of its rear axle, with the axle of every wheel pointing at it. With the steering angle δ of a wheel in the middle of the front axle and the wheelbase L between the axles, the middle of the rear axle drives a circle with a radius of R = L / tan δ, in code `wheelbase / np.tan(np.radians(steer))`: for 2.7 m and 35°, 3.86 m. A car cannot turn on the spot."
+    nl: "Een auto stuurt met de voorwielen, en de wielen rollen vooruit en achteruit zonder opzij te schuiven. Alle vier rollen alleen zonder schuiven als de auto om één middelpunt op de lijn van de achteras draait, met de as van elk wiel gericht op dit punt. Met de stuurhoek δ van een wiel in het midden van de vooras en de wielbasis L tussen de assen rijdt het midden van de achteras een cirkel met een straal van R = L / tan δ, in code `wheelbase / np.tan(np.radians(steer))`: voor 2,7 m en 35° is dat 3,86 m. Een auto kan niet op de plek draaien."
+  - en: "The real front wheels sit half the track T to either side of the middle. With Ackermann steering, the inner wheel turns farther than the outer one, arctan(L / (R − T / 2)) against arctan(L / (R + T / 2)), so that both axles point at the same center: at a radius of 5 m, 32.7° and 25.0°. `np.arctan` goes back from a tangent to an angle in radians, and `np.degrees` turns it into degrees. Wheels turned equally far would point at two different centers and scrub over the road."
+    nl: "De echte voorwielen staan een halve spoorbreedte T links en rechts van het midden. Met Ackermann-besturing draait het binnenste wiel verder dan het buitenste, arctan(L / (R − T / 2)) tegen arctan(L / (R + T / 2)), zodat beide assen naar hetzelfde middelpunt wijzen: bij een straal van 5 m is dat 32,7° en 25,0°. `np.arctan` gaat terug van een tangens naar een hoek in radialen, en `np.degrees` maakt daar graden van. Bij wielen met dezelfde hoek wijzen de assen naar twee verschillende middelpunten, en de banden schuren over de weg."
+  - en: "The outer front wheel drives the widest circle; its width is the turning circle of the car, about the room a U-turn in one go needs from curb to curb. A car with 2.7 m between its axles, 1.6 m between its left and right wheels and at most 35° of steering has a turning circle of 10.76 m: in a street of 10 m it needs a three-point turn."
+    nl: "Het buitenste voorwiel rijdt de wijdste cirkel; de breedte daarvan is de draaicirkel van de auto, ongeveer de ruimte van stoeprand tot stoeprand voor keren in één keer. Een auto met 2,7 m tussen de assen, 1,6 m tussen het linker- en het rechterwiel en hooguit 35° stuurhoek heeft een draaicirkel van 10,76 m: in een straat van 10 m keert de auto in drie steken."
+  - en: "An omni wheel has free rollers around its rim: it rolls forward and backward and slides sideways. A mecanum wheel has its rollers at 45° and pushes forward and to one side. A robot on four mecanum wheels, in two mirrored kinds, drives in any direction and turns at the same time. Each wheel speed is vx, plus or minus vy by the side the wheel pushes to, minus K · ω on the left and plus K · ω on the right, with K half the length plus half the width between the wheels; with the four rows in a matrix, `M @ np.array([vx, vy, omega])` gives all four. To slide to the left, the front left and the rear right wheel turn backward and the other two forward."
+    nl: "Een omniwiel heeft vrije rolletjes langs de rand: het wiel rolt vooruit en achteruit en schuift opzij. Een mecanumwiel heeft de rolletjes onder 45° en duwt naar voren en naar één kant. Op vier mecanumwielen in twee gespiegelde soorten rijdt een robot alle kanten op en draait tegelijk. Elke wielsnelheid is vx, plus of min vy naar de kant waar het wiel heen duwt, min K · ω links en plus K · ω rechts, met K de halve lengte plus de halve breedte tussen de wielen; met de vier rijen in een matrix geeft `M @ np.array([vx, vy, omega])` alle vier. Om naar links te schuiven draaien linksvoor en rechtsachter achteruit en de andere twee vooruit."
+  - en: "Rollers pay for their freedom: they wear, gather dirt and slip, so the turns of the wheels say less exactly where the robot is. The steering of Georg Lankensperger, patented in London in 1818 by Rudolph Ackermann, still steers cars; mecanum wheels, from Bengt Ilon of the Swedish company Mecanum AB, move forklifts, wheelchairs and robots in tight places, and omni wheels roll under small soccer robots in RoboCup."
+    nl: "Rolletjes kosten iets: rolletjes slijten, verzamelen vuil en slippen, en de wielomwentelingen zeggen dan minder precies waar de robot is. Auto's sturen nog altijd met de besturing van Georg Lankensperger, in 1818 in Londen gepatenteerd door Rudolph Ackermann; mecanumwielen, van Bengt Ilon van het Zweedse bedrijf Mecanum AB, verplaatsen heftrucks, rolstoelen en robots in krappe ruimtes, en omniwielen rollen onder kleine voetbalrobots bij RoboCup."
+can_now:
+  - en: "work out the radius of the circle a car drives from its wheelbase and its steering angle"
+    nl: "de straal van de cirkel van een auto uitrekenen uit de wielbasis en de stuurhoek"
+    by: radius
+  - en: "work out how far the inner and the outer front wheel of a car with Ackermann steering turn"
+    nl: "uitrekenen hoe ver het binnenste en het buitenste voorwiel van een auto met Ackermann-besturing draaien"
+    by: angles
+  - en: "compute the four wheel speeds of a robot on mecanum wheels for a motion forward, sideways and around"
+    nl: "de vier wielsnelheden van een robot op mecanumwielen uitrekenen voor een beweging vooruit, opzij en rond"
+    by: wheels
+  - en: "say which wheels let a robot slide sideways into a gap, and why a car and a differential drive cannot"
+    nl: "zeggen met welke wielen een robot zijwaarts in een gat schuift, en waarom een auto en een differential drive dat niet kunnen"
+    by: gap
+further_reading:
+  - en: "Wikipedia, [Ackermann steering geometry](https://en.wikipedia.org/wiki/Ackermann_steering_geometry): why the inner wheel turns farther, and where the idea comes from"
+    nl: "Wikipedia, [Ackermann steering geometry](https://en.wikipedia.org/wiki/Ackermann_steering_geometry): waarom het binnenste wiel verder draait, en waar het idee vandaan komt (in het Engels)"
+  - en: "Wikipedia, [Mecanum wheel](https://en.wikipedia.org/wiki/Mecanum_wheel): the wheel with rollers at 45°, how four of them move a robot, and Bengt Ilon"
+    nl: "Wikipedia, [Mecanum wheel](https://en.wikipedia.org/wiki/Mecanum_wheel): het wiel met rolletjes onder 45°, hoe vier van deze wielen een robot bewegen, en Bengt Ilon (in het Engels)"
+  - en: "Wikipedia, [Omni wheel](https://en.wikipedia.org/wiki/Omni_wheel): the wheel with rollers around its rim, and robots on three or four of them"
+    nl: "Wikipedia, [Omni wheel](https://en.wikipedia.org/wiki/Omni_wheel): het wiel met rolletjes langs de rand, en robots op drie of vier van deze wielen (in het Engels)"
+  - en: "Kevin Lynch and Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), chapter 13: wheeled mobile robots, with omnidirectional robots on omni and mecanum wheels, and robots that steer like a car"
+    nl: "Kevin Lynch en Frank Park, *Modern Robotics: Mechanics, Planning, and Control* (Cambridge University Press, 2017), hoofdstuk 13: mobiele robots op wielen, met robots op omniwielen en mecanumwielen, en robots met autobesturing (in het Engels)"
