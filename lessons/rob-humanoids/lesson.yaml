@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-humanoids
+minutes: 35
+title:
+  en: "Humanoid robots: the machines and the reality"
+  nl: "Humanoïde robots: de machines en de werkelijkheid"
+goal:
+  en: "see why humanoid robots have a human shape and how far they are from paid work, work out the average power of the tasks of a robot and how many hours of a shift it works on one battery, and list what a robot still has to show before it works a full shift."
+  nl: "zien waarom humanoïde robots een menselijke vorm hebben en hoe ver betaald werk nog weg is, het gemiddelde vermogen van de taken van een robot uitrekenen en hoeveel uur van een dienst de robot op een accu werkt, en een lijst maken van wat een robot nog moet laten zien om een hele dienst te werken."
+summary:
+  - en: "A humanoid robot has roughly the shape of a person: a body, two arms, a head and mostly two legs, so it can work in factories, warehouses and homes built for people. Two legs are hard to balance and use energy all the time. For 2025, the counts run from about 7,000 humanoid robots sold (International Federation of Robotics) to about 18,000 shipped (IDC), many of them for research; nobody counts how many do paid work."
+    nl: "Een humanoïde robot heeft ruwweg de vorm van een mens: een romp, twee armen, een hoofd en meestal twee benen, voor werk in fabrieken, magazijnen en huizen gebouwd voor mensen. Twee benen zijn lastig in balans te houden en kosten de hele tijd energie. Voor 2025 lopen de tellingen van ongeveer 7000 verkochte humanoïde robots (International Federation of Robotics) tot ongeveer 18.000 geleverde (IDC), veel daarvan voor onderzoek; niemand telt hoeveel er betaald werk doen."
+  - en: "A battery holds energy in watt-hours, and a robot uses power in watts: hours = Wh / W. A battery of 2,300 Wh lasts 4.6 hours at 500 W and 23 hours at 100 W. The power that counts is the average over the work, each task weighted by its minutes: in code, `energy = energy + watts * length` and `minutes = minutes + length`, and `energy / minutes` is the average, 400 W for an hour of 40 minutes at 500 W, 10 at 300 W and 10 at 100 W."
+    nl: "Een accu bevat energie in wattuur, en een robot gebruikt vermogen in watt: uren = Wh / W. Een accu van 2300 Wh gaat bij 500 W 4,6 uur mee en bij 100 W 23 uur. Het vermogen dat telt is het gemiddelde over het werk, elke taak gewogen naar de minuten: in code is dat `energy = energy + watts * length` en `minutes = minutes + length`, en is `energy / minutes` het gemiddelde, 400 W voor een uur met 40 minuten bij 500 W, 10 bij 300 W en 10 bij 100 W."
+  - en: "In a shift of 8 hours, a robot at 400 W with that battery works 5.75 hours, charges for 2, and works the last 0.25 hours: 6 hours of work. In code, `run = battery_wh / watts`, and after each battery `left = left - run - charge`. Swapping its battery in 3 minutes, as Atlas does, the robot works 7.95 hours."
+    nl: "In een dienst van 8 uur werkt een robot bij 400 W met deze accu 5,75 uur, laadt 2 uur, en werkt de laatste 0,25 uur: 6 uur werk. In code is dat `run = battery_wh / watts`, en na elke accu `left = left - run - charge`. Wisselt de robot de accu in 3 minuten, zoals Atlas, dan werkt de robot 7,95 uur."
+  - en: "Most numbers about humanoid robots come from their makers, and a maker states the best case: Figure states 5 hours for Figure 03 at peak performance. Customers give rarer numbers: BMW wrote that a Figure 02 worked about 1,250 hours in its plant in 2025. Put what a job needs next to what a robot has shown at a customer, and the list of what is still missing follows: in code, `if shown[name] < needs[name]: missing.append(name)`. A video shows a task done once, not a full shift."
+    nl: "De meeste getallen over humanoïde robots komen van de makers, en een maker noemt het beste geval: Figure noemt 5 uur voor Figure 03 bij de hoogste prestaties. Klanten geven zeldzamere getallen: BMW schreef dat een Figure 02 in 2025 ongeveer 1250 uur in de fabriek werkte. Zet wat het werk vraagt naast wat een robot bij een klant liet zien, en de lijst van wat nog ontbreekt volgt: in code `if shown[name] < needs[name]: missing.append(name)`. Een video toont een taak één keer, en geen hele dienst."
+can_now:
+  - en: "work out the average power of the tasks of a robot, each weighted by its minutes"
+    nl: "het gemiddelde vermogen van de taken van een robot uitrekenen, elke taak gewogen naar de minuten"
+    by: average_watts
+  - en: "work out how many hours of a shift a robot works when its battery has to charge"
+    nl: "uitrekenen hoeveel uur van een dienst een robot werkt als de accu moet laden"
+    by: worked
+  - en: "list what a robot still has to show before it works a full shift"
+    nl: "een lijst maken van wat een robot nog moet laten zien om een hele dienst te werken"
+    by: still_to_show
+  - en: "tell a measured number about a robot from a claim or a demo"
+    nl: "een gemeten getal over een robot onderscheiden van een bewering of een demo"
+    by: evidence
+further_reading:
+  - en: "Evan Ackerman, [*Reality Is Ruining the Humanoid Robot Hype*](https://spectrum.ieee.org/humanoid-robot-scaling), IEEE Spectrum, 2025: batteries, uptime and safety, and why the market for humanoid robots is still mostly hoped for"
+    nl: "Evan Ackerman, [*Reality Is Ruining the Humanoid Robot Hype*](https://spectrum.ieee.org/humanoid-robot-scaling), IEEE Spectrum, 2025: accu's, bedrijfstijd en veiligheid, en waarom de markt voor humanoïde robots nog vooral een verwachting is (in het Engels)"
+  - en: "James O'Donnell, [*Why the humanoid workforce is running late*](https://www.technologyreview.com/2025/05/06/1116108/why-the-humanoid-workforce-is-running-late/), MIT Technology Review, 2025: what still stands between the demos and humanoid robots at work"
+    nl: "James O'Donnell, [*Why the humanoid workforce is running late*](https://www.technologyreview.com/2025/05/06/1116108/why-the-humanoid-workforce-is-running-late/), MIT Technology Review, 2025: wat er nog tussen de demo's en humanoïde robots aan het werk staat (in het Engels)"
+  - en: "Reuters, [*Humanoid robot sales tally hit 7,000 globally last year*](https://www.ksl.com/article/51626481/humanoid-robot-sales-tally-hit-7000-globally-last-year), 2026: the count of the International Federation of Robotics for 2025, and why many of those robots did no productive work"
+    nl: "Reuters, [*Humanoid robot sales tally hit 7,000 globally last year*](https://www.ksl.com/article/51626481/humanoid-robot-sales-tally-hit-7000-globally-last-year), 2026: de telling van de International Federation of Robotics voor 2025, en waarom veel van deze robots geen productief werk deden (in het Engels)"
+  - en: "BMW Group, [*BMW Group to deploy humanoid robots in production in Germany for the first time*](https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time), 2026: the hours, parts and cars of the Figure 02 in the plant in Spartanburg"
+    nl: "BMW Group, [*BMW Group to deploy humanoid robots in production in Germany for the first time*](https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time), 2026: de uren, onderdelen en auto's van de Figure 02 in de fabriek in Spartanburg (in het Engels)"
