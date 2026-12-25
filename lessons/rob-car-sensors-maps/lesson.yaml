@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-car-sensors-maps
+minutes: 35
+title:
+  en: "How a self-driving car knows where it is: sensors and HD maps"
+  nl: "Weten waar je rijdt: sensoren en HD maps van een zelfrijdende auto"
+goal:
+  en: "see what cameras, radars and lidars of a self-driving car each do well, and what an HD map holds; turn and shift a lidar scan onto a map, measure how well it fits, and find the place of the car by map matching, far more closely than GPS could."
+  nl: "zien waar de camera's, radars en lidars van een zelfrijdende auto elk goed in zijn, en wat er in een HD map staat; een lidarscan draaien en verschuiven op een kaart, meten hoe goed de scan past, en de plek van de auto vinden met map matching, veel nauwer dan GPS kan."
+summary:
+  - en: "GPS in a phone is typically accurate to within about 4.9 m under open sky, and a lane on an American interstate is 3.7 m wide: GPS alone cannot tell the lane. A self-driving car combines cameras (color, signs, traffic lights), radars (distance and speed, even in fog and rain) and lidars (the distance to points all around, to centimeters)."
+    nl: "GPS in een telefoon zit onder open hemel meestal binnen zo'n 4,9 m, en een rijstrook op een Amerikaanse snelweg is 3,7 m breed: met GPS alleen weet je de rijstrook niet. Een zelfrijdende auto combineert camera's (kleur, borden, verkeerslichten), radars (afstand en snelheid, ook in mist en regen) en lidars (de afstand tot punten rondom, tot op centimeters)."
+  - en: "An HD map is accurate to a few centimeters, with lanes, curbs, crosswalks, signs, traffic lights and the poles and walls a lidar sees. Waymo maps every street of a city first, and wrote in 2016 that matching with its map gives the car's place to within 10 cm; Mobileye builds maps from the cameras of more than 8 million cars, and Wayve and XPeng say they drive without HD maps (2026)."
+    nl: "Een HD map klopt tot op een paar centimeter, met rijstroken, stoepranden, zebrapaden, borden, verkeerslichten, en palen en muren om de lidar mee te vergelijken. Waymo brengt elke straat van een stad eerst in kaart, en schreef in 2016 dat vergelijken met de kaart de plek van de auto geeft tot op 10 cm; Mobileye bouwt kaarten uit de camera's van meer dan 8 miljoen auto's, en Wayve en XPeng zeggen zonder HD maps te rijden (2026)."
+  - en: "Map matching finds the pose of the car, its x, y and heading: turn the scan with `scan @ R.T` and shift it with `+ np.array([x, y])`, then take for each point the distance to the nearest landmark, `np.linalg.norm(landmarks - p, axis=1).min()`, and their mean, the fit error. In the lesson's made-up street, the GPS guess gives 3.62 m, the right pose 0.03 m."
+    nl: "Map matching vindt de pose van de auto, de x, y en koers: draai de scan met `scan @ R.T` en verschuif de scan met `+ np.array([x, y])`, neem dan voor elk punt de afstand tot het dichtstbijzijnde punt van de kaart, `np.linalg.norm(landmarks - p, axis=1).min()`, en het gemiddelde, de pasfout. In de verzonnen straat van de les geeft de gok van GPS 3,62 m, de goede pose 0,03 m."
+  - en: "Try many guesses around the first one and keep the one with the smallest fit error, `guesses[np.argmin(errors)]`: of 845 poses, the scan fits at x 18.0, y −1.5 and heading 0.1, in the right lane and 2.5 m behind where GPS put the car. A real car starts every scan from the last pose and fuses the result with its other sensors."
+    nl: "Probeer veel gokken rond de eerste en houd de gok met de kleinste fout, `guesses[np.argmin(errors)]`: van 845 poses past de scan op x 18,0, y −1,5 en koers 0,1, op de rechterrijstrook en 2,5 m achter de plek van GPS. Een echte auto begint elke scan bij de laatste pose en combineert de uitkomst met de andere sensoren."
+can_now:
+  - en: "turn a scan seen from the car by its heading and shift it to its place on the map"
+    nl: "een scan gezien vanuit de auto draaien met de koers en verschuiven naar de plek op de kaart"
+    by: to_map
+  - en: "measure how well points fit a map: the mean distance to the nearest landmark"
+    nl: "meten hoe goed punten op een kaart passen: de gemiddelde afstand tot het dichtstbijzijnde punt van de kaart"
+    by: fit_error
+  - en: "find the pose of a car by trying guesses and keeping the one where the scan fits best"
+    nl: "de pose van een auto vinden door gokken te proberen en de gok te houden waar de scan het best past"
+    by: best_pose
+  - en: "say which sensor of a self-driving car reads a traffic light, and what an HD map adds"
+    nl: "zeggen welke sensor van een zelfrijdende auto een verkeerslicht leest, en wat een HD map toevoegt"
+    by: light
+further_reading:
+  - en: "Waymo, [Building maps for a self-driving car](https://waymo.com/blog/2016/12/building-maps-for-self-driving-car/) (December 2016): what goes into Waymo's maps, and how matching with them gives the car's place to within 10 cm"
+    nl: "Waymo, [Building maps for a self-driving car](https://waymo.com/blog/2016/12/building-maps-for-self-driving-car/) (december 2016): wat er in de kaarten van Waymo staat, en hoe vergelijken met deze kaarten de plek van de auto geeft tot op 10 cm (in het Engels)"
+  - en: "Waymo, [Meet the 6th-generation Waymo Driver](https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/) (August 2024): the cameras, lidars and radars of Waymo's newest cars, and what each adds"
+    nl: "Waymo, [Meet the 6th-generation Waymo Driver](https://waymo.com/blog/2024/08/meet-the-6th-generation-waymo-driver/) (augustus 2024): de camera's, lidars en radars van de nieuwste auto's van Waymo, en wat elke sensor toevoegt (in het Engels)"
+  - en: "Wikipedia, [Iterative closest point](https://en.wikipedia.org/wiki/Iterative_closest_point): fitting one set of points to another by pairing each point with the nearest and turning and shifting until the fit stops improving"
+    nl: "Wikipedia, [Iterative closest point](https://en.wikipedia.org/wiki/Iterative_closest_point): een verzameling punten op een andere passen door elk punt te koppelen aan het dichtstbijzijnde punt, en te draaien en te verschuiven tot de pasvorm niet meer beter wordt (in het Engels)"

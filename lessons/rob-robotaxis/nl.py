@@ -370,7 +370,7 @@ def text_connections():
     mo.md(r"""
     ## Afronding
 
-    **Samenhang.** [Wie rijdt er? De niveaus van automatisch rijden](/course/open/rob-driving-levels?lang=nl) deelde systemen in naar wie er rijdt; een robotaxi is niveau 4, met niemand achter het stuur en een persoon op afstand als helper als de auto vastloopt. De veiligheid van robotaxi's is een kwestie van goed tellen: ongelukken per miljoen mijl, vergeleken met mensen op dezelfde wegen. Het domein *Robotica en embodied AI* bouwt hierop verder: in de volgende les zoek je uit waar een auto staat, door wat de lidar ziet te vergelijken met een gedetailleerde kaart, in *Weten waar je rijdt: sensoren en HD-kaarten van een zelfrijdende auto*.
+    **Samenhang.** [Wie rijdt er? De niveaus van automatisch rijden](/course/open/rob-driving-levels?lang=nl) deelde systemen in naar wie er rijdt; een robotaxi is niveau 4, met niemand achter het stuur en een persoon op afstand als helper als de auto vastloopt. De veiligheid van robotaxi's is een kwestie van goed tellen: ongelukken per miljoen mijl, vergeleken met mensen op dezelfde wegen. Het domein *Robotica en embodied AI* bouwt hierop verder: in de volgende les zoek je uit waar een auto staat, door wat de lidar ziet te vergelijken met een gedetailleerde kaart, in *Weten waar je rijdt: sensoren en HD maps van een zelfrijdende auto*.
     """)
     return
 
