@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-robot-description
+minutes: 40
+title:
+  en: "A robot in a file: URDF and MJCF"
+  nl: "Een robot in een bestand: URDF en MJCF"
+goal:
+  en: "read a robot description in XML with Python, count the degrees of freedom of a robot from its joints, build its kinematic tree from the parents and children of the joints, work out where the hand of an arm is by multiplying the frames of its joints, and choose the joint type for a wheel."
+  nl: "een robotbeschrijving in XML lezen met Python, de vrijheidsgraden van een robot tellen uit de gewrichten, de kinematische boom bouwen uit de ouders en kinderen van de gewrichten, uitrekenen waar de hand van een arm is door de assenstelsels van de gewrichten te vermenigvuldigen, en het type gewricht voor een wiel kiezen."
+summary:
+  - en: "Software for a robot needs to know what the robot is built of: the planner, to move an arm without hitting the robot itself; the simulator, to let it fall under gravity; the screen, to draw it. Rather than each program keeping its own copy, they all read one file: a robot description. It lists the links of the robot, its rigid parts, and the joints between them. Each joint has a type, a parent and a child link, an origin in the frame of the parent, an axis and limits."
+    nl: "Software voor een robot moet weten waar de robot uit bestaat: de planner om een arm te bewegen zonder de robot zelf te raken, de simulator om de robot onder de zwaartekracht te laten vallen, het scherm om de robot te tekenen. In plaats van een eigen kopie per programma lezen alle programma's één bestand: een robotbeschrijving. Daarin staan de schakels van de robot (de starre onderdelen) en de gewrichten ertussen. Elk gewricht heeft een type, een ouderschakel en een kindschakel, een oorsprong in het assenstelsel van de ouder, een as en grenzen."
+  - en: "URDF, the Unified Robot Description Format of ROS, is XML: elements such as `<joint>` with attributes such as `type=\"revolute\"`. A `revolute` joint turns within limits, `continuous` turns without limits, as a wheel does, `prismatic` slides and `fixed` does not move. Python reads it with `xml.etree.ElementTree`: `ET.fromstring` gives the element `<robot>`, `findall(\"joint\")` its joints, `find(\"parent\")` a child element, and `get(\"type\")` an attribute, always as a text."
+    nl: "URDF, het Unified Robot Description Format van ROS, is XML: elementen zoals `<joint>` met attributen zoals `type=\"revolute\"`. Een gewricht van type `revolute` draait binnen grenzen, `continuous` draait zonder grenzen (zoals een wiel), `prismatic` schuift en `fixed` beweegt niet. Python leest het bestand met `xml.etree.ElementTree`: `ET.fromstring` geeft het element `<robot>`, `findall(\"joint\")` de gewrichten, `find(\"parent\")` een kind-element, en `get(\"type\")` een attribuut, altijd als tekst."
+  - en: "Every joint has one parent and one child, so the links form a tree, the kinematic tree, with one root that hangs from nothing; ROS turns it into the transform tree of the robot. The degrees of freedom are the joints that move: `joint.get(\"type\") != \"fixed\"`. The arm of the lesson on degrees of freedom has three joints and a fixed wrist, so 2; a mobile robot with two wheels, an arm of two joints and two fingers has 6. Multiplying the frames of the joints from the root out, `T = T @ frame_matrix(x, y, theta)`, puts the hand of the arm at (0.43, 0.65) with the shoulder at 30° and the elbow at 60°."
+    nl: "Elk gewricht heeft één ouder en één kind, en de schakels vormen een boom, de kinematische boom, met één wortel zonder ouder; ROS maakt er de transform tree van de robot van. De vrijheidsgraden zijn de bewegende gewrichten: `joint.get(\"type\") != \"fixed\"`. De arm uit de les over vrijheidsgraden heeft drie gewrichten en een vaste pols: 2; een mobiele robot met twee wielen, een arm van twee gewrichten en twee vingers heeft er 6. Vermenigvuldig je de assenstelsels van de gewrichten vanaf de wortel (`T = T @ frame_matrix(x, y, theta)`), dan staat de hand van de arm op (0,43; 0,65) met de schouder op 30° en de elleboog op 60°."
+  - en: "MJCF, the format of the simulator MuJoCo, is XML too, but a child body sits inside its parent body, a body without a joint is fixed to its parent, and angles are in degrees unless the file says otherwise; MuJoCo also reads URDF. URDF can describe only trees, so a loop of bars, as in a parallel robot, does not fit; MJCF can close a loop with an extra constraint. The developers of ROS introduced URDF in 2009; MuJoCo was presented in 2012 and became open source in 2022."
+    nl: "MJCF, het formaat van de simulator MuJoCo, is ook XML, met een kind-body binnen de ouder-body; een body zonder gewricht zit vast aan de ouder, en hoeken staan in graden, tenzij het bestand iets anders zegt. MuJoCo leest ook URDF. URDF beschrijft alleen bomen, en een kring van stangen (zoals in een parallelle robot) past er niet in; MJCF kan een kring sluiten met een extra beperking. De ontwikkelaars van ROS brachten URDF in 2009 uit; MuJoCo werd in 2012 gepresenteerd en werd in 2022 open source."
+can_now:
+  - en: "count the degrees of freedom of a robot from the joints in its URDF file"
+    nl: "de vrijheidsgraden van een robot tellen uit de gewrichten in het URDF-bestand"
+    by: dof
+  - en: "read the kinematic tree of a robot from a URDF file: for every link, the link it hangs from"
+    nl: "de kinematische boom van een robot uit een URDF-bestand lezen: bij elke schakel de ouder"
+    by: parents
+  - en: "work out where the hand of an arm is by multiplying the frames of its joints from the root out"
+    nl: "uitrekenen waar de hand van een arm is door de assenstelsels van de gewrichten te vermenigvuldigen vanaf de wortel"
+    by: hand
+  - en: "choose the type of a joint, such as `continuous` for a wheel"
+    nl: "het type van een gewricht kiezen, zoals `continuous` voor een wiel"
+    by: wheel
+further_reading:
+  - en: "Wikipedia, [URDF](https://en.wikipedia.org/wiki/URDF): what the format holds and which software reads it"
+    nl: "Wikipedia, [URDF](https://en.wikipedia.org/wiki/URDF): wat het formaat bevat en welke software het leest (in het Engels)"
+  - en: "MuJoCo documentation, [Modeling](https://mujoco.readthedocs.io/en/3.3.0/modeling.html): how an MJCF file builds a robot from nested bodies, joints and geoms"
+    nl: "MuJoCo-documentatie, [Modeling](https://mujoco.readthedocs.io/en/3.3.0/modeling.html): hoe een MJCF-bestand een robot bouwt uit geneste bodies, gewrichten en geoms (in het Engels)"
+  - en: "Daniella Tola and Peter Corke, [Understanding URDF: A Dataset and Analysis](https://arxiv.org/pdf/2308.00514.pdf), 2023: a collection of real URDF files, and what they show about the format"
+    nl: "Daniella Tola en Peter Corke, [Understanding URDF](https://arxiv.org/pdf/2308.00514.pdf), 2023: een verzameling echte URDF-bestanden, en wat deze bestanden laten zien over het formaat (in het Engels)"
+  - en: "Matthew Chignoli, Jean-Jacques Slotine, Patrick Wensing and Sangbae Kim, [URDF+](https://arxiv.org/html/2411.19753v1), 2024: an extension of URDF for robots with loops"
+    nl: "Matthew Chignoli, Jean-Jacques Slotine, Patrick Wensing en Sangbae Kim, [URDF+](https://arxiv.org/html/2411.19753v1), 2024: een uitbreiding van URDF voor robots met kringen (in het Engels)"

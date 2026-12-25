@@ -351,9 +351,10 @@ lessons:
   covers: [software-en-hardware-om-mee-te-oefenen#1]
   requires: [rob-ros, rob-degrees-of-freedom]
   introduces: [c:robot-description, c:urdf, c:mjcf, c:kinematic-tree, py:xml-etree]
+  uses: [c:robot, c:robot-arm, c:mobile-robot, c:gripper, c:degrees-of-freedom, c:revolute-joint, c:prismatic-joint, c:kinematics, c:ros-2, c:transform-tree, c:coordinate-frame, c:homogeneous-coordinates, c:rotation-matrix, c:matrix-multiplication, c:radian, c:sine-and-cosine, py:def, py:return, py:for, py:if, py:comparison, py:bool, py:dict, py:list, py:tuple, py:indexing, py:slicing, py:string-literal, py:float, py:np-array, py:matmul-operator, py:import, py:import-as, py:print, py:comment, py:variable, py:underscore-name, py:arithmetic, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   mentions: [c:mujoco]
   data: []
-  ladder: [python]
+  ladder: [python, numpy]
   needs: any
 
 - id: rob-tools-and-platforms
