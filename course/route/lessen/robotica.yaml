@@ -528,13 +528,14 @@ lessons:
   level: basis
   domein: robotica
   module: mens-en-robot
-  idea: "A cobot may work beside people only when it cannot hurt them: speed and separation monitoring slows the robot as a person comes closer and stops it in time, and power and force limiting keeps any contact below set limits, as the standards ISO 10218 and ISO/TS 15066 describe; you compute the distance a robot needs to stop in time from reaction time, braking time and speeds, and the highest speed allowed at each distance."
+  idea: "A cobot may work beside people only when it cannot hurt them: speed and separation monitoring slows the robot as a person comes closer and stops it in time, and power and force limiting keeps any contact below set limits, as the standards ISO 10218 and ISO/TS 15066 describe; you compute the distance a robot needs to stop in time from reaction time, braking time and speeds, the highest speed allowed at each distance, and the force allowed on each region of the body."
   covers: [d19-fysieke-hri-en-teleoperatie#0]
   requires: [rob-among-people, rob-robots-at-work]
   introduces: [c:speed-and-separation-monitoring, c:power-and-force-limiting, c:protective-separation-distance]
+  uses: [c:robot, c:cobot, c:industrial-robot, c:human-robot-interaction, c:distance, py:def, py:return, py:if, py:comparison, py:dict, py:indexing, py:min-max, py:bool, py:for, py:tuple, py:list, py:string-literal, py:arithmetic, py:float, py:round, py:print, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   mentions: [c:reaction-time]
   data: []
-  ladder: [python, numpy]
+  ladder: [python]
   needs: any
 
 # --- voertuigen: vehicles and drones -------------------------------------------------------------------------------------

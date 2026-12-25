@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-cobot-safety
+minutes: 35
+title:
+  en: "Working next to a robot safely: speed, distance and force"
+  nl: "Veilig naast een robot werken: snelheid, afstand en kracht"
+goal:
+  en: "see how a cobot can work next to people without hurting them, by keeping its distance or by touching softly; work out the protective separation distance of a robot, the highest speed it may have at a given distance, and the highest force allowed on a part of the body."
+  nl: "zien hoe een cobot naast mensen kan werken zonder iemand pijn te doen, met afstand of met een zachte aanraking; de beschermende scheidingsafstand van een robot uitrekenen, de hoogste snelheid op een bepaalde afstand, en de hoogste toegestane kracht op een deel van het lichaam."
+summary:
+  - en: "A cobot works next to people without a fence, so the robot itself has to make sure it hurts nobody. Since 2006, the safety standard ISO 10218 has described how a robot may share its space with a person, and its edition of 2011 named four ways. Two of them get numbers in ISO/TS 15066 of 2016: speed and separation monitoring, where the robot watches how far away a person is and slows down or stops in time, and power and force limiting, where a touch stays below set limits of force and pressure."
+    nl: "Een cobot werkt zonder hek naast mensen, en zo moet de robot zelf zorgen dat er niemand gewond raakt. Sinds 2006 beschrijft de veiligheidsnorm ISO 10218 hoe een robot de ruimte met een mens mag delen, en de editie van 2011 noemde vier manieren. Twee daarvan krijgen getallen in ISO/TS 15066 uit 2016: *speed and separation monitoring*, waarbij de robot let op de afstand tot een persoon en op tijd afremt of stopt, en *power and force limiting*, waarbij een aanraking onder vaste grenzen voor kracht en druk blijft."
+  - en: "The protective separation distance is the smallest distance at which a robot can still stop before a person reaches it. It adds what the person walks, 1.6 m/s × (T_r + T_s), what the robot drives on during its reaction time, v_r × T_r, what it covers while braking, about v_r × T_s / 2, and a margin for the sensor. A robot at 1 m/s with a reaction time of 0.1 s and a stopping time of 0.4 s needs 0.8 + 0.1 + 0.2 + 0.2 = 1.3 m; in code, `HUMAN * (t_react + t_stop) + v_robot * t_react + v_robot * t_stop / 2 + REACH`."
+    nl: "De beschermende scheidingsafstand is de kleinste afstand waarop een robot nog kan stoppen voordat een persoon de robot bereikt. De afstand telt op wat de persoon loopt, 1,6 m/s × (T_r + T_s), wat de robot doorrijdt tijdens de reactietijd, v_r × T_r, wat de robot aflegt tijdens het remmen, ongeveer v_r × T_s / 2, en een marge voor de sensor. Een robot op 1 m/s met een reactietijd van 0,1 s en een stoptijd van 0,4 s heeft 0,8 + 0,1 + 0,2 + 0,2 = 1,3 m nodig; in code `HUMAN * (t_react + t_stop) + v_robot * t_react + v_robot * t_stop / 2 + REACH`."
+  - en: "Turned around, the same sum gives the highest speed at a distance: the room left after the walking and the margin, divided by T_r + T_s / 2, and kept between 0 and the top speed. The robot of the lesson stands still closer than 1 m and may move at its top speed of 1 m/s from 1.3 m on; at 1.15 m, it may move at 0.5 m/s. A real cobot measures the distance many times a second and adjusts its speed."
+    nl: "Omgedraaid geeft dezelfde som de hoogste snelheid op een afstand: de overgebleven ruimte na het lopen en de marge, gedeeld door T_r + T_s / 2, tussen 0 en de topsnelheid. De robot van de les staat stil op minder dan 1 m en haalt vanaf 1,3 m de topsnelheid van 1 m/s; op 1,15 m mag de robot 0,5 m/s gaan. Een echte cobot meet de afstand vele keren per seconde en past de snelheid aan."
+  - en: "With power and force limiting, ISO/TS 15066 gives a limit for each region of the body: a clamp may be at most 140 N on the hand, 65 N on the face and 220 N on the thigh, and a short bump may be twice as hard, except on the skull, the forehead and the face. The pressure limits are built on pain thresholds measured in 100 volunteers at the University of Mainz. Since February 2025, ISO 10218 speaks of collaborative applications: safety depends on the robot, the tool and the task together."
+    nl: "Bij *power and force limiting* geeft ISO/TS 15066 een grens voor elk deel van het lichaam: klemmen mag hoogstens 140 N zijn op de hand, 65 N op het gezicht en 220 N op de dij, en een korte stoot mag twee keer zo hard, behalve op de schedel, het voorhoofd en het gezicht. De grenzen voor de druk zijn gebaseerd op pijngrenzen gemeten bij 100 vrijwilligers aan de Universiteit van Mainz. Sinds februari 2025 spreekt ISO 10218 van *collaborative applications*: de veiligheid hangt af van de robot, het gereedschap en de taak samen."
+can_now:
+  - en: "work out the protective separation distance of a robot from its speed, reaction time and stopping time"
+    nl: "de beschermende scheidingsafstand van een robot uitrekenen uit de snelheid, de reactietijd en de stoptijd"
+    by: separation
+  - en: "work out the highest speed at which a robot still stops in time for a person at a given distance"
+    nl: "de hoogste snelheid uitrekenen waarbij een robot nog op tijd stopt voor een persoon op een bepaalde afstand"
+    by: allowed_speed
+  - en: "find the highest force allowed on a region of the body, for a clamp and for a short bump"
+    nl: "de hoogste toegestane kracht op een lichaamsdeel vinden, bij klemmen en bij een korte stoot"
+    by: max_force
+  - en: "say what a cobot does when a person comes closer than its protective separation distance"
+    nl: "zeggen wat een cobot doet als een persoon dichterbij komt dan de beschermende scheidingsafstand"
+    by: ssm
+further_reading:
+  - en: "Marvel and Norcross, [*Implementing speed and separation monitoring in collaborative robot workcells*](https://pmc.ncbi.nlm.nih.gov/articles/PMC5117641), Robotics and Computer-Integrated Manufacturing, 2017: how the sum of ISO/TS 15066 works out in a real cell, with measured reaction times, free to read"
+    nl: "Marvel en Norcross, [*Implementing speed and separation monitoring in collaborative robot workcells*](https://pmc.ncbi.nlm.nih.gov/articles/PMC5117641), Robotics and Computer-Integrated Manufacturing, 2017: hoe de som van ISO/TS 15066 uitpakt in een echte robotcel, met gemeten reactietijden, gratis te lezen (in het Engels)"
+  - en: "DGUV, [*Collaborative robot systems: Design of systems with 'Power and Force Limiting' function*](https://www.sifa.dguv.de/medien/fb-holzundmetall/publikationen-dokumente/infoblaetter/infobl_englisch/080_collaborativerobotsystems.pdf), 2017: a short leaflet of the German statutory accident insurance with the body limits of ISO/TS 15066, free to read"
+    nl: "DGUV, [*Collaborative robot systems: Design of systems with 'Power and Force Limiting' function*](https://www.sifa.dguv.de/medien/fb-holzundmetall/publikationen-dokumente/infoblaetter/infobl_englisch/080_collaborativerobotsystems.pdf), 2017: een korte folder van de Duitse wettelijke ongevallenverzekering met de lichaamsgrenzen van ISO/TS 15066, gratis te lezen (in het Engels)"
+  - en: "Wikipedia, [*ISO 10218*](https://en.wikipedia.org/wiki/ISO_10218): the editions of the safety standard for industrial robots, from 1992 to 2025"
+    nl: "Wikipedia, [*ISO 10218*](https://en.wikipedia.org/wiki/ISO_10218): de edities van de veiligheidsnorm voor industriële robots, van 1992 tot 2025 (in het Engels)"
