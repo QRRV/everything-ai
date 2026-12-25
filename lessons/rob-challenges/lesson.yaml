@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-challenges
+minutes: 35
+title:
+  en: "Races and cups: how challenges drive robotics"
+  nl: "Races en toernooien: hoe wedstrijden de robotica vooruit helpen"
+goal:
+  en: "see how a competition with one task, the same rules and a score shows where robots stand, find the car that got farthest in a race log, keep the runs within the time limit, and work out the place of a team when points count first and time second."
+  nl: "zien hoe een wedstrijd met één taak, dezelfde regels en een score laat zien waar robots staan, de auto met de meeste mijlen in het logboek van een race vinden, de pogingen binnen de tijdslimiet bewaren, en de plaats van een team uitrekenen als eerst de punten tellen en dan de tijd."
+summary:
+  - en: "A robot competition gives every team the same task under the same rules, and measures them all the same way, so results compare between teams and over the years. In the Grand Challenge of DARPA, in March 2004, none of the 15 cars that qualified finished the 142 miles through the desert; the farthest, Sandstorm of the Red Team, drove 7.4 miles, about 5%. In October 2005, five cars drove the whole course of 132 miles, and in the Urban Challenge of 2007, 6 of the 11 finalists finished among other cars."
+    nl: "Een robotwedstrijd geeft elk team dezelfde taak onder dezelfde regels, en meet alle teams op dezelfde manier: zo zijn uitslagen te vergelijken tussen teams en over de jaren heen. In de Grand Challenge van DARPA in maart 2004 haalde geen van de 15 auto's met een plek in de race de finish van 142 mijl door de woestijn; de verste, Sandstorm van het Red Team, reed 7,4 mijl, ongeveer 5%. In oktober 2005 reden vijf auto's de hele route van 132 mijl, en in de Urban Challenge van 2007 haalden 6 van de 11 finalisten de finish tussen andere auto's."
+  - en: "To find who got farthest, go through the log and keep the best so far: in code, `if miles > best_miles:` with `best_team = team` and `best_miles = miles`, where `best_miles` starts at -1. On a tie, the first car stays ahead, since `>` needs more. Times in hours, minutes and seconds become hours with hours + minutes / 60 + seconds / 3600: 6:53:58 is 6.9 hours."
+    nl: "Zoek wie het verst kwam door het logboek door te lopen en de beste tot nu toe te onthouden: in code `if miles > best_miles:` met `best_team = team` en `best_miles = miles`, waarbij `best_miles` begint op -1. Bij gelijke mijlen blijft de eerste auto bovenaan, want `>` vraagt meer. Tijden in uren, minuten en seconden worden uren met uren + minuten / 60 + seconden / 3600: 6:53:58 is 6,9 uur."
+  - en: "The rules decide what counts. A run counts only within the time limit: in code, `if hours <= limit: teams.append(team)`. In 2005, TerraMax drove the whole course in about 12 hours and 51 minutes, over the limit of 10 hours, and did not count; four teams did, and Stanley of the Stanford Racing Team won in 6 hours and 54 minutes."
+    nl: "De regels beslissen wat telt. Een poging telt alleen binnen de tijdslimiet: in code `if hours <= limit: teams.append(team)`. In 2005 reed TerraMax de hele route in ongeveer 12 uur en 51 minuten, over de limiet van 10 uur, en telde niet mee; vier teams wel, en Stanley van het Stanford Racing Team won in 6 uur en 54 minuten."
+  - en: "A score ranks the teams, and a second number breaks a tie. In the DARPA Robotics Challenge of 2015, three teams scored all eight points, and the time decided: Team KAIST in 44 minutes and 28 seconds, IHMC second, Tartan Rescue third. The place of a run is 1 plus the teams ahead of it: in code, `if p > points` and `if p == points and m < minutes` each add 1 to `ahead`. A result holds for the task and the rules of its competition: RoboCup aims at a robot team that beats the World Cup winners by the middle of this century, and in 2024, five people beat the champion robots of the Middle Size League 5–2."
+    nl: "Een score rangschikt de teams, en een tweede getal beslist bij een gelijke stand. In de DARPA Robotics Challenge van 2015 haalden drie teams alle acht punten, en de tijd besliste: Team KAIST in 44 minuten en 28 seconden, IHMC tweede, Tartan Rescue derde. De plaats van een poging is 1 plus het aantal teams met een betere uitslag: in code tellen `if p > points` en `if p == points and m < minutes` elk 1 op bij `ahead`. Een uitslag geldt voor de taak en de regels van de wedstrijd: RoboCup mikt halverwege deze eeuw op een robotteam dat de wereldkampioen verslaat, en in 2024 wonnen vijf mensen met 5–2 van de kampioensrobots van de Middle Size League."
+can_now:
+  - en: "find the team that got farthest in a race log"
+    nl: "het team met de meeste mijlen in het logboek van een race vinden"
+    by: farthest
+  - en: "keep the runs that finished within a time limit"
+    nl: "de pogingen binnen een tijdslimiet bewaren"
+    by: counted
+  - en: "work out the place of a run when points count first and time second"
+    nl: "de plaats van een poging uitrekenen als eerst de punten tellen en dan de tijd"
+    by: place
+  - en: "tell what the result of a competition shows, and what it does not"
+    nl: "zeggen wat de uitslag van een wedstrijd laat zien, en wat niet"
+    by: shows
+further_reading:
+  - en: "Kelyn Soong, [*How a Blue SUV Named Stanley Revolutionized Driverless Car Technology*](https://www.smithsonianmag.com/smithsonian-institution/how-a-blue-suv-named-stanley-revolutionized-driverless-car-technology-180984882/), Smithsonian Magazine, 2024: the robot car of Stanford that won the race of 2005, and its place in the history of self-driving cars"
+    nl: "Kelyn Soong, [*How a Blue SUV Named Stanley Revolutionized Driverless Car Technology*](https://www.smithsonianmag.com/smithsonian-institution/how-a-blue-suv-named-stanley-revolutionized-driverless-car-technology-180984882/), Smithsonian Magazine, 2024: de robotauto van Stanford, winnaar van de race van 2005, en de plek van deze auto in de geschiedenis van zelfrijdende auto's (in het Engels)"
+  - en: "DARPA, [*The DARPA Grand Challenge: Ten Years Later*](https://www.darpa.mil/news/2014/grand-challenge-ten-years-later), 2014: the desert races of 2004 and 2005, looked back on by DARPA"
+    nl: "DARPA, [*The DARPA Grand Challenge: Ten Years Later*](https://www.darpa.mil/news/2014/grand-challenge-ten-years-later), 2014: de woestijnraces van 2004 en 2005 in een terugblik van DARPA (in het Engels)"
+  - en: "Nardi, Roberts, Veloso and Fletcher, [*Robotics Competitions and Challenges*](https://link.springer.com/chapter/10.1007/978-3-319-32552-1_66), Springer Handbook of Robotics, 2016: how robot competitions are set up, from RoboCup to the challenges of DARPA"
+    nl: "Nardi, Roberts, Veloso en Fletcher, [*Robotics Competitions and Challenges*](https://link.springer.com/chapter/10.1007/978-3-319-32552-1_66), Springer Handbook of Robotics, 2016: hoe robotwedstrijden in elkaar zitten, van RoboCup tot de wedstrijden van DARPA (in het Engels)"
+  - en: "Rossi and others, [*The human in the loop: Perspectives and challenges for RoboCup 2050*](https://link.springer.com/article/10.1007/s10514-024-10159-3), Autonomous Robots, 2024: the goal of 2050 for robot soccer, and what it asks of the robots, free to read"
+    nl: "Rossi en anderen, [*The human in the loop: Perspectives and challenges for RoboCup 2050*](https://link.springer.com/article/10.1007/s10514-024-10159-3), Autonomous Robots, 2024: het doel van 2050 voor robotvoetbal, en wat dat van de robots vraagt, gratis te lezen (in het Engels)"
