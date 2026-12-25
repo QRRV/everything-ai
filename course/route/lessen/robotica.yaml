@@ -384,8 +384,9 @@ lessons:
   introduces: [c:physics-simulator, c:reality-gap]
   mentions: [c:simulator, c:simulation, c:mujoco]
   data: []
-  ladder: [python, numpy]
+  ladder: [python]
   needs: any
+  uses: [c:robot, c:sensor, c:actuator, c:differential-equation, c:euler-method, c:time-step, c:derivative, c:policy, c:mjcf, c:urdf, c:kinematic-tree, py:def, py:return, py:for, py:if, py:comparison, py:list, py:append, py:range, py:round, py:float, py:tuple, py:arithmetic, py:comment, py:print, py:variable, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 - id: rob-learning-from-demonstration
   title: "Show it how: learning from demonstration"
