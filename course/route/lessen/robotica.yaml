@@ -427,9 +427,11 @@ lessons:
   covers: [robot-foundation-models-en-vla-s#1]
   requires: [rob-vla, agent-idea]
   introduces: [c:robot-skill, c:success-detection]
+  mentions: [c:demonstration, c:world-model, py:not-operator]
   data: []
   ladder: [python]
   needs: any
+  uses: [c:language-model, c:token, c:vector, c:model-parameter, c:prompt, c:probability, c:robot, c:gripper, c:action, c:policy, c:vision-language-action-model, c:llm-agent, c:tool, c:tool-call, c:agent-loop, py:def, py:return, py:for, py:range, py:len, py:list, py:append, py:indexing, py:dict, py:if, py:comparison, py:arithmetic, py:round, py:float, py:comment, py:print, py:underscore-name, py:string-literal, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 - id: rob-world-models
   title: "Imagining before acting: world models for robots"
