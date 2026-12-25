@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-drones
+minutes: 35
+title:
+  en: "Drones: flying robots at work"
+  nl: "Drones: vliegende robots aan het werk"
+goal:
+  en: "see how a multirotor steers with the speeds of its rotors, and why its battery lasts tens of minutes; work out how long a drone flies with a parcel, how far apart the lanes of a flight that maps a field lie, and how long that flight takes, with and without wind."
+  nl: "zien hoe een multirotor stuurt met de snelheid van elke rotor, en waarom de accu het tientallen minuten volhoudt; uitrekenen hoe lang een drone met een pakket vliegt, hoe ver de banen van een vlucht om een veld in kaart te brengen uit elkaar liggen, en hoe lang de vlucht duurt, met en zonder wind."
+summary:
+  - en: "A drone is an aircraft without a pilot on board, flown by remote control or flying by itself. Most drones are multirotors: four, six or eight rotors on fixed arms, half turning clockwise and half the other way. A multirotor steers only by how fast each rotor turns: the rear rotors faster to fly forward, the rotors that spin one way faster to turn. A drone with wings flies further on a battery; a multirotor can stand still in the air. Drones fly blood and parcels, map and spray fields, inspect power lines and help rescuers."
+    nl: "Een drone is een luchtvaartuig zonder piloot aan boord, dat op afstand wordt bestuurd of zelf vliegt. De meeste drones zijn multirotors: vier, zes of acht rotors op vaste armen, de helft met de klok mee en de helft de andere kant op. Een multirotor stuurt alleen met de snelheid van elke rotor: de achterste rotors sneller om vooruit te vliegen, de rotors met dezelfde draairichting sneller om te draaien. Een drone met vleugels vliegt verder op een accu; een multirotor kan op één plek in de lucht blijven hangen. Drones vliegen bloed en pakketten rond, brengen velden in kaart, besproeien gewassen, inspecteren hoogspanningslijnen en helpen bij reddingen."
+  - en: "To hover, the rotors push air down, and the power grows with the mass to the power 1.5: a parcel of a third of the drone's mass costs 54% more power. The minutes of flight are the energy you may use over the power, times 60; in code, `power = HOVER_W * (mass / DRONE_KG) ** 1.5`, and the minutes are `battery_wh * (1 - RESERVE) / power * 60`. The drone of the lesson flies 32 minutes alone and 20.78 with a parcel of 0.5 kg; a battery twice as big gives 38.6 minutes, not 64."
+    nl: "Om te zweven duwen de rotors lucht omlaag, en het vermogen groeit met de massa tot de macht 1,5: een pakket van een derde van de massa van de drone kost 54% meer vermogen. De minuten vliegen zijn de bruikbare energie gedeeld door het vermogen, keer 60; in code is `power = HOVER_W * (mass / DRONE_KG) ** 1.5`, en zijn de minuten `battery_wh * (1 - RESERVE) / power * 60`. De drone van de les vliegt 32 minuten zonder lading en 20,78 met een pakket van 0,5 kg; een twee keer zo grote accu geeft 38,6 minuten, geen 64."
+  - en: "To map a field, a drone flies up and down in lanes with its camera pointing down. One photo covers the height times the width of the sensor over the focal length: 120 m from 80 m up. With 70% overlap between lanes, the lanes lie 36 m apart, `footprint * (1 - overlap)`. The path is every lane along the field and a hop between each two lanes: 28 lanes over 60 hectares make 17,772 m, 29.62 minutes at 10 m/s, one battery."
+    nl: "Om een veld in kaart te brengen vliegt een drone op en neer in banen, met de camera recht omlaag. Eén foto beslaat de hoogte keer de breedte van de sensor gedeeld door de brandpuntsafstand: 120 m van 80 m hoogte. Met 70% overlap tussen de banen liggen de banen 36 m uit elkaar, `footprint * (1 - overlap)`. Het pad is elke baan over de lengte van het veld en een stukje tussen elke twee banen: 28 banen over 60 hectare maken 17.772 m, 29,62 minuten bij 10 m/s, één accu."
+  - en: "Wind along the lanes costs more on the lanes into it than it gives back on the lanes with it: at 3 m/s, the flight takes 32.5 minutes and a second battery, and at 8 m/s 80 minutes. In the EU, a drone in the open category flies below 120 m and within sight of its pilot."
+    nl: "Wind langs de banen kost op de banen tegen de wind in meer dan de banen met de wind mee terugwinnen: bij 3 m/s duurt de vlucht 32,5 minuten en is een tweede accu nodig, en bij 8 m/s duurt de vlucht 80 minuten. In de EU vliegt een drone in de open categorie lager dan 120 m en binnen het zicht van de piloot."
+can_now:
+  - en: "work out how long a drone can hover on its battery, with a power that grows with the mass to the power 1.5"
+    nl: "uitrekenen hoe lang een drone op de accu kan zweven, met een vermogen dat groeit met de massa tot de macht 1,5"
+    by: flight_minutes
+  - en: "work out how far apart the lanes of a flight that maps a field lie, from the height, the camera and the overlap"
+    nl: "uitrekenen hoe ver de banen van een vlucht om een veld in kaart te brengen uit elkaar liggen, uit de hoogte, de camera en de overlap"
+    by: lane_spacing
+  - en: "work out how long the flight over a field in lanes takes, and how many batteries it needs"
+    nl: "uitrekenen hoe lang de vlucht in banen over een veld duurt, en hoeveel accu's de vlucht kost"
+    by: survey_minutes
+  - en: "say which work suits a multirotor, since it can stand still in the air, and which suits a drone with wings"
+    nl: "zeggen welk werk bij een multirotor past, omdat een multirotor op één plek kan blijven hangen, en welk werk bij een drone met vleugels"
+    by: multirotor
+further_reading:
+  - en: "J. Gordon Leishman, [*Introduction to Aerospace Flight Vehicles*, chapter Helicopters](https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/helicopters/) (Embry-Riddle Aeronautical University, 2023): momentum theory and the power a rotor needs to hover, an open textbook, free to read"
+    nl: "J. Gordon Leishman, [*Introduction to Aerospace Flight Vehicles*, chapter Helicopters](https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/helicopters/) (Embry-Riddle Aeronautical University, 2023): de momentumtheorie en het vermogen dat een rotor nodig heeft om te zweven, een open studieboek, gratis te lezen (in het Engels)"
+  - en: "EASA, [Open category: low-risk civil drones](https://www.easa.europa.eu/en/domains/drones-air-mobility/operating-drone/open-category-low-risk-civil-drones): what a drone of each class may do in the open category of the EU rules, free to read"
+    nl: "EASA, [Open category: low-risk civil drones](https://www.easa.europa.eu/en/domains/drones-air-mobility/operating-drone/open-category-low-risk-civil-drones): wat een drone van elke klasse mag in de open categorie van de EU-regels, gratis te lezen (in het Engels)"
+  - en: "Pix4D, [Selecting the image acquisition plan type](https://support.pix4d.com/hc/en-us/articles/202557459): how much overlap a mapping flight needs over buildings, forests and flat fields, free to read"
+    nl: "Pix4D, [Selecting the image acquisition plan type](https://support.pix4d.com/hc/en-us/articles/202557459): hoeveel overlap een vlucht om een kaart te maken nodig heeft boven gebouwen, bossen en vlakke velden, gratis te lezen (in het Engels)"
