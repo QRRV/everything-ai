@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-robots-everywhere
+minutes: 35
+title:
+  en: "Robots in hospitals, fields and homes"
+  nl: "Robots in ziekenhuizen, op het land en in huis"
+goal:
+  en: "see where robots work outside the factory and why fields and homes are hard for them, write the path of a robot vacuum that drives in lanes, work out the share of a floor a path has covered after each step, and count the steps until it reaches a goal."
+  nl: "zien waar robots buiten de fabriek werken en waarom akkers en huizen moeilijk voor robots zijn, de route schrijven van een stofzuigrobot in banen, na elke stap het gedane deel van een vloer uitrekenen, en de stappen tellen tot dat deel een doel haalt."
+summary:
+  - en: "A surgical robot holds the instruments in an operation while a surgeon steers it from a console: it copies the hand movements made smaller, at a scale such as 3:1, and filters out the tremor. The robot decides nothing on its own. At the end of 2025, hospitals had 11,106 da Vinci robots, and surgeons did about 3.1 million operations with them that year; in research, a robot did a part of a gallbladder removal on its own in 2025."
+    nl: "Een operatierobot houdt de instrumenten vast bij een operatie, terwijl een chirurg de robot bestuurt vanaf een console: de robot volgt de handbewegingen kleiner, bij een schaal zoals 3:1, en filtert de trilling eruit. De robot beslist zelf niets. Eind 2025 hadden ziekenhuizen 11.106 da Vinci-robots, en chirurgen deden er dat jaar ongeveer 3,1 miljoen operaties mee; in onderzoek deed een robot in 2025 zelfstandig een deel van een galblaasoperatie."
+  - en: "A field robot works outdoors or in a barn, among mud, weather and plants where no two look the same. Milking robots made it: the first went to Dutch farms in 1992, and in 2022 almost 5,000 of the more than 15,000 Dutch dairy farms milked with robots. Picking fruit is harder: the robot SWEEPER picked 61% of the sweet peppers in a greenhouse grown to suit it, at 24 s a pepper, and 18% in the crop as growers usually grow it."
+    nl: "Een veldrobot werkt buiten of in een stal, tussen modder, weer en planten waarvan er geen twee hetzelfde zijn. Melkrobots zijn een succes: de eerste gingen in 1992 naar Nederlandse boerderijen, en in 2022 melkten bijna 5000 van de ruim 15.000 Nederlandse melkveebedrijven met robots. Fruit plukken is moeilijker: de robot SWEEPER plukte 61% van de paprika's in een kas op maat van de robot, met 24 s per paprika, en 18% in een gewas zoals telers het meestal kweken."
+  - en: "A service robot does useful work for people or equipment, at home or at work: it cleans, carries, guides or inspects. In 2025, almost 250,000 were sold for professional work and almost 34.2 million robots for homes, most of them robot vacuums. A robot vacuum in lanes drives along a row, moves one cell up at the wall and drives back: in code, `xs[::-1]` turns every second row around, and `path.append((x, y))` adds each cell. In a room of 10 by 8 cells, it covers the floor in 80 steps."
+    nl: "Een servicerobot doet nuttig werk voor mensen of apparatuur, thuis of op het werk: schoonmaken, dragen, de weg wijzen of inspecteren. In 2025 werden er bijna 250.000 verkocht voor professioneel werk en bijna 34,2 miljoen robots voor in huis, vooral stofzuigrobots. Een stofzuigrobot in banen rijdt langs een rij en gaat bij de muur één cel omhoog voor de terugweg: in code draait `xs[::-1]` elke tweede rij om, en voegt `path.append((x, y))` elke cel toe. In een kamer van 10 bij 8 cellen doet de robot de vloer in 80 stappen."
+  - en: "The share of a floor a path has covered is the number of different cells it has been in, divided by all the cells of the room: in code, a set keeps every cell once, and `len(seen) / (width * depth)` is the share after each step. A robot that bounces at random has covered 65% of the room after 80 steps, needs 165 steps for 90%, and 377 for the last cell. The first step at which the share reaches a goal is `i + 1` for the first place `i` where `shares[i] >= goal`."
+    nl: "Het gedane deel van een vloer is het aantal verschillende cellen waar een route geweest is, gedeeld door alle cellen van de kamer: in code houdt een set elke cel één keer, en is `len(seen) / (width * depth)` het deel na elke stap. Na 80 stappen heeft een willekeurig botsende robot 65% van de kamer gedaan; voor 90% zijn 165 stappen nodig, en voor de laatste cel 377. De eerste stap waarop het deel een doel haalt is `i + 1` voor de eerste plek `i` met `shares[i] >= goal`."
+can_now:
+  - en: "write the path of a robot that drives in lanes, back and forth"
+    nl: "de route schrijven van een robot in banen, heen en weer"
+    by: lanes
+  - en: "work out the share of a room a path has covered after each step"
+    nl: "na elke stap het gedane deel van een kamer uitrekenen"
+    by: covered
+  - en: "count the steps until the share covered first reaches a goal"
+    nl: "de stappen tellen tot het gedane deel voor het eerst een doel haalt"
+    by: steps_to
+  - en: "explain why picking fruit is harder for a robot than milking a cow"
+    nl: "uitleggen waarom fruit plukken voor een robot moeilijker is dan een koe melken"
+    by: field
+further_reading:
+  - en: "Boaz Arad and others, [*Development of a sweet pepper harvesting robot*](https://research.wur.nl/en/publications/development-of-a-sweet-pepper-harvesting-robot/), Journal of Field Robotics, 2020: the robot SWEEPER in a Dutch greenhouse, and why it picked 61% or 18%"
+    nl: "Boaz Arad en anderen, [*Development of a sweet pepper harvesting robot*](https://research.wur.nl/en/publications/development-of-a-sweet-pepper-harvesting-robot/), Journal of Field Robotics, 2020: de robot SWEEPER in een Nederlandse kas, en waarom de robot 61% of 18% plukte (in het Engels)"
+  - en: "Evan Ackerman, [*iRobot brings visual mapping and navigation to the Roomba 980*](https://spectrum.ieee.org/irobot-brings-visual-mapping-and-navigation-to-the-roomba-980), IEEE Spectrum, 2015: how a robot vacuum went from bouncing about to cleaning in lanes"
+    nl: "Evan Ackerman, [*iRobot brings visual mapping and navigation to the Roomba 980*](https://spectrum.ieee.org/irobot-brings-visual-mapping-and-navigation-to-the-roomba-980), IEEE Spectrum, 2015: hoe een stofzuigrobot van rondbotsen naar schoonmaken in banen ging (in het Engels)"
+  - en: "Johns Hopkins University, [*Robot performs first realistic surgery without human help*](https://hub.jhu.edu/2025/07/09/robot-performs-first-realistic-surgery-without-human-help), 2025: the robot SRT-H and the part of a gallbladder removal it did on its own"
+    nl: "Johns Hopkins University, [*Robot performs first realistic surgery without human help*](https://hub.jhu.edu/2025/07/09/robot-performs-first-realistic-surgery-without-human-help), 2025: de robot SRT-H en het deel van een galblaasoperatie dat de robot zelfstandig deed (in het Engels)"
+  - en: "International Federation of Robotics, [*World Robotics 2026: service robots*](https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent), 2026: how many service robots were sold in 2025, and for what"
+    nl: "International Federation of Robotics, [*World Robotics 2026: service robots*](https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent), 2026: hoeveel servicerobots er in 2025 verkocht werden, en waarvoor (in het Engels)"

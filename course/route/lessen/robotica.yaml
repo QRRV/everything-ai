@@ -473,8 +473,10 @@ lessons:
   requires: [rob-robots-at-work, rob-differential-drive]
   introduces: [c:surgical-robot, c:service-robot, c:field-robot]
   data: []
-  ladder: [python, numpy]
+  ladder: [python]
   needs: any
+  uses: [c:robot, c:mobile-robot, c:sensor, c:differential-drive, c:heading, c:industrial-robot, py:def, py:return, py:for, py:range, py:if, py:comparison, py:list, py:append, py:tuple, py:set, py:len, py:none, py:slicing, py:indexing, py:arithmetic, py:float, py:int, py:string-literal, py:round, py:print, py:comment, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
+  mentions: [py:modulo, py:slice-step, py:set-add]
 
 - id: rob-humanoids
   title: "Humanoid robots: the machines and the reality"
