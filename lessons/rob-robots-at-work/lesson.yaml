@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-robots-at-work
+minutes: 35
+title:
+  en: "Robots in factories and warehouses"
+  nl: "Robots in fabrieken en magazijnen"
+goal:
+  en: "pick the robots that meet a job's reach, payload and floor, work out how many parts a line of robot cells makes in an hour, count the meters a picker walks for one order, and see why warehouses let robots bring the shelves."
+  nl: "de robots kiezen met het bereik, de last en de vloer van een klus, uitrekenen hoeveel onderdelen een lijn van robotcellen per uur maakt, de meters tellen van een orderpicker voor één order, en zien waarom magazijnen robots de schappen laten brengen."
+summary:
+  - en: "An industrial robot welds, paints, assembles or moves parts in a factory, in the same cycle thousands of times a day, usually behind a fence. Four kinds are common: an arm with six revolute joints; a SCARA robot, with two revolute joints that turn in a flat plane and a prismatic joint that moves up and down, fast at putting parts in from above; a gantry robot along x, y and z; and a delta robot with three light arms above a conveyor belt. In 2025, factories installed 603,000 new industrial robots, and more than 5 million were at work."
+    nl: "Een industriële robot last, spuit, monteert of verplaatst onderdelen in een fabriek, duizenden keren per dag in dezelfde cyclus, meestal achter een hek. Vier soorten komen veel voor: een arm met zes draaigewrichten; een SCARA-robot, met twee draaigewrichten in een plat vlak en een schuifgewricht omhoog en omlaag, snel in het plaatsen van onderdelen van bovenaf; een portaalrobot langs x, y en z; en een deltarobot met drie lichte armen boven een lopende band. In 2025 kwamen er in fabrieken 603.000 nieuwe industriële robots bij, en waren er meer dan 5 miljoen aan het werk."
+  - en: "A cobot, a collaborative robot, is an industrial robot built to work next to people without a fence: it moves more slowly, limits its force and stops when it touches something. It lifts less, but takes much less floor; in 2025, cobots were 11% of the new industrial robots. To pick a robot for a job, keep the robots with at least the reach and the payload of the job, and a cell of at most its floor: in code, `robot[\"payload\"] >= job[\"payload\"]` and `robot[\"floor\"] <= job[\"floor\"]`. For parts of 5 kg, a reach of 0.6 m and 4 m² of floor, that is the SCARA robot and the cobot."
+    nl: "Een cobot, een collaboratieve robot, is een industriële robot gemaakt om zonder hek naast mensen te werken: de cobot beweegt langzamer, begrenst de eigen kracht en stopt bij een aanraking. Een cobot tilt minder, maar neemt veel minder vloer in; in 2025 was 11% van de nieuwe industriële robots een cobot. Voor de keuze van een robot bij een klus houd je de robots met minstens het bereik en de last van de klus, en een cel van hoogstens de vloer: in code `robot[\"payload\"] >= job[\"payload\"]` en `robot[\"floor\"] <= job[\"floor\"]`. Voor onderdelen van 5 kg, een bereik van 0,6 m en 4 m² vloer zijn dat de SCARA-robot en de cobot."
+  - en: "In a line of robot cells, every cell works at the same time on a part of its own, so a part comes out as often as the slowest cell lets it: `3600 / max(cycles)` parts an hour. Cells of 45, 60, 50 and 40 s make 60 parts an hour, though one part takes 195 s to go through the whole line. A faster robot in any other cell adds nothing."
+    nl: "In een lijn van robotcellen werkt elke cel tegelijk aan een eigen onderdeel, en er komt zo vaak een onderdeel uit als de traagste cel toelaat: `3600 / max(cycles)` onderdelen per uur. Cellen van 45, 60, 50 en 40 s maken 60 onderdelen per uur, al doet één onderdeel 195 s over de hele lijn. Een snellere robot in een andere cel voegt niets toe."
+  - en: "In a warehouse without robots, a picker spends about half the time walking. Walking along the front to the farthest aisle and back, and into each aisle to its shelf and out, is `2 * far` plus `2 * depth` for every aisle: 114 m for four items. An autonomous mobile robot, an AMR, drives through a building with a map and sensors and plans its own way around people and obstacles, where an AGV follows tape or wire in the floor. Robots such as those of Kiva Systems, bought by Amazon in 2012, bring the shelves to a picker at a station: with 120 s a trip and 6 s an item, 20 robots keep one picker busy, 600 items an hour."
+    nl: "In een magazijn zonder robots loopt een orderpicker ongeveer de helft van de tijd. Langs de voorkant naar de verste gang en terug, en elke gang in naar het schap en weer uit, is `2 * far` plus `2 * depth` voor elke gang: 114 m voor vier items. Een autonome mobiele robot (AMR) rijdt met een kaart en sensoren door een gebouw en plant een eigen route om mensen en obstakels heen, waar een AGV tape of draad in de vloer volgt. Robots zoals van Kiva Systems, in 2012 gekocht door Amazon, brengen de schappen naar een orderpicker op een station: met 120 s per rit en 6 s per item houden 20 robots één orderpicker bezig, 600 items per uur."
+can_now:
+  - en: "pick the robots that meet the reach, payload and floor of a job"
+    nl: "de robots kiezen met het bereik, de last en de vloer van een klus"
+    by: fits
+  - en: "work out how many parts a line of robot cells makes in an hour, from its slowest cell"
+    nl: "uitrekenen hoeveel onderdelen een lijn van robotcellen per uur maakt, vanuit de traagste cel"
+    by: per_hour
+  - en: "count the meters a picker walks for one order"
+    nl: "de meters tellen van een orderpicker voor één order"
+    by: walked
+  - en: "explain when an AMR fits better than an AGV on a fixed track"
+    nl: "uitleggen wanneer een AMR beter past dan een AGV op een vast spoor"
+    by: amr
+further_reading:
+  - en: "René de Koster, Tho Le-Duc and Kees Jan Roodbergen, [Design and control of warehouse order picking: a literature review](https://pure.eur.nl/ws/portalfiles/portal/46713708/DesignandControl_2007.pdf), European Journal of Operational Research, 2007: where a picker's time goes, and the ways to route pickers through the aisles"
+    nl: "René de Koster, Tho Le-Duc en Kees Jan Roodbergen, [Design and control of warehouse order picking: a literature review](https://pure.eur.nl/ws/portalfiles/portal/46713708/DesignandControl_2007.pdf), European Journal of Operational Research, 2007: waar de tijd van een orderpicker heen gaat, en manieren om orderpickers door de gangen te sturen (in het Engels)"
+  - en: "Erico Guizzo, [Three engineers, hundreds of robots, one warehouse](https://spectrum.ieee.org/three-engineers-hundreds-of-robots-one-warehouse-2650250959), IEEE Spectrum, 2008: how the robots of Kiva Systems bring shelves to pickers"
+    nl: "Erico Guizzo, [Three engineers, hundreds of robots, one warehouse](https://spectrum.ieee.org/three-engineers-hundreds-of-robots-one-warehouse-2650250959), IEEE Spectrum, 2008: hoe de robots van Kiva Systems schappen naar orderpickers brengen (in het Engels)"
+  - en: "Wikipedia, [SCARA](https://en.wikipedia.org/wiki/SCARA): the arm with two joints in a flat plane, built at the University of Yamanashi in 1978"
+    nl: "Wikipedia, [SCARA](https://en.wikipedia.org/wiki/SCARA): de arm met twee gewrichten in een plat vlak, gebouwd aan de universiteit van Yamanashi in 1978 (in het Engels)"
+  - en: "International Federation of Robotics, [World Robotics 2026](https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally), 2026: how many industrial robots were installed in 2025, and where"
+    nl: "International Federation of Robotics, [World Robotics 2026](https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally), 2026: hoeveel industriële robots er in 2025 bij kwamen, en waar (in het Engels)"

@@ -454,13 +454,14 @@ lessons:
   level: basis
   domein: robotica
   module: robots
-  idea: "Industrial robots, such as serial arms, SCARA, Cartesian and parallel robots, weld, paint and assemble behind fences, while cobots work next to people; in warehouses autonomous mobile robots bring the shelves to the person who picks, as the robots of Kiva did for Amazon; you compare how far a picker walks with and without robots and compute the cycle time of a robot cell."
+  idea: "Industrial robots, such as arms with six joints, SCARA, gantry and delta robots, weld, paint and assemble behind fences, while cobots work next to people; in warehouses autonomous mobile robots bring the shelves to the person who picks, as the robots of Kiva did for Amazon; you pick the robots that meet a job's reach, payload and floor, work out the parts an hour of a line from the cycle time of its slowest cell, count how far a picker walks for one order, and see how many robots keep a picker at a station busy."
   covers: [toepassingsvelden#0, toepassingsvelden#1]
   requires: [rob-pick-and-place]
   introduces: [c:industrial-robot, c:cobot, c:scara-robot, c:autonomous-mobile-robot]
   data: []
   ladder: [python]
   needs: any
+  uses: [c:robot, c:robot-arm, c:mobile-robot, c:revolute-joint, c:prismatic-joint, c:degrees-of-freedom, c:gripper, c:end-effector, c:pick-and-place, c:sensor, c:lidar, py:def, py:return, py:for, py:if, py:comparison, py:dict, py:list, py:append, py:tuple, py:indexing, py:min-max, py:arithmetic, py:float, py:int, py:string-literal, py:round, py:print, py:comment, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 - id: rob-robots-everywhere
   title: "Robots in hospitals, fields and homes"
