@@ -544,10 +544,11 @@ lessons:
   level: basis
   domein: robotica
   module: voertuigen
-  idea: "SAE J3016 sorts driving automation into six levels by who steers and brakes, who watches the road and who takes over when something goes wrong: cruise control and lane keeping (ADAS) are levels 1 and 2, with a driver who stays in charge, while at level 4 nobody needs to drive inside a set area, the operational design domain; you sort systems by level, including trucks and delivery robots on sidewalks."
+  idea: "SAE J3016 sorts driving automation into six levels by who steers and keeps the speed, who watches the road and who takes over when something goes wrong: adaptive cruise control and lane centering (ADAS) are levels 1 and 2, with a person who still drives, while at level 4 nobody needs to drive inside a set area, the operational design domain; you work out the level of a feature from three questions, for cars, trucks and delivery robots alike, and whether a feature may drive at a given moment."
   covers: [autonome-voertuigen#0, autonome-voertuigen#2]
   requires: [rob-challenges]
-  introduces: [c:driving-automation-level, c:adas, c:operational-design-domain]
+  introduces: [c:sae-level, c:adas, c:operational-design-domain]
+  uses: [c:robot, c:robot-competition, c:mobile-robot, c:radar, py:def, py:return, py:if, py:comparison, py:dict, py:indexing, py:bool, py:for, py:list, py:string-literal, py:arithmetic, py:int, py:float, py:round, py:print, py:comment, py:variable, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
   mentions: [c:level-of-automation]
   data: []
   ladder: [python]

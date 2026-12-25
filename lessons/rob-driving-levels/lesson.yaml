@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-driving-levels
+minutes: 35
+title:
+  en: "Who is driving? Levels of driving automation"
+  nl: "Wie rijdt er? De niveaus van automatisch rijden"
+goal:
+  en: "see who is driving at each of the six levels of SAE J3016, from level 0 to level 5; work out the level of a feature from three questions, and whether a feature may drive at a given moment, from its operational design domain."
+  nl: "zien wie er rijdt op elk van de zes niveaus van SAE J3016, van niveau 0 tot niveau 5; het niveau van een systeem bepalen met drie vragen, en of een systeem op een bepaald moment mag rijden, volgens het operational design domain."
+summary:
+  - en: "The standard SAE J3016 describes six levels of driving automation, from 0 to 5, and its newest edition, of September 2026, keeps all six. A level says who does which job: steering and keeping the speed, watching the road, and taking over when something goes wrong, and where the feature works. The SAE level of a feature follows from three questions, from the top: does the system itself take over, does it watch the road, and how many of steering and speed does it do at the same time?"
+    nl: "De norm SAE J3016 beschrijft zes niveaus van automatisch rijden, van 0 tot 5; ook de nieuwste editie, van september 2026, heeft er zes. Een niveau zegt wie welke taak doet: sturen en de snelheid houden, op de weg letten, en overnemen als er iets misgaat, en waar het systeem werkt. Het SAE-niveau van een systeem volgt uit drie vragen, van boven naar beneden: neemt het systeem zelf over, let het systeem zelf op de weg, en hoeveel van sturen en snelheid doet het systeem tegelijk?"
+  - en: "Levels 1 and 2 are advanced driver-assistance systems, or ADAS: adaptive cruise control or lane centering alone is level 1, and both at once is level 2. Warnings and emergency braking alone leave a car at level 0. At levels 0 to 2, the person drives and watches the road all the time, whatever the name on the button; in code, `level = level + 1` for each of the two jobs."
+    nl: "Niveau 1 en 2 zijn *advanced driver-assistance systems*, of ADAS: adaptieve cruisecontrol of rijstrookcentrering alleen is niveau 1, en allebei tegelijk is niveau 2. Met alleen waarschuwingen en noodremmen blijft een auto op niveau 0. Op niveau 0 tot 2 rijdt de mens en let de mens de hele tijd op de weg, welke naam er ook op de knop staat; in code telt `level = level + 1` voor elk van de twee taken."
+  - en: "From level 3 on, the system drives and watches the road. At level 3, the person may look away but takes over when the system asks; under the UN rules R157, the system keeps driving for at least 10 seconds after it asks, and in that time a car at 60 km/h covers 167 m, and at 130 km/h 361 m. At level 4, the system takes over itself and brings the vehicle to a safe stop, as in the robotaxis of Waymo; level 5 would work on every road, and no car can do that yet."
+    nl: "Vanaf niveau 3 rijdt het systeem en let het systeem op de weg. Op niveau 3 mag de mens wegkijken, en neemt de mens over als het systeem erom vraagt; volgens de VN-regels R157 blijft het systeem na de vraag minstens 10 seconden rijden, en in deze tijd rijdt een auto op 60 km/u 167 m, en op 130 km/u 361 m. Op niveau 4 neemt het systeem zelf over en brengt het systeem het voertuig veilig tot stilstand, zoals bij de robotaxi's van Waymo; niveau 5 zou op elke weg werken, en geen auto kan dat nu."
+  - en: "Levels 1 to 4 work only within their operational design domain, or ODD: the roads, speeds, weather and times of day a feature is made for. Drive Pilot of Mercedes-Benz, a level 3 feature, could drive in California from June 2023 on some highways, up to 40 miles per hour and only in daylight. In code, a feature may drive when the road is right, the speed is at most the top speed and the sight is at least the minimum: when `now[\"speed\"] > odd[\"max_speed\"]`, the function gives `False`."
+    nl: "Niveau 1 tot 4 werken alleen binnen het *operational design domain*, of ODD: de wegen, snelheden, het weer en de tijden van de dag waarin een systeem mag werken. Drive Pilot van Mercedes-Benz, een systeem van niveau 3, mocht in Californië vanaf juni 2023 op bepaalde snelwegen rijden, tot 40 mijl per uur en alleen overdag. In code mag een systeem rijden als de weg klopt, de snelheid hoogstens de topsnelheid is en het zicht minstens het minimum: bij `now[\"speed\"] > odd[\"max_speed\"]` geeft de functie `False`."
+can_now:
+  - en: "count how many of steering and speed a driver support feature does, and so find its level from 0 to 2"
+    nl: "tellen hoeveel van sturen en snelheid een systeem voor rijhulp doet, en zo het niveau van 0 tot 2 vinden"
+    by: support_level
+  - en: "work out the SAE level of a feature from three questions: who takes over, who watches the road, and how many of steering and speed it does"
+    nl: "het SAE-niveau van een systeem bepalen met drie vragen: wie overneemt, wie op de weg let, en hoeveel van sturen en snelheid het systeem doet"
+    by: sae_level
+  - en: "say whether a feature may drive at a given moment, from its operational design domain"
+    nl: "zeggen of een systeem op een bepaald moment mag rijden, volgens het operational design domain"
+    by: inside_odd
+  - en: "tell from the manual of a car whether you still drive yourself, whatever the name on the button"
+    nl: "uit de handleiding van een auto opmaken of je zelf nog rijdt, welke naam er ook op de knop staat"
+    by: manual
+further_reading:
+  - en: "IIHS, [*Despite warnings, many people treat partially automated vehicles as self-driving*](https://www.iihs.org/news/detail/despite-warnings-many-people-treat-partially-automated-vehicles-as-self-driving), October 2022: the survey of drivers who use Super Cruise, Autopilot and ProPILOT Assist, free to read"
+    nl: "IIHS, [*Despite warnings, many people treat partially automated vehicles as self-driving*](https://www.iihs.org/news/detail/despite-warnings-many-people-treat-partially-automated-vehicles-as-self-driving), oktober 2022: de enquête onder bestuurders met Super Cruise, Autopilot en ProPILOT Assist, gratis te lezen (in het Engels)"
+  - en: "IIHS, [*First partial driving automation safeguard ratings show industry has work to do*](https://www.iihs.org/news/detail/first-partial-driving-automation-safeguard-ratings-show-industry-has-work-to-do), March 2024: how well 14 level 2 systems keep the driver watching the road; none was rated good, free to read"
+    nl: "IIHS, [*First partial driving automation safeguard ratings show industry has work to do*](https://www.iihs.org/news/detail/first-partial-driving-automation-safeguard-ratings-show-industry-has-work-to-do), maart 2024: hoe goed 14 systemen van niveau 2 de bestuurder op de weg laten letten; geen enkel systeem scoorde goed, gratis te lezen (in het Engels)"
+  - en: "California DMV, [*California DMV approves Mercedes-Benz automated driving system for certain highways and conditions*](https://www.dmv.ca.gov/portal/news-and-media/california-dmv-approves-mercedes-benz-automated-driving-system-for-certain-highways-and-conditions/), June 2023: the operational design domain of Drive Pilot in California, free to read"
+    nl: "California DMV, [*California DMV approves Mercedes-Benz automated driving system for certain highways and conditions*](https://www.dmv.ca.gov/portal/news-and-media/california-dmv-approves-mercedes-benz-automated-driving-system-for-certain-highways-and-conditions/), juni 2023: het operational design domain van Drive Pilot in Californië, gratis te lezen (in het Engels)"
