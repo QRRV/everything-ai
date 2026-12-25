@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-among-people
+minutes: 35
+title:
+  en: "Distance, gaze and looks: robots among people"
+  nl: "Afstand, blik en uiterlijk: robots tussen mensen"
+goal:
+  en: "see what people expect of a robot that works among them: the distance it keeps, where it looks and how human it looks; tell the zone of Hall of a distance, work out the heading at which a robot faces a person, and work out where a robot stops at a polite distance."
+  nl: "zien wat mensen verwachten van een robot tussen mensen: de afstand, de blik en hoe menselijk de robot eruitziet; de zone van Hall bij een afstand vinden, de koers uitrekenen waarmee een robot naar een persoon kijkt, en uitrekenen waar een robot stopt op een beleefde afstand."
+summary:
+  - en: "Human-robot interaction is the study and design of how people and robots communicate and work together. Part of it is distance. Proxemics is the study of how people use the distance between them; Edward T. Hall gave it that name in 1963. Hall sorted the distances into four zones: intimate up to about 0.46 m, personal up to 1.2 m, social up to 3.7 m and public from there on. Hall measured them for adults in the northeastern United States, and the distances differ by culture, person and place."
+    nl: "Human-robot interaction is het onderzoek naar en ontwerp van hoe mensen en robots communiceren en samenwerken. Een deel daarvan is afstand. Proxemics is de studie van hoe mensen de afstand tot elkaar gebruiken; Edward T. Hall gaf de studie in 1963 deze naam. Hall deelde de afstanden in vier zones in: intiem tot ongeveer 0,46 m, persoonlijk tot 1,2 m, sociaal tot 3,7 m en publiek vanaf daar. Hall mat de afstanden bij volwassenen in het noordoosten van de Verenigde Staten, en de afstanden verschillen per cultuur, persoon en plek."
+  - en: "Around robots, people keep zones like these, though not always the same ones: in a study of 2005, about 4 in 10 of the 28 adults walked closer than 0.45 m to a robot. To find the zone of a distance, go from the closest zone outward and give the first zone whose edge the distance stays under: in code, `if distance < edge: return name`, and `return \"public\"` after the `for` line. A distance exactly on an edge belongs to the next zone."
+    nl: "Ook rond robots houden mensen zulke zones aan, al zijn het niet altijd dezelfde: in een onderzoek uit 2005 kwamen ongeveer 4 op de 10 van de 28 volwassenen dichter dan 0,45 m bij een robot. Zoek de zone bij een afstand door van de dichtstbijzijnde zone naar buiten te gaan, en geef de eerste zone met een grens boven de afstand: in code `if distance < edge: return name`, en `return \"public\"` na de `for`-regel. Een afstand precies op een grens hoort bij de volgende zone."
+  - en: "A robot that talks to a person first turns to face the person. The heading of the direction `(dx, dy)` is `np.arctan2(dy, dx)`, in radians from the x-axis and counterclockwise, with `dy` first. To stop at a polite distance, the robot drives the distance to the person minus the distance to keep, `go = gap - stop`, along the straight line: `dx / gap` of every meter goes to the right and `dy / gap` up. A robot at (1, 0.5) stops 1.2 m from a person at (3, 2) at (2.04, 1.28), with a heading of 0.6435 radians."
+    nl: "Een robot met iets te zeggen draait zich eerst naar de persoon. De koers van de richting `(dx, dy)` is `np.arctan2(dy, dx)`, in radialen vanaf de x-as en tegen de klok in, met `dy` eerst. Om op een beleefde afstand te stoppen rijdt de robot de afstand tot de persoon min de afstand om te houden, `go = gap - stop`, over de rechte lijn: van elke meter gaat `dx / gap` naar rechts en `dy / gap` omhoog. De robot op (1; 0,5) stopt op 1,2 m van een persoon op (3; 2) in (2,04; 1,28), met een koers van 0,6435 radialen."
+  - en: "In 1970, Masahiro Mori described the uncanny valley: people like a robot more as it looks more human, until something almost, but not quite, human feels eerie, and movement makes the dip deeper. Mori drew the curve from intuition, not from measurements, and advised designers to aim for the first hill: a robot that clearly looks like a machine, with a friendly shape. In 2016, Mathur and Reichling found the dip in ratings of 80 real robot faces."
+    nl: "In 1970 beschreef Masahiro Mori de uncanny valley: hoe menselijker een robot eruitziet, hoe sympathieker mensen de robot vinden, tot iets bijna, maar net niet menselijks griezelig voelt; beweging maakt de dip dieper. Mori baseerde de kromme op een intuïtie, niet op metingen, en raadde ontwerpers aan op de eerste heuvel te mikken: een robot met het duidelijke uiterlijk van een machine, met een vriendelijke vorm. In 2016 vonden Mathur en Reichling de dip in de beoordelingen van 80 echte robotgezichten."
+can_now:
+  - en: "tell which zone of Hall a distance falls in"
+    nl: "zeggen in welke zone van Hall een afstand valt"
+    by: zone
+  - en: "work out the heading at which a robot faces a person"
+    nl: "de koers uitrekenen waarmee een robot naar een persoon kijkt"
+    by: facing
+  - en: "work out where a robot stops at a polite distance, facing the person"
+    nl: "uitrekenen waar een robot stopt op een beleefde afstand, met de neus naar de persoon"
+    by: approach
+  - en: "say what the uncanny valley means for the looks of a robot, and that it is an idea and not a measurement"
+    nl: "zeggen wat de uncanny valley betekent voor het uiterlijk van een robot, en dat het een idee is en geen meting"
+    by: design
+further_reading:
+  - en: "Masahiro Mori, translated by Karl F. MacDorman and Norri Kageki, [*The Uncanny Valley: The Original Essay by Masahiro Mori*](https://spectrum.ieee.org/the-uncanny-valley), IEEE Spectrum, 2012: the short essay of 1970 in English, free to read"
+    nl: "Masahiro Mori, vertaald door Karl F. MacDorman en Norri Kageki, [*The Uncanny Valley: The Original Essay by Masahiro Mori*](https://spectrum.ieee.org/the-uncanny-valley), IEEE Spectrum, 2012: het korte essay uit 1970 in vertaling, gratis te lezen (in het Engels)"
+  - en: "Norri Kageki, [*An Uncanny Mind: Masahiro Mori on the Uncanny Valley and Beyond*](https://spectrum.ieee.org/an-uncanny-mind-masahiro-mori-on-the-uncanny-valley), IEEE Spectrum, 2012: an interview in which Mori calls the valley an intuition and advice to designers"
+    nl: "Norri Kageki, [*An Uncanny Mind: Masahiro Mori on the Uncanny Valley and Beyond*](https://spectrum.ieee.org/an-uncanny-mind-masahiro-mori-on-the-uncanny-valley), IEEE Spectrum, 2012: een interview met Mori over de vallei als intuïtie en als advies aan ontwerpers (in het Engels)"
+  - en: "Rios-Martinez, Spalanzani and Laugier, [*From Proxemics Theory to Socially-Aware Navigation: A Survey*](https://doi.org/10.1007/s12369-014-0251-1), International Journal of Social Robotics, 2015: how robots use the zones of Hall to move among people"
+    nl: "Rios-Martinez, Spalanzani en Laugier, [*From Proxemics Theory to Socially-Aware Navigation: A Survey*](https://doi.org/10.1007/s12369-014-0251-1), International Journal of Social Robotics, 2015: hoe robots de zones van Hall gebruiken om tussen mensen te bewegen (in het Engels)"
+  - en: "Walters and others, [*The Influence of Subjects' Personality Traits on Personal Spatial Zones in a Human-Robot Interaction Experiment*](https://uhra.herts.ac.uk/id/eprint/265/1/101144.pdf), RO-MAN 2005: the study with 28 adults and a robot, free to read"
+    nl: "Walters en anderen, [*The Influence of Subjects' Personality Traits on Personal Spatial Zones in a Human-Robot Interaction Experiment*](https://uhra.herts.ac.uk/id/eprint/265/1/101144.pdf), RO-MAN 2005: het onderzoek met 28 volwassenen en een robot, gratis te lezen (in het Engels)"

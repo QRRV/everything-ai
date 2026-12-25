@@ -513,11 +513,12 @@ lessons:
   level: basis
   domein: robotica
   module: mens-en-robot
-  idea: "People keep distances to each other without thinking (proxemics) and look at what another person looks at, and they expect the same of a robot; a robot that looks almost but not quite human can feel eerie (the uncanny valley of Masahiro Mori); you write an approach planner that stops at a polite distance and turns toward the person, and sort robot designs by how human they look."
+  idea: "People keep distances to each other without thinking (proxemics) and look at what another person looks at, and they expect the same of a robot; a robot that looks almost but not quite human can feel eerie (the uncanny valley of Masahiro Mori); you find the zone of Hall that a distance falls in, write an approach planner that stops at a polite distance and turns toward the person, and choose the looks of a robot after the advice of Mori."
   covers: [mensrobotinteractie#0, mensrobotinteractie#1]
   requires: [rob-differential-drive, rob-humanoids]
   introduces: [c:human-robot-interaction, c:proxemics, c:uncanny-valley]
-  mentions: [c:joint-attention]
+  uses: [c:robot, c:humanoid-robot, c:pose, c:heading, c:radian, c:distance, c:norm, py:def, py:return, py:for, py:if, py:comparison, py:list, py:tuple, py:indexing, py:string-literal, py:arithmetic, py:float, py:import, py:import-as, py:np-linalg-norm, py:round, py:print, py:bool, py:comment, py:underscore-name, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
+  mentions: [c:joint-attention, py:np-arctan2]
   data: []
   ladder: [python, numpy]
   needs: any
