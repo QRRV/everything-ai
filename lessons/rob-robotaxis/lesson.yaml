@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-robotaxis
+minutes: 35
+title:
+  en: "Cars without a driver: robotaxis today"
+  nl: "Auto's zonder bestuurder: robotaxi's vandaag"
+goal:
+  en: "see where robotaxis drive today and what remote assistance does when one gets stuck; compute crash rates per million miles for a made-up fleet, and compare them with people on the same roads."
+  nl: "zien waar robotaxi's nu rijden en wat remote assistance doet als er een vastloopt; ongelukscijfers per miljoen mijl berekenen voor een verzonnen vloot, en de cijfers vergelijken met mensen op dezelfde wegen."
+summary:
+  - en: "A robotaxi is a taxi at level 4: nobody behind the wheel, inside its operational design domain, such as a part of a city. In one week of December 2026, Waymo gave more than 925,000 rides in 15 American cities with over 7,000 cars; Apollo Go of Baidu drives in 30 cities, most of them in China (October 2026)."
+    nl: "Een robotaxi is een taxi op niveau 4: niemand achter het stuur, binnen het operational design domain, zoals een deel van een stad. In één week van december 2026 gaf Waymo meer dan 925.000 ritten in 15 Amerikaanse steden, met meer dan 7000 auto's; Apollo Go van Baidu rijdt in 30 steden, de meeste in China (oktober 2026)."
+  - en: "With remote assistance, a person at a distance gives a stuck car information, such as which way to go, and the car decides and drives itself; steering from a distance is remote driving, which SAE J3016 keeps apart. In February 2026, Waymo had about 70 remote agents on duty for about 3,000 cars."
+    nl: "Bij remote assistance geeft een persoon op afstand een vastgelopen auto informatie, zoals welke kant de auto op kan, en de auto beslist en rijdt zelf; sturen op afstand is remote driving, en SAE J3016 houdt de twee uit elkaar. In februari 2026 had Waymo ongeveer 70 helpers op afstand aan het werk voor ongeveer 3000 auto's."
+  - en: "A crash rate is crashes divided by miles, times a million: 25 crashes in 10 million miles give 2.5 per million miles. For a fleet, add up all the crashes and all the miles first, with `np.sum`, then divide: a month with few miles swings wildly on its own."
+    nl: "Een ongelukscijfer is het aantal ongelukken gedeeld door de mijlen, maal een miljoen: 25 ongelukken in 10 miljoen mijl geven 2,5 per miljoen mijl. Tel voor een vloot eerst alle ongelukken en alle mijlen op, met `np.sum`, en deel dan: een maand met weinig mijlen schiet op zichzelf alle kanten op."
+  - en: "A sound comparison uses a human benchmark on the same roads: for each kind of road, the rate of people times the robotaxis' miles. In the lesson's made-up numbers, the robotaxis have 2.5 crashes per million miles against 2.1 for people on all roads, yet people would have 3.32 on the robotaxis' roads. Up to September 2026, Waymo reported 95% fewer crashes with a serious injury than its human benchmark, over 339.1 million miles."
+    nl: "Een zuivere vergelijking gebruikt een menselijke maatstaf op dezelfde wegen: per soort weg het cijfer van mensen maal de mijlen van de robotaxi's. In de verzonnen getallen van de les hebben de robotaxi's 2,5 ongelukken per miljoen mijl, tegen 2,1 voor mensen op alle wegen, en toch zouden mensen op de wegen van de robotaxi's 3,32 hebben. Tot september 2026 meldde Waymo 95% minder ongelukken met ernstig letsel dan de eigen menselijke maatstaf, over 339,1 miljoen mijl."
+can_now:
+  - en: "compute a crash rate per million miles from crashes and miles"
+    nl: "een ongelukscijfer per miljoen mijl berekenen uit ongelukken en mijlen"
+    by: crash_rate
+  - en: "compute the crash rate of a whole fleet over several months, by adding up crashes and miles first"
+    nl: "het ongelukscijfer van een hele vloot over meerdere maanden berekenen, door eerst ongelukken en mijlen op te tellen"
+    by: fleet_rate
+  - en: "work out what people would have on the same roads as a robotaxi fleet, and compare the two"
+    nl: "uitrekenen wat mensen op dezelfde wegen als een vloot robotaxi's zouden hebben, en de twee vergelijken"
+    by: expected_human
+  - en: "tell remote assistance, which gives a car information, apart from remote driving"
+    nl: "remote assistance, die een auto informatie geeft, onderscheiden van remote driving"
+    by: remote
+further_reading:
+  - en: "Waymo, [*Waymo Safety Impact*](https://waymo.com/safety/impact), updated December 2026: the crash rates of Waymo next to its human benchmark, with how the benchmark is built, free to read"
+    nl: "Waymo, [*Waymo Safety Impact*](https://waymo.com/safety/impact), bijgewerkt in december 2026: de ongelukscijfers van Waymo naast de menselijke maatstaf, en hoe de maatstaf is gemaakt, gratis te lezen (in het Engels)"
+  - en: "Nidhi Kalra and Susan M. Paddock, [*Driving to Safety*](https://www.rand.org/pubs/research_reports/RR1478.html), RAND, 2016: how many miles a fleet must drive to show it is safer than people, free to read"
+    nl: "Nidhi Kalra en Susan M. Paddock, [*Driving to Safety*](https://www.rand.org/pubs/research_reports/RR1478.html), RAND, 2016: hoeveel mijlen een vloot moet rijden om te laten zien dat de vloot veiliger is dan mensen, gratis te lezen (in het Engels)"
+  - en: "Waymo, [*Fleet response: lending a helpful hand to Waymo's autonomously driven vehicles*](https://waymo.com/blog/2024/05/fleet-response), May 2024: how remote assistance at Waymo works, free to read"
+    nl: "Waymo, [*Fleet response: lending a helpful hand to Waymo's autonomously driven vehicles*](https://waymo.com/blog/2024/05/fleet-response), mei 2024: hoe remote assistance bij Waymo werkt, gratis te lezen (in het Engels)"

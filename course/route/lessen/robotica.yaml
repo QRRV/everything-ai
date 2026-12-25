@@ -566,6 +566,8 @@ lessons:
   data: []
   ladder: [python, numpy]
   needs: any
+  uses: [c:robot, c:sae-level, c:operational-design-domain, py:def, py:return, py:arithmetic, py:np-array, py:np-sum, py:np-mean, py:np-round, py:round, py:print, py:import, py:import-as, py:comment, py:variable, py:underscore-name, py:int, py:float, py:list, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
+  mentions: [c:safety-driver]
 
 - id: rob-car-sensors-maps
   title: "How a self-driving car knows where it is: sensors and HD maps"
