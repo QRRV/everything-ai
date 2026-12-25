@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-tools-and-platforms
+minutes: 40
+title:
+  en: "Tools and cheap robots to practice on"
+  nl: "Gereedschap en goedkope robots om mee te oefenen"
+goal:
+  en: "choose a cheap robot to practice on for a goal and a budget, let a follower arm copy a leader arm at a limited speed, save a recording of states and actions frame by frame, and pick the tool that fits a robot task."
+  nl: "een goedkope robot kiezen om mee te oefenen bij een doel en een budget, een follower-arm een leader-arm laten nadoen met een begrensde snelheid, frame voor frame een opname van states en actions bewaren, en de tool kiezen bij een taak van een robot."
+summary:
+  - en: "Nobody writes the software of a robot from zero. MoveIt 2 plans how an arm moves without hitting anything, Nav2 drives a mobile robot to a goal on a map, Drake simulates robots and optimizes their motions, and LeRobot, from Hugging Face, records what a person shows a robot and trains models on it. MoveIt 2, Nav2 and Drake start from a description of the robot, such as a URDF file."
+    nl: "Niemand schrijft de software van een robot vanaf nul. MoveIt 2 plant hoe een arm beweegt zonder iets te raken, Nav2 rijdt een mobiele robot naar een doel op een kaart, Drake simuleert robots en optimaliseert de bewegingen, en LeRobot (van Hugging Face) neemt op wat een mens een robot voordoet en traint er modellen op. MoveIt 2, Nav2 en Drake beginnen bij een robotbeschrijving, zoals een URDF-bestand."
+  - en: "Cheap robots let you practice at home: the SO-101, a pair of arms with six motors each that you print and build yourself, for about 255 dollars with the printed parts; the Duckiebot, which drives by one camera through a small town with rubber ducks; the TurtleBot 4, a mobile robot with a lidar and a depth camera, from 1,195 dollars; and the RoboRacer, until recently F1TENTH, a race car at a tenth of the size. The function `pick` gives the cheapest platform that can do a goal within a budget: for a lidar and 1,500 dollars, the TurtleBot 4 Lite."
+    nl: "Met goedkope robots oefen je thuis: de SO-101, een paar armen met elk zes motoren om zelf te printen en te bouwen, voor ongeveer 255 dollar met de geprinte onderdelen; de Duckiebot, rijdend op één camera door een stadje met badeendjes; de TurtleBot 4, een mobiele robot met een lidar en een dieptecamera, vanaf 1.195 dollar; en de RoboRacer (tot voor kort F1TENTH), een raceauto op een tiende van de grootte. De functie `pick` geeft het goedkoopste platform dat een doel kan binnen een budget: voor een lidar en 1.500 dollar de TurtleBot 4 Lite."
+  - en: "In teleoperation, a person steers a robot from a distance. With a leader-follower arm, a hand moves the leader, whose motors have their torque off and only report their angles, and many times a second a program sends those angles to the follower as its goal. The follower turns by at most `step` degrees per frame, a limit that LeRobot can set for safety with its setting `max_relative_target`, so it falls behind a fast hand and catches up once the hand slows down: at 6° per frame, up to 16° behind; from 9° on, never more than 3°."
+    nl: "Bij teleoperation bestuurt een mens een robot op afstand. Bij een leader-follower-arm beweegt een hand de leader (met het koppel van de motoren uit, en de motoren melden alleen de hoeken), en vele keren per seconde stuurt een programma de hoeken als doel naar de follower. De follower draait per frame hooguit `step` graden (LeRobot kan zo'n grens voor de veiligheid zetten met de instelling `max_relative_target`): bij een snelle hand raakt de follower achter, en bij een tragere hand haalt de follower de leader weer in. Bij 6° per frame is dat tot 16°; vanaf 9° nooit meer dan 3°."
+  - en: "While a person steers, the program saves one frame per moment: its number `frame_index`, its time `timestamp = i / fps`, the angles of the follower as `observation.state` and those of the leader as `action`. At 30 frames per second, 2 seconds give 61 frames. From many such recordings, a model later learns which action fits which state. The idea of an arm moved by hand and a second arm that copies it goes back to the manipulators of Raymond Goertz around 1949; ALOHA (2023), GELLO (2023) and LeRobot (2024) made it cheap."
+    nl: "Het programma bewaart één frame per moment terwijl een mens stuurt: het nummer `frame_index`, de tijd `timestamp = i / fps`, de hoeken van de follower als `observation.state` en de hoeken van de leader als `action`. Bij 30 frames per seconde geven 2 seconden 61 frames. Uit veel van zulke opnames leert een model later welke action bij welke state past. Het idee (een arm in de hand, en een tweede arm als kopie) gaat terug op de manipulators van Raymond Goertz rond 1949; ALOHA (2023), GELLO (2023) en LeRobot (2024) maakten het goedkoop."
+can_now:
+  - en: "choose the cheapest robot to practice on that can do a goal within a budget"
+    nl: "de goedkoopste robot kiezen om mee te oefenen bij een doel en een budget"
+    by: pick
+  - en: "let a follower arm turn to the angle of a leader arm, by at most a limit per frame"
+    nl: "een follower-arm naar de hoek van een leader-arm laten draaien, met hooguit een grens per frame"
+    by: follow
+  - en: "save a recording of frames with their time, state and action"
+    nl: "een opname bewaren van frames met de tijd, de state en de action"
+    by: record
+  - en: "pick the tool for a robot task, such as Nav2 to drive a mobile robot to a goal"
+    nl: "de tool kiezen bij een taak van een robot, zoals Nav2 om een mobiele robot naar een doel te rijden"
+    by: tool
+further_reading:
+  - en: "Tony Zhao, Vikash Kumar, Sergey Levine and Chelsea Finn, [ALOHA](https://arxiv.org/abs/2304.13705), 2023: two pairs of leader and follower arms for under 20,000 dollars, and a model trained on 50 demonstrations"
+    nl: "Tony Zhao, Vikash Kumar, Sergey Levine en Chelsea Finn, [ALOHA](https://arxiv.org/abs/2304.13705), 2023: twee paren leader- en follower-armen voor minder dan 20.000 dollar, en een model getraind op 50 demonstraties (in het Engels)"
+  - en: "Philipp Wu, Yide Shentu, Zhongke Yi, Xingyu Lin and Pieter Abbeel, [GELLO](https://arxiv.org/abs/2309.13037), 2023: a leader arm at half the size of the robot it steers, for under 300 dollars"
+    nl: "Philipp Wu, Yide Shentu, Zhongke Yi, Xingyu Lin en Pieter Abbeel, [GELLO](https://arxiv.org/abs/2309.13037), 2023: een leader-arm op de halve grootte van de bestuurde robot, voor minder dan 300 dollar (in het Engels)"
+  - en: "Hugging Face, [LeRobot](https://arxiv.org/abs/2602.22818), 2026: the library, its format for recordings, and the SO-100 and SO-101 arms it supports"
+    nl: "Hugging Face, [LeRobot](https://arxiv.org/abs/2602.22818), 2026: de library, het formaat voor opnames, en de armen SO-100 en SO-101 (in het Engels)"
+  - en: "Wikipedia, [Remote manipulator](https://en.wikipedia.org/wiki/Remote_manipulator): the arms of Raymond Goertz, for work behind thick walls"
+    nl: "Wikipedia, [Remote manipulator](https://en.wikipedia.org/wiki/Remote_manipulator): de armen van Raymond Goertz, voor werk achter dikke muren (in het Engels)"
