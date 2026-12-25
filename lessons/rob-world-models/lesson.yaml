@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 Everything AI contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this lesson says about itself, in both languages. Level, place and prerequisites come from the route data.
+id: rob-world-models
+minutes: 35
+title:
+  en: "Imagining before acting: world models for robots"
+  nl: "Eerst bedenken, dan doen: world models voor robots"
+goal:
+  en: "predict the next state of a cart with a learned dynamics model, let the model imagine the path of a sequence of pushes, plan by picking the candidate that ends closest to a goal in the model, and see why a learned model is trusted only a short way ahead."
+  nl: "de volgende state van een karretje voorspellen met een geleerd dynamics model, het model het pad van een reeks duwen laten bedenken, plannen met de kandidaat met het einde het dichtst bij een doel, en zien waarom een geleerd model alleen een kort stuk vooruit te vertrouwen is."
+summary:
+  - en: "A robot that can predict what its actions will do can try them in its head first, and carry out only the best; such a model of what actions do to the world is a world model. The state is what you need to know now to predict what comes next: for a cart, its position `x` and its speed `v`. A dynamics model predicts the next state from the state and an action. Here the next speed is `a * v + c * u` for a push `u`, and the position moves by `DT` times the speed at the start of the step, as in an Euler step."
+    nl: "Kan een robot voorspellen wat een action doet, dan kan de robot de action eerst in gedachten proberen, en alleen de beste uitvoeren; zo'n model van wat actions met de wereld doen heet een world model. De state is wat je nu moet weten om te voorspellen wat er komt: voor een karretje de plek `x` en de snelheid `v`. Een dynamics model voorspelt de volgende state uit de state en een action. Hier is de volgende snelheid `a * v + c * u` bij een duw `u`, en verandert de plek met `DT` keer de snelheid aan het begin van de stap, net als in een stap van Euler."
+  - en: "The numbers `a` and `c` are learned: from 20 recorded steps of a speed sensor that is a little off, gradient descent finds 0.941 and 0.205, where the simulator has 0.95 and 0.2. `step(model, x, v, u)` gives `x + DT * v` and `model[0] * v + model[1] * u`. To imagine, a robot runs the model on its own predictions: `imagine(model, x, v, actions)` does `x, v = step(model, x, v, u)` for every push and keeps each position. Small mistakes add up: under a steady push, the model stays within 10 cm of the simulator for 20 steps, 2 seconds, and is 50 cm off after 40."
+    nl: "De getallen `a` en `c` zijn geleerd: uit 20 opgenomen stappen van een snelheidssensor met een kleine afwijking vindt gradient descent 0,941 en 0,205, en de simulator heeft 0,95 en 0,2. `step(model, x, v, u)` geeft `x + DT * v` en `model[0] * v + model[1] * u`. Om te bedenken laat een robot het model verder rekenen op de eigen voorspellingen: `imagine(model, x, v, actions)` doet `x, v = step(model, x, v, u)` voor elke duw en bewaart elke plek. Kleine fouten tellen op: bij een vaste duw blijft het model 20 stappen lang, 2 seconden, binnen 10 cm van de simulator, en na 40 stappen zit het model er 50 cm naast."
+  - en: "To plan, a robot imagines every candidate, a sequence of actions it tries in its head, and keeps the one whose imagined path ends closest to the goal: `plan(model, x, v, candidates, goal)` compares `abs(imagine(model, x, v, actions)[-1] - goal)` for every candidate. For a goal of 2 m, pushing for 10 steps and then rolling ends at 2.01 m in the model and at 2.08 m in the simulator. A robot carries out only the first action, measures the state, and plans again, so the model only has to be right a short way ahead; PETS and PlaNet (2018) planned this way."
+    nl: "Om te plannen bedenkt een robot elke kandidaat, een reeks actions om in gedachten te proberen, en houdt de kandidaat met het bedachte einde het dichtst bij het doel: `plan(model, x, v, candidates, goal)` vergelijkt `abs(imagine(model, x, v, actions)[-1] - goal)` voor elke kandidaat. Bij een doel van 2 m eindigen 10 stappen duwen en dan uitrollen op 2,01 m in het model en op 2,08 m in de simulator. Een robot voert alleen de eerste action uit. Daarna meet de robot de state en plant opnieuw: het model hoeft alleen een kort stuk vooruit te kloppen. PETS en PlaNet (2018) plannen zo."
+  - en: "A video world model predicts the next frames of a video from the frames so far and an action. Genie (2024) learned playable 2D worlds from 30,000 hours of game video without labels for the actions, Genie 3 (2025) keeps worlds at 720p consistent for a few minutes, and Cosmos of NVIDIA (2025) was trained on about 20 million hours of video, for robots and self-driving cars. A policy trained only inside a world model can learn to use the mistakes of the model: in World Models (2018), a more random dream made that stop paying off, and a robot checks what it learned on the real world."
+    nl: "Een video world model voorspelt de volgende beelden van een video uit de beelden tot nu toe en een action. Genie (2024) leerde speelbare 2D-werelden uit 30.000 uur video van spellen, zonder labels voor de actions; Genie 3 (2025) houdt werelden in 720p een paar minuten samenhangend; en Cosmos van NVIDIA (2025) is getraind op ongeveer 20 miljoen uur video, voor robots en zelfrijdende auto's. Traint een policy alleen in een world model, dan kan de policy de fouten van het model leren gebruiken: in World Models (2018) hielp een willekeuriger droom, en een robot test wat de robot geleerd heeft in de echte wereld."
+can_now:
+  - en: "predict the next state of a cart with a learned dynamics model"
+    nl: "de volgende state van een karretje voorspellen met een geleerd dynamics model"
+    by: step
+  - en: "imagine the path of a sequence of actions by running a model on its own predictions"
+    nl: "het pad van een reeks actions bedenken met een model op de eigen voorspellingen"
+    by: imagine
+  - en: "pick the candidate whose imagined path ends closest to a goal"
+    nl: "de kandidaat kiezen met het bedachte einde het dichtst bij een doel"
+    by: plan
+  - en: "explain why a policy trained only inside a world model can fail in the real world"
+    nl: "uitleggen waarom een policy met training in alleen een world model in de echte wereld kan mislukken"
+    by: dream
+further_reading:
+  - en: "David Ha and Jürgen Schmidhuber, [World models](https://arxiv.org/abs/1803.10122), 2018: a world model learned from the images of two games, and a controller trained inside its dream"
+    nl: "David Ha en Jürgen Schmidhuber, [World models](https://arxiv.org/abs/1803.10122), 2018: een world model geleerd uit de beelden van twee spellen, en een controller getraind in de droom van het model (in het Engels)"
+  - en: "Kurtland Chua and others, [Deep reinforcement learning in a handful of trials using probabilistic dynamics models](https://arxiv.org/abs/1805.12114), 2018: PETS, planning with five learned dynamics models together"
+    nl: "Kurtland Chua en anderen, [Deep reinforcement learning in a handful of trials using probabilistic dynamics models](https://arxiv.org/abs/1805.12114), 2018: PETS, plannen met vijf geleerde dynamics models samen (in het Engels)"
+  - en: "Philipp Wu and others, [DayDreamer: World models for physical robot learning](https://arxiv.org/abs/2206.14176), 2022: world models learned on four real robots, without a simulator"
+    nl: "Philipp Wu en anderen, [DayDreamer: World models for physical robot learning](https://arxiv.org/abs/2206.14176), 2022: world models geleerd op vier echte robots, zonder simulator (in het Engels)"
+  - en: "Jake Bruce and others, [Genie: Generative interactive environments](https://arxiv.org/abs/2402.15391), 2024: a video world model that learned playable worlds from game video without labels for the actions"
+    nl: "Jake Bruce en anderen, [Genie: Generative interactive environments](https://arxiv.org/abs/2402.15391), 2024: een video world model met speelbare werelden, geleerd uit video van spellen zonder labels voor de actions (in het Engels)"
+  - en: "NVIDIA, [Cosmos world foundation model platform for physical AI](https://arxiv.org/abs/2501.03575), 2025: video world models for robots and self-driving cars, with weights anyone can download"
+    nl: "NVIDIA, [Cosmos world foundation model platform for physical AI](https://arxiv.org/abs/2501.03575), 2025: video world models voor robots en zelfrijdende auto's, met gewichten om te downloaden (in het Engels)"

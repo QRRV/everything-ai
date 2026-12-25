@@ -438,14 +438,15 @@ lessons:
   level: basis
   domein: robotica
   module: leren
-  idea: "A robot that can predict what its actions will do can try them in its head first: you fit a dynamics model on recorded steps of a simulated cart (the next state from the state and the action, with least squares), plan by trying action sequences in the model and choosing the best, and compare its predictions with the simulator; video world models such as Genie, Cosmos and UniSim do the same with images and serve as simulators for training robots."
+  idea: "A robot that can predict what its actions will do can try them in its head first: you fit a dynamics model on recorded steps of a simulated cart (the next state from the state and the action, with gradient descent), plan by trying action sequences in the model and choosing the best, and compare its predictions with the simulator; video world models such as Genie, Cosmos and UniSim do the same with images and serve as simulators for training robots."
   covers: [world-models-voor-embodied-ai#0, world-models-voor-embodied-ai#1]
   requires: [rob-simulators, ml-linear-regression-numpy]
   introduces: [c:dynamics-model, c:video-world-model]
-  mentions: [c:world-model, c:simulator]
+  mentions: [c:world-model, c:simulator, c:humanoid-robot, c:pick-and-place]
   data: []
   ladder: [python, numpy]
   needs: any
+  uses: [c:physics-simulator, c:reality-gap, c:euler-method, c:time-step, c:linear-regression, c:gradient-descent, c:mean-squared-error, c:residual, c:model-parameter, c:bias-term, c:matrix-multiplication, c:shape, c:robot, c:robot-arm, c:action, c:policy, c:sensor, c:prediction, py:def, py:return, py:for, py:range, py:len, py:list, py:append, py:indexing, py:tuple, py:abs, py:arithmetic, py:float, py:np-array, py:np-zeros, py:matmul-operator, py:round, py:print, py:comment, py:underscore-name, py:import-as, q:predict, q:choice, q:slider-task, q:exercise-with-check, q:run-cell]
 
 # --- robots: where robots work ------------------------------------------------------------------------------------------
 - id: rob-robots-at-work
